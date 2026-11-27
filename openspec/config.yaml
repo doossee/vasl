@@ -1,0 +1,51 @@
+schema: spec-driven
+
+context: |
+  Vasl: a minimalist smart ring for Muslims and its Flutter app. Zikr is counted
+  by thumb taps (ring) or by touching the screen (app); the ring and the app remind
+  about prayers; qibla comes later. Private repository, trade secret.
+
+  Background documents (read the sections a change touches; do not convert them):
+  - docs/SPEC.md: product, hardware, tap algorithm, BLE protocol, data format.
+  - docs/superpowers/specs/2026-11-23-vasl-app-design.md: the approved app design.
+  - docs/architecture.md: app layers, folders, ownership, contracts.
+  - docs/engineering/: testing, git and releases, specs, reviews.
+
+  App: Flutter 3.50.1 (Dart 3.14.0), Riverpod 3 (manual providers, no codegen),
+  drift for storage, no network, Android first, iOS must compile.
+  UI languages: uz (Latin), uz_Cyrl, ru, en. Repository text is English.
+  Firmware: Arduino for Seeed XIAO nRF52840 Sense, host tests in firmware/host-test.
+
+  Team: the founder and Claude write changes (proposal, design, specs, tasks).
+  sisharpchi (backend) owns lib/domain, lib/data, lib/config, testing/fakes,
+  view models with heavy logic (named in each design.md), CI and releases.
+  NodirbekXaydarov (frontend) owns lib/ui and lib/l10n; small exceptions are
+  named in each design.md.
+  whyTransistorExplode owns Prototype A hardware and firmware bring-up.
+
+rules:
+  proposal:
+    - Name the SPEC.md and app design sections the change implements.
+    - Worship features (zikr, prayer times) are never behind a paywall.
+    - No new dependency or asset without the founder's agreement; list each one under Impact.
+  specs:
+    - Requirements describe behavior a person or another component can observe, not code.
+    - Scenarios carry the exact values from SPEC.md or the design (counts, durations, colors, dates).
+    - Tap thresholds and the tap algorithm change only with recorded data from data/.
+  design:
+    - Put interfaces (exact Dart signatures and file paths) here, following docs/architecture.md.
+    - State which side writes each piece (backend or frontend) and which contract unblocks the other side.
+  tasks:
+    - One task group per GitHub issue; the heading carries the issue number and the owner.
+    - Tests come first in every group; each checkbox says how it is verified.
+    - A backend group that the frontend depends on starts with a contract task.
+
+operations:
+  apply:
+    guidance:
+      - Work only on the task group of the issue assigned to you.
+      - Tick a checkbox in tasks.md in the same pull request that does the work.
+      - Do not edit openspec/specs/ or the change's specs; comment on the issue instead.
+  archive:
+    guidance:
+      - Archive only after every task group is merged; the founder runs it.

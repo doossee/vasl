@@ -1,0 +1,32 @@
+name: Task
+description: One task group of an OpenSpec change (created by the founder)
+body:
+  - type: input
+    id: change
+    attributes:
+      label: OpenSpec change and task group
+      placeholder: openspec/changes/add-zikr-foundation/tasks.md, group 4
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Side
+      options: [backend, frontend, hardware, firmware]
+    validations:
+      required: true
+  - type: textarea
+    id: depends
+    attributes:
+      label: Depends on
+      description: Issues or contracts that must be merged first.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - every box of the task group is ticked and its tests pass
+        - CI is green
+        - the pull request says `Closes #<this issue>` and pastes the last lines of the test output
+    validations:
+      required: true
