@@ -1,5 +1,5 @@
 #!/bin/sh
-# Собирает скетч с заглушками и запускает проверки логики (на Mac или Linux).
+# Builds the sketch with stubs and runs the logic checks (on Mac or Linux).
 set -e
 mkdir -p "$(dirname "$0")/build"
 cd "$(dirname "$0")"

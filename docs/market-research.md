@@ -1,77 +1,77 @@
-# Исследование рынка: кольца для зикра
+# Market research: zikr rings
 
-Дата: 2026-11-22. Источники: Uzum Market (выгрузка всех отзывов), Instagram Weslamic, сайты производителей, App Store, OLX.uz.
+Date: 2026-11-22. Sources: Uzum Market (export of all reviews), Weslamic's Instagram, manufacturers' websites, App Store, OLX.uz.
 
-## 1. Главные выводы
+## 1. Key findings
 
-1. **Спрос есть, и большой, в том числе в Узбекистане.** На Uzum у трёх самых продаваемых колец для зикра около 1 900 отзывов. Под рекламой Weslamic тысячи комментариев «цена? где купить?» на десятке языков.
-2. **Толщина и громоздкость — не главная боль покупателей.** Почти ноль жалоб. Покупатели воспринимают эти кольца как электронные чётки, а не как украшение на 24/7.
-3. **Главные боли — надёжность и сервис:**
-   - батарея (садится за час или за день, перестаёт заряжаться);
-   - Bluetooth и приложение (не подключается, связь рвётся);
-   - брак (гаснет экран, ломается через несколько дней, «после 3 омовений перестало работать»);
-   - счётчик сам сбрасывается на 0;
-   - продавец не отвечает и не меняет брак (особенно Weslamic);
-   - нет приложения на узбекском.
-4. **Конкуренты движутся к «тонкое + здоровье».** Новый WESLAMIC Life весит 3 г, есть пульс, SpO2, сон, Fajr Track и кейс на 400 мАч (до 66 дней).
-5. **Наше отличие, которое никто не повторил:** зикр незаметными тапами одной рукой, без экрана и кнопки, с двухшаговым включением. Это нужно доказать прототипом.
+1. **There is demand, and a lot of it, including in Uzbekistan.** On Uzum the three best-selling zikr rings have about 1,900 reviews. Under Weslamic's ads there are thousands of "price? where to buy?" comments in about ten languages.
+2. **Thickness and bulk are not the buyers' main pain.** Almost zero complaints. Buyers see these rings as electronic prayer beads, not as jewelry worn 24/7.
+3. **The main pains are reliability and service:**
+   - battery (dies within an hour or a day, stops charging);
+   - Bluetooth and the app (won't connect, the connection drops);
+   - defects (the screen goes dark, breaks after a few days, "stopped working after 3 wudu (ablutions)");
+   - the counter resets to 0 by itself;
+   - the seller does not reply and does not replace defective units (especially Weslamic);
+   - no app in Uzbek.
+4. **Competitors are moving toward "thin + health".** The new WESLAMIC Life weighs 3 g and has heart rate, SpO2, sleep, Fajr Track and a 400 mAh charging case (up to 66 days).
+5. **Our differentiator that no one has copied:** zikr by unnoticeable one-handed taps, with no screen or button, with two-step activation. This has to be proven with a prototype.
 
-## 2. Где делать упор
+## 2. Where to focus
 
-| Упор | Почему | Требование |
+| Focus | Why | Requirement |
 |---|---|---|
-| Надёжный счёт без сбоев | «счёт сбрасывается», «цифры удаляются сами» | Счёт хранится в энергонезависимой памяти, ни одного сброса без действия пользователя |
-| Влагозащита на практике | «после омовения перестало работать» | IP68 + собственный тест: 20 циклов вуду в день × 7 дней |
-| Стабильный Bluetooth | топ-2 жалоба у всех | Кольцо считает автономно; синхронизация с повтором; переподключение < 5 с |
-| Батарея | топ-1 жалоба | ≥ 7 дней без кейса при типичном зикре; честная цифра на упаковке |
-| Локальный сервис | у Weslamic «не отвечают, не меняют» | Обмен брака за 1–2 дня в Ташкенте, поддержка в Telegram на узбекском и русском |
-| Узбекский язык | «не нахожу приложение на узбекском» | Приложение на узбекском (латиница и кириллица), русском, английском |
-| Простое подключение | «как подключить к телефону?» | Подключение в 2 шага, видеоинструкция на узбекском, QR-код на коробке, который работает |
-| Размер | маломерки, «брал не тот размер» | Онлайн-измеритель и набор колец-примерок; бесплатный обмен размера |
+| Reliable count with no glitches | "the count resets", "the numbers delete themselves" | The count is stored in non-volatile memory; not a single reset without a user action |
+| Water resistance in practice | "stopped working after wudu" | IP68 + our own test: 20 wudu cycles a day × 7 days |
+| Stable Bluetooth | #2 complaint for everyone | The ring counts on its own; sync with retry; reconnect < 5 s |
+| Battery | #1 complaint | ≥ 7 days without the charging case with typical zikr; an honest number on the box |
+| Local service | Weslamic: "they don't reply, they don't replace it" | Defective units replaced within 1–2 days in Tashkent; support in Telegram in Uzbek and Russian |
+| Uzbek language | "I can't find the app in Uzbek" | App in Uzbek (Latin and Cyrillic), Russian, English |
+| Simple pairing | "how do I connect it to my phone?" | Pairing in 2 steps, a video guide in Uzbek, a QR code on the box that works |
+| Size | runs small, "got the wrong size" | Online size finder and a set of try-on rings; free size exchange |
 
-## 3. Отзывы на Uzum (все отзывы, выгрузка 2026-11-22)
+## 3. Uzum reviews (all reviews, export 2026-11-22)
 
-| Модель | Отзывов | ★5 | ★1 | Батарея | Bluetooth / приложение | Брак | Размер | Толщина |
+| Model | Reviews | ★5 | ★1 | Battery | Bluetooth / app | Defect | Size | Thickness |
 |---|---|---|---|---|---|---|---|---|
-| iQibla Zikr Ring Lite (179 тыс. сум) | 805 | 748 | 14 | 20 | 19 | 2 | 14 | 0 |
-| Zikr Ring Lux (330 тыс. сум) | 727 | 654 | 27 | 31 | 11 | 5 | 15 | 1* |
-| Zikr Ring Noor (159 тыс. сум) | 366 | 305 | 31 | 21 | 5 | 11 | 5 | 0 |
-| Weslamic iTasbih (395 тыс. сум) | 5 | 5 | 0 | 0 | 0 | 0 | 2 | 0 |
-| Weslamic Peace 1 (542 тыс. сум) | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| iQibla Zikr Ring Lite (179k UZS) | 805 | 748 | 14 | 20 | 19 | 2 | 14 | 0 |
+| Zikr Ring Lux (330k UZS) | 727 | 654 | 27 | 31 | 11 | 5 | 15 | 1* |
+| Zikr Ring Noor (159k UZS) | 366 | 305 | 31 | 21 | 5 | 11 | 5 | 0 |
+| Weslamic iTasbih (395k UZS) | 5 | 5 | 0 | 0 | 0 | 0 | 2 | 0 |
+| Weslamic Peace 1 (542k UZS) | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-\* единственное упоминание касалось размера, а не толщины. Подсчёт сделан по ключевым словам (рус./узб.), поэтому цифры примерные.
+\* the only mention was about size, not thickness. Counted by keywords (Russian/Uzbek), so the numbers are approximate.
 
-Типичные жалобы (пересказ):
-- «Заряда не хватает даже на день», «садится за час».
-- «Кейс не заряжается», «QR-код на коробке не работает».
-- «Bluetooth постоянно отключается», «не подключается к приложению iQIBLA Life».
-- «Через 8 дней перестало работать, экран глючит».
-- «На 6000 экран горит, но счёт не идёт; после 3 омовений перестало работать».
-- «Вибрация после 100 не работает».
-- «Счёт время от времени сам обнуляется».
-- «Нет приложения на узбекском».
+Typical complaints (paraphrased):
+- "The charge doesn't last even a day", "dies within an hour".
+- "The charging case doesn't charge", "the QR code on the box doesn't work".
+- "Bluetooth keeps disconnecting", "won't connect to the iQIBLA Life app".
+- "Stopped working after 8 days, the screen glitches".
+- "At 6000 the screen is on but it doesn't count; after 3 wudu it stopped working".
+- "Vibration doesn't work after 100".
+- "The count resets to zero by itself from time to time".
+- "No app in Uzbek".
 
-Похвала: удобно, красиво, тихо (без звука), хороший подарок.
+Praise: convenient, beautiful, quiet (no sound), a good gift.
 
-## 4. Weslamic: самый близкий конкурент
+## 4. Weslamic: the closest competitor
 
-- Китайская компания; разработчик приложения — Guangzhou Tangfish Technology Co., Ltd.
-- Заявляет 30+ стран и 500 тыс.+ заказов.
-- Instagram [@weslamic_itasbih](https://www.instagram.com/weslamic_itasbih/), около 42 тыс. подписчиков; TikTok @weslamic.itasbih. Реклама идёт через Facebook: у вирусного ролика 141 тыс. лайков и 11,3 тыс. комментариев (в Facebook).
-- **Peace 1 (Gen 3.0):** тонкое кольцо, маленький LED-дисплей, счёт касанием логотипа, вибрация, 5 намазов, IP68, около 2 г, до 7 дней. Официальная цена около 825 тыс. сум; на OLX — 349 тыс., на Uzum — 395–542 тыс. (возможен серый ввоз или подделки).
-- **iTasbih FIT:** шаги, сон, SpO2, пульс + HRV + счётчик.
-- **WESLAMIC Life (новинка, ноябрь 2026):** 3 г, пульс, SpO2, сон, шаги, 5 напоминаний о намазе, «Fajr Track», кейс на 400 мАч, «до 66 дней».
-- Жалобы в Instagram: Bluetooth отключается; не работает, а продавец не отвечает и не меняет; заказ «доставлен», но не пришёл, поддержка молчит.
-- **Риск для патента** (решение 2026-11-22: патент не оформляем, пункт оставлен для истории): у Weslamic есть счёт касанием сенсорной зоны (логотипа). Наша новизна только в связке: метка **включает режим**, а счёт идёт **тапами по ладонной стороне (акселерометр)**, без экрана; плюс кибла жестом. Нужен поиск китайских патентов и полезных моделей Weslamic / Tangfish.
-- **Вопрос для теста:** на указательном пальце большой палец достаёт до верха кольца. Проверить, не ломает ли это логику «метку сверху трудно задеть случайно». (Решено 2026-11-22: кольцо носят на безымянном пальце.)
+- A Chinese company; the app developer is Guangzhou Tangfish Technology Co., Ltd.
+- Claims 30+ countries and 500k+ orders.
+- Instagram [@weslamic_itasbih](https://www.instagram.com/weslamic_itasbih/), about 42k followers; TikTok @weslamic.itasbih. Ads run through Facebook: the viral video has 141k likes and 11.3k comments (on Facebook).
+- **Peace 1 (Gen 3.0):** a thin ring, a small LED display, counting by touching the logo, vibration, 5 prayers, IP68, about 2 g, up to 7 days. Official price about 825k UZS; on OLX 349k, on Uzum 395–542k (possibly gray imports or fakes).
+- **iTasbih FIT:** steps, sleep, SpO2, heart rate + HRV + counter.
+- **WESLAMIC Life (new, November 2026):** 3 g, heart rate, SpO2, sleep, steps, 5 prayer reminders, "Fajr Track", 400 mAh charging case, "up to 66 days".
+- Complaints on Instagram: Bluetooth disconnects; it doesn't work, and the seller doesn't reply or replace it; the order is "delivered" but never arrived, support is silent.
+- **Patent risk** (decision 2026-11-22: we are not filing a patent; item kept for the record): Weslamic has counting by touching a touch-sensitive zone (the logo). Our novelty is only in the combination: the mark **turns the mode on**, and counting is done by **taps on the palm side (accelerometer)**, with no screen; plus qibla by gesture. A search of Chinese patents and utility models of Weslamic / Tangfish is needed.
+- **Question for testing:** on the index finger the thumb reaches the top of the ring. Check whether this breaks the "a mark on top is hard to touch by accident" logic. (Decided 2026-11-22: the ring is worn on the ring finger.)
 
-## 5. Другие конкуренты
-- **iQibla** (UMEOX, Шэньчжэнь): Zikr Ring Lite / Flex / Jood и др. OLED-экран, кнопка, массивная площадка; приложение iQIBLA Life (жалобы на подключение и время намаза).
-- **Безымянные «Zikr Ring Lux / Noor / Counter»** на Uzum: дешёвые, OLED, больше брака.
-- **iTasbeeh, Huda Ring, Smart Misbah, BSTWSH, Orison:** приложения под типовые кольца.
-- **Elah Ring S1, Glorify Ring** (для христиан): подсветка символа, вибрация, пульс.
+## 5. Other competitors
+- **iQibla** (UMEOX, Shenzhen): Zikr Ring Lite / Flex / Jood, etc. OLED screen, button, bulky platform; iQIBLA Life app (complaints about connection and prayer times).
+- **No-name "Zikr Ring Lux / Noor / Counter"** on Uzum: cheap, OLED, more defects.
+- **iTasbeeh, Huda Ring, Smart Misbah, BSTWSH, Orison:** apps for generic rings.
+- **Elah Ring S1, Glorify Ring** (for Christians): symbol backlight, vibration, heart rate.
 
-## 6. Что проверить дальше
-- Комментарии в Facebook под рекламой Weslamic (основная масса отзывов).
-- Купить и поносить неделю Weslamic Peace 1 (OLX, около 349 тыс. сум; проверить подлинность через официальное приложение) и iQibla Lite.
-- Опрос 20–30 человек из окружения: на каком пальце носили бы, нужен ли экран, сколько готовы платить.
+## 6. What to check next
+- Facebook comments under Weslamic's ads (the bulk of the reviews).
+- Buy and wear for a week a Weslamic Peace 1 (OLX, about 349k UZS; check authenticity through the official app) and an iQibla Lite.
+- Survey 20–30 people from our circle: which finger they would wear it on, whether a screen is needed, how much they are willing to pay.

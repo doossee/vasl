@@ -1,141 +1,141 @@
-# Vasl: детали для пробной версии
+# Vasl: parts for the trial version
 
-Дата: 2026-11-25. Для мастера, который собирает прототип. Цены и наличие не проверялись.
-Решение 2026-11-25: макет собирается **из готовых модулей, форма кольца не нужна**.
-Решение 2026-11-27: прототип собирает разработчик **из своих деталей**. Набор 1 ниже — пример, обязательны только требования из раздела «Если детали свои».
-Отметки: **[Д]** — по документации или коду производителя; **[П]** — из SPEC или опыта, проверить перед покупкой.
+Date: 2026-11-25. For the hardware developer building the prototype. Prices and availability were not checked.
+Decision 2026-11-25: the mock-up is built **from ready-made modules; the ring shape is not needed**.
+Decision 2026-11-27: the hardware developer builds the prototype **from their own parts**. Set 1 below is an example; only the requirements from the section "If you use your own parts" are mandatory.
+Markers: **[D]** — per manufacturer documentation or code; **[A]** — assumption from SPEC or experience, verify before buying.
 
-## Что должно делать устройство
+## What the device must do
 
-1. Носится на безымянном пальце. Считает лёгкие тапы большим пальцем по ладонной стороне (акселерометр).
-2. Режим счёта включается удержанием сенсорной метки сверху 1,2 с.
-3. Отвечает вибрацией и светом. Передаёт счёт и сырые данные акселерометра по Bluetooth.
-4. Нужная частота акселерометра: 400 Гц, диапазон ±4 g.
+1. Worn on the ring finger. Counts light thumb taps on the palm side (accelerometer).
+2. Counting mode is turned on by holding the touch-sensitive mark on top for 1.2 s.
+3. Responds with vibration and light. Sends the count and raw accelerometer data over Bluetooth.
+4. Required accelerometer rate: 400 Hz, range ±4 g.
 
-## Если детали свои
+## If you use your own parts
 
-**Сначала напишите основателю или в репозиторий, какие у вас контроллер, акселерометр, сенсор касания и мотор.** Прошивка `zikr_ring_proto.ino` написана под Seeed XIAO nRF52840 Sense; на другой плате её придётся перенести, и это нужно спланировать.
+**First, write to the founder or in the repository which controller, accelerometer, touch sensor and motor you have.** The firmware `zikr_ring_proto.ino` is written for the Seeed XIAO nRF52840 Sense; on another board it will have to be ported, and this needs to be planned.
 
-### Минимальные требования к деталям
+### Minimum part requirements
 
-| Блок | Требование | Подходит, например |
+| Block | Requirement | Suitable, for example |
 |---|---|---|
-| Контроллер | Bluetooth LE (нужна служба Nordic UART), Arduino или аналог | nRF52840, ESP32 / ESP32-C3 / ESP32-S3 |
-| Акселерометр | 3 оси, диапазон ±4 g, **400 замеров в секунду**, каждый замер читается (I²C 400 кГц или SPI) | LSM6DS3 / LSM6DSO, LIS2DW12, LIS3DH, BMA400, ADXL345, MPU-6050 |
-| Метка | ёмкостный сенсор касания; на первое время можно кнопку | TTP223 |
-| Вибрация | ощутимый отклик ≤ 150 мс от тапа | монетный мотор через транзистор, DRV2605L |
-| Питание | Li-Po с защитой и зарядкой; для первых записей можно питание по USB | — |
-| Крепление | датчик **жёстко** на безымянном пальце, тап по ладонной стороне основы | кольцо-заготовка, скоба |
+| Controller | Bluetooth LE (Nordic UART service required), Arduino or equivalent | nRF52840, ESP32 / ESP32-C3 / ESP32-S3 |
+| Accelerometer | 3 axes, range ±4 g, **400 samples per second**, every sample is read (I²C 400 kHz or SPI) | LSM6DS3 / LSM6DSO, LIS2DW12, LIS3DH, BMA400, ADXL345, MPU-6050 |
+| Mark | capacitive touch sensor; a button is fine at first | TTP223 |
+| Vibration | noticeable response ≤ 150 ms from the tap | coin motor via a transistor, DRV2605L |
+| Power | Li-Po with protection and charging; USB power is fine for the first recordings | — |
+| Mounting | sensor **rigidly** on the ring finger, tap on the palm side of the finger base | ring blank, bracket |
 
-Примеры в правом столбце — по памяти **[П]**: диапазон и частоту проверить по документации своей детали.
+Examples in the right column are from memory **[A]**: check the range and rate against your part's documentation.
 
-### Что должно остаться как есть (на это опирается приложение)
+### What must stay as is (the app relies on it)
 
-1. **Bluetooth:** имя `VaslProto`, служба Nordic UART, текстовые команды и сообщения из `docs/SPEC.md` §6 (`z`, `r`, `s`, `t…`, `m…`, `l`; `MODE:…`, `COUNT:…`, `STAGE_DONE`, `SEQUENCE_DONE`).
-2. **Запись данных:** CSV в формате SPEC §4.4: `ms,ax,ay,az,jerk,motion,mode,tap`, ускорение в g, время в мс. Частота — **реальные** 400 замеров в секунду, проверить по столбцу `ms`.
-3. **Поведение** из прошивки v0.1.1: удержание метки 1,2 с — вкл/выкл; автовыход через 25 с; счёт не обнуляется сам; пока работает мотор, тапы не считаются.
-4. **Алгоритм тапа и его числа** (SPEC §4.1) при переносе не менять: их меняем только по записанным данным. Проверки логики: `firmware/host-test/run.sh`.
+1. **Bluetooth:** name `VaslProto`, Nordic UART service, text commands and messages from `docs/SPEC.md` §6 (`z`, `r`, `s`, `t…`, `m…`, `l`; `MODE:…`, `COUNT:…`, `STAGE_DONE`, `SEQUENCE_DONE`).
+2. **Data logging:** CSV in the SPEC §4.4 format: `ms,ax,ay,az,jerk,motion,mode,tap`, acceleration in g, time in ms. Rate: **actual** 400 samples per second, check it with the `ms` column.
+3. **Behavior** from firmware v0.1.1: holding the mark for 1.2 s — on/off; auto-exit after 25 s; the count never resets by itself; while the motor runs, taps are not counted.
+4. **The tap algorithm and its numbers** (SPEC §4.1) must not be changed when porting: we change them only based on recorded data. Logic checks: `firmware/host-test/run.sh`.
 
-## Набор 1. Пример: макет на XIAO nRF52840 Sense
+## Set 1. Example: mock-up on XIAO nRF52840 Sense
 
-| № | Деталь | Что брать | Кол-во |
+| # | Part | What to get | Qty |
 |---|---|---|---|
-| 1 | Контроллер + Bluetooth + акселерометр | Seeed XIAO nRF52840 **Sense** (именно Sense: на нём LSM6DS3TR-C; 21 × 17,8 мм; зарядка BQ25101 на плате) **[Д]** | 2 |
-| 2 | Сенсор касания (метка) | модуль TTP223 (TTP223-BA6: 2,0–5,5 В, ~1,5 мкА) **[Д]**. Режим: пока касаются — высокий уровень; проверить, задаётся перемычками | 2 |
-| 3 | Вибромотор | монетный ERM 3 В, 8–10 мм, до ~90 мА рабочий и ~120 мА пусковой ток **[Д, C1026]** | 3 |
-| 4 | Ключ мотора | NPN S8050 или 2N2222 | 3 |
-| 5 | Диод | 1N4148, параллельно мотору | 3 |
-| 6 | Резисторы | 1 кОм (база), 10 кОм (база — земля, чтобы мотор не включался при старте) | по 5 |
-| 7 | Конденсаторы | 100 мкФ и 100 нФ рядом с мотором | по 3 |
-| 8 | Аккумулятор | Li-Po 3,7 В 80–150 мАч **с платой защиты** | 2 |
-| 9 | Мелочи | тонкий гибкий провод (30 AWG, силикон), термоусадка, USB-C кабель с данными | — |
-| 10 | Основа на палец | дешёвое регулируемое кольцо-заготовка или жёсткая скоба, плюс липучка; изолента каптон, двусторонний скотч | 2 |
+| 1 | Controller + Bluetooth + accelerometer | Seeed XIAO nRF52840 **Sense** (specifically Sense: it has the LSM6DS3TR-C; 21 × 17.8 mm; BQ25101 charger on the board) **[D]** | 2 |
+| 2 | Touch sensor (mark) | TTP223 module (TTP223-BA6: 2.0–5.5 V, ~1.5 µA) **[D]**. Mode: while touched — high level; check, it is set by jumpers | 2 |
+| 3 | Vibration motor | coin ERM 3 V, 8–10 mm, up to ~90 mA running and ~120 mA starting current **[D, C1026]** | 3 |
+| 4 | Motor switch | NPN S8050 or 2N2222 | 3 |
+| 5 | Diode | 1N4148, in parallel with the motor | 3 |
+| 6 | Resistors | 1 kΩ (base), 10 kΩ (base to ground, so the motor does not turn on at startup) | 5 each |
+| 7 | Capacitors | 100 µF and 100 nF next to the motor | 3 each |
+| 8 | Battery | Li-Po 3.7 V 80–150 mAh **with a protection board** | 2 |
+| 9 | Small items | thin flexible wire (30 AWG, silicone), heat-shrink tubing, USB-C data cable | — |
+| 10 | Finger base | cheap adjustable ring blank or a rigid bracket, plus Velcro; Kapton tape, double-sided tape | 2 |
 
-Опционально, для лучшей вибрации: модуль **DRV2605L** (2–5,2 В, ERM и LRA, I²C 0x5A) **[Д]** + LRA-мотор. Нужны изменения в прошивке.
+Optional, for better vibration: **DRV2605L** module (2–5.2 V, ERM and LRA, I²C 0x5A) **[D]** + LRA motor. Requires firmware changes.
 
-### Как собрать без формы кольца
+### How to assemble without the ring shape
 
-- **На безымянном пальце:** основа, сверху на ней плата XIAO и поверх неё модуль TTP223. Плату держать **жёстко**: мягкая лента может погасить удар, и данные не подойдут.
-- **Между TTP223 и платой** прокладка 3–5 мм (пластик): сенсор может реагировать на саму плату и на палец под ней. Проверить, что без касания он молчит.
-- **На тыльной стороне ладони (липучка):** аккумулятор на тонком проводе, чтобы палец не был тяжёлым.
-- **Тап** делается большим пальцем по ладонной стороне основы.
-- **Мотор** закрепить на той же основе: так же он будет стоять в кольце и так же будет мешать акселерометру.
-- Между платой и металлом — каптон. Антенну XIAO не закрывать металлом и аккумулятором.
+- **On the ring finger:** the finger base, the XIAO board on top of it, and the TTP223 module on top of the board. Hold the board **rigidly**: soft tape can dampen the impact, and the data will not be usable.
+- **Between the TTP223 and the board** put a 3–5 mm spacer (plastic): the sensor may react to the board itself and to the finger under it. Check that it stays silent without a touch.
+- **On the back of the hand (Velcro):** the battery on a thin wire, so the finger is not weighed down.
+- **The tap** is made with the thumb on the palm side of the finger base.
+- **The motor** is mounted on the same finger base: it will sit the same way in the ring and will interfere with the accelerometer the same way.
+- Between the board and metal — Kapton tape. Do not cover the XIAO antenna with metal or the battery.
 
-### Порядок работы
+### Work order
 
-1. **До пайки:** прошить одну голую XIAO Sense по USB. Прижать её к пальцу, командой `z` включить режим, командой `l` записать сырые данные (команды через Serial Monitor). Если тапы не видны уже здесь, дальше не паять, прислать запись.
-2. Добавить TTP223, проверить удержание 1,2 с.
-3. Добавить мотор, проверить, что вибрация не прибавляет счёт.
-4. Добавить аккумулятор, проверить по Bluetooth (приложение Bluefruit Connect, UART, имя `VaslProto`).
+1. **Before soldering:** flash one bare XIAO Sense over USB. Press it against the finger, turn on the mode with the `z` command, record raw data with the `l` command (commands via Serial Monitor). If the taps are not visible already at this point, do not solder further; send the recording.
+2. Add the TTP223, check the 1.2 s hold.
+3. Add the motor, check that vibration does not add to the count.
+4. Add the battery, check over Bluetooth (Bluefruit Connect app, UART, name `VaslProto`).
 
-### Что макет проверяет, а что нет
+### What the mock-up tests and what it does not
 
-| Проверяет | Не проверяет |
+| Tests | Does not test |
 |---|---|
-| Видны ли тапы по пальцу акселерометру на 400 Гц | Точность 98% в корпусе кольца |
-| Включение меткой, автовыход, этапы | Удобство, толщину, вес |
-| Сила и длительность вибрации, мешает ли она счёту | Вибрацию тонкого мотора в 2,4–3 мм |
-| Связь по Bluetooth и настройку порогов (команды `t`, `m`) | Время работы от 15 мАч, влагозащиту, антенну в металле |
+| Whether finger taps are visible to the accelerometer at 400 Hz | 98% accuracy in the ring housing |
+| Turning on with the mark, auto-exit, stages | Comfort, thickness, weight |
+| Vibration strength and duration, whether it interferes with counting | Vibration of a thin 2.4–3 mm motor |
+| Bluetooth connection and threshold tuning (commands `t`, `m`) | Runtime on 15 mAh, water resistance, antenna in metal |
 
-### Подключение
+### Wiring
 
-| Откуда | Куда |
+| From | To |
 |---|---|
 | TTP223 VCC / GND / OUT | 3V3 / GND / **D1** |
-| XIAO **D2** | 1 кОм → база NPN; 10 кОм от базы на GND |
-| NPN эмиттер / коллектор | GND / минус мотора |
-| Плюс мотора | 3V3 (см. ниже) |
-| 1N4148 | параллельно мотору, полоской (катодом) к плюсу |
-| Li-Po + / − | BAT+ / BAT− (перепроверить полярность до пайки) |
+| XIAO **D2** | 1 kΩ → NPN base; 10 kΩ from base to GND |
+| NPN emitter / collector | GND / motor minus |
+| Motor plus | 3V3 (see below) |
+| 1N4148 | in parallel with the motor, stripe (cathode) to plus |
+| Li-Po + / − | BAT+ / BAT− (double-check polarity before soldering) |
 
-Проверить до сборки:
-- **Ток 3V3.** Допустимый ток вывода 3V3 в документации не нашли. Пусковой ток мотора ~120 мА: посмотреть по схеме платы.
-- **Зарядка.** Ставить 50 мА: P0.13 без подтяжки, в высоком импедансе; LOW даёт 100 мА **[Д]**.
-- **P0.14 не ставить в HIGH**, особенно при зарядке: можно повредить P0.31 **[Д]**.
-- Не подключать модули с подтяжками I²C к напряжению аккумулятора: выводы контроллера рассчитаны на 3,3 В **[П]**.
+Check before assembly:
+- **3V3 current.** The allowed current of the 3V3 pin was not found in the documentation. Motor starting current is ~120 mA: check the board schematic.
+- **Charging.** Set 50 mA: P0.13 with no pull resistor, in high impedance; LOW gives 100 mA **[D]**.
+- **Do not set P0.14 HIGH**, especially while charging: it can damage P0.31 **[D]**.
+- Do not connect modules with I²C pull-ups to the battery voltage: the controller pins are rated for 3.3 V **[A]**.
 
-## Прошивка
+## Firmware
 
-Файл `firmware/xiao-proto/zikr_ring_proto.ino`, **v0.1.1** (Arduino, пакет Seeed nRF52 Boards **не mbed**, библиотека Seeed Arduino LSM6DS3). **Настоящим компилятором для платы ни разу не собиралась**: первая сборка у мастера может дать ошибки, их прислать.
+File `firmware/xiao-proto/zikr_ring_proto.ino`, **v0.1.1** (Arduino, Seeed nRF52 Boards package, **not mbed**, Seeed Arduino LSM6DS3 library). **It has never been built with the real compiler for the board**: the hardware developer's first build may produce errors; send them.
 
-Исправлено в v0.1.1 (2026-11-27), проверено только на компьютере с заглушками вместо платы (`firmware/host-test/run.sh`, 6 проверок):
-1. Скорость 400 кГц теперь задаётся шине акселерометра `Wire1` **[Д]**.
-2. Пока работает мотор и ещё 50 мс после, тапы не считаются, и дрожь мотора не считается движением руки. 50 мс — догадка, подобрать по записям (`VIB_SETTLE_MS`).
-3. Выход из режима больше не обнуляет счёт; сбросить можно только командой `r`. Счёт пока живёт в памяти и пропадает при выключении питания.
+Fixed in v0.1.1 (2026-11-27), verified only on a computer with stubs instead of the board (`firmware/host-test/run.sh`, 6 checks):
+1. The 400 kHz speed is now set on the accelerometer bus `Wire1` **[D]**.
+2. While the motor runs and for 50 ms after, taps are not counted, and motor shaking is not counted as hand movement. 50 ms is a guess; tune it from recordings (`VIB_SETTLE_MS`).
+3. Exiting the mode no longer resets the count; it can be reset only with the `r` command. For now the count lives in memory and is lost when power is turned off.
 
-Известно, но не исправлено:
-- **Тап во время вибрации конца этапа (400 мс) не засчитывается.** Если человек не делает паузу, теряется по тапу на каждом этапе: ~3 из 100, это ниже цели 98% (SPEC §4.3). Решать по записям: пауза, более короткий сигнал или распознавание поверх вибрации.
-- Этапы 33/33/34 зашиты; двойного тапа, заряда и сырых данных по Bluetooth нет.
-- Вибрация 40 мс может почти не ощущаться: у одного LRA без драйвера время разгона 50 мс (Vybronics VG0832022D) **[Д]**. Подобрать на руке.
-- В описании платы `LED_STATE_ON` = 1, а скетч зажигает светодиоды уровнем LOW **[Д]**. Если цвета работают наоборот, сообщить.
+Known but not fixed:
+- **A tap during the end-of-stage vibration (400 ms) is not counted.** If the person does not pause, one tap is lost at each stage: ~3 out of 100, which is below the 98% target (SPEC §4.3). Decide based on recordings: a pause, a shorter signal, or detection on top of the vibration.
+- Stages 33/33/34 are hard-coded; there is no double tap, battery charge level, or raw data over Bluetooth.
+- A 40 ms vibration may be barely felt: one LRA without a driver has a 50 ms rise time (Vybronics VG0832022D) **[D]**. Tune it on the hand.
+- In the board definition `LED_STATE_ON` = 1, but the sketch turns the LEDs on with LOW **[D]**. If the colors behave inverted, report it.
 
-## Набор 2. Чипы для платы размером с кольцо (сейчас НЕ покупать)
+## Set 2. Chips for a ring-sized board (do NOT buy now)
 
-Для разговора с фабрикой, мастеру не нужно.
+For discussions with the factory; the hardware developer does not need this.
 
 
-| Блок | Кандидат |
+| Block | Candidate |
 |---|---|
-| Контроллер BLE | nRF52805 WLCSP 2,48 × 2,46 мм **[Д]**; nRF52832 / nRF52840 мощнее, для отладки удобнее **[П]** |
-| Акселерометр | LIS2DW12 (1,6–1600 Гц, одиночный и двойной тап) **[Д]** или BMA400 (2 × 2 × 0,95 мм, до 800 Гц, тапы) **[Д]** |
-| Касание | AT42QT1010-MAHR (2,05 × 2 × 0,55 мм, 1,8–5,5 В; при удержании ~60 с сбрасывается) или AT42QT1011 (без сброса) **[Д]** |
-| Вибрация | драйвер DRV2605L **[Д]**; тонкий мотор не найден |
-| Зарядка проводная / беспроводная | BQ25100 (1,6 × 0,9 мм, 10–250 мА) / LTC4124 (2 × 2 мм, 10/25/50/100 мА) **[Д]** |
-| Питание 1,8 В | TPS7A02 или TPS62840 **[П]** |
-| Аккумулятор | Grepow GRP170722: 15 мАч, 1,7 × 6,5 × 21,8 мм **[Д]** |
-| Свет | боковой RGB-светодиод ~1 × 1 мм, модель не выбрана |
-| Компас (v2) | LIS2MDL или MMC5603 **[П]** |
+| BLE controller | nRF52805 WLCSP 2.48 × 2.46 mm **[D]**; nRF52832 / nRF52840 are more powerful and more convenient for debugging **[A]** |
+| Accelerometer | LIS2DW12 (1.6–1600 Hz, single and double tap) **[D]** or BMA400 (2 × 2 × 0.95 mm, up to 800 Hz, taps) **[D]** |
+| Touch | AT42QT1010-MAHR (2.05 × 2 × 0.55 mm, 1.8–5.5 V; resets after a ~60 s hold) or AT42QT1011 (no reset) **[D]** |
+| Vibration | DRV2605L driver **[D]**; a thin motor was not found |
+| Charging wired / wireless | BQ25100 (1.6 × 0.9 mm, 10–250 mA) / LTC4124 (2 × 2 mm, 10/25/50/100 mA) **[D]** |
+| 1.8 V power | TPS7A02 or TPS62840 **[A]** |
+| Battery | Grepow GRP170722: 15 mAh, 1.7 × 6.5 × 21.8 mm **[D]** |
+| Light | side-emitting RGB LED ~1 × 1 mm, model not chosen |
+| Compass (v2) | LIS2MDL or MMC5603 **[A]** |
 
-**Противоречие с размером кольца.** Найденные кольцевые аккумуляторы толщиной 1,6–1,7 мм и шириной 6,5 мм. В SPEC заложено 1,2 мм при ширине кольца ~6 мм. С ячейкой 1,7 мм толщина кольца выходит ~2,9 мм вместо 2,4.
+**Conflict with the ring size.** The ring batteries found are 1.6–1.7 mm thick and 6.5 mm wide. SPEC assumes 1.2 mm with a ring width of ~6 mm. With a 1.7 mm cell, the ring thickness comes out to ~2.9 mm instead of 2.4.
 
-## Что мастер должен вернуть
+## What the hardware developer must send back
 
-1. Видео: включение меткой, 33 тапа, вибрация, выход из режима.
-2. Записи CSV по SPEC §4.4 (с известным числом тапов).
-3. Измеренную реальную частоту акселерометра и ток: в покое и при вибрации.
+1. Video: turning on with the mark, 33 taps, vibration, exiting the mode.
+2. CSV recordings per SPEC §4.4 (with a known number of taps).
+3. Measured actual accelerometer rate and current: at rest and during vibration.
 
-## Источники
+## Sources
 
 - https://wiki.seeedstudio.com/XIAO_BLE/
 - https://github.com/Seeed-Studio/Adafruit_nRF52_Arduino (variants), https://github.com/Seeed-Studio/Seeed_Arduino_LSM6DS3

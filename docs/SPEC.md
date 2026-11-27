@@ -1,366 +1,366 @@
-# Vasl: спецификация продукта и прототипов
+# Vasl: product and prototype specification
 
-Версия: 0.3 · Дата: 2026-11-22 · Название: **Vasl** (см. `docs/brand.md`) · Статус: черновик, концепция зафиксирована, прототипы не собраны
+Version: 0.3 · Date: 2026-11-22 · Name: **Vasl** (see `docs/brand.md`) · Status: draft, concept locked, prototypes not built
 
-> Репозиторий **приватный**: прошивка, алгоритм, данные и планы — коммерческая тайна. Патент не оформляем (решение 2026-11-22): защищаемся брендом, надёжностью и сервисом.
-
----
-
-## 1. Продукт в двух словах
-
-Тонкое минималистичное смарт-кольцо без экрана для мусульман и мусульманок.
-
-- **Зикр (тасбих)** считается лёгкими тапами большого пальца по ладонной стороне кольца.
-- Режим зикра **включается осознанно другой рукой**: касание с удержанием маленькой метки-сенсора на тыльной стороне кольца.
-- Кольцо **напоминает о намазе** вибрацией и вспышкой метки.
-- Во второй версии появится **кибла**: жест ровной ладонью включает компас, кольцо ведёт к направлению миганием и вибрацией.
-- Все настройки (жесты, вибрация, свет) делаются в минималистичном приложении, по образцу Nothing X.
-
-Аудитория: мужчины и женщины, практикующие мусульмане. Сначала Узбекистан и Центральная Азия, затем глобально.
-
-### Принципы
-1. **Минимализм.** Без экрана, без лишних функций. В приложении только то, что реально используют.
-2. **Незаметность.** Зикр одной рукой, со стороны не видно.
-3. **Надёжность счёта важнее всего.** Пропуск или лишний счёт в поклонении психологически неприятен.
-4. **Поклонение бесплатно.** Зикр и время намаза никогда не прячем за подписку.
+> The repository is **private**: firmware, algorithm, data and plans are trade secrets. We are not filing a patent (Decision 2026-11-22): we protect ourselves through brand, reliability and service.
 
 ---
 
-## 2. Термины
+## 1. The product in brief
 
-| Термин | Значение |
+A thin, minimalist smart ring without a screen, for Muslim men and women.
+
+- **Zikr (dhikr, tasbih)** is counted with light taps of the thumb on the palm side of the ring.
+- Zikr mode is **switched on deliberately with the other hand**: touch and hold the small sensor mark on the back of the ring.
+- The ring **reminds you of prayer (salah)** with vibration and a flash of the mark.
+- In the second version, **qibla** arrives: a flat-palm gesture turns on the compass, and the ring guides you toward the direction by blinking and vibrating.
+- All settings (gestures, vibration, light) are made in a minimalist app, modeled on Nothing X.
+
+Audience: men and women, practicing Muslims. First Uzbekistan and Central Asia, then global.
+
+### Principles
+1. **Minimalism.** No screen, no extra features. The app contains only what people actually use.
+2. **Discretion.** Zikr with one hand, invisible to others.
+3. **Counting reliability matters most.** A missed or extra count during worship is psychologically unpleasant.
+4. **Worship is free.** Zikr and prayer times are never put behind a subscription.
+
+---
+
+## 2. Terms
+
+| Term | Meaning |
 |---|---|
-| Метка | Маленькая зона на тыльной (верхней) стороне кольца: сенсор касания + светодиод. Форма задаётся дизайном корпуса (точка, линия, полумесяц и т.п.) |
-| Тап | Лёгкий удар большим пальцем по ладонной стороне кольца |
-| Режим зикра | Состояние, в котором тапы засчитываются. Вне режима тапы игнорируются |
-| Последовательность | Набор этапов с целями, например 33 / 33 / 34 |
-| Рывок (jerk) | Модуль разницы векторов ускорения между соседними замерами, g |
-| Уровень движения | Сглаженный рывок; показывает, что рука двигается |
+| Mark | A small zone on the back (top) side of the ring: touch sensor + LED. Its shape is set by the case design (dot, line, crescent, etc.) |
+| Tap | A light strike of the thumb on the palm side of the ring |
+| Zikr mode | The state in which taps are counted. Outside this mode, taps are ignored |
+| Sequence | A set of stages with targets, e.g. 33 / 33 / 34 |
+| Jerk | Magnitude of the difference between acceleration vectors of adjacent samples, g |
+| Motion level | Smoothed jerk; shows that the hand is moving |
 
 ---
 
-## 3. Взаимодействие (функциональная спецификация)
+## 3. Interaction (functional specification)
 
-### 3.1 Состояния кольца
+### 3.1 Ring states
 
 ```
-            удержание метки ≥ HOLD_MS          тап (прошёл фильтры)
+              hold mark ≥ HOLD_MS              tap (passed filters)
   ┌──────┐ ─────────────────────────────▶ ┌────────────┐ ──────────┐
-  │ IDLE │                                │ ZIKR_ACTIVE│ ◀─────────┘ (+1, обратная связь)
+  │ IDLE │                                │ ZIKR_ACTIVE│ ◀─────────┘ (+1, feedback)
   └──────┘ ◀───────────────────────────── └────────────┘
-     ▲        удержание метки / тайм-аут IDLE_TIMEOUT / команда из приложения
+     ▲        hold mark / timeout IDLE_TIMEOUT / command from app
      │
-     └── жест «ровная ладонь + покачивание + замирание» ──▶ QIBLA_SEARCH (v2) ──▶ IDLE (по нахождению / тайм-ауту)
+     └── gesture "flat palm + rocking + holding still" ──▶ QIBLA_SEARCH (v2) ──▶ IDLE (when found / on timeout)
 ```
 
-| Переход | Условие | Обратная связь |
+| Transition | Condition | Feedback |
 |---|---|---|
-| IDLE → ZIKR_ACTIVE | Удержание метки ≥ `HOLD_MS` (по умолчанию 1200 мс). Запасной способ: команда из приложения; опционально особый ритм тапов | Вибрация 200 мс + метка горит 500 мс |
-| ZIKR_ACTIVE: тап | Тап прошёл все фильтры (раздел 4) | Вибрация 40 мс + вспышка 30 мс (оба отключаемы) |
-| Конец этапа | Счёт этапа = цель | Вибрация 400 мс + вспышка 400 мс |
-| Конец последовательности | Все этапы пройдены | 3 × 150 мс + вспышка 1 с |
-| ZIKR_ACTIVE → IDLE | Удержание метки / нет тапов `IDLE_TIMEOUT` (25 с) / команда | 2 × 80 мс + короткая вспышка |
-| Исправление −1 | Жест TBD (кандидат: двойной тап с паузой < 250 мс). Отключаемо | Особая короткая вибрация |
+| IDLE → ZIKR_ACTIVE | Hold the mark ≥ `HOLD_MS` (default 1200 ms). Fallback: command from the app; optionally a special tap rhythm | Vibration 200 ms + mark lit for 500 ms |
+| ZIKR_ACTIVE: tap | The tap passed all filters (section 4) | Vibration 40 ms + flash 30 ms (both can be turned off) |
+| End of stage | Stage count = target | Vibration 400 ms + flash 400 ms |
+| End of sequence | All stages completed | 3 × 150 ms + 1 s flash |
+| ZIKR_ACTIVE → IDLE | Hold the mark / no taps for `IDLE_TIMEOUT` (25 s) / command | 2 × 80 ms + short flash |
+| Correction −1 | Gesture TBD (candidate: double tap with a pause < 250 ms). Can be turned off | Special short vibration |
 
-### 3.2 Напоминание о намазе
-- Время считает **телефон** (библиотека расчёта + выбранный метод + ручная поправка ±N минут на каждый намаз).
-- Телефон заранее передаёт кольцу расписание на сутки, чтобы напоминание работало даже без связи.
-- Сигнал: паттерн вибрации + вспышка метки. Настраиваются паттерн, число повторов и за сколько минут до.
-- После намаза кольцо может предложить зикр вибрацией (опция).
+### 3.2 Prayer reminder
+- Times are calculated by the **phone** (calculation library + selected method + manual adjustment of ±N minutes for each prayer).
+- The phone sends the ring the schedule for the day in advance, so the reminder works even without a connection.
+- Signal: vibration pattern + flash of the mark. Configurable: the pattern, the number of repeats and how many minutes in advance.
+- After a prayer, the ring can suggest zikr with a vibration (option).
 
-### 3.3 Кибла (версия 2, требует магнитометр)
-1. Жест: пальцы вместе, ладонь параллельно земле, покачивание туда-сюда, затем замирание ≥ 0,5 с.
-2. Включается магнитометр (только на время поиска, экономим батарею).
-3. Азимут на Каабу считает телефон по координатам и передаёт кольцу.
-4. Обратная связь как у парктроника: чем ближе к направлению, тем чаще мигание и вибро-импульсы. В пределах ±5° метка горит ровно + длинная вибрация.
-5. Тайм-аут поиска 20 с.
+### 3.3 Qibla (version 2, requires a magnetometer)
+1. Gesture: fingers together, palm parallel to the ground, rocking back and forth, then holding still for ≥ 0.5 s.
+2. The magnetometer turns on (only for the duration of the search, to save battery).
+3. The azimuth to the Kaaba is calculated by the phone from coordinates and sent to the ring.
+4. Feedback like a parking sensor: the closer to the direction, the more frequent the blinking and vibration pulses. Within ±5°, the mark lights steadily + long vibration.
+5. Search timeout: 20 s.
 
-Известные риски: калибровка компаса, помехи от электроники и металла, наклон руки. Жест «ровная ладонь» частично решает проблему наклона.
+Known risks: compass calibration, interference from electronics and metal, hand tilt. The "flat palm" gesture partly solves the tilt problem.
 
-### 3.4 Тихий режим
-- Свет выключен, остаётся только вибрация. Включается по расписанию, вручную или (позже) по геолокации мечети.
+### 3.4 Quiet mode
+- Light off, only vibration remains. Turned on by schedule, manually or (later) by mosque geolocation.
 
 ---
 
-## 4. Распознавание тапов и защита от ложных срабатываний
+## 4. Tap recognition and protection against false triggers
 
-### 4.1 Алгоритм v0.1 (реализован в `firmware/xiao-proto`)
-- Акселерометр ±4 g, около 400 Гц.
+### 4.1 Algorithm v0.1 (implemented in `firmware/xiao-proto`)
+- Accelerometer ±4 g, about 400 Hz.
 - `jerk = |a[n] − a[n−1]|`.
-- `motionLevel` = экспоненциальное сглаживание (α = 0.01) от `min(jerk, TAP_THRESHOLD)`.
-- Кандидат в тап: `jerk > TAP_THRESHOLD` (0,35 g) **и** прошло > 120 мс с прошлого тапа **и** `motionLevel < MOTION_LIMIT` (0,12 g).
-- Подтверждение: в окне 80 мс после кандидата не больше 14 замеров с `jerk > 0.5·TAP_THRESHOLD` (короткий удар, а не длительное движение).
+- `motionLevel` = exponential smoothing (α = 0.01) of `min(jerk, TAP_THRESHOLD)`.
+- Tap candidate: `jerk > TAP_THRESHOLD` (0.35 g) **and** > 120 ms since the previous tap **and** `motionLevel < MOTION_LIMIT` (0.12 g).
+- Confirmation: within an 80 ms window after the candidate, no more than 14 samples with `jerk > 0.5·TAP_THRESHOLD` (a short strike, not a sustained movement).
 
-### 4.2 Слои защиты (полный список; ✅ = есть в v0.1)
+### 4.2 Protection layers (full list; ✅ = present in v0.1)
 
-| # | Слой | Отсекает | v0.1 |
+| # | Layer | Filters out | v0.1 |
 |---|---|---|---|
-| 1 | Тапы считаются только в режиме зикра | бытовые удары и стуки | ✅ |
-| 2 | Включение только удержанием метки другой рукой | случайное включение | ✅ |
-| 3 | Тайм-аут режима | забытый режим | ✅ |
-| 4 | Фильтр движения руки | ходьба, жесты | ✅ (грубо) |
-| 5 | Проверка короткости удара | длительные толчки | ✅ |
-| 6 | Фильтр ритма (тапы зикра идут ровным темпом; выбросы → низкая уверенность) | одиночные случайные тапы | ⬜ v0.2 |
-| 7 | Блокировка метки при намокании | вода при омовении | ⬜ финальное железо |
-| 8 | Калибровка под пользователя (10–20 тапов) | слабые / сильные тапы | ⬜ v0.2 |
-| 9 | Режимы «строгий / чувствительный» | компромисс пропуск / лишний | ⬜ приложение |
-| 10 | Жест −1 и точный счёт в приложении | оставшиеся ошибки | ⬜ |
+| 1 | Taps are counted only in zikr mode | everyday bumps and knocks | ✅ |
+| 2 | Switching on only by holding the mark with the other hand | accidental activation | ✅ |
+| 3 | Mode timeout | forgotten mode | ✅ |
+| 4 | Hand motion filter | walking, gestures | ✅ (rough) |
+| 5 | Short-strike check | prolonged jolts | ✅ |
+| 6 | Rhythm filter (zikr taps come at a steady pace; outliers → low confidence) | single random taps | ⬜ v0.2 |
+| 7 | Mark lockout when wet | water during wudu (ablution) | ⬜ final hardware |
+| 8 | Per-user calibration (10–20 taps) | weak / strong taps | ⬜ v0.2 |
+| 9 | "Strict / sensitive" modes | trade-off between misses / extra counts | ⬜ app |
+| 10 | −1 gesture and exact count in the app | remaining errors | ⬜ |
 
-### 4.3 Целевые метрики (критерии приёмки алгоритма)
-- **Полнота:** ≥ 98% настоящих тапов засчитано (сидя, рука в покое).
-- **Полнота на ходу:** ≥ 90% (цель уточним по данным).
-- **Ложные тапы в режиме зикра:** ≤ 1 за 10 минут смешанной активности (разговор с жестами, телефон в руке, ходьба).
-- **Ложные включения режима:** 0 за 8 часов обычного дня (кольцо носится постоянно).
-- **Задержка обратной связи:** ≤ 150 мс от тапа до вибрации.
+### 4.3 Target metrics (algorithm acceptance criteria)
+- **Recall:** ≥ 98% of real taps counted (sitting, hand at rest).
+- **Recall while walking:** ≥ 90% (target to be refined from data).
+- **False taps in zikr mode:** ≤ 1 per 10 minutes of mixed activity (talking with gestures, phone in hand, walking).
+- **False mode activations:** 0 per 8 hours of a normal day (the ring is worn all the time).
+- **Feedback latency:** ≤ 150 ms from tap to vibration.
 
-### 4.4 Протокол сбора данных
-Файл: `data/<дата>_<человек>_<сценарий>.csv`, колонки как в логе прошивки:
+### 4.4 Data collection protocol
+File: `data/<date>_<person>_<scenario>.csv`, columns as in the firmware log:
 `ms,ax,ay,az,jerk,motion,mode,tap`
 
-Сценарии (каждый 1–3 минуты, человек вслух или на видео отмечает, что делает):
-1. `taps_sitting`: зикр сидя, ровный темп, известное число тапов (например, 99).
-2. `taps_walking`: зикр на ходу.
-3. `taps_soft` / `taps_hard`: очень лёгкие и сильные тапы.
-4. `neg_typing`: печать на клавиатуре / телефоне.
-5. `neg_cup`: взять и поставить кружку, открыть дверь.
-6. `neg_talk`: разговор с жестикуляцией.
-7. `neg_wudu`: мытьё рук (только для прототипа B, у Colmi IP68).
-8. `neg_walk`: ходьба без зикра.
+Scenarios (each 1–3 minutes; the person states aloud or on video what they are doing):
+1. `taps_sitting`: zikr while sitting, steady pace, known number of taps (e.g. 99).
+2. `taps_walking`: zikr while walking.
+3. `taps_soft` / `taps_hard`: very light and strong taps.
+4. `neg_typing`: typing on a keyboard / phone.
+5. `neg_cup`: picking up and putting down a mug, opening a door.
+6. `neg_talk`: talking with gestures.
+7. `neg_wudu`: washing hands (only for Prototype B, the Colmi is IP68).
+8. `neg_walk`: walking without zikr.
 
-Каждый файл подписывается (`labels.csv`: файл, сценарий, истинное число тапов, рука, палец, заметки).
+Each file is labeled (`labels.csv`: file, scenario, true number of taps, hand, finger, notes).
 
 ---
 
-## 5. Аппаратные цели
+## 5. Hardware targets
 
-### 5.1 Прототип A: XIAO на пальце (проверка метки, вибрации, света)
-| Компонент | Модель |
+### 5.1 Prototype A: XIAO on the finger (testing the mark, vibration, light)
+| Component | Model |
 |---|---|
-| Плата | Seeed XIAO nRF52840 **Sense** (nRF52840, BLE 5, IMU LSM6DS3TR-C, RGB LED) |
-| Метка | Модуль TTP223 → D1 (HIGH при касании) |
-| Вибрация | Монетный мотор 3 В через NPN S8050/2N2222, база ← D2 через 1 кОм, диод 1N4148 параллельно мотору |
-| Питание | LiPo 3,7 В, 80–150 мАч на BAT+/BAT− |
-| Прошивка | `firmware/xiao-proto/zikr_ring_proto.ino` (Arduino, пакет «Seeed nRF52 Boards», библиотека «Seeed Arduino LSM6DS3») |
+| Board | Seeed XIAO nRF52840 **Sense** (nRF52840, BLE 5, IMU LSM6DS3TR-C, RGB LED) |
+| Mark | TTP223 module → D1 (HIGH on touch) |
+| Vibration | 3 V coin motor via NPN S8050/2N2222, base ← D2 via 1 kΩ, 1N4148 diode in parallel with the motor |
+| Power | LiPo 3.7 V, 80–150 mAh on BAT+/BAT− |
+| Firmware | `firmware/xiao-proto/zikr_ring_proto.ino` (Arduino, "Seeed nRF52 Boards" package, "Seeed Arduino LSM6DS3" library) |
 
-Схема подключения: см. концепт-документ, раздел «Прототип v0.1».
+Wiring diagram: see the concept document, section "Prototype v0.1".
 
-### 5.2 Прототип B: Colmi R02 (проверка тапов в реальном размере кольца)
-- Готовое кольцо около $20: SoC BlueX RF03, акселерометр STK8321, аккумулятор 17 мАч, без вибромотора и метки (проверить на купленном экземпляре).
-- **Этап B1, без перепрошивки:** заводская прошивка + потоковые данные акселерометра по BLE → программа на компьютере (`tools/r02-stream`, Python + `bleak`) или в приложении распознаёт тапы; обратная связь от телефона.
-  - Протокол: см. проект `tahnok/colmi_r02_client` (GitHub). **TODO:** выяснить, какая частота потока акселерометра доступна в заводской прошивке. Если < 50 Гц, тапы могут теряться.
-- **Этап B2, своя прошивка (опционально):** инструменты atc1441 (`ATC_RF03_Ring`, прошивка по воздуху из браузера). Риск окирпичить, кольцо дешёвое. Решено 2026-11-24: идём этим путём. Под именем R02 продают и кольца на Realtek RTL8762E, туда прошивка для RF03 не встаёт: сначала определить чип. По сообщениям пользователей (не проверено нами): заводской поток ~1 Гц, изменённые прошивки 35–50 Гц. Порядок работ: дизайн приложения, §8.
-- **Нельзя:** продавать перепрошитые Colmi как свой продукт. Colmi рассматриваем как потенциального ODM-партнёра.
+### 5.2 Prototype B: Colmi R02 (testing taps at real ring size)
+- Off-the-shelf ring for about $20: SoC BlueX RF03, accelerometer STK8321, 17 mAh battery, no vibration motor and no mark (verify on the purchased unit).
+- **Stage B1, no reflashing:** factory firmware + streamed accelerometer data over BLE → a program on the computer (`tools/r02-stream`, Python + `bleak`) or in the app recognizes taps; feedback comes from the phone.
+  - Protocol: see the `tahnok/colmi_r02_client` project (GitHub). **TODO:** find out what accelerometer stream rate the factory firmware provides. If < 50 Hz, taps may be lost.
+- **Stage B2, custom firmware (optional):** atc1441 tools (`ATC_RF03_Ring`, over-the-air flashing from a browser). Risk of bricking it; the ring is cheap. Decided 2026-11-24: we are taking this path. Rings based on Realtek RTL8762E are also sold under the R02 name, and RF03 firmware does not install on them: identify the chip first. According to user reports (not verified by us): factory stream ~1 Hz, modified firmware 35–50 Hz. Order of work: app design, §8.
+- **Not allowed:** selling reflashed Colmi rings as our own product. We consider Colmi a potential ODM partner.
 
-### 5.2a Архитектура электроники финального кольца (черновик, 2026-11-22)
+### 5.2a Final ring electronics architecture (draft, 2026-11-22)
 
-Схемы — на холсте дизайна: «Электроника: блок-схема», «Гибкая плата: размещение», «Разрез по толщине». Это архитектура для разговора с инженером и фабрикой, не принципиальная схема.
+Diagrams are on the design canvas: "Electronics: block diagram", "Flexible PCB: placement", "Thickness cross-section". This is an architecture for discussions with an engineer and a factory, not a schematic.
 
-**Форма (текущий выбор):** ровная лента как у Oura Ring 5 — ширина ~6 мм, толщина 2,4 мм (цель v1: 2,4–2,7 мм; см. риск по вибромотору ниже); метка — канавка-контур в форме **горизонтального овала** 3,6–3,8 × 1,5 мм (длинная ось вдоль окружности кольца), ширина канавки ~0,37 мм, глубина ~0,24 мм, свет со дна; RGB-подсветка, цвет выбирается в приложении. Кольцо носят на **безымянном пальце** (решение 2026-11-22).
+**Form (current choice):** a flat band like the Oura Ring 5: width ~6 mm, thickness 2.4 mm (v1 target: 2.4–2.7 mm; see the vibration motor risk below); the mark is a contour groove in the shape of a **horizontal oval** 3.6–3.8 × 1.5 mm (long axis along the ring's circumference), groove width ~0.37 mm, depth ~0.24 mm, light from the bottom of the groove; RGB backlight, color selected in the app. The ring is worn on the **ring finger** (Decision 2026-11-22).
 
-**Отделки.** v1: **матовый чёрный** (основной), возможно второй — **серебро**. Позже — вся линейка из 6 (розовое золото, серебро, матовый чёрный, золото, шлифованное серебро, чёрный глянец). Требование к фабрике: одна геометрия корпуса и метки для всех цветов, цвет задаётся только покрытием (например, PVD), чтобы новые отделки добавлялись без новой оснастки.
+**Finishes.** v1: **matte black** (main), possibly a second one, **silver**. Later, the full line of 6 (rose gold, silver, matte black, gold, brushed silver, glossy black). Requirement for the factory: one case and mark geometry for all colors, with color set only by the coating (e.g. PVD), so that new finishes can be added without new tooling.
 
-| Блок | Кандидаты | Интерфейс к SoC | Размер |
+| Block | Candidates | Interface to SoC | Size |
 |---|---|---|---|
-| SoC (BLE 5) | прототип nRF52840; серия nRF52805 / nRF52832 (CSP) или чип ODM | — | ~2,5 × 2,5 мм |
-| Акселерометр | Bosch BMA400 / ST LIS2DW12 (аппаратный тап) | I²C + INT | 2 × 2 мм |
-| Сенсор касания | медная площадка под меткой + 1-канальный ёмкостный контроллер | INT | ~1,5 мм |
-| Подсветка | боковой RGB-LED + световод в канавке | PWM ×3 | ~1 × 1 мм |
-| Вибрация | плоский ERM/LRA 4–6 мм + драйвер/транзистор | PWM | — |
-| Антенна | чип-антенна или дорожка под неметаллическим окном метки | RF | — |
-| Питание | изогнутый Li-Po 12–20 мАч; индукционный приёмник, контроллер заряда, защита АКБ, стабилизатор 1,8 В | — | — |
-| v2: компас | ST LIS2MDL / MEMSIC MMC5603 | I²C | ~1,6 мм |
+| SoC (BLE 5) | nRF52840 in the prototype; nRF52805 / nRF52832 series (CSP) or the ODM's chip | — | ~2.5 × 2.5 mm |
+| Accelerometer | Bosch BMA400 / ST LIS2DW12 (hardware tap) | I²C + INT | 2 × 2 mm |
+| Touch sensor | copper pad under the mark + 1-channel capacitive controller | INT | ~1.5 mm |
+| Backlight | side-emitting RGB LED + light guide in the groove | PWM ×3 | ~1 × 1 mm |
+| Vibration | flat ERM/LRA 4–6 mm + driver/transistor | PWM | — |
+| Antenna | chip antenna or trace under the non-metallic mark window | RF | — |
+| Power | curved Li-Po 12–20 mAh; inductive receiver, charge controller, battery protection, 1.8 V regulator | — | — |
+| v2: compass | ST LIS2MDL / MEMSIC MMC5603 | I²C | ~1.6 mm |
 
-**Размещение на гибкой плате (размер 9, ~56 × 5 мм, от ладонной стороны через верх):** аккумулятор 0–23,5 мм → SoC + антенна + RGB-LED + площадка сенсора под меткой (24,5–31,5, центр — верх кольца) → акселерометр (32–35,5) → зарядка/защита/1,8 В (36–39,5) → вибромотор (40–46) → резерв: 2-й сегмент АКБ (46,5–56). Катушка зарядки — витки по всей окружности у края.
+**Placement on the flexible PCB (ring size 9, ~56 × 5 mm, from the palm side over the top):** battery 0–23.5 mm → SoC + antenna + RGB LED + sensor pad under the mark (24.5–31.5, center = top of the ring) → accelerometer (32–35.5) → charging/protection/1.8 V (36–39.5) → vibration motor (40–46) → reserve: 2nd battery segment (46.5–56). Charging coil: turns around the full circumference near the edge.
 
-**Бюджет толщины:** через аккумулятор 0,35 (оболочка) + 0,10 + 1,20 (АКБ) + 0,05 + 0,10 (плата) + 0,10 + 0,30 (внутр. оболочка) = 2,20 мм + ~0,2 допусков = 2,4 мм.
+**Thickness budget:** through the battery: 0.35 (shell) + 0.10 + 1.20 (battery) + 0.05 + 0.10 (PCB) + 0.10 + 0.30 (inner shell) = 2.20 mm + ~0.2 tolerances = 2.4 mm.
 
-**Риск: толщина в месте вибромотора.** Бюджет выше посчитан через аккумулятор. Самые маленькие плоские моторы сами около 2 мм толщиной (уточнить у ODM). Тогда через мотор: 0,35 + 0,10 + ~2,0 + 0,05 + 0,10 + 0,10 + 0,30 ≈ 3,0 мм + допуски ≈ 3,2 мм. Варианты: всё кольцо ~3 мм; утолщение только в зоне мотора; тонкий пьезо-актуатор вместо мотора (нужен драйвер высокого напряжения). Решаем по ответам фабрик (§11a).
+**Risk: thickness at the vibration motor.** The budget above is calculated through the battery. The smallest flat motors are themselves about 2 mm thick (confirm with the ODM). Then, through the motor: 0.35 + 0.10 + ~2.0 + 0.05 + 0.10 + 0.10 + 0.30 ≈ 3.0 mm + tolerances ≈ 3.2 mm. Options: the whole ring ~3 mm; thickening only in the motor zone; a thin piezo actuator instead of a motor (requires a high-voltage driver). We decide based on the factories' answers (§11a).
 
-**Риск: аккумулятор.** Найденные кольцевые ячейки Grepow 15–18,5 мАч имеют толщину 1,6–1,7 мм и ширину 6,5 мм (2026-11-25), а бюджет выше считает АКБ 1,20 мм при ширине кольца ~6 мм. С ячейкой 1,7 мм: 2,70 мм + допуски ≈ 2,9 мм. Спросить фабрики о более тонкой ячейке.
+**Risk: battery.** The ring-shaped Grepow 15–18.5 mAh cells we found are 1.6–1.7 mm thick and 6.5 mm wide (2026-11-25), while the budget above assumes a 1.20 mm battery and a ring width of ~6 mm. With a 1.7 mm cell: 2.70 mm + tolerances ≈ 2.9 mm. Ask the factories about a thinner cell.
 
-### 5.3 Финальное кольцо (ODM-фабрика)
-- Тонкий титановый корпус, ровная лента по пропорциям Oura Ring 5 (см. 5.2a). Риск нарушить чужие патенты на форму (у Oura есть патенты на форм-фактор) основатель проверяет сам до производства. Это отдельно от решения не патентовать своё.
-- Внутри: BLE SoC, акселерометр с аппаратным тапом, вибромотор, ёмкостной сенсор в метке, микро-светодиод под полупрозрачной вставкой метки, аккумулятор, беспроводная или контактная зарядка, IP68.
-- v2: магнитометр. Опционально: PPG-датчик пульса (сон, умный будильник на Фаджр).
-- Варианты корпуса: разные формы метки; версия без светодиода (позже).
-
----
-
-## 6. Протокол связи (прототип A)
-
-BLE, Nordic UART Service, имя устройства `VaslProto`. Текстовые строки, конец строки `\n`.
-
-**Кольцо → телефон**
-| Сообщение | Когда |
-|---|---|
-| `MODE:ON/OFF TOTAL:n STAGE:s/S COUNT:c/target TAP:x MOTION:y` | смена режима, команда `s` |
-| `COUNT:c TOTAL:n` | каждый тап |
-| `STAGE_DONE -> s` | конец этапа |
-| `SEQUENCE_DONE TOTAL:n` | конец последовательности |
-
-**Телефон → кольцо**
-| Команда | Действие |
-|---|---|
-| `z` | вкл/выкл режим зикра |
-| `r` | сброс счёта |
-| `s` | статус |
-| `t<float>` | порог тапа, g |
-| `m<float>` | порог движения, g |
-| `l` | вкл/выкл сырой лог (только USB) |
-
-Финальный протокол (бинарный, с версиями, передача расписания намазов и настроек) будет описан отдельно, в `docs/PROTOCOL.md`.
+### 5.3 Final ring (ODM factory)
+- Thin titanium case, flat band in Oura Ring 5 proportions (see 5.2a). The founder personally checks the risk of infringing others' shape patents (Oura has form-factor patents) before production. This is separate from the decision not to patent our own design.
+- Inside: BLE SoC, accelerometer with hardware tap, vibration motor, capacitive sensor in the mark, micro-LED under the translucent mark insert, battery, wireless or contact charging, IP68.
+- v2: magnetometer. Optional: PPG heart rate sensor (sleep, smart alarm for Fajr).
+- Case variants: different mark shapes; a version without the LED (later).
 
 ---
 
-## 7. Приложение v1
+## 6. Communication protocol (Prototype A)
 
-> Подробный дизайн: `docs/superpowers/specs/2026-11-23-vasl-app-design.md` (утверждён 2026-11-24). Первая версия — **самостоятельное** приложение для теста на знакомых; кольца подключаются через общий слой (виртуальное, Colmi R02, позже прототип A). Две очереди.
+BLE, Nordic UART Service, device name `VaslProto`. Text lines, line ending `\n`.
 
-- **Платформы:** iOS + Android, одна кодовая база. Рекомендация: **Flutter** (`flutter_blue_plus` для BLE, `adhan` для времени намаза). Решение можно пересмотреть.
-- **Без аккаунта и без облака** в v1: все данные на телефоне.
-- **Языки:** узбекский, русский, английский (арабские тексты зикров отдельно).
-- **Дизайн:** минимализм; референсы подбирает основатель.
+**Ring → phone**
+| Message | When |
+|---|---|
+| `MODE:ON/OFF TOTAL:n STAGE:s/S COUNT:c/target TAP:x MOTION:y` | mode change, `s` command |
+| `COUNT:c TOTAL:n` | every tap |
+| `STAGE_DONE -> s` | end of stage |
+| `SEQUENCE_DONE TOTAL:n` | end of sequence |
 
-### Экраны (5 вкладок)
-1. **Главная:** сегодняшний зикр (число), намазы дня со следующим и обратным отсчётом, дата по хиджре, статус кольца (подключено, заряд, «синхронизировано N мин назад»).
-2. **Зикр:** счёт касанием экрана или тапами кольца, выбор последовательности или своей фразы и цели, −1, история и статистика (день / неделя / месяц).
-3. **Намаз:** времена на сегодня, отметки намазов (вовремя / с опозданием / пропущен) и серия, метод расчёта, мазхаб, поправки ±мин, уведомления (выкл / вибрация / короткий / полный азан) и за сколько.
-4. **Кибла:** компас телефона со стрелкой на Мекку.
-5. **Настройки:**
-   - Тапы: чувствительность (один ползунок «чувствительнее — строже»), калибровка, проверка, жесты (двойной тап = −1 или выкл; удержание метки 1,2 / 2 / 3 с; автовыход). Включение также из приложения; опционально ритм тапов (§3.1, в дизайн v1 не вошёл).
-   - Вибрация: на каждый тап вкл/выкл, паттерны на цели и намаз, сила.
-   - Свет: вкл/выкл, яркость, тихий режим (расписание), какие события показывать.
-   - Кольцо: подключение, прошивка, заряд.
-   - Тема (системная / светлая / тёмная), язык, «Отправить отчёт» о сбоях (только по нажатию).
+**Phone → ring**
+| Command | Action |
+|---|---|
+| `z` | toggle zikr mode on/off |
+| `r` | reset count |
+| `s` | status |
+| `t<float>` | tap threshold, g |
+| `m<float>` | motion threshold, g |
+| `l` | toggle raw log on/off (USB only) |
 
-Очередь 2: виджеты, учёт постов, пауза (месячные), будильник на Фаджр, тахаджуд и духа.
+The final protocol (binary, versioned, with transfer of the prayer schedule and settings) will be described separately, in `docs/PROTOCOL.md`.
 
-**Хорошие значения по умолчанию.** Большинство пользователей ничего не меняет.
+---
 
-### Модель данных (минимум)
+## 7. App v1
+
+> Detailed design: `docs/superpowers/specs/2026-11-23-vasl-app-design.md` (approved 2026-11-24). The first version is a **standalone** app for testing with people we know; rings connect through a shared layer (virtual ring, Colmi R02, later Prototype A). Two phases.
+
+- **Platforms:** iOS + Android, one codebase. Recommendation: **Flutter** (`flutter_blue_plus` for BLE, `adhan` for prayer times). The decision can be revisited.
+- **No account and no cloud** in v1: all data stays on the phone.
+- **Languages:** Uzbek, Russian, English (Arabic zikr texts handled separately).
+- **Design:** minimalism; references are chosen by the founder.
+
+### Screens (5 tabs)
+1. **Home:** today's zikr (number), the day's prayers with the next one and a countdown, Hijri date, ring status (connected, charge, "synced N min ago").
+2. **Zikr:** counting by touching the screen or by ring taps, choice of a sequence or your own phrase and target, −1, history and statistics (day / week / month).
+3. **Prayer:** today's times, prayer check-offs (on time / late / missed) and streak, calculation method, madhab, ±min adjustments, notifications (off / vibration / short / full adhan) and how far in advance.
+4. **Qibla:** phone compass with an arrow to Mecca.
+5. **Settings:**
+   - Taps: sensitivity (one slider "more sensitive — stricter"), calibration, test, gestures (double tap = −1 or off; mark hold 1.2 / 2 / 3 s; auto-exit). Switching on also from the app; optionally a tap rhythm (§3.1, not included in the v1 design).
+   - Vibration: on/off for each tap, patterns for targets and prayer, strength.
+   - Light: on/off, brightness, quiet mode (schedule), which events to show.
+   - Ring: connection, firmware, charge.
+   - Theme (system / light / dark), language, "Send report" on crashes (only when pressed).
+
+Phase 2: widgets, fasting tracking, pause (menstruation), Fajr alarm, tahajjud and Duha.
+
+**Good defaults.** Most users change nothing.
+
+### Data model (minimum)
 - `ZikrSession { id, start, end, sequenceId, counts[], total, source(ring|manual) }`
 - `Sequence { id, name, stages[{ textAr, textTranslit, target }] }`
 - `PrayerSettings { method, madhab, adjustments{fajr,dhuhr,asr,maghrib,isha}, reminders{...} }`
 - `RingSettings { holdMs, tapThreshold, motionLimit, idleTimeout, vibration{...}, light{...} }`
 
-Модель дохода (разовая покупка или подписка на доп. функции) пока не решена. Архитектура должна позволять добавить подписку позже без переделки.
+The revenue model (one-time purchase or subscription for extra features) is not decided yet. The architecture must allow adding a subscription later without rework.
 
 ---
 
-## 8. Структура репозитория
+## 8. Repository structure
 
 ```
-/CLAUDE.md                  — контекст для Claude Code
+/CLAUDE.md                  — context for Claude Code
 /README.md
-/docs/SPEC.md               — этот документ
-/docs/PROTOCOL.md           — (позже) бинарный протокол кольцо↔телефон
-/firmware/xiao-proto/       — прошивка прототипа A (Arduino)
-/tools/r02-stream/          — (M2) Python: поток акселерометра с Colmi R02, запись CSV, тапы
-/tools/analysis/            — (M3) Python: анализ записей, подбор порогов, метрики
-/data/                      — записи CSV + labels.csv (без личных данных)
-/app/                       — (M4) Flutter-приложение
+/docs/SPEC.md               — this document
+/docs/PROTOCOL.md           — (later) binary ring↔phone protocol
+/firmware/xiao-proto/       — Prototype A firmware (Arduino)
+/tools/r02-stream/          — (M2) Python: accelerometer stream from Colmi R02, CSV recording, taps
+/tools/analysis/            — (M3) Python: recording analysis, threshold tuning, metrics
+/data/                      — CSV recordings + labels.csv (no personal data)
+/app/                       — (M4) Flutter app
 ```
 
 ---
 
-## 9. Этапы
+## 9. Milestones
 
-| Этап | Что | Критерий готовности |
+| Milestone | What | Done when |
 |---|---|---|
-| M0 | Репозиторий, спецификация, заказ комплектующих и Colmi R02 | Всё заказано, репозиторий приватный |
-| M1 | Прототип A собран, прошивка v0.1 загружена | Режим включается меткой, тапы считаются, вибрация работает |
-| M2 | `tools/r02-stream`: данные с Colmi R02 на компьютер | CSV с реальными тапами на безымянном пальце |
-| M3 | Сбор данных (раздел 4.4) с 5+ людей, анализ, алгоритм v0.2 (ритм, калибровка) | Метрики раздела 4.3 на собранных данных |
-| M4 | Приложение v1 (4 экрана) с прототипом A | Полный сценарий: включил → зикр → история |
-| M5 | Тест на 10–20 людях, видео демо | Отчёт: удобство, ошибки, отзывы |
-| M6 | Запросы 3–5 ODM-фабрикам (вопросы — §11a), NNN-соглашение с выбранной | Выбран партнёр, оценка стоимости |
+| M0 | Repository, specification, ordering components and the Colmi R02 | Everything ordered, repository is private |
+| M1 | Prototype A assembled, firmware v0.1 uploaded | Mode turns on with the mark, taps are counted, vibration works |
+| M2 | `tools/r02-stream`: data from Colmi R02 to the computer | CSV with real taps on the ring finger |
+| M3 | Data collection (section 4.4) from 5+ people, analysis, algorithm v0.2 (rhythm, calibration) | Section 4.3 metrics met on the collected data |
+| M4 | App v1 (4 screens) with Prototype A | Full flow: switch on → zikr → history |
+| M5 | Test with 10–20 people, demo video | Report: usability, errors, feedback |
+| M6 | Requests to 3–5 ODM factories (questions in §11a), NNN agreement with the chosen one | Partner chosen, cost estimate |
 
 ---
 
-## 9b. Архитектура «сначала кольцо» и энергобюджет
+## 9b. "Ring-first" architecture and power budget
 
-**Принцип:** кольцо полностью автономно. Телефон и станция нужны только чтобы иногда забрать историю и обновить расписание. Обрыв связи пользователь не замечает.
+**Principle:** the ring is fully standalone. The phone and the home station are needed only to occasionally pull history and update the schedule. The user does not notice a dropped connection.
 
-- Кольцо считает, хранит историю (минимум 30 дней) и само напоминает о намазе по расписанию, загруженному на 7–30 дней вперёд.
-- Синхронизация короткими сессиями, без постоянного соединения. У каждой записи порядковый номер; телефон подтверждает приём (ack); после обрыва продолжаем с последнего подтверждённого номера. Без потерь и дублей.
-- Android: Companion Device Manager для работы в фоне. iOS: восстановление состояния CoreBluetooth.
-- В приложении показываем «синхронизировано N мин назад», а не «отключено».
-- Тест-матрица: 15–20 самых популярных телефонов в Узбекистане (Samsung, Xiaomi/Redmi, Honor, Tecno, iPhone).
-- Металлический корпус: нужно радиопрозрачное окно для антенны. Кандидат — вставка метки.
-- NFC: **не делаем** (решение 2026-11-22).
+- The ring counts, stores history (at least 30 days) and reminds about prayer on its own from a schedule loaded 7–30 days ahead.
+- Sync happens in short sessions, without a persistent connection. Each record has a serial number; the phone acknowledges receipt (ack); after a drop we resume from the last acknowledged number. No losses and no duplicates.
+- Android: Companion Device Manager for background operation. iOS: CoreBluetooth state restoration.
+- In the app we show "synced N min ago", not "disconnected".
+- Test matrix: the 15–20 most popular phones in Uzbekistan (Samsung, Xiaomi/Redmi, Honor, Tecno, iPhone).
+- Metal case: a radio-transparent window for the antenna is needed. Candidate: the mark insert.
+- NFC: **not doing it** (Decision 2026-11-22).
 
-**Энергобюджет (оценка, уточнить на железе):**
+**Power budget (estimate, to be refined on hardware):**
 
-| Потребитель | мАч в день |
+| Consumer | mAh per day |
 |---|---|
-| SoC в сне + акселерометр с пробуждением по тапу | ~0,5 |
-| BLE, редкие синхронизации | ~0,1–0,3 |
-| Вибрация на каждый тап (1000 × 40 мс) | ~0,8 ← главный расход |
-| Итого | ~1,5–2 |
+| SoC asleep + accelerometer with wake-on-tap | ~0.5 |
+| BLE, infrequent syncs | ~0.1–0.3 |
+| Vibration on every tap (1000 × 40 ms) | ~0.8 ← main consumer |
+| Total | ~1.5–2 |
 
-Цель: **10–14 дней** при аккумуляторе ~20 мАч. Экрана и постоянного датчика пульса нет — это осознанное решение ради автономности. Вибрация короткая, отключаемая; рассмотреть LRA-мотор.
+Target: **10–14 days** with a ~20 mAh battery. No screen and no continuous heart rate sensor: this is a deliberate decision for the sake of battery life. Vibration is short and can be turned off; consider an LRA motor.
 
-## 9c. Домашняя станция (вместо зарядного кейса)
+## 9c. Home station (instead of a charging case)
 
-Кейса **нет**. Вместо него — минималистичная станция на тумбочку.
+There is **no** case. Instead, a minimalist home station for the bedside table.
 
-- **Зарядка кольца**: предпочтительно индукционная (нет открытых контактов → лучше для IP68 и вуду); альтернатива — магнитные контакты. Решаем с фабрикой.
-- **Будильник на Фаджр и намазы**: если кольцо на пальце, будит кольцо; если кольцо на станции, будит станция. Кольцо знает, что оно на зарядке, поэтому двойной тревоги нет.
-  - Сигналы станции на выбор: мягкий свет, разгорающийся как рассвет; тихий азан или звук; вибрация. Всё отключаемо.
-- **Мост синхронизации**: кольцо отдаёт историю станции во время зарядки; станция питается от сети, у неё лучшая антенна, и она синхронизируется с телефоном.
-- **Расписание** станция хранит сама (получает от телефона или кольца), интернет не нужен.
-- **Минимализм**: без экрана; одна световая полоса или кольцо света; одна кнопка (выключить будильник).
-- Позже (опция): свет показывает время до следующего намаза без цифр.
-- **Поездки (Хадж, Умра)**: маленький дорожный кабель или компактная станция — решить позже. При 10–14 днях автономности короткая поездка возможна без зарядки.
+- **Ring charging**: preferably inductive (no exposed contacts → better for IP68 and wudu); alternative: magnetic contacts. We decide with the factory.
+- **Alarm for Fajr and prayers**: if the ring is on the finger, the ring wakes you; if the ring is on the station, the station wakes you. The ring knows it is charging, so there is no double alarm.
+  - Station signals to choose from: soft light that brightens like dawn; quiet adhan or a sound; vibration. All can be turned off.
+- **Sync bridge**: the ring hands its history to the station while charging; the station runs on mains power, has a better antenna, and syncs with the phone.
+- **Schedule**: the station stores it itself (receives it from the phone or the ring); no internet needed.
+- **Minimalism**: no screen; one light strip or ring of light; one button (turn off the alarm).
+- Later (option): the light shows the time until the next prayer without digits.
+- **Travel (Hajj, Umrah)**: a small travel cable or a compact station; decide later. With 10–14 days of battery life, a short trip is possible without charging.
 
-## 9a. Требования к надёжности и сервису (из исследования рынка)
+## 9a. Reliability and service requirements (from market research)
 
-Главные боли покупателей — не толщина, а надёжность и сервис (см. `docs/market-research.md`). Поэтому:
+Buyers' main pain points are not thickness but reliability and service (see `docs/market-research.md`). Therefore:
 
-| # | Требование | Критерий |
+| # | Requirement | Criterion |
 |---|---|---|
-| R1 | Счёт никогда не сбрасывается сам | Счёт в энергонезависимой памяти; 0 сбросов за 30 дней теста |
-| R2 | Влагозащита на практике | IP68 + тест: 20 циклов вуду в день × 7 дней без сбоев |
-| R3 | Автономная работа | Кольцо считает и напоминает о намазе без телефона (расписание на 7 дней вперёд) |
-| R4 | Bluetooth | Синхронизация с повтором, без потери данных; переподключение < 5 с |
-| R5 | Батарея | ≥ 7 дней без кейса при типичном использовании; честная цифра на упаковке |
-| R6 | Подключение | 2 шага; рабочий QR-код; видеоинструкция на узбекском |
-| R7 | Языки | Узбекский (латиница и кириллица), русский, английский с первой версии |
-| R8 | Сервис | Обмен брака за 1–2 дня (Ташкент), поддержка в Telegram |
-| R9 | Размер | Онлайн-измеритель и примерочные кольца; бесплатный обмен размера |
+| R1 | The count never resets on its own | Count stored in non-volatile memory; 0 resets over a 30-day test |
+| R2 | Water resistance in practice | IP68 + test: 20 wudu cycles per day × 7 days without failures |
+| R3 | Standalone operation | The ring counts and reminds about prayer without the phone (schedule 7 days ahead) |
+| R4 | Bluetooth | Sync with retries, no data loss; reconnection < 5 s |
+| R5 | Battery | ≥ 7 days without a case under typical use; an honest figure on the packaging |
+| R6 | Pairing | 2 steps; a working QR code; video instructions in Uzbek |
+| R7 | Languages | Uzbek (Latin and Cyrillic), Russian, English from the first version |
+| R8 | Service | Replacement of defective units within 1–2 days (Tashkent), support in Telegram |
+| R9 | Size | Online size finder and sizing rings; free size exchange |
 
-## 10. Конкуренты (кратко)
-- **iQibla Zikr Ring:** кнопка + OLED-экран, массивный; жалобы на подключение, настройку вибрации, время намаза.
-- **Weslamic (Китай, Guangzhou Tangfish):** самый близкий конкурент. Peace 1 — тонкое кольцо, LED-цифры, **счёт касанием логотипа**, вибрация, IP68. Новинка WESLAMIC Life: 3 г, здоровье, кейс на 400 мАч. Слабые места: Bluetooth, брак, поддержка не отвечает. Подробно: `docs/market-research.md`.
-- **iTasbeeh, Huda Ring, Smart Misbah, BSTWSH, Orison:** типовые кольца с напоминаниями и счётчиком.
-- **Elah Ring S1, Glorify Ring** (для христиан): подсветка символа, вибрация, пульс.
-- **Наши отличия:** зикр тапами одной рукой без кнопки, двухшаговое включение, кибла на самом кольце, тонкий корпус без экрана, гибкое минимальное приложение.
+## 10. Competitors (brief)
+- **iQibla Zikr Ring:** button + OLED screen, bulky; complaints about connectivity, vibration settings, prayer times.
+- **Weslamic (China, Guangzhou Tangfish):** the closest competitor. Peace 1: thin ring, LED digits, **counting by touching the logo**, vibration, IP68. New WESLAMIC Life: 3 g, health, 400 mAh case. Weak points: Bluetooth, defects, support does not respond. Details: `docs/market-research.md`.
+- **iTasbeeh, Huda Ring, Smart Misbah, BSTWSH, Orison:** typical rings with reminders and a counter.
+- **Elah Ring S1, Glorify Ring** (for Christians): backlit symbol, vibration, heart rate.
+- **What sets us apart:** zikr by one-handed taps without a button, two-step activation, qibla on the ring itself, thin case without a screen, a flexible minimal app.
 
-## 11. Открытые вопросы
-- **Главная непроверенная гипотеза:** различает ли акселерометр в корпусе кольца тап по ладонной стороне с метриками §4.3. Проверка: Colmi R02 (M2) и/или образец кольца от ODM с сырыми данными акселерометра (§11a).
-- Толщина в зоне вибромотора (см. риск в 5.2a).
-- Жест −1: какой именно?
-- По умолчанию для включения: удержание или двойное касание метки?
-- Страна регистрации бизнеса (основатель в Узбекистане).
-- Цена и модель дохода. Цена может выйти ниже, чем казалось: проверить себестоимость у фабрик (§11a) и готовность платить (опрос, `docs/market-research.md` §6). Ориентир рынка: хиты на Uzum стоят 159–330 тыс. сум.
-- **Фикх (уточняет основатель у улема):** допустимо ли мужчинам по ханафитскому мазхабу носить титановое (не серебряное) смарт-кольцо; допустимы ли для мужчин отделки «золото» и «розовое золото», если покрытие из настоящего золота. От ответа зависит материал корпуса.
-- Товарный знак VASL в Узбекистане: проверка baza.ima.uz и подача (классы 9, 14, 42). Без патента бренд — главная защита, поэтому это приоритет.
-- Частота потока акселерометра в заводской прошивке Colmi R02.
-- Палец: **безымянный** (решение 2026-11-22). По большинству мнений, хадис у Муслима о запрете кольца на указательном и среднем пальцах к нему не относится; большой палец той же руки почти не достаёт до метки сверху, это защищает от случайного включения. Проверить на прототипе: удобно ли большому пальцу тапать по ладонной стороне кольца на безымянном.
+## 11. Open questions
+- **Main unverified hypothesis:** whether an accelerometer inside a ring case can detect a tap on the palm side while meeting the §4.3 metrics. Test: Colmi R02 (M2) and/or an ODM ring sample with raw accelerometer data (§11a).
+- Thickness in the vibration motor zone (see the risk in 5.2a).
+- The −1 gesture: which one exactly?
+- Default for switching on: holding or double-touching the mark?
+- Country of business registration (the founder is in Uzbekistan).
+- Price and revenue model. The price may turn out lower than it seemed: check unit cost with factories (§11a) and willingness to pay (survey, `docs/market-research.md` §6). Market reference: bestsellers on Uzum cost 159–330 thousand sum.
+- **Fiqh (the founder will clarify with an alim):** whether men following the Hanafi madhab may wear a titanium (not silver) smart ring; whether "gold" and "rose gold" finishes are permissible for men if the coating is real gold. The case material depends on the answer.
+- VASL trademark in Uzbekistan: search on baza.ima.uz and filing (classes 9, 14, 42). Without a patent, the brand is the main protection, so this is a priority.
+- Accelerometer stream rate in the Colmi R02 factory firmware.
+- Finger: **ring finger** (Decision 2026-11-22). According to most opinions, the hadith reported by Muslim prohibiting rings on the index and middle fingers does not apply to it; the thumb of the same hand can barely reach the mark on top, which protects against accidental activation. Test on the prototype: is it comfortable for the thumb to tap the palm side of a ring worn on the ring finger.
 
-## 11a. Вопросы к ODM-фабрикам
-1. Есть ли у вас готовое кольцо с вибромотором? Какая толщина корпуса в месте мотора?
-2. Самый тонкий вибромотор, LRA или пьезо-актуатор, который вы ставите в кольца: размеры, ток, сила вибрации.
-3. Можете дать образец кольца с прошивкой, которая отдаёт сырые данные акселерометра по BLE (желательно 200–400 Гц, минимум 100 Гц)? Есть ли аппаратное распознавание тапа (BMA400, LIS2DW12 и т.п.)?
-4. Делали ли ёмкостный сенсор касания под меткой в металлическом корпусе и подсветку со дна канавки?
-5. Отделки: матовый чёрный и серебро на одном корпусе. Какие покрытия, насколько стойкие к воде и мылу (омовение 5 раз в день), минимальная партия на цвет?
-6. Цена за штуку при 500 / 1 000 / 5 000 шт., стоимость оснастки (пресс-форм), сроки.
-7. IP68: как тестируете, выдержит ли 20 циклов мытья рук в день?
-8. Индукционная зарядка через такой корпус: делали?
+## 11a. Questions for ODM factories
+1. Do you have a ready-made ring with a vibration motor? What is the case thickness at the motor?
+2. The thinnest vibration motor, LRA or piezo actuator that you put in rings: dimensions, current, vibration strength.
+3. Can you provide a sample ring with firmware that streams raw accelerometer data over BLE (preferably 200–400 Hz, at least 100 Hz)? Is there hardware tap detection (BMA400, LIS2DW12, etc.)?
+4. Have you made a capacitive touch sensor under a mark in a metal case, and backlighting from the bottom of a groove?
+5. Finishes: matte black and silver on the same case. Which coatings, how resistant are they to water and soap (wudu 5 times a day), minimum batch per color?
+6. Unit price at 500 / 1,000 / 5,000 pcs, tooling cost (molds), lead times.
+7. IP68: how do you test it, will it withstand 20 hand-washing cycles a day?
+8. Inductive charging through such a case: have you done it?
 
-**Прошивка** (кольцо прошивают на фабрике при сборке; потом обновления идут по Bluetooth из нашего приложения):
+**Firmware** (the ring is flashed at the factory during assembly; after that, updates come over Bluetooth from our app):
 
-9. Кто пишет прошивку: вы на своей платформе или мы? Даёте ли SDK для чипа или исходный код?
-10. Можете сделать наш алгоритм тапа (§3–§4) так, чтобы из приложения по Bluetooth настраивались и чувствительность (пороги, калибровка), и назначение жестов (что делает тап, двойной тап, удержание метки)? Для нас это главная функция. Сколько стоит такая доработка?
-11. Есть ли обновление прошивки по воздуху (OTA) из нашего приложения? Даёте ли документацию протокола Bluetooth для нашего приложения?
-12. Кому принадлежат прошивка и исходный код? Сможем ли мы перейти к другой фабрике и сохранить прошивку?
+9. Who writes the firmware: you, on your platform, or us? Do you provide an SDK for the chip or source code?
+10. Can you implement our tap algorithm (§3–§4) so that both sensitivity (thresholds, calibration) and gesture assignments (what a tap, a double tap and a mark hold do) can be configured from the app over Bluetooth? For us this is the core feature. How much does such customization cost?
+11. Is there over-the-air firmware update (OTA) from our app? Do you provide Bluetooth protocol documentation for our app?
+12. Who owns the firmware and the source code? Will we be able to move to another factory and keep the firmware?

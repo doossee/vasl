@@ -1,5 +1,5 @@
-// Проверка логики прошивки на компьютере: настоящий скетч + заглушки платы.
-// Запуск: ./run.sh
+// Firmware logic check on a computer: the real sketch + board stubs.
+// Run: ./run.sh
 #include "Arduino_stubs.h"
 #include "Wire.h"
 #include "bluefruit.h"
@@ -11,8 +11,8 @@ FakeBluefruit Bluefruit;
 
 #include "../xiao-proto/zikr_ring_proto.ino"
 
-// Модель руки: покой (0, 0, 1 g), тап = один замер с ударом,
-// мотор = толчок при включении и выключении + дрожание, пока он работает.
+// Hand model: rest (0, 0, 1 g), tap = one sample with a hit,
+// motor = a kick when switched on and off + shaking while it runs.
 static std::vector<uint32_t> tapsAtMs;
 static float kick = 0, shake = 0;
 static int lastMotor = 0, shakeSign = 1;
@@ -50,13 +50,13 @@ int main() {
 
   reset(0, 0);
   setZikrMode(true); runForMs(400);
-  // после 33-го и 66-го тапа человек делает паузу на длинной вибрации этапа
+  // after the 33rd and 66th tap the person pauses on the long stage vibration
   for (int i = 0; i < 100; i++) tapAndWait(i == 32 || i == 65 ? 800 : 300);
   expectEq("hundred_taps_counted_with_pause_at_stage_end", total, 100);
 
-  // Известное ограничение v0.1.1: тап во время вибрации конца этапа (400 мс)
-  // не виден. Решать по записям с руки: ждать паузы, укоротить сигнал или
-  // распознавать тап поверх вибрации.
+  // Known limitation of v0.1.1: a tap during the end-of-stage vibration (400 ms)
+  // is not seen. Decide from on-hand recordings: wait for a pause, shorten the signal or
+  // detect the tap on top of the vibration.
   reset(0, 0);
   setZikrMode(true); runForMs(400);
   for (int i = 0; i < 33; i++) tapAndWait(i == 32 ? 200 : 300);
@@ -77,8 +77,8 @@ int main() {
   reset(0, 0.3f);
   setZikrMode(true); runForMs(400);
   for (int i = 0; i < 33; i++) tapAndWait(300);
-  // 33-й тап запустил вибрацию конца этапа (400 мс); ждём, пока мотор
-  // остановится, и тапаем через 100 мс после этого.
+  // the 33rd tap started the end-of-stage vibration (400 ms); wait until the motor
+  // stops, and tap 100 ms after that.
   runForMs(300);
   tapAndWait(300);
   expectEq("tap_after_stage_vibration_counted", total, 34);

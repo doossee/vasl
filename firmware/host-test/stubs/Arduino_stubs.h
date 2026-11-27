@@ -1,4 +1,4 @@
-// Заглушки Arduino для проверки логики прошивки на компьютере (не для платы).
+// Arduino stubs for checking the firmware logic on a computer (not for the board).
 #pragma once
 #include <cmath>
 #include <cstdint>

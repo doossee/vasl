@@ -1,45 +1,45 @@
-# Vasl: бренд, название и ссылки
+# Vasl: brand, name and links
 
-Дата: 2026-11-22 · Статус: название выбрано
+Date: 2026-11-22 · Status: name chosen
 
-## Название
-**Vasl** (узб./перс. «васл»: соединение, встреча с Возлюбленным; часто встречается у Навои). Бренд кольца и приложения — одно слово: **Vasl**.
+## Name
+**Vasl** (Uzbek/Persian "vasl": union, meeting with the Beloved; frequent in Navoi). The brand of the ring and the app is one word: **Vasl**.
 
-Почему не другие (кратко):
-- **Zikr Ring** — так уже называется кольцо iQibla.
-- **Halqa** — по-узбекски «серьги».
-- **Saaf / Sof** — на рынке уже есть SAAF Smart Ring; Sof звучит слишком похоже.
-- **Ayna / Oyna** — уже есть Aina Ring (кольцо с дисплеем).
-- **Wird, Huzur, Silsila, Wasla, Niyat, Sukun** — тесно от одноимённых исламских приложений.
-- **Soofi** — сужает аудиторию (настороженность части мусульман к суфизму), есть одноимённое фитнес-приложение в ЕС.
-- **Yod, Yad** — ассоциации с ивритом.
+Why not the others (briefly):
+- **Zikr Ring** — already the name of the iQibla ring.
+- **Halqa** — means "earrings" in Uzbek.
+- **Saaf / Sof** — SAAF Smart Ring is already on the market; Sof sounds too similar.
+- **Ayna / Oyna** — Aina Ring (a ring with a display) already exists.
+- **Wird, Huzur, Silsila, Wasla, Niyat, Sukun** — too crowded with Islamic apps of the same name.
+- **Soofi** — narrows the audience (some Muslims are wary of Sufism); there is a fitness app with the same name in the EU.
+- **Yod, Yad** — associations with Hebrew.
 
-## Домены (проверено 2026-11-22)
-| Домен | Статус | Действие |
+## Domains (checked 2026-11-22)
+| Domain | Status | Action |
 |---|---|---|
-| vasl.uz | свободен (проверил основатель) | **зарегистрировать первым** (аккредитованный регистратор, список на cctld.uz) |
-| myvasl.com | свободен | взять как международный |
-| vasl.com | продаётся (перекупщик, цена по запросу) | письмо продавцу отправлено/готово; платить только через эскроу |
-| vasl.net | занят 2026-10-11 | — |
-| getvasl.com, tryvasl.com, vaslring.com | заняты 2026-10-01 (GoDaddy, один день) | — |
-| vasl.app | занят (арабский сайт) | — |
+| vasl.uz | available (checked by the founder) | **register first** (accredited registrar, list at cctld.uz) |
+| myvasl.com | available | take as the international one |
+| vasl.com | for sale (reseller, price on request) | email to the seller sent/ready; pay only through escrow |
+| vasl.net | taken 2026-10-11 | — |
+| getvasl.com, tryvasl.com, vaslring.com | taken 2026-10-01 (GoDaddy, same day) | — |
+| vasl.app | taken (Arabic site) | — |
 
-## Товарный знак
-- База ВОИС (Global Brand Database), «VASL»: 10 записей, ни одной по носимой электронике; Узбекистана нет. В классе 9 — только VASL PRODUCTIONS (Индия, производство контента).
-- Похожие имена рядом: таджикское финансовое приложение **Vasl** (МДО «Васл», платежи) — другая категория, но тот же регион.
-- **TODO:** проверить в узбекской базе baza.ima.uz и подать заявку через my.gov.uz. Классы: **9** (кольцо, приложение), **14** (украшения), **42** (ПО). В Узбекистане важна дата подачи.
+## Trademark
+- WIPO database (Global Brand Database), "VASL": 10 records, none for wearable electronics; Uzbekistan is not in it. In class 9 only VASL PRODUCTIONS (India, content production).
+- Similar names nearby: the Tajik financial app **Vasl** (microdeposit organization (MDO) "Vasl", payments) — a different category, but the same region.
+- **TODO:** check the Uzbek database baza.ima.uz and file an application via my.gov.uz. Classes: **9** (ring, app), **14** (jewelry), **42** (software). In Uzbekistan the filing date matters.
 
-## Ники
-- **TODO:** @vasl / @vasl.uz в Instagram и Telegram.
+## Handles
+- **TODO:** @vasl / @vasl.uz on Instagram and Telegram.
 
-## Дизайн (решено)
-- Форма: ровная лента как у Oura Ring 5 (~6 мм ширина, ~2,4 мм толщина), без скосов и площадки.
-- Метка: канавка-контур в форме **горизонтального овала** (решение 2026-11-22), свет со дна канавки, без точки в центре. Цвет подсветки выбирается в приложении.
-- Отделки: v1 — **матовый чёрный**, возможно второй цвет **серебро**. Позже вся линейка из 6 (розовое золото, серебро, матовый чёрный, золото, шлифованное серебро, чёрный глянец); корпус одинаковый для всех, цвет меняется только покрытием.
-- Палец: безымянный.
-- Логотип: 4 направления на холсте (A «Метка» — фаворит: слово «vasl» + светящийся контур, как метка на кольце; B «Встреча»; C «Два кольца»; D «Двуязычный» с وصل). Финал — доработать с дизайнером.
+## Design (decided)
+- Shape: a flat band like the Oura Ring 5 (~6 mm wide, ~2.4 mm thick), no bevels and no platform.
+- Mark: an outline groove in the shape of a **horizontal oval** (decision 2026-11-22), light comes from the bottom of the groove, no dot in the center. The backlight color is chosen in the app.
+- Finishes: v1 — **matte black**, possibly a second color, **silver**. Later the full line of 6 (rose gold, silver, matte black, gold, brushed silver, glossy black); the body is the same for all, only the coating changes the color.
+- Finger: ring finger.
+- Logo: 4 directions on the canvas (A "Mark" — favorite: the word "vasl" + a glowing outline, like the mark on the ring; B "Meeting"; C "Two rings"; D "Bilingual" with وصل). Final version: refine with a designer.
 
-## Ссылки на макеты (claude.ai, приватные)
-- Холст дизайна (формы, отделки, состояния метки, станция, электроника, логотип): https://claude.ai/artifact/7TKuDHxTUWYo3Ubq7hzcq5
-- 3D-модель (подсветка, тап, слои внутри): https://claude.ai/artifact/KEB4JVaXZyWThzVKF8mQZ6
-- Концепция продукта (док): https://claude.ai/artifact/WBaZbm4nMAEBq64zWzQPf8
+## Mockup links (claude.ai, private)
+- Design canvas (shapes, finishes, mark states, station, electronics, logo): https://claude.ai/artifact/7TKuDHxTUWYo3Ubq7hzcq5
+- 3D model (backlight, tap, layers inside): https://claude.ai/artifact/KEB4JVaXZyWThzVKF8mQZ6
+- Product concept (doc): https://claude.ai/artifact/WBaZbm4nMAEBq64zWzQPf8

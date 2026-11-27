@@ -1,7 +1,7 @@
 #pragma once
 #include "Arduino_stubs.h"
 #define I2C_MODE 0
-void fakeAccel(float* x, float* y, float* z);  // задаёт тест
+void fakeAccel(float* x, float* y, float* z);  // provided by the test
 struct LSM6DS3 {
   struct { int accelSampleRate = 0; int accelRange = 0; } settings;
   float x = 0, y = 0, z = 0;

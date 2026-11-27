@@ -1,70 +1,70 @@
 // ============================================================
-//  Vasl — прототип v0.1.1
-//  Плата: Seeed XIAO nRF52840 Sense
-//  (Arduino: пакет плат "Seeed nRF52 Boards", НЕ mbed-версия)
-//  Библиотека: "Seeed Arduino LSM6DS3"
+//  Vasl — prototype v0.1.1
+//  Board: Seeed XIAO nRF52840 Sense
+//  (Arduino: board package "Seeed nRF52 Boards", NOT the mbed version)
+//  Library: "Seeed Arduino LSM6DS3"
 //
-//  Что умеет:
-//   - удержание сенсорной метки ~1.2 с  -> вкл/выкл режим зикра
-//   - в режиме зикра лёгкий тап по пальцу -> +1, короткая вибрация
-//   - последовательность 33 / 33 / 34 с особой вибрацией между этапами
-//   - автовыход из режима через 25 с без тапов
-//   - счёт не обнуляется при выходе из режима (сброс только командой r)
-//   - пока работает мотор (и VIB_SETTLE_MS после), тапы не считаются
-//   - фильтр: если рука сильно двигается, тапы не считаются
-//   - Bluetooth: имя "VaslProto", счёт виден в приложении
-//     "Bluefruit Connect" (раздел UART)
-//   - запись сырых данных акселерометра по USB (команда "l")
+//  What it does:
+//   - hold the touch-sensitive mark ~1.2 s  -> zikr mode on/off
+//   - in zikr mode, a light tap on the finger -> +1, short vibration
+//   - sequence 33 / 33 / 34 with a special vibration between stages
+//   - auto-exit from the mode after 25 s without taps
+//   - the count is not reset on exiting the mode (reset only with command r)
+//   - while the motor runs (and VIB_SETTLE_MS after), taps are not counted
+//   - filter: if the hand moves a lot, taps are not counted
+//   - Bluetooth: name "VaslProto", the count is visible in the
+//     "Bluefruit Connect" app (UART section)
+//   - raw accelerometer data logging over USB (command "l")
 //
-//  Команды (через Serial Monitor или UART в Bluefruit Connect):
-//   l        — вкл/выкл запись сырых данных (только USB)
-//   z        — вкл/выкл режим зикра (запасной способ, без метки)
-//   r        — сброс счёта
-//   s        — статус
-//   t0.35    — порог тапа (в g), меньше = чувствительнее
-//   m0.12    — порог «рука двигается» (в g)
+//  Commands (via Serial Monitor or UART in Bluefruit Connect):
+//   l        — raw data logging on/off (USB only)
+//   z        — zikr mode on/off (fallback, without the mark)
+//   r        — reset the count
+//   s        — status
+//   t0.35    — tap threshold (in g), lower = more sensitive
+//   m0.12    — "hand is moving" threshold (in g)
 // ============================================================
 
 #include <bluefruit.h>
 #include <Wire.h>
 #include "LSM6DS3.h"
 
-// ---------- Подключение ----------
-const int PIN_TOUCH = 1;  // D1 <- выход OUT сенсора TTP223
-const int PIN_MOTOR = 2;  // D2 -> резистор 1 кОм -> база транзистора
+// ---------- Wiring ----------
+const int PIN_TOUCH = 1;  // D1 <- OUT pin of the TTP223 sensor
+const int PIN_MOTOR = 2;  // D2 -> 1 kΩ resistor -> transistor base
 
-// ---------- Настройки ----------
-float TAP_THRESHOLD = 0.35f;          // скачок ускорения между замерами, g
-float MOTION_LIMIT  = 0.12f;          // средний «шум» движения руки, g
-const uint32_t SAMPLE_US          = 2500;   // 400 замеров в секунду
-const uint32_t TAP_REFRACTORY_MS  = 120;    // минимум между тапами
-const uint32_t TAP_CONFIRM_MS     = 80;     // окно проверки «короткий ли удар»
-const uint16_t TAP_MAX_LOUD       = 14;     // сколько громких замеров допустимо в окне
-const uint32_t HOLD_TO_TOGGLE_MS  = 1200;   // удержание метки
-const uint32_t IDLE_TIMEOUT_MS    = 25000;  // автовыход из режима
-const uint32_t VIB_SETTLE_MS      = 50;     // после вибрации корпус ещё дрожит; догадка, подобрать по записям
+// ---------- Settings ----------
+float TAP_THRESHOLD = 0.35f;          // acceleration jump between samples, g
+float MOTION_LIMIT  = 0.12f;          // average hand-movement "noise", g
+const uint32_t SAMPLE_US          = 2500;   // 400 samples per second
+const uint32_t TAP_REFRACTORY_MS  = 120;    // minimum between taps
+const uint32_t TAP_CONFIRM_MS     = 80;     // window to check "is it a short hit"
+const uint16_t TAP_MAX_LOUD       = 14;     // how many loud samples are allowed in the window
+const uint32_t HOLD_TO_TOGGLE_MS  = 1200;   // mark hold
+const uint32_t IDLE_TIMEOUT_MS    = 25000;  // auto-exit from the mode
+const uint32_t VIB_SETTLE_MS      = 50;     // the housing still shakes after vibration; a guess, tune from recordings
 
-const uint8_t STAGES[] = {33, 33, 34};      // СубханАллах / Альхамдулиллях / Аллаху Акбар
+const uint8_t STAGES[] = {33, 33, 34};      // SubhanAllah / Alhamdulillah / Allahu Akbar
 const uint8_t STAGE_COUNT = sizeof(STAGES);
 
-// ---------- Объекты ----------
+// ---------- Objects ----------
 LSM6DS3 imu(I2C_MODE, 0x6A);
 BLEUart bleuart;
 
-// ---------- Состояние ----------
+// ---------- State ----------
 bool zikrMode = false;
-uint32_t total = 0;          // всего за сессию
-uint8_t stage = 0;           // текущий этап
-uint8_t stageCount = 0;      // счёт внутри этапа
+uint32_t total = 0;          // total for the session
+uint8_t stage = 0;           // current stage
+uint8_t stageCount = 0;      // count within the stage
 uint32_t lastTapMs = 0;
 uint32_t lastActivityMs = 0;
 bool logging = false;
 
 float prevAx = 0, prevAy = 0, prevAz = 0;
 bool firstSample = true;
-float motionLevel = 0;       // сглаженный уровень движения руки
+float motionLevel = 0;       // smoothed hand-movement level
 
-bool candidate = false;      // идёт проверка возможного тапа
+bool candidate = false;      // checking a possible tap
 uint32_t candidateStart = 0;
 uint16_t loudCount = 0;
 
@@ -73,9 +73,9 @@ bool toggledThisTouch = false;
 uint32_t touchStart = 0;
 
 uint32_t nextSampleUs = 0;
-uint32_t ignoreTapsUntil = 0;   // до этого момента замеры — дрожь от мотора
+uint32_t ignoreTapsUntil = 0;   // until this moment, samples are motor shaking
 
-// ---------- Вибрация (без задержек в коде) ----------
+// ---------- Vibration (no delays in code) ----------
 struct Step { uint16_t on; uint16_t off; };
 Step pattern[6];
 uint8_t patLen = 0, patIdx = 0;
@@ -113,7 +113,7 @@ const Step VIB_EXIT[]    = {{80, 100}, {80, 0}};
 const Step VIB_STAGE[]   = {{400, 0}};
 const Step VIB_DONE[]    = {{150, 120}, {150, 120}, {150, 0}};
 
-// ---------- Светодиод (встроенный RGB, горит при LOW) ----------
+// ---------- LED (built-in RGB, lit on LOW) ----------
 uint32_t ledOffAt = 0;
 bool ledActive = false;
 
@@ -128,7 +128,7 @@ void updateLed() {
   if (ledActive && (int32_t)(millis() - ledOffAt) >= 0) { ledsOff(); ledActive = false; }
 }
 
-// ---------- Сообщения ----------
+// ---------- Messages ----------
 void send(const String& msg) {
   Serial.println(msg);
   if (Bluefruit.connected()) bleuart.println(msg);
@@ -143,13 +143,13 @@ void sendStatus() {
        " MOTION:" + String(MOTION_LIMIT, 2));
 }
 
-// ---------- Режим зикра ----------
+// ---------- Zikr mode ----------
 void setZikrMode(bool on) {
   zikrMode = on;
   lastActivityMs = millis();
   candidate = false;
   if (on) {
-    // счёт не сбрасываем: SPEC 9a R1 «счёт никогда не сбрасывается сам»
+    // do not reset the count: SPEC 9a R1 "the count never resets by itself"
     vibrate(VIB_ENTER, 1);
     ledFlash(LED_GREEN, 500);
   } else {
@@ -176,7 +176,7 @@ void onTap() {
       vibrate(VIB_DONE, 3);
       ledFlash(LED_BLUE, 1000);
       send(String("SEQUENCE_DONE TOTAL:") + total);
-      stage = 0; stageCount = 0;   // начинаем заново
+      stage = 0; stageCount = 0;   // start over
     }
   } else {
     vibrate(VIB_TAP, 1);
@@ -185,7 +185,7 @@ void onTap() {
   send(String("COUNT:") + stageCount + " TOTAL:" + total);
 }
 
-// ---------- Обработка замера акселерометра ----------
+// ---------- Accelerometer sample processing ----------
 void processSample() {
   float ax = imu.readFloatAccelX();
   float ay = imu.readFloatAccelY();
@@ -193,7 +193,7 @@ void processSample() {
 
   if (firstSample) { prevAx = ax; prevAy = ay; prevAz = az; firstSample = false; return; }
 
-  // «рывок»: насколько резко изменилось ускорение с прошлого замера
+  // "jerk": how sharply the acceleration changed since the previous sample
   float dx = ax - prevAx, dy = ay - prevAy, dz = az - prevAz;
   float jerk = sqrtf(dx * dx + dy * dy + dz * dz);
   prevAx = ax; prevAy = ay; prevAz = az;
@@ -202,8 +202,8 @@ void processSample() {
   bool tapDetected = false;
   bool motorShake = (int32_t)(now - ignoreTapsUntil) < 0;
 
-  // сглаженный уровень движения руки (сам тап его почти не поднимает);
-  // дрожь от своего мотора не считаем движением руки
+  // smoothed hand-movement level (a tap itself barely raises it);
+  // shaking from our own motor is not counted as hand movement
   if (!motorShake) {
     float clipped = jerk < TAP_THRESHOLD ? jerk : TAP_THRESHOLD;
     motionLevel += 0.01f * (clipped - motionLevel);
@@ -220,8 +220,8 @@ void processSample() {
       if (jerk > TAP_THRESHOLD * 0.5f) loudCount++;
       if (now - candidateStart >= TAP_CONFIRM_MS) {
         candidate = false;
-        if (loudCount <= TAP_MAX_LOUD) { onTap(); tapDetected = true; }   // короткий удар = тап
-        // длинная «громкая» серия = движение руки, не тап
+        if (loudCount <= TAP_MAX_LOUD) { onTap(); tapDetected = true; }   // short hit = tap
+        // long "loud" series = hand movement, not a tap
       }
     }
   }
@@ -238,7 +238,7 @@ void processSample() {
   }
 }
 
-// ---------- Сенсорная метка ----------
+// ---------- Touch mark ----------
 void processTouch() {
   uint32_t now = millis();
   if (digitalRead(PIN_TOUCH) == HIGH) {
@@ -252,7 +252,7 @@ void processTouch() {
   }
 }
 
-// ---------- Команды ----------
+// ---------- Commands ----------
 void handleCommand(String cmd) {
   cmd.trim();
   if (cmd.length() == 0) return;
@@ -292,7 +292,7 @@ void readCommands() {
     if (c == '\n' || c == '\r') { handleCommand(bleBuf); bleBuf = ""; }
     else bleBuf += c;
   }
-  // Bluefruit Connect иногда шлёт команду без перевода строки
+  // Bluefruit Connect sometimes sends a command without a newline
   if (bleBuf.length() > 0 && !bleuart.available()) { handleCommand(bleBuf); bleBuf = ""; }
 }
 
@@ -313,7 +313,7 @@ void startBle() {
   Bluefruit.Advertising.start(0);
 }
 
-// ---------- Запуск ----------
+// ---------- Startup ----------
 void setup() {
   Serial.begin(115200);
 
@@ -329,13 +329,13 @@ void setup() {
   delay(10);
 #endif
 
-  imu.settings.accelSampleRate = 416;   // Гц
+  imu.settings.accelSampleRate = 416;   // Hz
   imu.settings.accelRange = 4;          // ±4 g
   if (imu.begin() != 0) {
-    // ошибка акселерометра: мигаем красным
+    // accelerometer error: blink red
     while (true) { ledFlash(LED_RED, 200); delay(400); updateLed(); delay(400); }
   }
-  Wire1.setClock(400000);   // акселерометр на XIAO Sense висит на Wire1, не на Wire
+  Wire1.setClock(400000);   // on the XIAO Sense the accelerometer is on Wire1, not Wire
 
   startBle();
 

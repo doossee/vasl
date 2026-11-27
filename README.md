@@ -1,10 +1,10 @@
 # Vasl
 
-Минималистичное смарт-кольцо для зикра и напоминаний о намазе.
+A minimalist smart ring for zikr and prayer reminders.
 
-- Спецификация: [docs/SPEC.md](docs/SPEC.md)
-- Бренд, домены, товарный знак, ссылки на макеты: [docs/brand.md](docs/brand.md)
-- Контекст для Claude Code: [CLAUDE.md](CLAUDE.md)
-- Прошивка прототипа A: [firmware/xiao-proto](firmware/xiao-proto)
+- Specification: [docs/SPEC.md](docs/SPEC.md)
+- Brand, domains, trademark, mockup links: [docs/brand.md](docs/brand.md)
+- Context for Claude Code: [CLAUDE.md](CLAUDE.md)
+- Prototype A firmware: [firmware/xiao-proto](firmware/xiao-proto)
 
-Приватный репозиторий.
+Private repository.

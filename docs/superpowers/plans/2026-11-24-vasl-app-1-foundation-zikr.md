@@ -1,82 +1,82 @@
-# Vasl, план 1: основа приложения и зикр — Implementation Plan
+# Vasl, plan 1: app foundation and zikr — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Приложение Vasl на телефоне основателя: зикр касанием экрана, последовательности и свой зикр, −1, история, тёмная и светлая темы, 4 языка.
+**Goal:** The Vasl app on the founder's phone: zikr by touching the screen, sequences and custom zikr, −1, history, dark and light themes, 4 languages.
 
-**Architecture:** Чистая логика счёта (`progressFor`) отдельно от хранения. Каждый тап — отдельная строка в базе, итоги и прогресс вычисляются из строк, поэтому счёт не может «сброситься». Источник тапа (`screen` / `ring`) есть с первого дня, чтобы план 2 подключил кольцо без переделки экранов.
+**Architecture:** Pure counting logic (`progressFor`) separate from storage. Each tap is a separate row in the database; totals and progress are computed from the rows, so the count cannot "reset". The tap source (`screen` / `ring`) exists from day one so that plan 2 connects the ring without reworking the screens.
 
-**Tech Stack:** Flutter 3.50.1 (Dart 3.14.0), flutter_riverpod 3.5.0, drift 2.35.4 + drift_flutter 0.3.1, drift_dev 2.35.3, build_runner 2.17.1, shared_preferences 2.5.6, intl 0.20.3, vibration 3.2.1. Версии взяты с pub.dev 2026-11-24; совместимость вместе проверяет Task 1 (`flutter pub get`), при конфликте берётся ближайшая подходящая версия и записывается сюда.
+**Tech Stack:** Flutter 3.50.1 (Dart 3.14.0), flutter_riverpod 3.5.0, drift 2.35.4 + drift_flutter 0.3.1, drift_dev 2.35.3, build_runner 2.17.1, shared_preferences 2.5.6, intl 0.20.3, vibration 3.2.1. Versions taken from pub.dev on 2026-11-24; Task 1 checks that they work together (`flutter pub get`); on a conflict, the nearest compatible version is taken and recorded here.
 
-**Spec:** `docs/superpowers/specs/2026-11-23-vasl-app-design.md` (и `docs/SPEC.md` §3.1, §7, §9a)
+**Spec:** `docs/superpowers/specs/2026-11-23-vasl-app-design.md` (and `docs/SPEC.md` §3.1, §7, §9a)
 
-## Дорожная карта (этот файл — только план 1)
+## Roadmap (this file is plan 1 only)
 
-| План | Результат | Зависит от |
+| Plan | Result | Depends on |
 |---|---|---|
-| **1** | Основа и зикр касанием экрана | — |
-| 2 | Слой кольца, виртуальное кольцо, экран «Тапы», режим разработчика | 1 |
-| 3 | Намаз, уведомления, отметки, хиджра, кибла | 1 |
-| 4 | Colmi R02: определение чипа, замеры, перепрошивка, счёт в фоне | 2 и кольцо на руках |
-| 5 | Подпись сборки, отчёт о сбоях, раздача знакомым | 1–3 |
+| **1** | Foundation and zikr by touching the screen | — |
+| 2 | Ring layer, virtual ring, "Taps" screen, developer mode | 1 |
+| 3 | Prayer, notifications, prayer logging, Hijri date, qibla | 1 |
+| 4 | Colmi R02: chip identification, measurements, reflashing, background counting | 2 and the ring in hand |
+| 5 | Build signing, failure report, distribution to the founder's acquaintances | 1–3 |
 
-Для плана 3: пакет `adhan` из дизайна не обновлялся с 2023 года; выбрать замену (кандидат `adhan_dart` 2.0.1) и сверить с muslim.uz.
+For plan 3: the `adhan` package from the design has not been updated since 2023; choose a replacement (candidate `adhan_dart` 2.0.1) and check it against muslim.uz.
 
 ## Global Constraints
 
-- Код приложения — в `app/`. Имя пакета Dart `vasl`, идентификатор приложения `uz.vasl.app`.
-- Платформы: Android (проверяется первым) и iOS; iOS-сборка должна собираться.
-- Без сети, аккаунта, аналитики и рекламы. Разрешение INTERNET в release-манифесте Android отсутствует.
-- «Счёт никогда не сбрасывается сам» (SPEC 9a R1): каждый засчитанный тап сразу пишется в базу.
-- Языки: `uz` (латиница), `uz_Cyrl`, `ru`, `en`. Язык телефона не из списка → `en`.
-- Цвета тёмной темы: фон `#0B0B0B`, текст `#F1EFE8`, приглушённый `#888780`, линия `#2C2C2A`, акцент `#5DCAA5`. Светлой: `#F7F5F0`, `#2C2C2A`, `#5F5E5A`, `#D3D1C7`, `#0F6E56`.
-- Без залитых карточек; разделители — тонкие линии; один акцентный цвет.
-- Вибрация (SPEC §3.1): тап 40 мс; конец этапа 400 мс; конец последовательности 3 × 150 мс с паузами 120 мс.
-- Религиозные тексты — черновики: в сборке для знакомых непроверенные тексты не показываются.
-- Вкладки показываются только готовые: в плане 1 это Главная, Зикр, Настройки.
-- Любое скачивание и установка — только после отдельного согласия основателя (файл, источник, размер).
-- Сообщения коммитов на английском, с трейлером `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- App code lives in `app/`. Dart package name `vasl`, application ID `uz.vasl.app`.
+- Platforms: Android (tested first) and iOS; the iOS build must compile.
+- No network, account, analytics or ads. The INTERNET permission is absent from the Android release manifest.
+- "The count never resets by itself" (SPEC 9a R1): every counted tap is written to the database immediately.
+- Languages: `uz` (Latin), `uz_Cyrl`, `ru`, `en`. Phone language not in the list → `en`.
+- Dark theme colors: background `#0B0B0B`, text `#F1EFE8`, muted `#888780`, line `#2C2C2A`, accent `#5DCAA5`. Light: `#F7F5F0`, `#2C2C2A`, `#5F5E5A`, `#D3D1C7`, `#0F6E56`.
+- No filled cards; dividers are thin lines; one accent color.
+- Vibration (SPEC §3.1): tap 40 ms; end of stage 400 ms; end of sequence 3 × 150 ms with 120 ms pauses.
+- Religious texts are drafts: in the build for the founder's acquaintances, unreviewed texts are not shown.
+- Only finished tabs are shown: in plan 1 these are Home, Zikr, Settings.
+- Any download and installation only after the founder's separate consent (file, source, size).
+- Commit messages in English, with the trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 
 ## Review Focus
 
-1. Приложение убито системой посреди зикра → при запуске продолжает с того же числа (Task 6, Task 7).
-2. Быстрые касания и касание двумя пальцами → каждое касание считается ровно один раз (Task 8).
-3. Зикр через полночь → тап относится к дню касания, −1 снимает с того же дня, «сегодня» обновляется само (Task 6, Task 11).
-4. Запись на диск не удалась → число на экране возвращается к сохранённому, человек видит сообщение (Task 7).
-5. Своя фраза: пустая, из пробелов, арабская, 200 символов; цель 0, 100000, не число; крупный системный шрифт 2.0 → понятная ошибка или аккуратный перенос, без падений (Task 8, Task 9).
+1. The app is killed by the system mid-zikr → on launch it continues from the same number (Task 6, Task 7).
+2. Fast touches and a two-finger touch → each touch is counted exactly once (Task 8).
+3. Zikr across midnight → a tap belongs to the day it was made, −1 removes it from that same day, "today" updates by itself (Task 6, Task 11).
+4. Write to disk failed → the number on screen goes back to the saved one, the person sees a message (Task 7).
+5. Custom phrase: empty, whitespace only, Arabic, 200 characters; target 0, 100000, not a number; large system font 2.0 → a clear error or tidy wrapping, no crashes (Task 8, Task 9).
 
-## Структура файлов
+## File structure
 
 ```
-app/lib/main.dart, app.dart            запуск, MaterialApp, оболочка с вкладками
-app/lib/theme/vasl_theme.dart          цвета и ThemeData
-app/lib/settings/app_settings.dart     тема и язык, хранение
+app/lib/main.dart, app.dart            launch, MaterialApp, tab shell
+app/lib/theme/vasl_theme.dart          colors and ThemeData
+app/lib/settings/app_settings.dart     theme and language, storage
 app/lib/settings/settings_screen.dart
 app/lib/l10n/app_{en,ru,uz,uz_Cyrl}.arb
-app/lib/zikr/zikr_models.dart          фраза, этап, последовательность, progressFor
-app/lib/zikr/zikr_catalog.dart         готовые зикры (черновики)
-app/lib/zikr/zikr_database.dart        таблицы drift
-app/lib/zikr/zikr_repository.dart      единственный вход в базу
-app/lib/zikr/zikr_controller.dart      живой счёт
+app/lib/zikr/zikr_models.dart          phrase, stage, sequence, progressFor
+app/lib/zikr/zikr_catalog.dart         ready-made zikrs (drafts)
+app/lib/zikr/zikr_database.dart        drift tables
+app/lib/zikr/zikr_repository.dart      the only entry point to the database
+app/lib/zikr/zikr_controller.dart      live count
 app/lib/zikr/zikr_haptics.dart
 app/lib/zikr/zikr_{count,picker,history}_screen.dart, custom_zikr_form.dart
 app/lib/home/home_screen.dart
-app/test/…                             зеркально lib/
+app/test/…                             mirrors lib/
 ```
 
 ---
 
-### Task 1: Среда, репозиторий, пустое приложение
+### Task 1: Environment, repository, empty app
 
-**Files:** Create: `app/` (через `flutter create`), `app/test/app_smoke_test.dart`; Modify: `.gitignore`
+**Files:** Create: `app/` (via `flutter create`), `app/test/app_smoke_test.dart`; Modify: `.gitignore`
 
-**Interfaces:** Produces: `class VaslApp extends StatelessWidget` в `app/lib/app.dart`
+**Interfaces:** Produces: `class VaslApp extends StatelessWidget` in `app/lib/app.dart`
 
-- [ ] **Step 1: Согласие основателя на установку.** Flutter 3.50.1 arm64 (storage.googleapis.com, 2,1 ГБ архив); JDK 17 и Android command-line tools через Homebrew (размер назвать перед установкой). Лицензии Android SDK (`flutter doctor --android-licenses`) принимает **сам основатель**.
-- [ ] **Step 2: Проверить среду.** Run: `flutter doctor` — Expected: галочки у Flutter и Android toolchain.
-- [ ] **Step 3: Репозиторий.** Если у основателя уже есть приватный репозиторий на GitHub, работать в его клоне; иначе `git init` локально, без remote. В `.gitignore` добавить `app/build/`, `app/.dart_tool/`, `*.jks`, `key.properties`, `.claude/settings.local.json`. Первый коммит — текущие документы.
-- [ ] **Step 4: Создать проект.** Run: `flutter create --org uz.vasl --project-name vasl --platforms android,ios app`, затем заменить applicationId и bundle id на `uz.vasl.app`. Добавить зависимости из Tech Stack.
-- [ ] **Step 5: Тест.**
+- [ ] **Step 1: Founder's consent to install.** Flutter 3.50.1 arm64 (storage.googleapis.com, 2.1 GB archive); JDK 17 and Android command-line tools via Homebrew (state the size before installing). The Android SDK licenses (`flutter doctor --android-licenses`) are accepted **by the founder himself**.
+- [ ] **Step 2: Check the environment.** Run: `flutter doctor` — Expected: check marks for Flutter and Android toolchain.
+- [ ] **Step 3: Repository.** If the founder already has a private repository on GitHub, work in its clone; otherwise `git init` locally, without a remote. Add `app/build/`, `app/.dart_tool/`, `*.jks`, `key.properties`, `.claude/settings.local.json` to `.gitignore`. The first commit is the current documents.
+- [ ] **Step 4: Create the project.** Run: `flutter create --org uz.vasl --project-name vasl --platforms android,ios app`, then change the applicationId and bundle id to `uz.vasl.app`. Add the dependencies from Tech Stack.
+- [ ] **Step 5: Test.**
 
 ```dart
 testWidgets('app starts', (t) async {
@@ -85,29 +85,29 @@ testWidgets('app starts', (t) async {
 });
 ```
 
-- [ ] **Step 6:** `cd app && flutter test` — сначала FAIL, после реализации `VaslApp` PASS; `flutter analyze` — `No issues found!`
+- [ ] **Step 6:** `cd app && flutter test` — FAIL first, PASS after `VaslApp` is implemented; `flutter analyze` — `No issues found!`
 - [ ] **Step 7: Commit** `feat: scaffold vasl flutter app`
 
-### Task 2: Тема
+### Task 2: Theme
 
 **Files:** Create: `app/lib/theme/vasl_theme.dart`; Test: `app/test/theme/vasl_theme_test.dart`
 
 **Interfaces:** Produces: `class VaslColors extends ThemeExtension<VaslColors> { Color background, text, muted, hairline, accent; }`, `ThemeData vaslTheme(Brightness b)`, `double contrastRatio(Color a, Color b)`, `const arabicFontFamily = 'Amiri'`
 
-- [ ] **Step 1: Согласие на шрифт** Amiri 1.003 (github.com/aliftype/amiri, 1 МБ, лицензия OFL). В проект кладутся `Amiri-Regular.ttf` и файл лицензии. При отказе `arabicFontFamily` не задаётся, используется системный шрифт.
-- [ ] **Step 2: Тесты.** Для каждой темы: цвета равны значениям из Global Constraints; `contrastRatio(text, background)`, `contrastRatio(muted, background)` и `contrastRatio(accent, background)` ≥ 4.5; `cardTheme.elevation == 0`.
-- [ ] **Step 3:** Run `flutter test test/theme` — FAIL → реализация → PASS
+- [ ] **Step 1: Consent for the font** Amiri 1.003 (github.com/aliftype/amiri, 1 MB, OFL license). `Amiri-Regular.ttf` and the license file go into the project. If declined, `arabicFontFamily` is not set and the system font is used.
+- [ ] **Step 2: Tests.** For each theme: colors equal the values from Global Constraints; `contrastRatio(text, background)`, `contrastRatio(muted, background)` and `contrastRatio(accent, background)` ≥ 4.5; `cardTheme.elevation == 0`.
+- [ ] **Step 3:** Run `flutter test test/theme` — FAIL → implementation → PASS
 - [ ] **Step 4: Commit** `feat: add dark and light themes`
 
-### Task 3: Языки и настройки
+### Task 3: Languages and settings
 
-**Files:** Create: `app/l10n.yaml`, четыре ARB, `settings/app_settings.dart`, `settings/settings_screen.dart`; Test: `app/test/settings/app_settings_test.dart`, `app/test/l10n/arb_keys_test.dart`
+**Files:** Create: `app/l10n.yaml`, four ARB files, `settings/app_settings.dart`, `settings/settings_screen.dart`; Test: `app/test/settings/app_settings_test.dart`, `app/test/l10n/arb_keys_test.dart`
 
-**Interfaces:** Produces: `class AppSettings { final ThemeMode themeMode; final Locale? locale; }`, `final appSettingsProvider = NotifierProvider<AppSettingsNotifier, AppSettings>` с `setThemeMode(ThemeMode)`, `setLocale(Locale?)`; `Locale resolveLocale(Locale? chosen, List<Locale> device)`; `String localeTag(Locale)` → `'uz' | 'uz_Cyrl' | 'ru' | 'en'`
+**Interfaces:** Produces: `class AppSettings { final ThemeMode themeMode; final Locale? locale; }`, `final appSettingsProvider = NotifierProvider<AppSettingsNotifier, AppSettings>` with `setThemeMode(ThemeMode)`, `setLocale(Locale?)`; `Locale resolveLocale(Locale? chosen, List<Locale> device)`; `String localeTag(Locale)` → `'uz' | 'uz_Cyrl' | 'ru' | 'en'`
 
-Тексты (черновик, узбекский проверяет основатель):
+Strings (draft, the founder checks the Uzbek):
 
-| Ключ | ru | uz | uz_Cyrl | en |
+| Key | ru | uz | uz_Cyrl | en |
 |---|---|---|---|---|
 | tabHome | Главная | Bosh sahifa | Бош саҳифа | Home |
 | tabZikr | Зикр | Zikr | Зикр | Zikr |
@@ -132,11 +132,11 @@ testWidgets('app starts', (t) async {
 | afterPrayer | После намаза | Namozdan keyin | Намоздан кейин | After prayer |
 | undo | −1 | −1 | −1 | −1 |
 
-- [ ] **Step 1: Тесты.** `resolveLocale(null, [Locale('uz','UZ')])` → `uz`; устройство `uz-Cyrl` → `uz_Cyrl`; `ru_UZ` → `ru`; `tr` → `en`; выбранный язык важнее устройства. Настройки после пересоздания провайдера те же. Во всех ARB одинаковый набор ключей.
-- [ ] **Step 2:** FAIL → реализация → `flutter test test/settings test/l10n` PASS
+- [ ] **Step 1: Tests.** `resolveLocale(null, [Locale('uz','UZ')])` → `uz`; device `uz-Cyrl` → `uz_Cyrl`; `ru_UZ` → `ru`; `tr` → `en`; the chosen language takes priority over the device. Settings are the same after the provider is recreated. All ARB files have the same set of keys.
+- [ ] **Step 2:** FAIL → implementation → `flutter test test/settings test/l10n` PASS
 - [ ] **Step 3: Commit** `feat: add localization and settings`
 
-### Task 4: Логика счёта
+### Task 4: Counting logic
 
 **Files:** Create: `app/lib/zikr/zikr_models.dart`; Test: `app/test/zikr/zikr_models_test.dart`
 
@@ -146,51 +146,51 @@ testWidgets('app starts', (t) async {
 enum ZikrSource { screen, ring }
 enum ZikrTapEvent { counted, stageDone, sequenceDone }
 class ZikrPhrase { final String id; final String? arabic; final Map<String,String> translit, meaning; final bool reviewed;
-  String translitFor(String localeTag); }        // ключ '*' = для всех языков
+  String translitFor(String localeTag); }        // key '*' = for all languages
 class ZikrStage { final ZikrPhrase phrase; final int target; }
 class ZikrSequence { final String id; final List<ZikrStage> stages; List<int> get targets; int get sum; }
 class ZikrProgress { final int stageIndex, countInStage, stageTarget, total; final bool isComplete; }
 ZikrProgress progressFor(List<int> targets, int total);
 ZikrTapEvent eventForTap(List<int> targets, int newTotal);
-String? validatePhrase(String raw);              // null = ок, иначе ключ 'phraseRequired'
-String? validateTarget(String raw);              // null = ок, иначе ключ 'targetRange'
+String? validatePhrase(String raw);              // null = ok, otherwise key 'phraseRequired'
+String? validateTarget(String raw);              // null = ok, otherwise key 'targetRange'
 String dayKey(DateTime local);                   // 'YYYY-MM-DD'
 ```
 
-Все классы умеют `toJson` / `fromJson`.
+All classes support `toJson` / `fromJson`.
 
-- [ ] **Step 1: Тесты.** Для `[33,33,34]`: `0` → этап 0, счёт 0; `32` → 0/32; `33` → этап 1, счёт 0; `66` → этап 2, счёт 0; `99` → 2/33; `100` → этап 2, счёт 34, `isComplete`; `101` и `-1` → `RangeError`. События: `32` counted, `33` stageDone, `66` stageDone, `100` sequenceDone. Цель из одного этапа `[1]`, тап 1 → sequenceDone. `validatePhrase`: `''`, `'   '` → ошибка; арабский текст и 200 символов → null. `validateTarget`: `'0'`, `'-5'`, `'100000'`, `'abc'`, `''` → ошибка; `'1'`, `' 99999 '` → null. JSON туда и обратно даёт равный объект.
-- [ ] **Step 2:** FAIL → реализация → PASS
+- [ ] **Step 1: Tests.** For `[33,33,34]`: `0` → stage 0, count 0; `32` → 0/32; `33` → stage 1, count 0; `66` → stage 2, count 0; `99` → 2/33; `100` → stage 2, count 34, `isComplete`; `101` and `-1` → `RangeError`. Events: `32` counted, `33` stageDone, `66` stageDone, `100` sequenceDone. Single-stage target `[1]`, tap 1 → sequenceDone. `validatePhrase`: `''`, `'   '` → error; Arabic text and 200 characters → null. `validateTarget`: `'0'`, `'-5'`, `'100000'`, `'abc'`, `''` → error; `'1'`, `' 99999 '` → null. A JSON round trip gives an equal object.
+- [ ] **Step 2:** FAIL → implementation → PASS
 - [ ] **Step 3: Commit** `feat: add zikr counting logic`
 
-### Task 5: Готовые зикры с защитой черновиков
+### Task 5: Ready-made zikrs with draft protection
 
 **Files:** Create: `app/lib/zikr/zikr_catalog.dart`, `docs/content/zikr-texts.md`; Test: `app/test/zikr/zikr_catalog_test.dart`
 
 **Interfaces:** Consumes: Task 4. Produces: `const List<ZikrSequence> zikrCatalog`; `List<ZikrSequence> visibleCatalog({required bool showDrafts})`; `const showDrafts = bool.fromEnvironment('VASL_SHOW_DRAFTS')`
 
-Состав: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; отдельно `لَا إِلٰهَ إِلَّا اللّٰهُ` 100; `أَسْتَغْفِرُ اللّٰهَ` 100. Все `reviewed: false`. `docs/content/zikr-texts.md` — таблица для проверяющего: арабский, транслитерация и смысл на 4 языках, источник, кто и когда проверил.
+Contents: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; separately `لَا إِلٰهَ إِلَّا اللّٰهُ` 100; `أَسْتَغْفِرُ اللّٰهَ` 100. All `reviewed: false`. `docs/content/zikr-texts.md` is a table for the reviewer: Arabic, transliteration and meaning in 4 languages, source, who reviewed it and when.
 
-- [ ] **Step 1: Тесты.** `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` не содержит ни одной последовательности с непроверенной фразой; с `true` содержит все 3; у каждой фразы есть транслитерация и смысл для 4 языков.
-- [ ] **Step 2:** FAIL → реализация → PASS
+- [ ] **Step 1: Tests.** `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` contains no sequence with an unreviewed phrase; with `true` it contains all 3; every phrase has a transliteration and a meaning for 4 languages.
+- [ ] **Step 2:** FAIL → implementation → PASS
 - [ ] **Step 3: Commit** `feat: add draft zikr catalog`
 
-### Task 6: База и репозиторий
+### Task 6: Database and repository
 
 **Files:** Create: `zikr_database.dart`, `zikr_repository.dart`; Test: `app/test/zikr/zikr_repository_test.dart`
 
 **Interfaces:** Produces:
 
 ```dart
-// таблицы: zikr_sessions(id, sequence_id, sequence_json, started_at, ended_at?)
+// tables:  zikr_sessions(id, sequence_id, sequence_json, started_at, ended_at?)
 //          zikr_taps(id, session_id, at_utc_ms, day, source)   custom_sequences(id, json)
 class ZikrSessionRow { final int id; final ZikrSequence sequence; final int total; final DateTime? endedAt; }
 class ZikrRepository {
   Future<ZikrSessionRow?> openSession();
   Future<ZikrSessionRow> startSession(ZikrSequence s, DateTime now);
   Future<void> addTap(int sessionId, DateTime now, ZikrSource source);
-  Future<bool> undoLastTap(int sessionId);          // открывает завершённую сессию снова
-  Future<void> endSession(int sessionId, DateTime now); // пустая сессия удаляется
+  Future<bool> undoLastTap(int sessionId);          // reopens a finished session
+  Future<void> endSession(int sessionId, DateTime now); // an empty session is deleted
   Future<ZikrSessionRow> session(int id);
   Stream<int> watchDayTotal(String day);
   Future<Map<String,int>> dayTotals(String fromDay, String toDay);
@@ -198,13 +198,13 @@ class ZikrRepository {
 }
 ```
 
-Сессия хранит снимок последовательности: правка своего зикра не меняет начатый счёт. `counts[]` из SPEC вычисляется через `progressFor`, отдельно не хранится.
+A session stores a snapshot of the sequence: editing a custom zikr does not change a count already in progress. `counts[]` from SPEC is computed via `progressFor` and is not stored separately.
 
-- [ ] **Step 1: Тесты** (база в файле во временной папке). 7 тапов → `total == 7`; **закрыть базу, открыть заново** → `openSession()!.total == 7`. Тапы 23:59:58 и 00:00:01 → по одному в каждом дне; `undoLastTap` снимает со второго дня. `undoLastTap` на 0 → `false`. Завершённая сессия 100, undo → `endedAt == null`, `total == 99`. `endSession` без тапов удаляет сессию. Удаление своего зикра не ломает начатую сессию и историю.
-- [ ] **Step 2:** FAIL → реализация (`dart run build_runner build`) → PASS
+- [ ] **Step 1: Tests** (database in a file in a temporary folder). 7 taps → `total == 7`; **close the database, open it again** → `openSession()!.total == 7`. Taps at 23:59:58 and 00:00:01 → one in each day; `undoLastTap` removes from the second day. `undoLastTap` at 0 → `false`. Finished session at 100, undo → `endedAt == null`, `total == 99`. `endSession` with no taps deletes the session. Deleting a custom zikr does not break a session in progress or the history.
+- [ ] **Step 2:** FAIL → implementation (`dart run build_runner build`) → PASS
 - [ ] **Step 3: Commit** `feat: persist zikr taps`
 
-### Task 7: Живой счёт и вибрация
+### Task 7: Live count and vibration
 
 **Files:** Create: `zikr_controller.dart`, `zikr_haptics.dart`; Test: `app/test/zikr/zikr_controller_test.dart`
 
@@ -217,61 +217,61 @@ final zikrControllerProvider = NotifierProvider<ZikrController, ZikrState>;
 // ZikrController: Future<void> restore(); Future<void> start(ZikrSequence); void tap(ZikrSource); Future<void> undo(); Future<void> finish(); Future<void> idle();
 ```
 
-`tap` меняет число сразу, записи идут строго по очереди; `idle()` ждёт конца очереди. После `sequenceDone` следующий тап начинает новую сессию той же последовательности.
+`tap` changes the number immediately, writes run strictly one after another in a queue; `idle()` waits for the queue to finish. After `sequenceDone` the next tap starts a new session of the same sequence.
 
-- [ ] **Step 1: Тесты** (поддельные часы и вибрация). 100 вызовов `tap` подряд без ожидания → после `idle()` в базе 100, вибрации: 97 × tap, 2 × stageDone, 1 × sequenceDone. 101-й тап → новая сессия, счёт 1. `restore()` в новом контроллере на той же базе → то же число. Репозиторий бросает ошибку на 5-м тапе → число 4, `saveFailed == true`, следующий тап снова работает. `undo` из этапа 1, счёт 0 → этап 0, счёт 32. Смена последовательности завершает прежнюю сессию, её тапы остаются в истории.
-- [ ] **Step 2: Тест вибрации.** Через подменённый канал: `tap` → 40 мс; `stageDone` → 400 мс; `sequenceDone` → pattern `[0,150,120,150,120,150]`; устройство без вибромотора → без исключения.
-- [ ] **Step 3:** FAIL → реализация → PASS
+- [ ] **Step 1: Tests** (fake clock and vibration). 100 `tap` calls in a row without waiting → after `idle()` the database has 100; vibrations: 97 × tap, 2 × stageDone, 1 × sequenceDone. 101st tap → new session, count 1. `restore()` in a new controller on the same database → the same number. The repository throws an error on the 5th tap → number 4, `saveFailed == true`, the next tap works again. `undo` from stage 1, count 0 → stage 0, count 32. Switching the sequence finishes the previous session; its taps stay in the history.
+- [ ] **Step 2: Vibration test.** Via a mocked channel: `tap` → 40 ms; `stageDone` → 400 ms; `sequenceDone` → pattern `[0,150,120,150,120,150]`; a device without a vibration motor → no exception.
+- [ ] **Step 3:** FAIL → implementation → PASS
 - [ ] **Step 4: Commit** `feat: add live zikr controller`
 
-### Task 8: Экран счёта
+### Task 8: Count screen
 
 **Files:** Create: `zikr_count_screen.dart`; Test: `app/test/zikr/zikr_count_screen_test.dart`
 
-**Interfaces:** Consumes: Task 2, 3, 7. Produces: `class ZikrCountScreen extends ConsumerWidget`; ключи `Key('zikr-area')`, `Key('zikr-undo')`
+**Interfaces:** Consumes: Task 2, 3, 7. Produces: `class ZikrCountScreen extends ConsumerWidget`; keys `Key('zikr-area')`, `Key('zikr-undo')`
 
-Раскладка по макету: сверху название и источник; арабский текст справа налево, транслитерация, крупное число, «из N», полоски этапов, снизу «всего N» и «−1». Считает `Listener.onPointerDown` на `zikr-area` (обычный `onTap` теряет касания двумя пальцами). Область «−1» ≥ 48×48 и не входит в `zikr-area`.
+Layout per the mockup: at the top, the name and the source; Arabic text right-to-left, transliteration, large number, "of N", stage bars; at the bottom, "total N" and "−1". Counting is done by `Listener.onPointerDown` on `zikr-area` (a plain `onTap` loses two-finger touches). The "−1" area is ≥ 48×48 and is not part of `zikr-area`.
 
-- [ ] **Step 1: Тесты.** Касание → 1. 30 касаний подряд → 30. **Два пальца одновременно** → +2. «−1» → уменьшает на 1 и не прибавляет. После 33 касаний видна фраза второго этапа и «0». `saveFailed` → виден текст `saveFailed`. Экран 320×568 с `textScaler` 2.0, фраза 200 символов, обе темы → нет overflow. У числа есть семантическая метка «N из M».
-- [ ] **Step 2:** FAIL → реализация → PASS
+- [ ] **Step 1: Tests.** Touch → 1. 30 touches in a row → 30. **Two fingers at once** → +2. "−1" → decreases by 1 and does not add. After 33 touches, the second stage's phrase and "0" are visible. `saveFailed` → the `saveFailed` text is visible. Screen 320×568 with `textScaler` 2.0, a 200-character phrase, both themes → no overflow. The number has a semantics label "N of M".
+- [ ] **Step 2:** FAIL → implementation → PASS
 - [ ] **Step 3: Commit** `feat: add zikr count screen`
 
-### Task 9: Выбор зикра и свой зикр
+### Task 9: Zikr picker and custom zikr
 
 **Files:** Create: `zikr_picker_screen.dart`, `custom_zikr_form.dart`; Test: `app/test/zikr/zikr_picker_test.dart`
 
 **Interfaces:** Consumes: Task 4–8. Produces: `class ZikrPickerScreen extends ConsumerWidget`, `class CustomZikrForm extends ConsumerStatefulWidget`
 
-- [ ] **Step 1: Тесты.** Список = `visibleCatalog` + свои. Пустая фраза и цель `0`, `100000`, `abc` → текст ошибки у поля, ничего не сохранено. `Субханаллахи ва бихамдихи` / `100` → появляется в списке и открывает счёт «из 100». Удаление своего спрашивает подтверждение. Открытая сессия показана первой строкой с текущим числом.
-- [ ] **Step 2:** FAIL → реализация → PASS
+- [ ] **Step 1: Tests.** List = `visibleCatalog` + custom ones. Empty phrase and target `0`, `100000`, `abc` → error text by the field, nothing saved. `Субханаллахи ва бихамдихи` / `100` → appears in the list and opens a count "of 100". Deleting a custom one asks for confirmation. The open session is shown as the first row with its current number.
+- [ ] **Step 2:** FAIL → implementation → PASS
 - [ ] **Step 3: Commit** `feat: add zikr picker and custom zikr`
 
-### Task 10: История
+### Task 10: History
 
 **Files:** Create: `zikr_history_screen.dart`; Test: `app/test/zikr/zikr_history_test.dart`
 
 **Interfaces:** Consumes: Task 6. Produces: `enum HistoryRange { day, week, month }`, `(String from, String to) rangeFor(HistoryRange r, DateTime now)`, `class ZikrHistoryScreen extends ConsumerWidget`
 
-- [ ] **Step 1: Тесты.** `rangeFor(week, вторник 2026-11-24)` → `('2026-11-23','2026-11-29')` (неделя с понедельника); `month` → `('2026-11-01','2026-11-30')`; февраль 2028 → `…-29`. Дни без зикра показаны как 0. Итог = сумма дней.
-- [ ] **Step 2:** FAIL → реализация → PASS
+- [ ] **Step 1: Tests.** `rangeFor(week, Tuesday 2026-11-24)` → `('2026-11-23','2026-11-29')` (week starts on Monday); `month` → `('2026-11-01','2026-11-30')`; February 2028 → `…-29`. Days without zikr are shown as 0. Total = sum of the days.
+- [ ] **Step 2:** FAIL → implementation → PASS
 - [ ] **Step 3: Commit** `feat: add zikr history`
 
-### Task 11: Главная и вкладки
+### Task 11: Home and tabs
 
 **Files:** Create: `home/home_screen.dart`; Modify: `app.dart`, `main.dart`; Test: `app/test/home/home_screen_test.dart`
 
-**Interfaces:** Consumes: всё выше. Produces: `final clockProvider = Provider<DateTime Function()>`, `class HomeScreen extends ConsumerWidget`, `class VaslTab { icon, label, builder }` и `final List<VaslTab> vaslTabs` (план 3 добавит намаз и киблу сюда)
+**Interfaces:** Consumes: everything above. Produces: `final clockProvider = Provider<DateTime Function()>`, `class HomeScreen extends ConsumerWidget`, `class VaslTab { icon, label, builder }` and `final List<VaslTab> vaslTabs` (plan 3 will add prayer and qibla here)
 
-- [ ] **Step 1: Тесты.** Вкладок ровно 3. После 5 касаний на «Зикр» Главная показывает 5. Часы переходят через полночь → Главная показывает 0 без перезапуска. Строка кольца: «кольцо не подключено». Смена темы и языка в настройках сразу меняет экран. При запуске с открытой сессией Зикр показывает её число.
-- [ ] **Step 2:** FAIL → реализация → `flutter test` (все) PASS, `flutter analyze` чисто
+- [ ] **Step 1: Tests.** Exactly 3 tabs. After 5 touches on "Zikr", Home shows 5. The clock passes midnight → Home shows 0 without a restart. Ring line: "ring not connected". Changing theme and language in settings changes the screen immediately. On launch with an open session, Zikr shows its number.
+- [ ] **Step 2:** FAIL → implementation → `flutter test` (all) PASS, `flutter analyze` clean
 - [ ] **Step 3: Commit** `feat: add home screen and tabs`
 
-### Task 12: Проверка на телефоне основателя
+### Task 12: Check on the founder's phone
 
 **Files:** Create: `docs/testing/plan-1-phone-check.md`
 
-- [ ] **Step 1: Собрать.** Run: `flutter build apk --debug --dart-define=VASL_SHOW_DRAFTS=true` — Expected: `✓ Built build/app/outputs/flutter-apk/app-debug.apk`. Run: `flutter build ios --no-codesign` — Expected: собирается (может понадобиться CocoaPods; установка по согласию).
-- [ ] **Step 2: Проверить манифест.** Run: `flutter build apk --release` и `apkanalyzer manifest permissions <apk>` — Expected: нет `android.permission.INTERNET`.
-- [ ] **Step 3: Инструкция основателю** в `docs/testing/plan-1-phone-check.md`, по одному шагу с ожидаемым видом экрана: установка; 33 касания и вибрация; закрыть приложение из списка и открыть — число то же; перезагрузить телефон — число то же; смена языка и темы; модель телефона и версия Android.
-- [ ] **Step 4:** Основатель присылает результат; найденное исправляется до плана 2.
+- [ ] **Step 1: Build.** Run: `flutter build apk --debug --dart-define=VASL_SHOW_DRAFTS=true` — Expected: `✓ Built build/app/outputs/flutter-apk/app-debug.apk`. Run: `flutter build ios --no-codesign` — Expected: it builds (CocoaPods may be needed; installed only with consent).
+- [ ] **Step 2: Check the manifest.** Run: `flutter build apk --release` and `apkanalyzer manifest permissions <apk>` — Expected: no `android.permission.INTERNET`.
+- [ ] **Step 3: Instructions for the founder** in `docs/testing/plan-1-phone-check.md`, one step at a time with the expected screen: installation; 33 touches and vibration; close the app from the recent apps list and open it again — same number; reboot the phone — same number; changing language and theme; phone model and Android version.
+- [ ] **Step 4:** The founder sends the result; whatever is found is fixed before plan 2.
 - [ ] **Step 5: Commit** `docs: add phone check for plan 1`
