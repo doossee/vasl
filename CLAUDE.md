@@ -17,6 +17,11 @@ The product is called **Vasl** (ring and app). "Zikr Ring" is only the old worki
 - Physical actions (flashing firmware, tests on the hand, recording data) are done by him or by the hardware developer. Ask for terminal output, a screenshot or a video.
 - Since 2026-11-27 three more developers have access to the private repository. One of them builds Prototype A from his own parts (not ring-shaped); requirements: `docs/hardware/prototype-parts.md`.
 
+## Roles (decision 2026-11-27)
+- **Developers** write the code (app, firmware) and build the hardware. They set up their own tools.
+- **The founder together with Claude** own tasks, architecture, specs, splitting the work and the process. Claude does not write product code in the founder's sessions; it plans, specifies and reviews.
+- When working for a developer: follow the assigned task and its plan. Changes to the spec, architecture or scope go to the founder first.
+
 ## Rules
 - The repository is private (trade secret). Do not suggest publishing code or data. No patent will be filed (decision 2026-11-22).
 - Do not commit secrets or personal data. `data/` contains no names, only person codes (p01, p02…).
@@ -32,4 +37,4 @@ The product is called **Vasl** (ring and app). "Zikr Ring" is only the old worki
 - `app/` (planned): Flutter, 5 tabs. Approved design: `docs/superpowers/specs/2026-11-23-vasl-app-design.md`.
 
 ## Current stage
-M0 → M1: ordering parts, building Prototype A, first firmware upload.
+M1: the hardware developer builds Prototype A and does the first firmware upload. App: plan 1 (`docs/superpowers/plans/2026-11-24-vasl-app-1-foundation-zikr.md`) is ready for the developers.

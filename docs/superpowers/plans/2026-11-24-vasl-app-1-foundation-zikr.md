@@ -34,7 +34,7 @@ For plan 3: the `adhan` package from the design has not been updated since 2023;
 - Vibration (SPEC §3.1): tap 40 ms; end of stage 400 ms; end of sequence 3 × 150 ms with 120 ms pauses.
 - Religious texts are drafts: in the build for the founder's acquaintances, unreviewed texts are not shown.
 - Only finished tabs are shown: in plan 1 these are Home, Zikr, Settings.
-- Any download and installation only after the founder's separate consent (file, source, size).
+- Developers set up their own environment with the versions above. A new dependency or asset that is not in this plan (package, font, recording) is agreed with the founder before it is added.
 - Commit messages in English, with the trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 
 ## Review Focus
@@ -72,9 +72,9 @@ app/test/…                             mirrors lib/
 
 **Interfaces:** Produces: `class VaslApp extends StatelessWidget` in `app/lib/app.dart`
 
-- [ ] **Step 1: Founder's consent to install.** Flutter 3.50.1 arm64 (storage.googleapis.com, 2.1 GB archive); JDK 17 and Android command-line tools via Homebrew (state the size before installing). The Android SDK licenses (`flutter doctor --android-licenses`) are accepted **by the founder himself**.
+- [ ] **Step 1: Set up your environment.** Flutter 3.50.1 stable, JDK 17, Android SDK platform 36, NDK 28.2.13676358 (the Flutter 3.50.1 defaults).
 - [ ] **Step 2: Check the environment.** Run: `flutter doctor` — Expected: check marks for Flutter and Android toolchain.
-- [ ] **Step 3: Repository.** If the founder already has a private repository on GitHub, work in its clone; otherwise `git init` locally, without a remote. Add `app/build/`, `app/.dart_tool/`, `*.jks`, `key.properties`, `.claude/settings.local.json` to `.gitignore`. The first commit is the current documents.
+- [ ] **Step 3: Repository.** Work in a clone of the private repository `github.com/doossee/vasl`, on a branch for the task; `.gitignore` already covers `app/build/`, `app/.dart_tool/`, `*.jks`, `key.properties`.
 - [ ] **Step 4: Create the project.** Run: `flutter create --org uz.vasl --project-name vasl --platforms android,ios app`, then change the applicationId and bundle id to `uz.vasl.app`. Add the dependencies from Tech Stack.
 - [ ] **Step 5: Test.**
 
