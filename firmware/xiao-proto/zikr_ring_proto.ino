@@ -1,5 +1,5 @@
 // ============================================================
-//  Vasl — прототип v0.1
+//  Vasl — прототип v0.1.1
 //  Плата: Seeed XIAO nRF52840 Sense
 //  (Arduino: пакет плат "Seeed nRF52 Boards", НЕ mbed-версия)
 //  Библиотека: "Seeed Arduino LSM6DS3"
@@ -9,6 +9,8 @@
 //   - в режиме зикра лёгкий тап по пальцу -> +1, короткая вибрация
 //   - последовательность 33 / 33 / 34 с особой вибрацией между этапами
 //   - автовыход из режима через 25 с без тапов
+//   - счёт не обнуляется при выходе из режима (сброс только командой r)
+//   - пока работает мотор (и VIB_SETTLE_MS после), тапы не считаются
 //   - фильтр: если рука сильно двигается, тапы не считаются
 //   - Bluetooth: имя "VaslProto", счёт виден в приложении
 //     "Bluefruit Connect" (раздел UART)
@@ -40,6 +42,7 @@ const uint32_t TAP_CONFIRM_MS     = 80;     // окно проверки «ко�
 const uint16_t TAP_MAX_LOUD       = 14;     // сколько громких замеров допустимо в окне
 const uint32_t HOLD_TO_TOGGLE_MS  = 1200;   // удержание метки
 const uint32_t IDLE_TIMEOUT_MS    = 25000;  // автовыход из режима
+const uint32_t VIB_SETTLE_MS      = 50;     // после вибрации корпус ещё дрожит; догадка, подобрать по записям
 
 const uint8_t STAGES[] = {33, 33, 34};      // СубханАллах / Альхамдулиллях / Аллаху Акбар
 const uint8_t STAGE_COUNT = sizeof(STAGES);
@@ -70,6 +73,7 @@ bool toggledThisTouch = false;
 uint32_t touchStart = 0;
 
 uint32_t nextSampleUs = 0;
+uint32_t ignoreTapsUntil = 0;   // до этого момента замеры — дрожь от мотора
 
 // ---------- Вибрация (без задержек в коде) ----------
 struct Step { uint16_t on; uint16_t off; };
@@ -83,6 +87,10 @@ void vibrate(const Step* p, uint8_t n) {
   for (uint8_t i = 0; i < n; i++) pattern[i] = p[i];
   patLen = n; patIdx = 0;
   motorOn = true; stepStart = millis();
+  uint32_t busyMs = VIB_SETTLE_MS;
+  for (uint8_t i = 0; i < n; i++) busyMs += p[i].on + p[i].off;
+  ignoreTapsUntil = stepStart + busyMs;
+  candidate = false;
   digitalWrite(PIN_MOTOR, HIGH);
 }
 
@@ -141,7 +149,7 @@ void setZikrMode(bool on) {
   lastActivityMs = millis();
   candidate = false;
   if (on) {
-    total = 0; stage = 0; stageCount = 0;
+    // счёт не сбрасываем: SPEC 9a R1 «счёт никогда не сбрасывается сам»
     vibrate(VIB_ENTER, 1);
     ledFlash(LED_GREEN, 500);
   } else {
@@ -190,14 +198,18 @@ void processSample() {
   float jerk = sqrtf(dx * dx + dy * dy + dz * dz);
   prevAx = ax; prevAy = ay; prevAz = az;
 
-  // сглаженный уровень движения руки (сам тап его почти не поднимает)
-  float clipped = jerk < TAP_THRESHOLD ? jerk : TAP_THRESHOLD;
-  motionLevel += 0.01f * (clipped - motionLevel);
-
   uint32_t now = millis();
   bool tapDetected = false;
+  bool motorShake = (int32_t)(now - ignoreTapsUntil) < 0;
 
-  if (zikrMode) {
+  // сглаженный уровень движения руки (сам тап его почти не поднимает);
+  // дрожь от своего мотора не считаем движением руки
+  if (!motorShake) {
+    float clipped = jerk < TAP_THRESHOLD ? jerk : TAP_THRESHOLD;
+    motionLevel += 0.01f * (clipped - motionLevel);
+  }
+
+  if (zikrMode && !motorShake) {
     if (!candidate) {
       if (jerk > TAP_THRESHOLD &&
           now - lastTapMs > TAP_REFRACTORY_MS &&
@@ -323,7 +335,7 @@ void setup() {
     // ошибка акселерометра: мигаем красным
     while (true) { ledFlash(LED_RED, 200); delay(400); updateLed(); delay(400); }
   }
-  Wire.setClock(400000);
+  Wire1.setClock(400000);   // акселерометр на XIAO Sense висит на Wire1, не на Wire
 
   startBle();
 
