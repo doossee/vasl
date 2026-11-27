@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+      - name: Install SQLite development files
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libsqlite3-dev
+      - run: flutter pub get
+      - name: Check Dart formatting
+        run: |
+          git ls-files -z -- '*.dart' ':!*.g.dart' ':!lib/l10n/app_localizations*.dart' \
+            | xargs -0 -r dart format --output=none --set-exit-if-changed
+      - name: Verify generated files
+        run: |
+          if [ -f l10n.yaml ]; then
+            flutter gen-l10n
+          fi
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code
+          git ls-files --others --exclude-standard -- '*.g.dart' 'lib/l10n/app_localizations*.dart' \
+            | awk '{ print "Untracked generated file: " $0 } END { exit (NR > 0) }'
+      - run: flutter analyze
+      - run: flutter test --coverage
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: sh firmware/host-test/run.sh
+
+  specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npx --yes @fission-ai/openspec@2.2.0 validate --all --strict
+        env:
+          OPENSPEC_TELEMETRY: '0'
