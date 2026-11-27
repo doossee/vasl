@@ -10,8 +10,8 @@ that both Flutter and the Android toolchain pass.
 
 ## Run on Android
 
-From the repository root, start an Android emulator or connect an Android device
-with USB debugging enabled, then run:
+Start an Android emulator or connect an Android device with USB debugging
+enabled. Run these commands from the repository root.
 
 ```sh
 cd app
@@ -24,7 +24,7 @@ If Flutter lists several devices, choose one with `flutter run -d <device-id>`.
 
 ## Run the checks
 
-From `app/`:
+Run these commands from `app/`.
 
 ```sh
 dart format .
@@ -38,7 +38,7 @@ The startup test checks that the app displays the Vasl wordmark.
 ## Regenerate code
 
 After changing an ARB file or adding a Drift schema, run these commands from
-`app/` and commit the generated outputs:
+`app/` and commit the generated outputs.
 
 ```sh
 flutter gen-l10n

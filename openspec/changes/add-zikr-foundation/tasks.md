@@ -9,7 +9,7 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 - [x] 1.3 Create the folders from `docs/architecture.md` and `test/architecture_test.dart`, which enforces the design.md table "Layer rules"; verify by adding one forbidden import per layer locally and watching the test fail
 - [x] 1.4 Add `analysis_options.yaml` from design.md; `flutter analyze` prints `No issues found!`
 - [x] 1.5 Write the test `app starts` (pumps `VaslApp`, finds the text `vasl`), watch it fail, add `VaslApp` in `lib/app.dart`, `clockProvider` in `lib/config/dependencies.dart` and `FakeClock` in `testing/fakes/`; `flutter test` passes
-- [ ] 1.6 Add `.github/workflows/ci.yml` with jobs `app`, `firmware`, `specs` from design.md; the pull request shows three green checks
+- [x] 1.6 Add `.github/workflows/ci.yml` with jobs `app`, `firmware`, `specs` from design.md; the pull request shows three green checks
 - [ ] 1.7 Write `app/README.md`: how to run the app, run tests, regenerate code; another developer follows it on a clean clone
 
 ## 2. Theme (#2, frontend: NodirbekXaydarov)
