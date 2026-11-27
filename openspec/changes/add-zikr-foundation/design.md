@@ -226,10 +226,16 @@ Language names in the language picker are not translated; each is written in its
 
 `app/analysis_options.yaml`: include `package:flutter_lints/flutter.yaml`; `strict-casts`, `strict-inference`, `strict-raw-types` on; extra rules `prefer_single_quotes`, `always_declare_return_types`, `unawaited_futures`, `avoid_print`, `prefer_final_locals`, `directives_ordering`; generated files excluded.
 
-`.github/workflows/ci.yml`, on every pull request and push to `master`, Ubuntu runners, three jobs whose names become required checks:
+`.github/workflows/ci.yml`, on every pull request and on pushes to `master`, Ubuntu runners, three jobs whose names become required checks:
 - `app`: Flutter 3.50.1; `flutter pub get`; `dart format --output=none --set-exit-if-changed` on everything except generated files; regenerate (`flutter gen-l10n` once `l10n.yaml` exists, `dart run build_runner build --delete-conflicting-outputs`) then `git diff --exit-code`; `flutter analyze`; `flutter test --coverage`. Drift tests need the system SQLite library; install `libsqlite3-dev` on the runner if it is missing.
 - `firmware`: `firmware/host-test/run.sh`.
 - `specs`: Node 22; `OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.2.0 validate --all --strict`.
+
+Actions minutes come from a monthly allowance shared with the owner's other repositories, and one run costs about 5 billed minutes. To keep that low:
+- The `push` trigger has `paths-ignore: ['docs/**', '*.md', '.github/ISSUE_TEMPLATE/**']`, so a push to `master` that changes only documentation runs nothing. The `pull_request` trigger has no path filter, so the required checks always report.
+- Top-level `concurrency` with `group: ci-${{ github.head_ref || github.run_id }}` and `cancel-in-progress: true`: a new push to a pull request cancels its older run; runs on `master` are never cancelled.
+- `timeout-minutes`: 15 for `app`, 5 for `firmware` and `specs` (the default is 360).
+- `subosito/flutter-action` with `cache: true` (caches the Flutter SDK).
 
 Actions are pinned to a major version or a commit. macOS runners are not used on pull requests (they cost 10× the minutes); the iOS compile check runs in task 12 and before releases.
 
