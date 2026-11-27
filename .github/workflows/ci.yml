@@ -4,13 +4,24 @@ on:
   pull_request:
   push:
     branches: [master]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - '.github/ISSUE_TEMPLATE/**'
 
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older run; runs on master get a
+# unique group and are never cancelled.
+concurrency:
+  group: ci-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   app:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: app
@@ -20,6 +31,7 @@ jobs:
         with:
           channel: stable
           flutter-version: '3.50.1'
+          cache: true
       - name: Install SQLite development files
         run: |
           sudo apt-get update
@@ -43,12 +55,14 @@ jobs:
 
   firmware:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
       - run: sh firmware/host-test/run.sh
 
   specs:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
