@@ -6,6 +6,7 @@ import 'package:vasl/data/database/app_database.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
 import 'package:vasl/data/repositories/zikr_repository_drift.dart';
 import 'package:vasl/data/services/haptics.dart';
+import 'package:vasl/data/services/haptics_vibration.dart';
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
@@ -20,5 +21,5 @@ final zikrRepositoryProvider = Provider<ZikrRepository>(
 );
 
 final hapticsProvider = Provider<ZikrHaptics>(
-  (ref) => throw UnimplementedError('Configure zikr haptics.'),
+  (ref) => const VibrationHaptics(),
 );
