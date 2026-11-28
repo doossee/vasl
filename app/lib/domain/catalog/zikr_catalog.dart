@@ -132,10 +132,13 @@ const List<ZikrSequence> zikrCatalog = [
   ),
 ];
 
+bool isSequenceVisible(ZikrSequence sequence, {required bool showDrafts}) =>
+    showDrafts || sequence.stages.every((stage) => stage.phrase.reviewed);
+
 List<ZikrSequence> visibleCatalog({required bool showDrafts}) {
   if (showDrafts) return zikrCatalog;
   return [
     for (final sequence in zikrCatalog)
-      if (sequence.stages.every((stage) => stage.phrase.reviewed)) sequence,
+      if (isSequenceVisible(sequence, showDrafts: showDrafts)) sequence,
   ];
 }
