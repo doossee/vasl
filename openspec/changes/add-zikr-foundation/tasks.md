@@ -34,9 +34,9 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 ## 5. Ready-made zikrs with draft protection (#5, backend: sisharpchi)
 
-- [ ] 5.1 Tests: `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` contains no sequence with an unreviewed phrase; with `true` it contains all 3; every sequence has a name and every phrase a transliteration and a meaning for the 4 languages; they fail first
-- [ ] 5.2 Implement `zikrCatalog`: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; separately `لَا إِلٰهَ إِلَّا اللّٰهُ` 100 and `أَسْتَغْفِرُ اللّٰهَ` 100; all `reviewed: false`; tests pass
-- [ ] 5.3 Write `docs/content/zikr-texts.md`: a table for the reviewer with Arabic, transliteration and meaning in 4 languages, source, who reviewed it and when
+- [x] 5.1 Tests: `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` contains no sequence with an unreviewed phrase; with `true` it contains all 3; every sequence has a name and every phrase a transliteration and a meaning for the 4 languages; they fail first
+- [x] 5.2 Implement `zikrCatalog`: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; separately `لَا إِلٰهَ إِلَّا اللّٰهُ` 100 and `أَسْتَغْفِرُ اللّٰهَ` 100; all `reviewed: false`; tests pass
+- [x] 5.3 Write `docs/content/zikr-texts.md`: a table for the reviewer with Arabic, transliteration and meaning in 4 languages, source, who reviewed it and when
 
 ## 6. Database and repository (#6, backend: sisharpchi)
 
