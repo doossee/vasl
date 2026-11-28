@@ -90,6 +90,7 @@ Changing a contract after it is merged needs a comment on the issue and the othe
 - **Errors:** the data layer throws; the view model catches and turns the error into state the screen shows (for example `saveFailed`). No empty `catch` blocks.
 - **Text:** every user-visible string comes from `AppLocalizations` (uz, uz_Cyrl, ru, en). Religious texts live in the catalog, with a `reviewed` flag.
 - **Look:** colors come only from `VaslColors`; no hex values in widgets. No filled cards, thin dividers, one accent color.
+- **Material widgets** come from `package:material_ui/material_ui.dart`. `package:flutter/material.dart` and `package:flutter/cupertino.dart` are deprecated since Flutter 3.50 and are not imported.
 - **Privacy:** no network, accounts, analytics or ads. The release manifest has no INTERNET permission.
 - **Generated code** (`*.g.dart`, `app_localizations*.dart`) is committed and never edited by hand; CI checks it is current.
 - **Dependencies:** a new package, font or recording needs the founder's agreement first.

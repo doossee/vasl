@@ -31,6 +31,6 @@ None (first change).
 
 - New code: `app/` (Flutter), `.github/workflows/` (CI and release).
 - New content: `docs/content/zikr-texts.md` (texts for the reviewer), `docs/testing/plan-1-phone-check.md`.
-- Dependencies (agreed in the approved design): flutter_riverpod 3.5.0, drift 2.35.4, drift_flutter 0.3.1, drift_dev 2.35.3, build_runner 2.17.1, shared_preferences 2.5.6, intl 0.20.3, vibration 3.2.1, flutter_lints. Added by this change: collection (pure-Dart equality) and the Flutter SDK packages flutter_localizations and integration_test.
+- Dependencies (agreed in the approved design): flutter_riverpod 3.5.0, drift 2.35.4, drift_flutter 0.3.1, drift_dev 2.35.3, build_runner 2.17.1, shared_preferences 2.5.6, intl 0.20.3, vibration 3.2.1, flutter_lints. Added by this change: collection (pure-Dart equality), material_ui 1.11.1 (Material widgets; Flutter 3.50 deprecates the SDK's own Material library) and the Flutter SDK packages flutter_localizations and integration_test.
 - Asset needing the founder's consent in issue #2: the Amiri 1.003 Arabic font (OFL, about 1 MB).
 - No network permission, no accounts, no analytics.

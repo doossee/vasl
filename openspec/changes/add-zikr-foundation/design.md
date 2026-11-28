@@ -17,7 +17,7 @@ There is no app code yet (`app/` is empty). The behavior comes from the approved
 
 ## Decisions
 
-1. **Stack.** Flutter 3.50.1 (Dart 3.14.0), flutter_riverpod 3.5.0, drift 2.35.4 + drift_flutter 0.3.1, drift_dev 2.35.3, build_runner 2.17.1, shared_preferences 2.5.6, intl 0.20.3, vibration 3.2.1, collection (deep equality in pure Dart), flutter_lints (version from `flutter create`), and from the Flutter SDK: flutter_localizations, integration_test (dev). Versions taken from pub.dev on 2026-11-24. If `flutter pub get` finds a conflict (flutter_localizations pins `intl`), take the version the SDK requires and record it in the pull request of task 1.
+1. **Stack.** Flutter 3.50.1 (Dart 3.14.0), flutter_riverpod 3.5.0, drift 2.35.4 + drift_flutter 0.3.1, drift_dev 2.35.3, build_runner 2.17.1, shared_preferences 2.5.6, intl 0.20.3, vibration 3.2.1, collection (deep equality in pure Dart), material_ui 1.11.1 (Material widgets, Decision 14), flutter_lints (version from `flutter create`), and from the Flutter SDK: flutter_localizations, integration_test (dev). Versions taken from pub.dev on 2026-11-24 (material_ui on 2026-11-28). If `flutter pub get` finds a conflict (flutter_localizations pins `intl`), take the version the SDK requires and record it in the pull request of task 1.
 2. **Every tap is a row.** Totals and progress are computed from rows, so nothing can "reset" a stored number. The tap source (`screen` / `ring`) exists from day one, so the ring layer connects without reworking screens.
 3. **A session stores a snapshot of its sequence.** Editing or deleting a custom zikr does not change a count in progress or the history.
 4. **Writes are queued.** `tap` updates the number on screen at once; writes run one after another; a failed write rolls the number back to the saved one.
@@ -30,6 +30,7 @@ There is no app code yet (`app/` is empty). The behavior comes from the approved
 11. **Rounds end at completion.** When a tap completes the sequence, the controller calls `endSession`. `openSession()` returns the newest session whose `endedAt` is null, or null. After a restart at 100 there is no open round, and Zikr shows the picker. Undo on a finished round reopens it.
 12. **"Today" is a stream.** `todayProvider` emits `dayKey(clock())` at start and again at every local midnight (a `Timer` to the next midnight, then re-reading the clock), so Home and History change day without a restart.
 13. **Settings storage is small and frontend-written.** `SettingsRepository` and its shared_preferences implementation sit in `lib/data/` per the layer rules but are written by the frontend in task 3; the backend reviews them.
+14. **Material comes from `material_ui`.** Flutter 3.50 deprecates the Material and Cupertino libraries inside the SDK; the replacement is the `material_ui` package from flutter.dev (1.11.1, needs Flutter 3.47 or newer). Code imports `package:material_ui/material_ui.dart`, never `package:flutter/material.dart` or `package:flutter/cupertino.dart`: their classes (`ThemeData`, `MaterialLocalizations` and the rest) are different types and do not mix with the package's. `VaslApp` is a `MaterialApp` from the package with `localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]` (`GlobalMaterialLocalizations` from `material_ui`; `app.dart` does not import `flutter_localizations`, which would make the name ambiguous) and `supportedLocales: AppLocalizations.supportedLocales`. The generated `AppLocalizations.localizationsDelegates` is not used: it lists the SDK's deprecated Material delegate, and Material widgets would not find their texts. `flutter_localizations` stays a dependency, because the generated code and `material_ui` use it.
 
 ## Ownership and order
 
@@ -135,7 +136,7 @@ final zikrControllerProvider = NotifierProvider<ZikrController, ZikrState>(ZikrC
 
 // lib/ui/core/theme/vasl_theme.dart — task 2
 class VaslColors extends ThemeExtension<VaslColors> { final Color background, text, muted, hairline, accent; }
-ThemeData vaslTheme(Brightness b);
+ThemeData vaslTheme(Brightness b);   // ThemeData and ThemeExtension from package:material_ui (Decision 14)
 double contrastRatio(Color a, Color b);
 const String? arabicFontFamily;   // 'Amiri' if the founder agrees to the font, otherwise null
 // font files: assets/fonts/Amiri-Regular.ttf and assets/fonts/OFL.txt
@@ -166,11 +167,12 @@ final List<VaslTab> vaslTabs;   // prayer and qibla are added here later
 
 | Files in | Must not import |
 |---|---|
-| `lib/domain/` | `package:flutter`, `dart:ui`, `package:drift`, `package:drift_flutter`, `package:shared_preferences`, `package:vibration`, `package:flutter_riverpod`, anything under `lib/data/`, `lib/ui/`, `lib/config/` |
+| `lib/domain/` | `package:flutter`, `package:material_ui`, `dart:ui`, `package:drift`, `package:drift_flutter`, `package:shared_preferences`, `package:vibration`, `package:flutter_riverpod`, anything under `lib/data/`, `lib/ui/`, `lib/config/` |
 | `lib/data/` | anything under `lib/ui/` |
 | `lib/ui/` | `package:drift`, `package:drift_flutter`, `package:shared_preferences`, `package:vibration`, any `*_drift.dart`, `*_prefs.dart`, `*_vibration.dart` (implementations), `lib/data/database/` |
+| every file under `lib/` except generated files | `package:flutter/material.dart`, `package:flutter/cupertino.dart` (Decision 14) |
 
-A future plugin is added to these lists in the change that adds it.
+A future plugin is added to these lists in the change that adds it. Task 2 adds the `package:material_ui` entry and the last row to the test.
 
 ## Palette
 

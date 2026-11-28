@@ -16,12 +16,13 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 - [ ] 2.1 Ask the founder in the issue for consent to add the Amiri 1.003 font (github.com/aliftype/amiri, OFL, about 1 MB); if yes, add `assets/fonts/Amiri-Regular.ttf` and `assets/fonts/OFL.txt`; if no, `arabicFontFamily` is null and the system font is used
 - [ ] 2.2 Tests in `test/ui/core/theme/vasl_theme_test.dart`: each theme's colors equal the design.md palette; the `ColorScheme` follows the design.md mapping; `contrastRatio(text, background)`, `contrastRatio(muted, background)`, `contrastRatio(accent, background)` and `contrastRatio(error, background)` are ≥ 4.5 in both themes; `cardTheme.elevation == 0`; they fail first
-- [ ] 2.3 Implement `VaslColors`, `vaslTheme`, `contrastRatio`; `flutter test test/ui/core/theme` passes
+- [ ] 2.3 Add `material_ui: 1.11.1` to `pubspec.yaml` (design.md Decision 14); add the Decision 14 entries of the layer table to `test/architecture_test.dart` and watch the test fail on a temporary `package:flutter/material.dart` import in `lib/app.dart`
+- [ ] 2.4 Replace the temporary `VaslColors` from task 1 with the design.md one; implement `vaslTheme` and `contrastRatio`; make `VaslApp` a `MaterialApp` from `material_ui` with `theme` and `darkTheme` from `vaslTheme` and the Decision 14 delegates; `flutter test` passes and `flutter analyze` prints `No issues found!`
 
 ## 3. Languages and settings (#3, frontend: NodirbekXaydarov)
 
 - [ ] 3.1 Tests: `resolveLocale(null, [Locale('uz','UZ')])` → `uz`; device `uz-Cyrl` → `uz_Cyrl`; `ru_UZ` → `ru`; `tr` → `en`; a chosen language wins over the device; settings are the same after the provider is recreated on the same storage; all four ARB files have the same keys; they fail first
-- [ ] 3.2 Add `l10n.yaml` and the four ARB files with the design.md strings; add `SettingsRepository` and its shared_preferences implementation, `AppSettings`, `appSettingsProvider`, `resolveLocale`, `localeTag`, and `settingsRepositoryProvider`
+- [ ] 3.2 Add the design.md strings to the four ARB files from task 1 (keep `appName`); add `SettingsRepository` and its shared_preferences implementation, `AppSettings`, `appSettingsProvider`, `resolveLocale`, `localeTag`, and `settingsRepositoryProvider`; `VaslApp` takes `themeMode` and `locale` from `appSettingsProvider`
 - [ ] 3.3 Settings screen: theme (system, light, dark) and language (phone language, then the four language names written in their own language); changing either changes the screen immediately; `flutter test test/ui/settings test/l10n` passes
 
 ## 4. Counting rules (#4, backend: sisharpchi)
