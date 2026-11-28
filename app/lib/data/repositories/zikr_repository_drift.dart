@@ -44,20 +44,31 @@ class DriftZikrRepository implements ZikrRepository {
   }
 
   @override
+  Future<ZikrSessionRow> startSessionWithTap(
+    ZikrSequence sequence,
+    DateTime now,
+    ZikrSource source,
+  ) {
+    return _database.transaction(() async {
+      final round = await startSession(sequence, now);
+      await _insertTap(round.id, now, source);
+      return ZikrSessionRow(
+        id: round.id,
+        sequence: round.sequence,
+        total: 1,
+        endedAt: null,
+      );
+    });
+  }
+
+  @override
   Future<void> addTap(int sessionId, DateTime now, ZikrSource source) {
     return _database.transaction(() async {
       final session = await _requireSession(sessionId);
       if (session.endedAtUtcMs != null) {
         throw StateError('Session $sessionId has ended.');
       }
-      await _database.zikrTaps.insertOne(
-        ZikrTapsCompanion.insert(
-          sessionId: sessionId,
-          atUtcMs: now.millisecondsSinceEpoch,
-          day: dayKey(now.toLocal()),
-          source: source.name,
-        ),
-      );
+      await _insertTap(sessionId, now, source);
     });
   }
 
@@ -141,6 +152,16 @@ class DriftZikrRepository implements ZikrRepository {
       (sequence) => sequence.id.equals(id),
     );
   }
+
+  Future<int> _insertTap(int sessionId, DateTime now, ZikrSource source) =>
+      _database.zikrTaps.insertOne(
+        ZikrTapsCompanion.insert(
+          sessionId: sessionId,
+          atUtcMs: now.millisecondsSinceEpoch,
+          day: dayKey(now.toLocal()),
+          source: source.name,
+        ),
+      );
 
   Future<ZikrSessionRecord> _requireSession(int id) async {
     final record =
