@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vasl/config/dependencies.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
 import 'package:vasl/data/services/haptics.dart';
+import 'package:vasl/domain/catalog/zikr_catalog.dart';
 import 'package:vasl/domain/models/zikr.dart';
 import 'package:vasl/domain/models/zikr_progress.dart';
 
@@ -57,14 +58,19 @@ class ZikrController extends Notifier<ZikrState> {
   }
 
   Future<void> restore() => _enqueue(() async {
-    final row = await _repository.openSession();
+    var row = await _repository.openSession();
+    while (row != null &&
+        !isSequenceVisible(row.sequence, showDrafts: showDrafts)) {
+      // Closing a draft keeps its taps in history and out of the picker.
+      _clear();
+      await _repository.endSession(row.id, _clock());
+      row = await _repository.openSession();
+    }
     if (row == null) {
       _clear();
       return;
     }
-    _sessionId = row.id;
-    _ended = false;
-    _saved = _progressState(row.sequence, row.total, ZikrSource.screen);
+    _adoptSession(row, ZikrSource.screen);
     if (_saved.progress!.isComplete) {
       // The process may have exited between writing the last tap and closing the round.
       await _endCurrent(_clock());
@@ -156,16 +162,16 @@ class ZikrController extends Notifier<ZikrState> {
     final progress = _saved.progress;
     if (sequence == null || progress == null) return;
 
+    final total = _nextTotal(progress);
+    final event = eventForTap(sequence.targets, total);
     if (progress.isComplete) {
       await _endCurrent(at);
-      await _begin(_progressState(sequence, 0, source), at);
+      final round = await _repository.startSessionWithTap(sequence, at, source);
+      _adoptSession(round, source);
+    } else {
+      await _repository.addTap(_sessionId!, at, source);
+      _saved = _progressState(sequence, total, source);
     }
-
-    final total = _nextTotal(progress);
-    final next = _progressState(sequence, total, source);
-    final event = eventForTap(sequence.targets, total);
-    await _repository.addTap(_sessionId!, at, source);
-    _saved = next;
 
     switch (event) {
       case ZikrTapEvent.counted:
@@ -180,9 +186,13 @@ class ZikrController extends Notifier<ZikrState> {
 
   Future<void> _begin(ZikrState initial, DateTime at) async {
     final row = await _repository.startSession(initial.sequence!, at);
+    _adoptSession(row, initial.source);
+  }
+
+  void _adoptSession(ZikrSessionRow row, ZikrSource source) {
     _sessionId = row.id;
-    _ended = false;
-    _saved = _progressState(row.sequence, row.total, initial.source);
+    _ended = row.endedAt != null;
+    _saved = _progressState(row.sequence, row.total, source);
   }
 
   Future<void> _endCurrent(DateTime at) async {

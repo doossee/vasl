@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vasl/config/dependencies.dart';
+import 'package:vasl/data/repositories/zikr_repository.dart';
 import 'package:vasl/domain/models/zikr.dart';
 import 'package:vasl/ui/zikr/view_models/zikr_controller.dart';
 
@@ -12,7 +13,7 @@ const _phrase = ZikrPhrase(
   id: 'sample',
   translit: {'*': 'Sample'},
   meaning: {},
-  reviewed: false,
+  reviewed: true,
 );
 const _afterPrayer = ZikrSequence(
   id: 'after_prayer',
@@ -126,6 +127,73 @@ void main() {
       expect(await repository.dayTotals(day, day), {day: 1});
     },
   );
+
+  test(
+    'restore applies draft visibility and keeps the saved history',
+    () async {
+      const draft = ZikrSequence(
+        id: 'draft',
+        name: {'en': 'Draft'},
+        stages: [
+          ZikrStage(
+            target: 33,
+            phrase: ZikrPhrase(
+              id: 'draft',
+              translit: {'en': 'Draft'},
+              meaning: {},
+              reviewed: false,
+            ),
+          ),
+        ],
+      );
+      final round = await repository.startSession(draft, clock.now);
+      await repository.addTap(round.id, clock.now, ZikrSource.screen);
+
+      await controller().restore();
+
+      if (const bool.fromEnvironment('VASL_SHOW_DRAFTS')) {
+        expect(state().sequence, draft);
+        expect(state().progress?.total, 1);
+        expect((await repository.openSession())?.id, round.id);
+      } else {
+        expect(state(), const ZikrState());
+        expect(await repository.openSession(), isNull);
+        expect((await repository.session(round.id)).endedAt, isNotNull);
+      }
+      expect((await repository.session(round.id)).total, 1);
+      expect(await repository.dayTotals(day, day), {day: 1});
+    },
+  );
+
+  test('failed tap 101 preserves 100 and leaves no empty round', () async {
+    addTearDown(repository.close);
+    final failing = _FailsRolloverTap();
+    repository = failing;
+    container = newContainer();
+
+    await controller().start(_afterPrayer);
+    tapTimes(100);
+    await controller().idle();
+    expect(await repository.openSession(), isNull);
+
+    failing.rejectNextTap = true;
+    tapTimes(1);
+    await controller().idle();
+    expect(await repository.openSession(), isNull);
+    expect(state().progress?.total, 100);
+    expect(state().saveFailed, isTrue);
+    expect(await repository.dayTotals(day, day), {day: 100});
+
+    final reopened = newContainer();
+    await reopened.read(zikrControllerProvider.notifier).restore();
+    expect(reopened.read(zikrControllerProvider), const ZikrState());
+
+    tapTimes(1);
+    await controller().idle();
+    expect((await repository.openSession())?.total, 1);
+    expect(state().saveFailed, isFalse);
+    expect(await repository.dayTotals(day, day), {day: 101});
+  });
 
   test('finish waits for queued taps and clears the active round', () async {
     await controller().start(_afterPrayer);
@@ -292,5 +360,22 @@ class _FailsFirstEnd extends FakeZikrRepository {
   Future<void> endSession(int sessionId, DateTime now) {
     if (++_attempts == 1) throw StateError('Storage is full.');
     return super.endSession(sessionId, now);
+  }
+}
+
+class _FailsRolloverTap extends FakeZikrRepository {
+  bool rejectNextTap = false;
+
+  @override
+  Future<ZikrSessionRow> startSessionWithTap(
+    ZikrSequence sequence,
+    DateTime now,
+    ZikrSource source,
+  ) {
+    if (rejectNextTap) {
+      rejectNextTap = false;
+      throw StateError('Storage is full.');
+    }
+    return super.startSessionWithTap(sequence, now, source);
   }
 }
