@@ -40,7 +40,7 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 ## 6. Database and repository (#6, backend: sisharpchi)
 
-- [ ] 6.1 Contract pull request (`Part of #6`): `ZikrRepository`, `ZikrSessionRow`, `zikrRepositoryProvider` (implementation may throw `UnimplementedError`), and `FakeZikrRepository` in `testing/fakes/`; merged first so task 7 and the frontend's tasks 9 and 10 can start
+- [x] 6.1 Contract pull request (`Part of #6`): `ZikrRepository`, `ZikrSessionRow`, `zikrRepositoryProvider` (implementation may throw `UnimplementedError`), and `FakeZikrRepository` in `testing/fakes/`; merged first so task 7 and the frontend's tasks 9 and 10 can start
 - [ ] 6.2 Contract tests in `test/data/repositories/zikr_repository_contract.dart`, run against the drift implementation (database in a temporary file) and the fake: 7 taps → `total == 7`; close and reopen the database → `openSession()!.total == 7` (drift only); taps at 23:59:58 and 00:00:01 local → one in each day; `undoLastTap` removes from the second day; `undoLastTap` at 0 → `false`; ended session at 100 → `openSession()` is null; undo on it → `endedAt == null`, `total == 99`; `endSession` with no taps deletes the session; `dayTotals` returns only days with taps; deleting a custom zikr does not change a session in progress or the history. They fail first
 - [ ] 6.3 Implement `AppDatabase` (tables and column types from design.md, `schemaVersion` 1, `build.yaml` set up for `make-migrations`), `appDatabaseProvider` and `DriftZikrRepository`; run `dart run build_runner build`; contract tests pass for both implementations
 
