@@ -27,10 +27,10 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 ## 4. Counting rules (#4, backend: sisharpchi)
 
-- [ ] 4.1 Tests in `test/domain/`: for `[33,33,34]`: `0` → stage 0, count 0; `32` → 0/32; `33` → stage 1, count 0; `66` → stage 2, count 0; `99` → 2/33; `100` → stage 2, count 34, `isComplete`; `101` and `-1` → `RangeError`. Events: `32` counted, `33` stageDone, `66` stageDone, `100` sequenceDone; single stage `[1]`, tap 1 → sequenceDone. They fail first
-- [ ] 4.2 Tests: `validatePhrase`: `''`, `'   '` → error; Arabic text and 200 characters → null. `validateTarget`: `'0'`, `'-5'`, `'100000'`, `'abc'`, `''` → error; `'1'`, `' 99999 '` → null. JSON round trip of every model gives an equal object
-- [ ] 4.3 Tests: `dayKey`; `rangeFor(week, Tuesday 2026-11-24)` → `('2026-11-23','2026-11-29')`; `rangeFor(month, 2026-11-24)` → `('2026-11-01','2026-11-30')`; February 2028 ends on `-29`; `day` → today twice
-- [ ] 4.4 Implement `lib/domain/models/`; `flutter test test/domain` passes
+- [x] 4.1 Tests in `test/domain/`: for `[33,33,34]`: `0` → stage 0, count 0; `32` → 0/32; `33` → stage 1, count 0; `66` → stage 2, count 0; `99` → 2/33; `100` → stage 2, count 34, `isComplete`; `101` and `-1` → `RangeError`. Events: `32` counted, `33` stageDone, `66` stageDone, `100` sequenceDone; single stage `[1]`, tap 1 → sequenceDone. They fail first
+- [x] 4.2 Tests: `validatePhrase`: `''`, `'   '` → error; Arabic text and 200 characters → null. `validateTarget`: `'0'`, `'-5'`, `'100000'`, `'abc'`, `''` → error; `'1'`, `' 99999 '` → null. JSON round trip of every model gives an equal object
+- [x] 4.3 Tests: `dayKey`; `rangeFor(week, Tuesday 2026-11-24)` → `('2026-11-23','2026-11-29')`; `rangeFor(month, 2026-11-24)` → `('2026-11-01','2026-11-30')`; February 2028 ends on `-29`; `day` → today twice
+- [x] 4.4 Implement `lib/domain/models/`; `flutter test test/domain` passes
 
 ## 5. Ready-made zikrs with draft protection (#5, backend: sisharpchi)
 
