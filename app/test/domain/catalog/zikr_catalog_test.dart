@@ -68,6 +68,32 @@ void main() {
       expect(_phrases(visible).every((phrase) => !phrase.reviewed), isTrue);
     });
 
+    test('a saved snapshot with any unreviewed stage is hidden', () {
+      const approved = ZikrStage(
+        target: 33,
+        phrase: ZikrPhrase(
+          id: 'approved',
+          translit: {},
+          meaning: {},
+          reviewed: true,
+        ),
+      );
+      const approvedOnly = ZikrSequence(
+        id: 'approved',
+        name: {},
+        stages: [approved],
+      );
+      final mixed = ZikrSequence(
+        id: 'after_prayer',
+        name: {},
+        stages: [approved, zikrCatalog.first.stages.last],
+      );
+
+      expect(isSequenceVisible(approvedOnly, showDrafts: false), isTrue);
+      expect(isSequenceVisible(mixed, showDrafts: false), isFalse);
+      expect(isSequenceVisible(mixed, showDrafts: true), isTrue);
+    });
+
     test('the build-time flag selects the right catalog', () {
       const draftsEnabled =
           String.fromEnvironment('VASL_SHOW_DRAFTS') == 'true';
