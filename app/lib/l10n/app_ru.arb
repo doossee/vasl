@@ -30,5 +30,7 @@
   "countOfTarget": "{count} из {target}",
   "deleteCustomTitle": "Удалить «{name}»?",
   "delete": "Удалить",
-  "cancel": "Отмена"
+  "cancel": "Отмена",
+  "about": "О приложении",
+  "licenses": "Лицензии"
 }

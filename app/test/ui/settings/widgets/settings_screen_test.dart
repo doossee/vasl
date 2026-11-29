@@ -37,17 +37,22 @@ void main() {
       'languages', (tester) async {
     await _pumpSettings(tester);
 
-    for (final text in [
-      'System',
-      'Light',
-      'Dark',
-      'Phone language',
-      'O‘zbekcha',
-      'Ўзбекча',
-      'Русский',
-      'English',
-    ]) {
-      expect(find.text(text), findsOneWidget, reason: text);
+    final rows = {
+      'theme-system': 'System',
+      'theme-light': 'Light',
+      'theme-dark': 'Dark',
+      'language-system': 'Phone language',
+      'language-uz': 'O‘zbekcha',
+      'language-uz_Cyrl': 'Ўзбекча',
+      'language-ru': 'Русский',
+      'language-en': 'English',
+    };
+    for (final MapEntry(key: key, value: label) in rows.entries) {
+      expect(
+        find.descendant(of: find.byKey(Key(key)), matching: find.text(label)),
+        findsOneWidget,
+        reason: key,
+      );
     }
   });
 
@@ -58,7 +63,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await _pumpSettings(tester);
 
-    await tester.tap(find.text('Light'));
+    await tester.tap(find.byKey(const Key('theme-light')));
     await tester.pumpAndSettle();
 
     expect(
@@ -72,10 +77,23 @@ void main() {
   ) async {
     await _pumpSettings(tester);
 
-    await tester.tap(find.text('Русский'));
+    await tester.tap(find.byKey(const Key('language-ru')));
     await tester.pump();
 
     expect(find.text('Настройки'), findsOneWidget);
+  });
+
+  testWidgets('Licenses opens the license page', (tester) async {
+    await _pumpSettings(tester);
+
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('about-licenses')),
+      100,
+    );
+    await tester.tap(find.byKey(const Key('about-licenses')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LicensePage), findsOneWidget);
   });
 
   for (final tag in ['uz', 'uz_Cyrl', 'ru', 'en']) {
@@ -91,7 +109,10 @@ void main() {
           size: const Size(320, 568),
         );
 
-        await tester.scrollUntilVisible(find.text('English'), 100);
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('about-licenses')),
+          100,
+        );
 
         expect(tester.takeException(), isNull);
       });
