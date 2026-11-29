@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'vasl_tokens.dart';
 
-const String? arabicFontFamily = 'Amiri';
+const String arabicFontFamily = 'Amiri';
 
 class VaslColors extends ThemeExtension<VaslColors> {
   const VaslColors({

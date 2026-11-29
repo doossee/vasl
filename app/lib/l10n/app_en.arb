@@ -146,13 +146,5 @@
   "cancel": "Cancel",
   "@cancel": {
     "description": "Closes a dialog without changes."
-  },
-  "about": "About",
-  "@about": {
-    "description": "Settings section: about the app."
-  },
-  "licenses": "Licenses",
-  "@licenses": {
-    "description": "Opens the list of open-source licenses."
   }
 }

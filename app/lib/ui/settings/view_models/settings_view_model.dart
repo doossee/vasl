@@ -118,5 +118,6 @@ Locale resolveLocale(Locale? chosen, List<Locale> device) {
   return _english;
 }
 
-String localeTag(Locale l) =>
-    l.languageCode == 'uz' && l.scriptCode == 'Cyrl' ? 'uz_Cyrl' : l.languageCode;
+String localeTag(Locale l) => l.languageCode == 'uz' && l.scriptCode == 'Cyrl'
+    ? 'uz_Cyrl'
+    : l.languageCode;

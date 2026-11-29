@@ -80,20 +80,6 @@ class SettingsScreen extends ConsumerWidget {
                 ),
             ],
           ),
-          const SizedBox(height: VaslSpace.sectionGap),
-          _Section(
-            title: l10n.about,
-            children: [
-              _LinkRow(
-                key: const Key('about-licenses'),
-                title: l10n.licenses,
-                onTap: () => showLicensePage(
-                  context: context,
-                  applicationName: l10n.appName,
-                ),
-              ),
-            ],
-          ),
         ],
       ),
     );
@@ -174,26 +160,6 @@ class _Choice extends StatelessWidget {
             size: VaslSize.icon,
           ),
         ),
-      ),
-      onTap: onTap,
-    );
-  }
-}
-
-class _LinkRow extends StatelessWidget {
-  const _LinkRow({super.key, required this.title, required this.onTap});
-
-  final String title;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      title: Text(title),
-      trailing: Icon(
-        Icons.chevron_right_outlined,
-        color: VaslColors.of(context).muted,
-        size: VaslSize.icon,
       ),
       onTap: onTap,
     );

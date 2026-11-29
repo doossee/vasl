@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 Set<String> _keys(String tag) {
-  final arb =
-      jsonDecode(File('lib/l10n/app_$tag.arb').readAsStringSync())
-          as Map<String, Object?>;
+  final arb = jsonDecode(
+    File('lib/l10n/app_$tag.arb').readAsStringSync(),
+  ) as Map<String, Object?>;
   return arb.keys.where((key) => !key.startsWith('@')).toSet();
 }
 

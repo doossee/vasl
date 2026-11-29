@@ -72,28 +72,13 @@ void main() {
     );
   });
 
-  testWidgets('choosing a language changes the screen at once', (
-    tester,
-  ) async {
+  testWidgets('choosing a language changes the screen at once', (tester) async {
     await _pumpSettings(tester);
 
     await tester.tap(find.byKey(const Key('language-ru')));
     await tester.pump();
 
     expect(find.text('Настройки'), findsOneWidget);
-  });
-
-  testWidgets('Licenses opens the license page', (tester) async {
-    await _pumpSettings(tester);
-
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('about-licenses')),
-      100,
-    );
-    await tester.tap(find.byKey(const Key('about-licenses')));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(LicensePage), findsOneWidget);
   });
 
   for (final tag in ['uz', 'uz_Cyrl', 'ru', 'en']) {
@@ -110,7 +95,7 @@ void main() {
         );
 
         await tester.scrollUntilVisible(
-          find.byKey(const Key('about-licenses')),
+          find.byKey(const Key('language-en')),
           100,
         );
 

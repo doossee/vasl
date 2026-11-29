@@ -23,13 +23,43 @@ const _palette = {
 
 typedef _Role = ({double size, double height, FontWeight weight, bool muted});
 
-const _counter = (size: 96.0, height: 100.0, weight: FontWeight.w300, muted: false);
-const _numeral = (size: 48.0, height: 52.0, weight: FontWeight.w300, muted: false);
-const _title = (size: 20.0, height: 28.0, weight: FontWeight.w500, muted: false);
+const _counter = (
+  size: 96.0,
+  height: 100.0,
+  weight: FontWeight.w300,
+  muted: false,
+);
+const _numeral = (
+  size: 48.0,
+  height: 52.0,
+  weight: FontWeight.w300,
+  muted: false,
+);
+const _title = (
+  size: 20.0,
+  height: 28.0,
+  weight: FontWeight.w500,
+  muted: false,
+);
 const _body = (size: 16.0, height: 24.0, weight: FontWeight.w400, muted: false);
-const _bodyStrong = (size: 16.0, height: 24.0, weight: FontWeight.w500, muted: false);
-const _caption = (size: 14.0, height: 20.0, weight: FontWeight.w400, muted: true);
-const _captionStrong = (size: 14.0, height: 20.0, weight: FontWeight.w500, muted: true);
+const _bodyStrong = (
+  size: 16.0,
+  height: 24.0,
+  weight: FontWeight.w500,
+  muted: false,
+);
+const _caption = (
+  size: 14.0,
+  height: 20.0,
+  weight: FontWeight.w400,
+  muted: true,
+);
+const _captionStrong = (
+  size: 14.0,
+  height: 20.0,
+  weight: FontWeight.w500,
+  muted: true,
+);
 
 Map<String, (TextStyle?, _Role)> _slots(TextTheme t) => {
   'displayLarge': (t.displayLarge, _counter),
@@ -113,8 +143,9 @@ void main() {
         }
       });
 
-      for (final MapEntry(key: slot, value: (style, role))
-          in _slots(theme.textTheme).entries) {
+      for (final MapEntry(key: slot, value: (style, role)) in _slots(
+        theme.textTheme,
+      ).entries) {
         test('$slot follows the type table', () {
           expect(style!.fontSize, role.size);
           expect(style.fontSize, greaterThanOrEqualTo(14));

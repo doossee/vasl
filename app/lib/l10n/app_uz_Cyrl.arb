@@ -30,7 +30,5 @@
   "countOfTarget": "{target} дан {count}",
   "deleteCustomTitle": "«{name}» ўчирилсинми?",
   "delete": "Ўчириш",
-  "cancel": "Бекор қилиш",
-  "about": "Илова ҳақида",
-  "licenses": "Лицензиялар"
+  "cancel": "Бекор қилиш"
 }
