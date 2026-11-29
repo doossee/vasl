@@ -43,7 +43,7 @@ The reviewer checks:
 - every scenario in the change's specs that this task covers has a test, and the test would fail without the code;
 - the code matches the interfaces in the change's `design.md` and the layer rules in `docs/architecture.md`;
 - no new dependency or asset without the founder's agreement; no thresholds changed without recorded data;
-- strings come from `AppLocalizations`, colors from `VaslColors`, time from `clockProvider`;
+- strings come from `AppLocalizations`, colors from `VaslColors`, spacing and sizes from `vasl_tokens.dart`, text styles from the theme, time from `clockProvider`;
 - errors reach the person (no empty `catch`), large text and screen readers work;
 - no secrets, no personal data, generated files regenerated rather than edited.
 
