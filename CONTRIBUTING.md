@@ -6,7 +6,7 @@ Start here. Then read `docs/SPEC.md`, `docs/architecture.md` and the OpenSpec ch
 
 | Who | Does |
 |---|---|
-| The founder (with Claude) | tasks, specs, architecture, scope, process; final review; merges and releases |
+| The founder (with Claude) | tasks, specs, architecture, scope, process; releases |
 | sisharpchi (backend) | app `domain/`, `data/`, `config/`, fakes, view models with heavy logic (such as the zikr counter), CI, releases |
 | NodirbekXaydarov (frontend) | app `ui/` (screens and their view models), `l10n/`, theme |
 | whyTransistorExplode (hardware) | Prototype A hardware and firmware bring-up |
@@ -23,7 +23,7 @@ Found a problem in a plan, a spec or the architecture? Comment on the issue. Do 
    - app (in `app/`): after changing tables or ARB files, regenerate (`dart run build_runner build --delete-conflicting-outputs`, `flutter gen-l10n`); then `dart format .`, `flutter analyze` (no issues), `flutter test` (all pass);
    - firmware: `firmware/host-test/run.sh` ends with `ALL PASSED`.
 6. Open a pull request into `master` using the template; tick your boxes in `tasks.md`. Write `Closes #N` only in the pull request that finishes the issue; a contract pull request says `Part of #N`.
-7. Review: CI green → the other developer → the founder with Claude → the founder approves and squash-merges.
+7. Review: CI green → the other developer approves → you squash-merge. The founder's approval is needed only for releases.
 
 You cannot push to `master`; GitHub enforces this.
 

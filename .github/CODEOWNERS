@@ -1,2 +1,3 @@
-# The founder approves every pull request into master.
-* @doossee
+# Requests a review from the other developers; GitHub skips the pull request's author.
+# The founder's approval is not required (decision 2026-11-29): he approves only releases.
+* @sisharpchi @NodirbekXaydarov

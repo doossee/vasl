@@ -21,6 +21,7 @@ Full product spec: `docs/SPEC.md`. **Read it before any work.** Name and brand: 
 - **Developers** write the code (app, firmware) and build the hardware. They set up their own tools.
 - **The founder together with Claude** own tasks, architecture, specs, splitting the work and the process. In the founder's sessions Claude does not write product code: it writes OpenSpec changes, docs and issues, and reviews pull requests.
 - When working for a developer: follow `AGENTS.md`, the assigned issue and its task group. Changes to the spec, architecture or scope go to the founder first.
+- **Merging (decision 2026-11-29):** a pull request is merged by its author after CI is green and the other developer approves. The founder approves only releases (only he creates release tags).
 
 ## Rules
 - No patent will be filed (decision 2026-11-22). Do not suggest publishing code or data.
