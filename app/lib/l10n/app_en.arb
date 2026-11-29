@@ -1,4 +1,150 @@
 {
   "@@locale": "en",
-  "appName": "vasl"
+  "appName": "vasl",
+  "@appName": {
+    "description": "The wordmark; always lowercase."
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Label of the Home tab."
+  },
+  "tabZikr": "Zikr",
+  "@tabZikr": {
+    "description": "Label of the Zikr tab."
+  },
+  "tabSettings": "Settings",
+  "@tabSettings": {
+    "description": "Label of the Settings tab and title of the Settings screen."
+  },
+  "zikrToday": "zikr today",
+  "@zikrToday": {
+    "description": "Caption under today's zikr total on Home."
+  },
+  "ringNotConnected": "ring not connected",
+  "@ringNotConnected": {
+    "description": "Ring status line on Home while no ring is connected."
+  },
+  "ofTarget": "of {n}",
+  "@ofTarget": {
+    "description": "Under the counter: the target of the current stage.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "totalCount": "total {n}",
+  "@totalCount": {
+    "description": "Total of all touches in the round or the history range.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceScreen": "screen",
+  "@sourceScreen": {
+    "description": "Where the count comes from: touching the screen."
+  },
+  "customZikr": "Custom zikr",
+  "@customZikr": {
+    "description": "Picker entry and form title for the person's own zikr."
+  },
+  "phrase": "Phrase",
+  "@phrase": {
+    "description": "Label of the phrase field in the custom zikr form."
+  },
+  "target": "Target",
+  "@target": {
+    "description": "Label of the target field in the custom zikr form."
+  },
+  "phraseRequired": "Enter a phrase",
+  "@phraseRequired": {
+    "description": "Field error: the phrase is empty."
+  },
+  "targetRange": "A number from 1 to 99999",
+  "@targetRange": {
+    "description": "Field error: the target is not a number from 1 to 99999."
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Button that saves a custom zikr."
+  },
+  "history": "History",
+  "@history": {
+    "description": "Title of the History screen."
+  },
+  "day": "Day",
+  "@day": {
+    "description": "History range: one day."
+  },
+  "week": "Week",
+  "@week": {
+    "description": "History range: the week from Monday."
+  },
+  "month": "Month",
+  "@month": {
+    "description": "History range: the calendar month."
+  },
+  "saveFailed": "Couldn't save the count. Check free space.",
+  "@saveFailed": {
+    "description": "Shown when a touch could not be written to storage."
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Settings section: the color theme."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme option: follow the phone."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Theme option: light."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Theme option: dark."
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Settings section: the interface language."
+  },
+  "languageSystem": "Phone language",
+  "@languageSystem": {
+    "description": "Language option: follow the phone's language."
+  },
+  "undo": "−1",
+  "@undo": {
+    "description": "Button that removes the last counted touch."
+  },
+  "countOfTarget": "{count} of {target}",
+  "@countOfTarget": {
+    "description": "Screen reader label of the counter.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteCustomTitle": "Delete “{name}”?",
+  "@deleteCustomTitle": {
+    "description": "Confirmation title before deleting a custom zikr.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Confirms deleting a custom zikr."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Closes a dialog without changes."
+  }
 }
