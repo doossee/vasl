@@ -45,7 +45,7 @@ For any AI coding agent working in this repository (Claude Code, Cursor, Codex, 
 - Edit generated files (`*.g.dart`, `app_localizations*.dart`); regenerate them.
 - Break the layer rules: Flutter, drift or plugins in `lib/domain/`; drift or plugins in `lib/ui/`.
 - Import `package:flutter/material.dart` or `package:flutter/cupertino.dart` (deprecated since Flutter 3.50); Material widgets come from `package:material_ui/material_ui.dart`.
-- Call `DateTime.now()` (use `clockProvider`), hardcode user-visible text (use `AppLocalizations`) or colors (use `VaslColors`).
+- Call `DateTime.now()` (use `clockProvider`), hardcode user-visible text (use `AppLocalizations`), colors (use `VaslColors`), or spacing, sizes and font sizes (use `vasl_tokens.dart` and the theme's text styles).
 - Commit secrets, keystores, `key.properties`, `.env` files, or names of people.
 - Send repository content anywhere except the person's own coding agent, or suggest publishing it.
 - Invent a value the spec does not give. Ask.

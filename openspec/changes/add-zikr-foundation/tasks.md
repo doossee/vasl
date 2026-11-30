@@ -15,9 +15,9 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 ## 2. Theme (#2, frontend: NodirbekXaydarov)
 
 - [ ] 2.1 Ask the founder in the issue for consent to add the Amiri 1.003 font (github.com/aliftype/amiri, OFL, about 1 MB); if yes, add `assets/fonts/Amiri-Regular.ttf` and `assets/fonts/OFL.txt`; if no, `arabicFontFamily` is null and the system font is used
-- [ ] 2.2 Tests in `test/ui/core/theme/vasl_theme_test.dart`: each theme's colors equal the design.md palette; the `ColorScheme` follows the design.md mapping; `contrastRatio(text, background)`, `contrastRatio(muted, background)`, `contrastRatio(accent, background)` and `contrastRatio(error, background)` are ≥ 4.5 in both themes; `cardTheme.elevation == 0`; they fail first
+- [ ] 2.2 Tests in `test/ui/core/theme/vasl_theme_test.dart`: each theme's colors equal the design.md palette; the `ColorScheme` follows the design.md mapping; `contrastRatio(text, background)`, `contrastRatio(muted, background)`, `contrastRatio(accent, background)` and `contrastRatio(error, background)` are ≥ 4.5 in both themes; `cardTheme.elevation == 0`; the `TextTheme` follows the design.md type table (for example `bodyLarge` is 16 with line height 24, `displayLarge` is 96, weight 300, with tabular figures) and no slot is below 14; buttons have a `StadiumBorder`; they fail first
 - [ ] 2.3 Add `material_ui: 1.11.1` to `pubspec.yaml` (design.md Decision 14); add the Decision 14 entries of the layer table to `test/architecture_test.dart` and watch the test fail on a temporary `package:flutter/material.dart` import in `lib/app.dart`
-- [ ] 2.4 Replace the temporary `VaslColors` from task 1 with the design.md one; implement `vaslTheme` and `contrastRatio`; make `VaslApp` a `MaterialApp` from `material_ui` with `theme` and `darkTheme` from `vaslTheme` and the Decision 14 delegates; `flutter test` passes and `flutter analyze` prints `No issues found!`
+- [ ] 2.4 Replace the temporary `VaslColors` from task 1 with the design.md one; add `vasl_tokens.dart`; implement `vaslTheme` (design.md "Design tokens"), `arabicStyle` and `contrastRatio`; make `VaslApp` a `MaterialApp` from `material_ui` with `theme` and `darkTheme` from `vaslTheme` and the Decision 14 delegates; `flutter test` passes and `flutter analyze` prints `No issues found!`
 
 ## 3. Languages and settings (#3, frontend: NodirbekXaydarov)
 
@@ -34,15 +34,15 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 ## 5. Ready-made zikrs with draft protection (#5, backend: sisharpchi)
 
-- [ ] 5.1 Tests: `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` contains no sequence with an unreviewed phrase; with `true` it contains all 3; every sequence has a name and every phrase a transliteration and a meaning for the 4 languages; they fail first
-- [ ] 5.2 Implement `zikrCatalog`: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; separately `لَا إِلٰهَ إِلَّا اللّٰهُ` 100 and `أَسْتَغْفِرُ اللّٰهَ` 100; all `reviewed: false`; tests pass
-- [ ] 5.3 Write `docs/content/zikr-texts.md`: a table for the reviewer with Arabic, transliteration and meaning in 4 languages, source, who reviewed it and when
+- [x] 5.1 Tests: `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` contains no sequence with an unreviewed phrase; with `true` it contains all 3; every sequence has a name and every phrase a transliteration and a meaning for the 4 languages; they fail first
+- [x] 5.2 Implement `zikrCatalog`: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; separately `لَا إِلٰهَ إِلَّا اللّٰهُ` 100 and `أَسْتَغْفِرُ اللّٰهَ` 100; all `reviewed: false`; tests pass
+- [x] 5.3 Write `docs/content/zikr-texts.md`: a table for the reviewer with Arabic, transliteration and meaning in 4 languages, source, who reviewed it and when
 
 ## 6. Database and repository (#6, backend: sisharpchi)
 
 - [x] 6.1 Contract pull request (`Part of #6`): `ZikrRepository`, `ZikrSessionRow`, `zikrRepositoryProvider` (implementation may throw `UnimplementedError`), and `FakeZikrRepository` in `testing/fakes/`; merged first so task 7 and the frontend's tasks 9 and 10 can start
-- [ ] 6.2 Contract tests in `test/data/repositories/zikr_repository_contract.dart`, run against the drift implementation (database in a temporary file) and the fake: 7 taps → `total == 7`; close and reopen the database → `openSession()!.total == 7` (drift only); taps at 23:59:58 and 00:00:01 local → one in each day; `undoLastTap` removes from the second day; `undoLastTap` at 0 → `false`; ended session at 100 → `openSession()` is null; undo on it → `endedAt == null`, `total == 99`; `endSession` with no taps deletes the session; `dayTotals` returns only days with taps; deleting a custom zikr does not change a session in progress or the history. They fail first
-- [ ] 6.3 Implement `AppDatabase` (tables and column types from design.md, `schemaVersion` 1, `build.yaml` set up for `make-migrations`), `appDatabaseProvider` and `DriftZikrRepository`; run `dart run build_runner build`; contract tests pass for both implementations
+- [x] 6.2 Contract tests in `test/data/repositories/zikr_repository_contract.dart`, run against the drift implementation (database in a temporary file) and the fake: 7 taps → `total == 7`; close and reopen the database → `openSession()!.total == 7` (drift only); taps at 23:59:58 and 00:00:01 local → one in each day; `undoLastTap` removes from the second day; `undoLastTap` at 0 → `false`; ended session at 100 → `openSession()` is null; undo on it → `endedAt == null`, `total == 99`; `endSession` with no taps deletes the session; `dayTotals` returns only days with taps; deleting a custom zikr does not change a session in progress or the history. They fail first
+- [x] 6.3 Implement `AppDatabase` (tables and column types from design.md, `schemaVersion` 1, `build.yaml` set up for `make-migrations`), `appDatabaseProvider` and `DriftZikrRepository`; run `dart run build_runner build`; contract tests pass for both implementations
 
 ## 7. Live count and vibration (#7, backend: sisharpchi)
 

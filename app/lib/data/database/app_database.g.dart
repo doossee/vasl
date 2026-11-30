@@ -1,0 +1,1732 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_database.dart';
+
+// ignore_for_file: type=lint
+class $ZikrSessionsTable extends ZikrSessions
+    with TableInfo<$ZikrSessionsTable, ZikrSessionRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ZikrSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _sequenceIdMeta = const VerificationMeta(
+    'sequenceId',
+  );
+  @override
+  late final GeneratedColumn<String> sequenceId = GeneratedColumn<String>(
+    'sequence_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sequenceJsonMeta = const VerificationMeta(
+    'sequenceJson',
+  );
+  @override
+  late final GeneratedColumn<String> sequenceJson = GeneratedColumn<String>(
+    'sequence_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtUtcMsMeta = const VerificationMeta(
+    'startedAtUtcMs',
+  );
+  @override
+  late final GeneratedColumn<int> startedAtUtcMs = GeneratedColumn<int>(
+    'started_at_utc_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endedAtUtcMsMeta = const VerificationMeta(
+    'endedAtUtcMs',
+  );
+  @override
+  late final GeneratedColumn<int> endedAtUtcMs = GeneratedColumn<int>(
+    'ended_at_utc_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    sequenceId,
+    sequenceJson,
+    startedAtUtcMs,
+    endedAtUtcMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'zikr_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ZikrSessionRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('sequence_id')) {
+      context.handle(
+        _sequenceIdMeta,
+        sequenceId.isAcceptableOrUnknown(data['sequence_id']!, _sequenceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sequenceIdMeta);
+    }
+    if (data.containsKey('sequence_json')) {
+      context.handle(
+        _sequenceJsonMeta,
+        sequenceJson.isAcceptableOrUnknown(
+          data['sequence_json']!,
+          _sequenceJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sequenceJsonMeta);
+    }
+    if (data.containsKey('started_at_utc_ms')) {
+      context.handle(
+        _startedAtUtcMsMeta,
+        startedAtUtcMs.isAcceptableOrUnknown(
+          data['started_at_utc_ms']!,
+          _startedAtUtcMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtUtcMsMeta);
+    }
+    if (data.containsKey('ended_at_utc_ms')) {
+      context.handle(
+        _endedAtUtcMsMeta,
+        endedAtUtcMs.isAcceptableOrUnknown(
+          data['ended_at_utc_ms']!,
+          _endedAtUtcMsMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ZikrSessionRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ZikrSessionRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      sequenceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sequence_id'],
+      )!,
+      sequenceJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sequence_json'],
+      )!,
+      startedAtUtcMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}started_at_utc_ms'],
+      )!,
+      endedAtUtcMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ended_at_utc_ms'],
+      ),
+    );
+  }
+
+  @override
+  $ZikrSessionsTable createAlias(String alias) {
+    return $ZikrSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class ZikrSessionRecord extends DataClass
+    implements Insertable<ZikrSessionRecord> {
+  final int id;
+  final String sequenceId;
+  final String sequenceJson;
+  final int startedAtUtcMs;
+  final int? endedAtUtcMs;
+  const ZikrSessionRecord({
+    required this.id,
+    required this.sequenceId,
+    required this.sequenceJson,
+    required this.startedAtUtcMs,
+    this.endedAtUtcMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['sequence_id'] = Variable<String>(sequenceId);
+    map['sequence_json'] = Variable<String>(sequenceJson);
+    map['started_at_utc_ms'] = Variable<int>(startedAtUtcMs);
+    if (!nullToAbsent || endedAtUtcMs != null) {
+      map['ended_at_utc_ms'] = Variable<int>(endedAtUtcMs);
+    }
+    return map;
+  }
+
+  ZikrSessionsCompanion toCompanion(bool nullToAbsent) {
+    return ZikrSessionsCompanion(
+      id: Value(id),
+      sequenceId: Value(sequenceId),
+      sequenceJson: Value(sequenceJson),
+      startedAtUtcMs: Value(startedAtUtcMs),
+      endedAtUtcMs: endedAtUtcMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endedAtUtcMs),
+    );
+  }
+
+  factory ZikrSessionRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ZikrSessionRecord(
+      id: serializer.fromJson<int>(json['id']),
+      sequenceId: serializer.fromJson<String>(json['sequenceId']),
+      sequenceJson: serializer.fromJson<String>(json['sequenceJson']),
+      startedAtUtcMs: serializer.fromJson<int>(json['startedAtUtcMs']),
+      endedAtUtcMs: serializer.fromJson<int?>(json['endedAtUtcMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'sequenceId': serializer.toJson<String>(sequenceId),
+      'sequenceJson': serializer.toJson<String>(sequenceJson),
+      'startedAtUtcMs': serializer.toJson<int>(startedAtUtcMs),
+      'endedAtUtcMs': serializer.toJson<int?>(endedAtUtcMs),
+    };
+  }
+
+  ZikrSessionRecord copyWith({
+    int? id,
+    String? sequenceId,
+    String? sequenceJson,
+    int? startedAtUtcMs,
+    Value<int?> endedAtUtcMs = const Value.absent(),
+  }) => ZikrSessionRecord(
+    id: id ?? this.id,
+    sequenceId: sequenceId ?? this.sequenceId,
+    sequenceJson: sequenceJson ?? this.sequenceJson,
+    startedAtUtcMs: startedAtUtcMs ?? this.startedAtUtcMs,
+    endedAtUtcMs: endedAtUtcMs.present ? endedAtUtcMs.value : this.endedAtUtcMs,
+  );
+  ZikrSessionRecord copyWithCompanion(ZikrSessionsCompanion data) {
+    return ZikrSessionRecord(
+      id: data.id.present ? data.id.value : this.id,
+      sequenceId: data.sequenceId.present
+          ? data.sequenceId.value
+          : this.sequenceId,
+      sequenceJson: data.sequenceJson.present
+          ? data.sequenceJson.value
+          : this.sequenceJson,
+      startedAtUtcMs: data.startedAtUtcMs.present
+          ? data.startedAtUtcMs.value
+          : this.startedAtUtcMs,
+      endedAtUtcMs: data.endedAtUtcMs.present
+          ? data.endedAtUtcMs.value
+          : this.endedAtUtcMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZikrSessionRecord(')
+          ..write('id: $id, ')
+          ..write('sequenceId: $sequenceId, ')
+          ..write('sequenceJson: $sequenceJson, ')
+          ..write('startedAtUtcMs: $startedAtUtcMs, ')
+          ..write('endedAtUtcMs: $endedAtUtcMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, sequenceId, sequenceJson, startedAtUtcMs, endedAtUtcMs);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ZikrSessionRecord &&
+          other.id == this.id &&
+          other.sequenceId == this.sequenceId &&
+          other.sequenceJson == this.sequenceJson &&
+          other.startedAtUtcMs == this.startedAtUtcMs &&
+          other.endedAtUtcMs == this.endedAtUtcMs);
+}
+
+class ZikrSessionsCompanion extends UpdateCompanion<ZikrSessionRecord> {
+  final Value<int> id;
+  final Value<String> sequenceId;
+  final Value<String> sequenceJson;
+  final Value<int> startedAtUtcMs;
+  final Value<int?> endedAtUtcMs;
+  const ZikrSessionsCompanion({
+    this.id = const Value.absent(),
+    this.sequenceId = const Value.absent(),
+    this.sequenceJson = const Value.absent(),
+    this.startedAtUtcMs = const Value.absent(),
+    this.endedAtUtcMs = const Value.absent(),
+  });
+  ZikrSessionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String sequenceId,
+    required String sequenceJson,
+    required int startedAtUtcMs,
+    this.endedAtUtcMs = const Value.absent(),
+  }) : sequenceId = Value(sequenceId),
+       sequenceJson = Value(sequenceJson),
+       startedAtUtcMs = Value(startedAtUtcMs);
+  static Insertable<ZikrSessionRecord> custom({
+    Expression<int>? id,
+    Expression<String>? sequenceId,
+    Expression<String>? sequenceJson,
+    Expression<int>? startedAtUtcMs,
+    Expression<int>? endedAtUtcMs,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sequenceId != null) 'sequence_id': sequenceId,
+      if (sequenceJson != null) 'sequence_json': sequenceJson,
+      if (startedAtUtcMs != null) 'started_at_utc_ms': startedAtUtcMs,
+      if (endedAtUtcMs != null) 'ended_at_utc_ms': endedAtUtcMs,
+    });
+  }
+
+  ZikrSessionsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? sequenceId,
+    Value<String>? sequenceJson,
+    Value<int>? startedAtUtcMs,
+    Value<int?>? endedAtUtcMs,
+  }) {
+    return ZikrSessionsCompanion(
+      id: id ?? this.id,
+      sequenceId: sequenceId ?? this.sequenceId,
+      sequenceJson: sequenceJson ?? this.sequenceJson,
+      startedAtUtcMs: startedAtUtcMs ?? this.startedAtUtcMs,
+      endedAtUtcMs: endedAtUtcMs ?? this.endedAtUtcMs,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (sequenceId.present) {
+      map['sequence_id'] = Variable<String>(sequenceId.value);
+    }
+    if (sequenceJson.present) {
+      map['sequence_json'] = Variable<String>(sequenceJson.value);
+    }
+    if (startedAtUtcMs.present) {
+      map['started_at_utc_ms'] = Variable<int>(startedAtUtcMs.value);
+    }
+    if (endedAtUtcMs.present) {
+      map['ended_at_utc_ms'] = Variable<int>(endedAtUtcMs.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZikrSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('sequenceId: $sequenceId, ')
+          ..write('sequenceJson: $sequenceJson, ')
+          ..write('startedAtUtcMs: $startedAtUtcMs, ')
+          ..write('endedAtUtcMs: $endedAtUtcMs')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ZikrTapsTable extends ZikrTaps with TableInfo<$ZikrTapsTable, ZikrTap> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ZikrTapsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<int> sessionId = GeneratedColumn<int>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES zikr_sessions (id)',
+    ),
+  );
+  static const VerificationMeta _atUtcMsMeta = const VerificationMeta(
+    'atUtcMs',
+  );
+  @override
+  late final GeneratedColumn<int> atUtcMs = GeneratedColumn<int>(
+    'at_utc_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, sessionId, atUtcMs, day, source];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'zikr_taps';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ZikrTap> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('at_utc_ms')) {
+      context.handle(
+        _atUtcMsMeta,
+        atUtcMs.isAcceptableOrUnknown(data['at_utc_ms']!, _atUtcMsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_atUtcMsMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ZikrTap map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ZikrTap(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}session_id'],
+      )!,
+      atUtcMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}at_utc_ms'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+    );
+  }
+
+  @override
+  $ZikrTapsTable createAlias(String alias) {
+    return $ZikrTapsTable(attachedDatabase, alias);
+  }
+}
+
+class ZikrTap extends DataClass implements Insertable<ZikrTap> {
+  final int id;
+  final int sessionId;
+  final int atUtcMs;
+  final String day;
+  final String source;
+  const ZikrTap({
+    required this.id,
+    required this.sessionId,
+    required this.atUtcMs,
+    required this.day,
+    required this.source,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['session_id'] = Variable<int>(sessionId);
+    map['at_utc_ms'] = Variable<int>(atUtcMs);
+    map['day'] = Variable<String>(day);
+    map['source'] = Variable<String>(source);
+    return map;
+  }
+
+  ZikrTapsCompanion toCompanion(bool nullToAbsent) {
+    return ZikrTapsCompanion(
+      id: Value(id),
+      sessionId: Value(sessionId),
+      atUtcMs: Value(atUtcMs),
+      day: Value(day),
+      source: Value(source),
+    );
+  }
+
+  factory ZikrTap.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ZikrTap(
+      id: serializer.fromJson<int>(json['id']),
+      sessionId: serializer.fromJson<int>(json['sessionId']),
+      atUtcMs: serializer.fromJson<int>(json['atUtcMs']),
+      day: serializer.fromJson<String>(json['day']),
+      source: serializer.fromJson<String>(json['source']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'sessionId': serializer.toJson<int>(sessionId),
+      'atUtcMs': serializer.toJson<int>(atUtcMs),
+      'day': serializer.toJson<String>(day),
+      'source': serializer.toJson<String>(source),
+    };
+  }
+
+  ZikrTap copyWith({
+    int? id,
+    int? sessionId,
+    int? atUtcMs,
+    String? day,
+    String? source,
+  }) => ZikrTap(
+    id: id ?? this.id,
+    sessionId: sessionId ?? this.sessionId,
+    atUtcMs: atUtcMs ?? this.atUtcMs,
+    day: day ?? this.day,
+    source: source ?? this.source,
+  );
+  ZikrTap copyWithCompanion(ZikrTapsCompanion data) {
+    return ZikrTap(
+      id: data.id.present ? data.id.value : this.id,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      atUtcMs: data.atUtcMs.present ? data.atUtcMs.value : this.atUtcMs,
+      day: data.day.present ? data.day.value : this.day,
+      source: data.source.present ? data.source.value : this.source,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZikrTap(')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('atUtcMs: $atUtcMs, ')
+          ..write('day: $day, ')
+          ..write('source: $source')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, sessionId, atUtcMs, day, source);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ZikrTap &&
+          other.id == this.id &&
+          other.sessionId == this.sessionId &&
+          other.atUtcMs == this.atUtcMs &&
+          other.day == this.day &&
+          other.source == this.source);
+}
+
+class ZikrTapsCompanion extends UpdateCompanion<ZikrTap> {
+  final Value<int> id;
+  final Value<int> sessionId;
+  final Value<int> atUtcMs;
+  final Value<String> day;
+  final Value<String> source;
+  const ZikrTapsCompanion({
+    this.id = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.atUtcMs = const Value.absent(),
+    this.day = const Value.absent(),
+    this.source = const Value.absent(),
+  });
+  ZikrTapsCompanion.insert({
+    this.id = const Value.absent(),
+    required int sessionId,
+    required int atUtcMs,
+    required String day,
+    required String source,
+  }) : sessionId = Value(sessionId),
+       atUtcMs = Value(atUtcMs),
+       day = Value(day),
+       source = Value(source);
+  static Insertable<ZikrTap> custom({
+    Expression<int>? id,
+    Expression<int>? sessionId,
+    Expression<int>? atUtcMs,
+    Expression<String>? day,
+    Expression<String>? source,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sessionId != null) 'session_id': sessionId,
+      if (atUtcMs != null) 'at_utc_ms': atUtcMs,
+      if (day != null) 'day': day,
+      if (source != null) 'source': source,
+    });
+  }
+
+  ZikrTapsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? sessionId,
+    Value<int>? atUtcMs,
+    Value<String>? day,
+    Value<String>? source,
+  }) {
+    return ZikrTapsCompanion(
+      id: id ?? this.id,
+      sessionId: sessionId ?? this.sessionId,
+      atUtcMs: atUtcMs ?? this.atUtcMs,
+      day: day ?? this.day,
+      source: source ?? this.source,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<int>(sessionId.value);
+    }
+    if (atUtcMs.present) {
+      map['at_utc_ms'] = Variable<int>(atUtcMs.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZikrTapsCompanion(')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('atUtcMs: $atUtcMs, ')
+          ..write('day: $day, ')
+          ..write('source: $source')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CustomSequencesTable extends CustomSequences
+    with TableInfo<$CustomSequencesTable, CustomSequence> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CustomSequencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _jsonMeta = const VerificationMeta('json');
+  @override
+  late final GeneratedColumn<String> json = GeneratedColumn<String>(
+    'json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, json];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'custom_sequences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CustomSequence> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('json')) {
+      context.handle(
+        _jsonMeta,
+        json.isAcceptableOrUnknown(data['json']!, _jsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_jsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CustomSequence map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CustomSequence(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      json: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}json'],
+      )!,
+    );
+  }
+
+  @override
+  $CustomSequencesTable createAlias(String alias) {
+    return $CustomSequencesTable(attachedDatabase, alias);
+  }
+}
+
+class CustomSequence extends DataClass implements Insertable<CustomSequence> {
+  final String id;
+  final String json;
+  const CustomSequence({required this.id, required this.json});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['json'] = Variable<String>(json);
+    return map;
+  }
+
+  CustomSequencesCompanion toCompanion(bool nullToAbsent) {
+    return CustomSequencesCompanion(id: Value(id), json: Value(json));
+  }
+
+  factory CustomSequence.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CustomSequence(
+      id: serializer.fromJson<String>(json['id']),
+      json: serializer.fromJson<String>(json['json']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'json': serializer.toJson<String>(json),
+    };
+  }
+
+  CustomSequence copyWith({String? id, String? json}) =>
+      CustomSequence(id: id ?? this.id, json: json ?? this.json);
+  CustomSequence copyWithCompanion(CustomSequencesCompanion data) {
+    return CustomSequence(
+      id: data.id.present ? data.id.value : this.id,
+      json: data.json.present ? data.json.value : this.json,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomSequence(')
+          ..write('id: $id, ')
+          ..write('json: $json')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, json);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CustomSequence &&
+          other.id == this.id &&
+          other.json == this.json);
+}
+
+class CustomSequencesCompanion extends UpdateCompanion<CustomSequence> {
+  final Value<String> id;
+  final Value<String> json;
+  final Value<int> rowid;
+  const CustomSequencesCompanion({
+    this.id = const Value.absent(),
+    this.json = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CustomSequencesCompanion.insert({
+    required String id,
+    required String json,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       json = Value(json);
+  static Insertable<CustomSequence> custom({
+    Expression<String>? id,
+    Expression<String>? json,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (json != null) 'json': json,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CustomSequencesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? json,
+    Value<int>? rowid,
+  }) {
+    return CustomSequencesCompanion(
+      id: id ?? this.id,
+      json: json ?? this.json,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (json.present) {
+      map['json'] = Variable<String>(json.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomSequencesCompanion(')
+          ..write('id: $id, ')
+          ..write('json: $json, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $ZikrSessionsTable zikrSessions = $ZikrSessionsTable(this);
+  late final $ZikrTapsTable zikrTaps = $ZikrTapsTable(this);
+  late final $CustomSequencesTable customSequences = $CustomSequencesTable(
+    this,
+  );
+  late final Index zikrTapsSession = Index(
+    'zikr_taps_session',
+    'CREATE INDEX zikr_taps_session ON zikr_taps (session_id)',
+  );
+  late final Index zikrTapsDay = Index(
+    'zikr_taps_day',
+    'CREATE INDEX zikr_taps_day ON zikr_taps (day)',
+  );
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    zikrSessions,
+    zikrTaps,
+    customSequences,
+    zikrTapsSession,
+    zikrTapsDay,
+  ];
+}
+
+typedef $$ZikrSessionsTableCreateCompanionBuilder =
+    ZikrSessionsCompanion Function({
+      Value<int> id,
+      required String sequenceId,
+      required String sequenceJson,
+      required int startedAtUtcMs,
+      Value<int?> endedAtUtcMs,
+    });
+typedef $$ZikrSessionsTableUpdateCompanionBuilder =
+    ZikrSessionsCompanion Function({
+      Value<int> id,
+      Value<String> sequenceId,
+      Value<String> sequenceJson,
+      Value<int> startedAtUtcMs,
+      Value<int?> endedAtUtcMs,
+    });
+
+final class $$ZikrSessionsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $ZikrSessionsTable, ZikrSessionRecord> {
+  $$ZikrSessionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$ZikrTapsTable, List<ZikrTap>> _zikrTapsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.zikrTaps,
+    aliasName: 'zikr_sessions__id__zikr_taps__session_id',
+  );
+
+  $$ZikrTapsTableProcessedTableManager get zikrTapsRefs {
+    final manager = $$ZikrTapsTableTableManager(
+      $_db,
+      $_db.zikrTaps,
+    ).filter((f) => f.sessionId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_zikrTapsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ZikrSessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $ZikrSessionsTable> {
+  $$ZikrSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sequenceId => $composableBuilder(
+    column: $table.sequenceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sequenceJson => $composableBuilder(
+    column: $table.sequenceJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startedAtUtcMs => $composableBuilder(
+    column: $table.startedAtUtcMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get endedAtUtcMs => $composableBuilder(
+    column: $table.endedAtUtcMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> zikrTapsRefs(
+    Expression<bool> Function($$ZikrTapsTableFilterComposer f) f,
+  ) {
+    final $$ZikrTapsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.zikrTaps,
+      getReferencedColumn: (t) => t.sessionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ZikrTapsTableFilterComposer(
+            $db: $db,
+            $table: $db.zikrTaps,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ZikrSessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ZikrSessionsTable> {
+  $$ZikrSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sequenceId => $composableBuilder(
+    column: $table.sequenceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sequenceJson => $composableBuilder(
+    column: $table.sequenceJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startedAtUtcMs => $composableBuilder(
+    column: $table.startedAtUtcMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get endedAtUtcMs => $composableBuilder(
+    column: $table.endedAtUtcMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ZikrSessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ZikrSessionsTable> {
+  $$ZikrSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get sequenceId => $composableBuilder(
+    column: $table.sequenceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sequenceJson => $composableBuilder(
+    column: $table.sequenceJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get startedAtUtcMs => $composableBuilder(
+    column: $table.startedAtUtcMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get endedAtUtcMs => $composableBuilder(
+    column: $table.endedAtUtcMs,
+    builder: (column) => column,
+  );
+
+  Expression<T> zikrTapsRefs<T extends Object>(
+    Expression<T> Function($$ZikrTapsTableAnnotationComposer a) f,
+  ) {
+    final $$ZikrTapsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.zikrTaps,
+      getReferencedColumn: (t) => t.sessionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ZikrTapsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.zikrTaps,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ZikrSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ZikrSessionsTable,
+          ZikrSessionRecord,
+          $$ZikrSessionsTableFilterComposer,
+          $$ZikrSessionsTableOrderingComposer,
+          $$ZikrSessionsTableAnnotationComposer,
+          $$ZikrSessionsTableCreateCompanionBuilder,
+          $$ZikrSessionsTableUpdateCompanionBuilder,
+          (ZikrSessionRecord, $$ZikrSessionsTableReferences),
+          ZikrSessionRecord,
+          PrefetchHooks Function({bool zikrTapsRefs})
+        > {
+  $$ZikrSessionsTableTableManager(_$AppDatabase db, $ZikrSessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ZikrSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ZikrSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ZikrSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> sequenceId = const Value.absent(),
+                Value<String> sequenceJson = const Value.absent(),
+                Value<int> startedAtUtcMs = const Value.absent(),
+                Value<int?> endedAtUtcMs = const Value.absent(),
+              }) => ZikrSessionsCompanion(
+                id: id,
+                sequenceId: sequenceId,
+                sequenceJson: sequenceJson,
+                startedAtUtcMs: startedAtUtcMs,
+                endedAtUtcMs: endedAtUtcMs,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String sequenceId,
+                required String sequenceJson,
+                required int startedAtUtcMs,
+                Value<int?> endedAtUtcMs = const Value.absent(),
+              }) => ZikrSessionsCompanion.insert(
+                id: id,
+                sequenceId: sequenceId,
+                sequenceJson: sequenceJson,
+                startedAtUtcMs: startedAtUtcMs,
+                endedAtUtcMs: endedAtUtcMs,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ZikrSessionsTable, ZikrSessionRecord>(table),
+                  $$ZikrSessionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({zikrTapsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (zikrTapsRefs) db.zikrTaps],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (zikrTapsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ZikrSessionRecord,
+                      $ZikrSessionsTable,
+                      ZikrTap,
+                      $ZikrTapsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ZikrSessionsTableReferences
+                          ._zikrTapsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ZikrSessionsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).zikrTapsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'session_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ZikrSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ZikrSessionsTable,
+      ZikrSessionRecord,
+      $$ZikrSessionsTableFilterComposer,
+      $$ZikrSessionsTableOrderingComposer,
+      $$ZikrSessionsTableAnnotationComposer,
+      $$ZikrSessionsTableCreateCompanionBuilder,
+      $$ZikrSessionsTableUpdateCompanionBuilder,
+      (ZikrSessionRecord, $$ZikrSessionsTableReferences),
+      ZikrSessionRecord,
+      PrefetchHooks Function({bool zikrTapsRefs})
+    >;
+typedef $$ZikrTapsTableCreateCompanionBuilder = ZikrTapsCompanion Function({
+  Value<int> id,
+  required int sessionId,
+  required int atUtcMs,
+  required String day,
+  required String source,
+});
+typedef $$ZikrTapsTableUpdateCompanionBuilder = ZikrTapsCompanion Function({
+  Value<int> id,
+  Value<int> sessionId,
+  Value<int> atUtcMs,
+  Value<String> day,
+  Value<String> source,
+});
+
+final class $$ZikrTapsTableReferences
+    extends BaseReferences<_$AppDatabase, $ZikrTapsTable, ZikrTap> {
+  $$ZikrTapsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ZikrSessionsTable _sessionIdTable(_$AppDatabase db) =>
+      db.zikrSessions.createAlias('zikr_taps__session_id__zikr_sessions__id');
+
+  $$ZikrSessionsTableProcessedTableManager get sessionId {
+    final $_column = $_itemColumn<int>('session_id')!;
+
+    final manager = $$ZikrSessionsTableTableManager(
+      $_db,
+      $_db.zikrSessions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sessionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ZikrTapsTableFilterComposer
+    extends Composer<_$AppDatabase, $ZikrTapsTable> {
+  $$ZikrTapsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get atUtcMs => $composableBuilder(
+    column: $table.atUtcMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ZikrSessionsTableFilterComposer get sessionId {
+    final $$ZikrSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.zikrSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ZikrSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.zikrSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ZikrTapsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ZikrTapsTable> {
+  $$ZikrTapsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get atUtcMs => $composableBuilder(
+    column: $table.atUtcMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ZikrSessionsTableOrderingComposer get sessionId {
+    final $$ZikrSessionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.zikrSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ZikrSessionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.zikrSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ZikrTapsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ZikrTapsTable> {
+  $$ZikrTapsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get atUtcMs =>
+      $composableBuilder(column: $table.atUtcMs, builder: (column) => column);
+
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  $$ZikrSessionsTableAnnotationComposer get sessionId {
+    final $$ZikrSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sessionId,
+      referencedTable: $db.zikrSessions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ZikrSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.zikrSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ZikrTapsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ZikrTapsTable,
+          ZikrTap,
+          $$ZikrTapsTableFilterComposer,
+          $$ZikrTapsTableOrderingComposer,
+          $$ZikrTapsTableAnnotationComposer,
+          $$ZikrTapsTableCreateCompanionBuilder,
+          $$ZikrTapsTableUpdateCompanionBuilder,
+          (ZikrTap, $$ZikrTapsTableReferences),
+          ZikrTap,
+          PrefetchHooks Function({bool sessionId})
+        > {
+  $$ZikrTapsTableTableManager(_$AppDatabase db, $ZikrTapsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ZikrTapsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ZikrTapsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ZikrTapsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> sessionId = const Value.absent(),
+                Value<int> atUtcMs = const Value.absent(),
+                Value<String> day = const Value.absent(),
+                Value<String> source = const Value.absent(),
+              }) => ZikrTapsCompanion(
+                id: id,
+                sessionId: sessionId,
+                atUtcMs: atUtcMs,
+                day: day,
+                source: source,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int sessionId,
+                required int atUtcMs,
+                required String day,
+                required String source,
+              }) => ZikrTapsCompanion.insert(
+                id: id,
+                sessionId: sessionId,
+                atUtcMs: atUtcMs,
+                day: day,
+                source: source,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ZikrTapsTable, ZikrTap>(table),
+                  $$ZikrTapsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({sessionId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (sessionId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.sessionId,
+                        referencedTable: $$ZikrTapsTableReferences
+                            ._sessionIdTable(db),
+                        referencedColumn: $$ZikrTapsTableReferences
+                            ._sessionIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ZikrTapsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ZikrTapsTable,
+      ZikrTap,
+      $$ZikrTapsTableFilterComposer,
+      $$ZikrTapsTableOrderingComposer,
+      $$ZikrTapsTableAnnotationComposer,
+      $$ZikrTapsTableCreateCompanionBuilder,
+      $$ZikrTapsTableUpdateCompanionBuilder,
+      (ZikrTap, $$ZikrTapsTableReferences),
+      ZikrTap,
+      PrefetchHooks Function({bool sessionId})
+    >;
+typedef $$CustomSequencesTableCreateCompanionBuilder =
+    CustomSequencesCompanion Function({
+      required String id,
+      required String json,
+      Value<int> rowid,
+    });
+typedef $$CustomSequencesTableUpdateCompanionBuilder =
+    CustomSequencesCompanion Function({
+      Value<String> id,
+      Value<String> json,
+      Value<int> rowid,
+    });
+
+class $$CustomSequencesTableFilterComposer
+    extends Composer<_$AppDatabase, $CustomSequencesTable> {
+  $$CustomSequencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CustomSequencesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CustomSequencesTable> {
+  $$CustomSequencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CustomSequencesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CustomSequencesTable> {
+  $$CustomSequencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get json =>
+      $composableBuilder(column: $table.json, builder: (column) => column);
+}
+
+class $$CustomSequencesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CustomSequencesTable,
+          CustomSequence,
+          $$CustomSequencesTableFilterComposer,
+          $$CustomSequencesTableOrderingComposer,
+          $$CustomSequencesTableAnnotationComposer,
+          $$CustomSequencesTableCreateCompanionBuilder,
+          $$CustomSequencesTableUpdateCompanionBuilder,
+          (
+            CustomSequence,
+            BaseReferences<
+              _$AppDatabase,
+              $CustomSequencesTable,
+              CustomSequence
+            >,
+          ),
+          CustomSequence,
+          PrefetchHooks Function()
+        > {
+  $$CustomSequencesTableTableManager(
+    _$AppDatabase db,
+    $CustomSequencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CustomSequencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CustomSequencesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CustomSequencesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> json = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => CustomSequencesCompanion(id: id, json: json, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String json,
+                Value<int> rowid = const Value.absent(),
+              }) => CustomSequencesCompanion.insert(
+                id: id,
+                json: json,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CustomSequencesTable, CustomSequence>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CustomSequencesTable,
+                    CustomSequence
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CustomSequencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CustomSequencesTable,
+      CustomSequence,
+      $$CustomSequencesTableFilterComposer,
+      $$CustomSequencesTableOrderingComposer,
+      $$CustomSequencesTableAnnotationComposer,
+      $$CustomSequencesTableCreateCompanionBuilder,
+      $$CustomSequencesTableUpdateCompanionBuilder,
+      (
+        CustomSequence,
+        BaseReferences<_$AppDatabase, $CustomSequencesTable, CustomSequence>,
+      ),
+      CustomSequence,
+      PrefetchHooks Function()
+    >;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$ZikrSessionsTableTableManager get zikrSessions =>
+      $$ZikrSessionsTableTableManager(_db, _db.zikrSessions);
+  $$ZikrTapsTableTableManager get zikrTaps =>
+      $$ZikrTapsTableTableManager(_db, _db.zikrTaps);
+  $$CustomSequencesTableTableManager get customSequences =>
+      $$CustomSequencesTableTableManager(_db, _db.customSequences);
+}

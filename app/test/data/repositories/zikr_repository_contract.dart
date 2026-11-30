@@ -39,6 +39,20 @@ void zikrRepositoryContract(ZikrRepository Function() repository) {
       expect(await repo.session(round.id), active);
     });
 
+    test('opening a round with its first tap saves both at once', () async {
+      final repo = repository();
+      final round = await repo.startSessionWithTap(
+        contractSequence,
+        day.toUtc(),
+        ZikrSource.ring,
+      );
+
+      expect(round.total, 1);
+      expect(round.sequence, contractSequence);
+      expect(await repo.openSession(), round);
+      expect(await repo.dayTotals(today, today), {today: 1});
+    });
+
     test('the newest open session is returned', () async {
       final repo = repository();
       final first = await repo.startSession(contractSequence, day);
