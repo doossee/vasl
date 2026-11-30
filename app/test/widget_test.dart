@@ -4,6 +4,7 @@ import 'package:vasl/app.dart';
 import 'package:vasl/config/dependencies.dart';
 
 import '../testing/fakes/fake_settings_repository.dart';
+import '../testing/fakes/fake_zikr_repository.dart';
 
 void main() {
   testWidgets('app starts', (tester) async {
@@ -13,6 +14,7 @@ void main() {
           settingsRepositoryProvider.overrideWithValue(
             FakeSettingsRepository(),
           ),
+          zikrRepositoryProvider.overrideWithValue(FakeZikrRepository()),
         ],
         child: const VaslApp(),
       ),

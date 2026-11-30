@@ -5,8 +5,10 @@ import 'package:vasl/app.dart';
 import 'package:vasl/config/dependencies.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/ui/settings/widgets/settings_screen.dart';
+import 'package:vasl/ui/shell/vasl_tab_bar.dart';
 
 import '../../../../testing/fakes/fake_settings_repository.dart';
+import '../../../../testing/fakes/fake_zikr_repository.dart';
 
 Future<void> _pumpSettings(
   WidgetTester tester, {
@@ -23,12 +25,13 @@ Future<void> _pumpSettings(
         settingsRepositoryProvider.overrideWithValue(
           FakeSettingsRepository(stored),
         ),
+        zikrRepositoryProvider.overrideWithValue(FakeZikrRepository()),
       ],
       child: const VaslApp(),
     ),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('open-settings')));
+  await tester.tap(find.byKey(const Key('tab-2')));
   await tester.pumpAndSettle();
 }
 
@@ -78,7 +81,8 @@ void main() {
     await tester.tap(find.byKey(const Key('language-ru')));
     await tester.pump();
 
-    expect(find.text('Настройки'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Настройки'), findsOneWidget);
+    expect(find.widgetWithText(VaslTabBar, 'Настройки'), findsOneWidget);
   });
 
   for (final tag in ['uz', 'uz_Cyrl', 'ru', 'en']) {

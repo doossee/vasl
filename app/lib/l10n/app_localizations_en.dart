@@ -109,4 +109,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get readyZikrs => 'Ready-made zikrs';
+
+  @override
+  String get myZikrs => 'My zikrs';
+
+  @override
+  String get zikrDone => 'Zikr complete';
 }

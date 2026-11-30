@@ -110,4 +110,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cancel => 'Отмена';
+
+  @override
+  String get readyZikrs => 'Готовые зикры';
+
+  @override
+  String get myZikrs => 'Мои зикры';
+
+  @override
+  String get zikrDone => 'Зикр завершён';
 }

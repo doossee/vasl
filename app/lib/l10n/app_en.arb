@@ -146,5 +146,17 @@
   "cancel": "Cancel",
   "@cancel": {
     "description": "Closes a dialog without changes."
+  },
+  "readyZikrs": "Ready-made zikrs",
+  "@readyZikrs": {
+    "description": "Header of the ready-made zikrs in the list."
+  },
+  "myZikrs": "My zikrs",
+  "@myZikrs": {
+    "description": "Header of the person's own zikrs in the list."
+  },
+  "zikrDone": "Zikr complete",
+  "@zikrDone": {
+    "description": "Shown on the count screen when the sequence is complete."
   }
 }

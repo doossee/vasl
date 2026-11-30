@@ -15,6 +15,12 @@ abstract final class VaslSize {
   static const double target = 48, hairline = 1, icon = 24, iconInline = 20;
 }
 
+/// How strongly a palette color tints the background.
+abstract final class VaslTint {
+  static const double card = 0.05, selected = 0.1, glow = 0.4, veil = 0.16;
+  static const double sheen = 0.2, shade = 0.3, art = 0.45;
+}
+
 abstract final class VaslMotion {
   static const Duration short = Duration(milliseconds: 150);
   static const Duration medium = Duration(milliseconds: 250);

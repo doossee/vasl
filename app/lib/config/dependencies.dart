@@ -1,14 +1,23 @@
 import 'dart:async';
 
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vasl/data/database/app_database.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/data/repositories/settings_repository_prefs.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
 import 'package:vasl/data/repositories/zikr_repository_drift.dart';
+import 'package:vasl/data/repositories/zikr_repository_memory.dart';
 import 'package:vasl/data/services/haptics.dart';
 import 'package:vasl/data/services/haptics_vibration.dart';
+import 'package:vasl/domain/catalog/zikr_catalog.dart';
+import 'package:vasl/domain/models/calendar.dart';
+import 'package:vasl/domain/models/zikr.dart';
+
+/// The browser is only for looking at screens while developing: drift has no
+/// database there, and the app is released for Android and iOS.
+const _browserDevelopment = kIsWeb && kDebugMode;
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
@@ -23,9 +32,36 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
 });
 
 final zikrRepositoryProvider = Provider<ZikrRepository>(
-  (ref) => DriftZikrRepository(ref.watch(appDatabaseProvider)),
+  (ref) => _browserDevelopment
+      ? MemoryZikrRepository()
+      : DriftZikrRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// The ready-made zikrs this build offers.
+final zikrCatalogProvider = Provider<List<ZikrSequence>>(
+  (ref) => visibleCatalog(showDrafts: showDrafts || _browserDevelopment),
 );
 
 final hapticsProvider = Provider<ZikrHaptics>(
   (ref) => const VibrationHaptics(),
 );
+
+/// The local day, emitted again at every midnight.
+final todayProvider = StreamProvider.autoDispose<String>((ref) {
+  final clock = ref.watch(clockProvider);
+  final days = StreamController<String>();
+  Timer? timer;
+  void emit() {
+    final now = clock().toLocal();
+    days.add(dayKey(now));
+    final midnight = DateTime(now.year, now.month, now.day + 1);
+    timer = Timer(midnight.difference(now), emit);
+  }
+
+  emit();
+  ref.onDispose(() {
+    timer?.cancel();
+    unawaited(days.close());
+  });
+  return days.stream;
+});

@@ -1,0 +1,90 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:vasl/app.dart';
+import 'package:vasl/config/dependencies.dart';
+import 'package:vasl/ui/settings/widgets/settings_screen.dart';
+import 'package:vasl/ui/shell/vasl_tab_bar.dart';
+import 'package:vasl/ui/zikr/widgets/zikr_row.dart';
+import 'package:vasl/ui/zikr/widgets/zikr_tab.dart';
+
+import '../../../testing/fakes/fake_clock.dart';
+import '../../../testing/fakes/fake_haptics.dart';
+import '../../../testing/fakes/fake_settings_repository.dart';
+import '../../../testing/fakes/fake_zikr_repository.dart';
+
+Future<void> _pumpApp(WidgetTester tester) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
+        zikrRepositoryProvider.overrideWithValue(FakeZikrRepository()),
+        hapticsProvider.overrideWithValue(FakeHaptics()),
+        clockProvider.overrideWithValue(
+          FakeClock(DateTime(2026, 11, 30, 12)).call,
+        ),
+      ],
+      child: const VaslApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('exactly three tabs: Home, Zikr, Settings', (tester) async {
+    await _pumpApp(tester);
+
+    final labels = tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byType(VaslTabBar),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((text) => text.data);
+
+    expect(labels, ['Home', 'Zikr', 'Settings']);
+  });
+
+  testWidgets('tabs are at least 48 high and the selected one is announced', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpApp(tester);
+    await tester.tap(find.byKey(const Key('tab-1')));
+    await tester.pumpAndSettle();
+
+    for (var i = 0; i < 3; i++) {
+      final tab = find.byKey(Key('tab-$i'));
+      expect(tester.getSize(tab).height, greaterThanOrEqualTo(48));
+      expect(
+        tester.getSemantics(tab).flagsCollection.isSelected.toBoolOrNull(),
+        i == 1,
+      );
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('each tab opens its screen', (tester) async {
+    await _pumpApp(tester);
+    expect(find.text('vasl'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('tab-1')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ZikrTab), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('tab-2')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsOneWidget);
+  });
+
+  testWidgets('a normal build lists no unreviewed sequence', (tester) async {
+    await _pumpApp(tester);
+
+    await tester.tap(find.byKey(const Key('tab-1')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('zikr-new')), findsOneWidget);
+    expect(find.byType(ZikrRow), findsNothing);
+  });
+}

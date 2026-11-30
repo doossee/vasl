@@ -6,6 +6,7 @@ import 'package:vasl/domain/models/zikr.dart';
 import 'package:vasl/domain/models/zikr_progress.dart';
 import 'package:vasl/l10n/app_localizations.dart';
 import 'package:vasl/ui/core/theme/vasl_theme.dart';
+import 'package:vasl/ui/core/theme/vasl_tokens.dart';
 import 'package:vasl/ui/zikr/view_models/zikr_controller.dart';
 import 'package:vasl/ui/zikr/widgets/zikr_count_screen.dart';
 
@@ -125,6 +126,41 @@ void main() {
       expect(find.text(second.translitFor('en')), findsOneWidget);
       expect(find.text('0'), findsOneWidget);
       expect(find.text('of 33'), findsOneWidget);
+    });
+
+    testWidgets(
+      'at 100 it shows 34 of 34 and done; the next touch starts a new '
+      'round at 1',
+      (tester) async {
+        await _pumpCount(tester, state: _stateAt(_afterPrayer, 99));
+        expect(find.text('Zikr complete'), findsNothing);
+
+        await _touch(tester, 1);
+        expect(find.text('34'), findsOneWidget);
+        expect(find.text('of 34'), findsOneWidget);
+        expect(find.text('Zikr complete'), findsOneWidget);
+
+        await _touch(tester, 1);
+        expect(find.text('1'), findsOneWidget);
+        expect(find.text('of 33'), findsOneWidget);
+        expect(find.text('Zikr complete'), findsNothing);
+      },
+    );
+
+    testWidgets('stage bars are filled by the progress of each stage', (
+      tester,
+    ) async {
+      await _pumpCount(tester, state: _stateAt(_afterPrayer, 50));
+
+      final fills = find.descendant(
+        of: find.byType(FractionallySizedBox),
+        matching: find.byType(DecoratedBox),
+      );
+      final sizes = [for (var i = 0; i < 3; i++) tester.getSize(fills.at(i))];
+
+      expect(sizes.map((size) => size.height), everyElement(VaslSpace.s4));
+      expect(sizes[1].width, closeTo(sizes[0].width * 17 / 33, 0.01));
+      expect(sizes[2].width, 0);
     });
   });
 

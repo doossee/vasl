@@ -109,6 +109,15 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get cancel => 'Bekor qilish';
+
+  @override
+  String get readyZikrs => 'Tayyor zikrlar';
+
+  @override
+  String get myZikrs => 'Mening zikrlarim';
+
+  @override
+  String get zikrDone => 'Zikr yakunlandi';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -215,4 +224,13 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get cancel => 'Бекор қилиш';
+
+  @override
+  String get readyZikrs => 'Тайёр зикрлар';
+
+  @override
+  String get myZikrs => 'Менинг зикрларим';
+
+  @override
+  String get zikrDone => 'Зикр якунланди';
 }
