@@ -20,7 +20,7 @@ For any AI coding agent working in this repository (Claude Code, Cursor, Codex, 
 
 1. The GitHub issue you are working on.
 2. Its OpenSpec change: `proposal.md`, `design.md` (exact interfaces and file paths), your group in `tasks.md`, and `specs/`.
-3. `docs/architecture.md` and `docs/engineering/testing.md`.
+3. `docs/architecture.md` and `docs/engineering/testing.md`; for any screen or widget, also `docs/design-profile.md`.
 4. The SPEC.md sections the change names.
 
 ## How to work
