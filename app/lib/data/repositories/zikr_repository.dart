@@ -28,6 +28,13 @@ class ZikrSessionRow {
 abstract interface class ZikrRepository {
   Future<ZikrSessionRow?> openSession();
   Future<ZikrSessionRow> startSession(ZikrSequence s, DateTime now);
+
+  /// Creates a new session and saves its first tap as one atomic write.
+  Future<ZikrSessionRow> startSessionWithTap(
+    ZikrSequence sequence,
+    DateTime now,
+    ZikrSource source,
+  );
   Future<void> addTap(int sessionId, DateTime now, ZikrSource source);
   Future<bool> undoLastTap(int sessionId);
   Future<void> endSession(int sessionId, DateTime now);

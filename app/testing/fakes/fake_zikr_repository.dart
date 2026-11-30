@@ -17,8 +17,21 @@ class FakeZikrRepository implements ZikrRepository {
 
   @override
   Future<ZikrSessionRow> startSession(ZikrSequence s, DateTime now) async {
-    final entry = _Session(_nextId++, ZikrSequence.fromJson(s.toJson()));
+    final entry = _newSession(s);
     _sessions[entry.id] = entry;
+    return entry.row;
+  }
+
+  @override
+  Future<ZikrSessionRow> startSessionWithTap(
+    ZikrSequence sequence,
+    DateTime now,
+    ZikrSource source,
+  ) async {
+    final entry = _newSession(sequence);
+    entry.taps.add((day: dayKey(now.toLocal()), source: source));
+    _sessions[entry.id] = entry;
+    _tapChanges.add(null);
     return entry.row;
   }
 
@@ -100,6 +113,9 @@ class FakeZikrRepository implements ZikrRepository {
   }
 
   Future<void> close() => _tapChanges.close();
+
+  _Session _newSession(ZikrSequence sequence) =>
+      _Session(_nextId++, ZikrSequence.fromJson(sequence.toJson()));
 
   _Session _requireSession(int id) =>
       _sessions[id] ?? (throw StateError('Session $id does not exist.'));
