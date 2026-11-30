@@ -53,8 +53,8 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 ## 8. Count screen (#8, frontend: NodirbekXaydarov)
 
-- [ ] 8.1 Widget tests with `FakeZikrController`: touch → 1; 30 touches → 30; two fingers at once → +2; "−1" → decreases by 1 and adds nothing; after 33 touches the second stage's phrase and "0" are visible; the source line shows `sourceScreen`; `saveFailed` → the `saveFailed` text is visible; 320×568 screen with `textScaler` 2.0, a 200-character phrase, both themes → no overflow; the number's semantics label is `countOfTarget` ("12 of 33" in English). They fail first
-- [ ] 8.2 Implement per the mockup: name and source at the top; Arabic text right to left, transliteration, large number, "of N", stage bars; "total N" and "−1" at the bottom. Count with `Listener.onPointerDown` on `zikr-area`; the "−1" area is ≥ 48×48 and outside `zikr-area`; tests pass
+- [x] 8.1 Widget tests with `FakeZikrController`: touch → 1; 30 touches → 30; two fingers at once → +2; "−1" → decreases by 1 and adds nothing; after 33 touches the second stage's phrase and "0" are visible; the source line shows `sourceScreen`; `saveFailed` → the `saveFailed` text is visible; 320×568 screen with `textScaler` 2.0, a 200-character phrase, both themes → no overflow; the number's semantics label is `countOfTarget` ("12 of 33" in English). They fail first
+- [x] 8.2 Implement per the mockup: name and source at the top; Arabic text right to left, transliteration, large number, "of N", stage bars; "total N" and "−1" at the bottom. Count with `Listener.onPointerDown` on `zikr-area`; the "−1" area is ≥ 48×48 and outside `zikr-area`; tests pass
 
 ## 9. Zikr picker and custom zikr (#9, frontend: NodirbekXaydarov)
 
