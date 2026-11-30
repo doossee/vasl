@@ -83,7 +83,7 @@ Navigation uses 5 tabs: **Home · Zikr · Prayer · Qibla · Settings.**
 
 **Zikr.**
 - Choice: "After prayer" (SubhanAllah 33 / Alhamdulillah 33 / Allahu Akbar 34), several ready-made zikrs, "Custom": own phrase and own target.
-- Count screen: Arabic text, transliteration, large number, "of N", stage bars, "total", −1. At the top it shows where the count comes from: "screen" or "ring".
+- Count screen: Arabic text, transliteration, large number, "of N", stage bars, "total", −1. At the top it shows where the count comes from: "screen" or "ring". −1 sits at the top right, away from the thumb that counts at the bottom; only "total" stays at the bottom (decided 2026-11-30).
 - Without a ring: a touch anywhere on the screen = +1. The phone vibrates briefly on each count, longer at the end of a stage, with a special pattern at the end of a sequence (as in SPEC §3.1).
 - With a ring: zikr mode is turned on by a ring gesture (holding the mark) or by a button in the app (the Colmi has no mark, so only the button).
 - History: day / week / month.

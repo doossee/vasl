@@ -89,7 +89,7 @@ calm 1 · spacious 4 · strict 2 · brand-led 2 · conventional 2 (**assumed** f
 ## Open issues
 
 - The Palette mapped Material's `outline` to `hairline`, which would give text-field and button borders 1.4 : 1 contrast, below the 3 : 1 that WCAG 1.4.11 requires. Fixed in `design.md` on 2026-11-29: `outline` = `muted`, `outlineVariant` = `hairline`.
-- −1 at the bottom of the count screen (`tasks.md` 8.2) sits where the thumb counts without looking, so an accidental −1 is likely. To decide: move −1 to the top, or make it a long press.
+- −1 at the bottom of the count screen (`tasks.md` 8.2) sat where the thumb counts without looking, so an accidental −1 was likely. Decided by the founder on 2026-11-30: −1 moves to the top right, above the counting area; only "total" stays at the bottom (`tasks.md` 8.3).
 - Task frequencies and everyday products are assumed: check them with five people (`ui-rules`, `user-test.md`).
 
 ## Out of scope

@@ -7,7 +7,7 @@ Counting zikr in stages and sequences, with vibration and −1, so that a count 
 ## ADDED Requirements
 
 ### Requirement: Count every touch
-The app SHALL add exactly one to the count for every touch that lands on the counting area, including several fingers touching at the same moment. The −1 control MUST NOT count as a touch.
+The app SHALL add exactly one to the count for every touch that lands on the counting area, including several fingers touching at the same moment. The −1 control MUST NOT count as a touch, and it SHALL sit at the top of the count screen, above the counting area, away from the thumb that counts at the bottom.
 
 #### Scenario: Thirty touches
 - **WHEN** the person touches the counting area 30 times
@@ -20,6 +20,10 @@ The app SHALL add exactly one to the count for every touch that lands on the cou
 #### Scenario: Pressing −1
 - **WHEN** the person presses −1 at count 5
 - **THEN** the count is 4 and no touch is added
+
+#### Scenario: −1 is out of the thumb's way
+- **WHEN** the count screen is shown
+- **THEN** −1 is at the top right, above the counting area, and only "total" is at the bottom
 
 ### Requirement: Stages of a sequence
 The app SHALL show the current stage's phrase, the count within the stage and the stage target, derived from the total and the stage targets. A sequence is complete when the total equals the sum of its targets.
