@@ -6,7 +6,7 @@ We use **GitHub flow**: one long-lived branch, `master`, which is always green a
 
 | Where | Who | How |
 |---|---|---|
-| `master` | nobody directly | only through a pull request with green checks and one approval from another developer (enforced by a GitHub ruleset). The founder may push docs and specs directly. |
+| `master` | nobody directly | only through a pull request with green checks (enforced by a GitHub ruleset); no approval is required. The founder may push docs and specs directly. |
 | your branch `<issue>-<short-name>` | its author | push freely; `git push --force-with-lease` is fine on your own branch |
 | someone else's branch | nobody | suggest changes in the review instead |
 | tags `app-v*`, `fw-v*` | the founder | created with a GitHub Release (enforced by a ruleset) |
@@ -29,15 +29,15 @@ We use **GitHub flow**: one long-lived branch, `master`, which is always green a
 
 ## Review
 
-Order: **CI green → the other developer approves → the author squash-merges.** The founder's approval is needed only for releases: only the founder creates release tags (decision 2026-11-29). The founder and Claude may still comment on any pull request.
+Order: **CI green → the author squash-merges.** No approval is required, neither the founder's nor another developer's (decision 2026-11-29). The founder approves only releases: only the founder creates release tags. A review by the other developer is still requested and is welcome; the founder and Claude may comment on any pull request.
 
-| Pull request | Approved by |
+| Pull request | Review requested from |
 |---|---|
 | app, written by sisharpchi | NodirbekXaydarov |
 | app, written by NodirbekXaydarov | sisharpchi |
 | firmware, hardware, `data/` recordings | sisharpchi |
 
-GitHub requests the review automatically (`.github/CODEOWNERS`). The reviewer is the other app developer, whichever folders the pull request touches. A change to specs, architecture, scope, tap thresholds or the tap algorithm still goes to the founder first, as an issue comment, before anyone writes it.
+GitHub requests the review automatically (`.github/CODEOWNERS`). The reviewer is the other app developer, whichever folders the pull request touches. The author does not have to wait for it, but a reviewer's comments are answered before merging: every review thread must be resolved (enforced). A change to specs, architecture, scope, tap thresholds or the tap algorithm still goes to the founder first, as an issue comment, before anyone writes it.
 
 The reviewer checks:
 - every scenario in the change's specs that this task covers has a test, and the test would fail without the code;
@@ -49,7 +49,7 @@ The reviewer checks:
 
 Comment prefixes: `blocking:` (must change before merge), `question:`, `nit:` (optional). The author answers every comment; the reviewer resolves the thread. Review within one working day.
 
-Merging: the author merges once the approval and the checks are in; **squash merge only**; the branch is deleted automatically; `Closes #N` closes the issue.
+Merging: the author merges once the checks are green and every review thread is resolved; **squash merge only**; the branch is deleted automatically; `Closes #N` closes the issue.
 
 ## Versions
 

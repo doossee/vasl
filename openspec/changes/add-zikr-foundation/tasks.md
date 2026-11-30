@@ -27,29 +27,29 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 ## 4. Counting rules (#4, backend: sisharpchi)
 
-- [ ] 4.1 Tests in `test/domain/`: for `[33,33,34]`: `0` → stage 0, count 0; `32` → 0/32; `33` → stage 1, count 0; `66` → stage 2, count 0; `99` → 2/33; `100` → stage 2, count 34, `isComplete`; `101` and `-1` → `RangeError`. Events: `32` counted, `33` stageDone, `66` stageDone, `100` sequenceDone; single stage `[1]`, tap 1 → sequenceDone. They fail first
-- [ ] 4.2 Tests: `validatePhrase`: `''`, `'   '` → error; Arabic text and 200 characters → null. `validateTarget`: `'0'`, `'-5'`, `'100000'`, `'abc'`, `''` → error; `'1'`, `' 99999 '` → null. JSON round trip of every model gives an equal object
-- [ ] 4.3 Tests: `dayKey`; `rangeFor(week, Tuesday 2026-11-24)` → `('2026-11-23','2026-11-29')`; `rangeFor(month, 2026-11-24)` → `('2026-11-01','2026-11-30')`; February 2028 ends on `-29`; `day` → today twice
-- [ ] 4.4 Implement `lib/domain/models/`; `flutter test test/domain` passes
+- [x] 4.1 Tests in `test/domain/`: for `[33,33,34]`: `0` → stage 0, count 0; `32` → 0/32; `33` → stage 1, count 0; `66` → stage 2, count 0; `99` → 2/33; `100` → stage 2, count 34, `isComplete`; `101` and `-1` → `RangeError`. Events: `32` counted, `33` stageDone, `66` stageDone, `100` sequenceDone; single stage `[1]`, tap 1 → sequenceDone. They fail first
+- [x] 4.2 Tests: `validatePhrase`: `''`, `'   '` → error; Arabic text and 200 characters → null. `validateTarget`: `'0'`, `'-5'`, `'100000'`, `'abc'`, `''` → error; `'1'`, `' 99999 '` → null. JSON round trip of every model gives an equal object
+- [x] 4.3 Tests: `dayKey`; `rangeFor(week, Tuesday 2026-11-24)` → `('2026-11-23','2026-11-29')`; `rangeFor(month, 2026-11-24)` → `('2026-11-01','2026-11-30')`; February 2028 ends on `-29`; `day` → today twice
+- [x] 4.4 Implement `lib/domain/models/`; `flutter test test/domain` passes
 
 ## 5. Ready-made zikrs with draft protection (#5, backend: sisharpchi)
 
-- [ ] 5.1 Tests: `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` contains no sequence with an unreviewed phrase; with `true` it contains all 3; every sequence has a name and every phrase a transliteration and a meaning for the 4 languages; they fail first
-- [ ] 5.2 Implement `zikrCatalog`: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; separately `لَا إِلٰهَ إِلَّا اللّٰهُ` 100 and `أَسْتَغْفِرُ اللّٰهَ` 100; all `reviewed: false`; tests pass
-- [ ] 5.3 Write `docs/content/zikr-texts.md`: a table for the reviewer with Arabic, transliteration and meaning in 4 languages, source, who reviewed it and when
+- [x] 5.1 Tests: `after_prayer.targets == [33,33,34]`; `visibleCatalog(showDrafts: false)` contains no sequence with an unreviewed phrase; with `true` it contains all 3; every sequence has a name and every phrase a transliteration and a meaning for the 4 languages; they fail first
+- [x] 5.2 Implement `zikrCatalog`: `after_prayer` = `سُبْحَانَ اللّٰهِ` 33, `الْحَمْدُ لِلّٰهِ` 33, `اللّٰهُ أَكْبَرُ` 34; separately `لَا إِلٰهَ إِلَّا اللّٰهُ` 100 and `أَسْتَغْفِرُ اللّٰهَ` 100; all `reviewed: false`; tests pass
+- [x] 5.3 Write `docs/content/zikr-texts.md`: a table for the reviewer with Arabic, transliteration and meaning in 4 languages, source, who reviewed it and when
 
 ## 6. Database and repository (#6, backend: sisharpchi)
 
-- [ ] 6.1 Contract pull request (`Part of #6`): `ZikrRepository`, `ZikrSessionRow`, `zikrRepositoryProvider` (implementation may throw `UnimplementedError`), and `FakeZikrRepository` in `testing/fakes/`; merged first so task 7 and the frontend's tasks 9 and 10 can start
-- [ ] 6.2 Contract tests in `test/data/repositories/zikr_repository_contract.dart`, run against the drift implementation (database in a temporary file) and the fake: 7 taps → `total == 7`; close and reopen the database → `openSession()!.total == 7` (drift only); taps at 23:59:58 and 00:00:01 local → one in each day; `undoLastTap` removes from the second day; `undoLastTap` at 0 → `false`; ended session at 100 → `openSession()` is null; undo on it → `endedAt == null`, `total == 99`; `endSession` with no taps deletes the session; `dayTotals` returns only days with taps; deleting a custom zikr does not change a session in progress or the history. They fail first
-- [ ] 6.3 Implement `AppDatabase` (tables and column types from design.md, `schemaVersion` 1, `build.yaml` set up for `make-migrations`), `appDatabaseProvider` and `DriftZikrRepository`; run `dart run build_runner build`; contract tests pass for both implementations
+- [x] 6.1 Contract pull request (`Part of #6`): `ZikrRepository`, `ZikrSessionRow`, `zikrRepositoryProvider` (implementation may throw `UnimplementedError`), and `FakeZikrRepository` in `testing/fakes/`; merged first so task 7 and the frontend's tasks 9 and 10 can start
+- [x] 6.2 Contract tests in `test/data/repositories/zikr_repository_contract.dart`, run against the drift implementation (database in a temporary file) and the fake: 7 taps → `total == 7`; close and reopen the database → `openSession()!.total == 7` (drift only); taps at 23:59:58 and 00:00:01 local → one in each day; `undoLastTap` removes from the second day; `undoLastTap` at 0 → `false`; ended session at 100 → `openSession()` is null; undo on it → `endedAt == null`, `total == 99`; `endSession` with no taps deletes the session; `dayTotals` returns only days with taps; deleting a custom zikr does not change a session in progress or the history. They fail first
+- [x] 6.3 Implement `AppDatabase` (tables and column types from design.md, `schemaVersion` 1, `build.yaml` set up for `make-migrations`), `appDatabaseProvider` and `DriftZikrRepository`; run `dart run build_runner build`; contract tests pass for both implementations
 
 ## 7. Live count and vibration (#7, backend: sisharpchi)
 
-- [ ] 7.1 Contract pull request (`Part of #7`): `ZikrState`, `ZikrController` with the design.md methods (bodies may throw `UnimplementedError`), `zikrControllerProvider`, `ZikrHaptics`, `hapticsProvider`, and `FakeZikrController` and `FakeHaptics` in `testing/fakes/`; merged first so the frontend can start task 8
-- [ ] 7.2 Tests with `FakeClock`, `FakeHaptics` and `FakeZikrRepository`: 100 `tap` calls without waiting → after `idle()` the repository has 100; vibrations 97 × tap, 2 × stageDone, 1 × sequenceDone; the 100th tap ends the round (`openSession()` is null); 101st tap → new session, count 1, and `dayTotals` for today is 101; `restore()` in a new controller on the same repository → same number; the repository throws on the 5th tap → number 4, `saveFailed == true`, the next tap works; `undo` from stage 1, count 0 → stage 0, count 32; `undo` at 0 → nothing changes; `undo` after completion at 100 → 99, not complete; switching the sequence finishes the previous session and its taps stay in the history. They fail first
-- [ ] 7.3 Tests for `VibrationHaptics` through a mocked platform channel: `tap` → 40 ms; `stageDone` → 400 ms; `sequenceDone` → pattern `[0,150,120,150,120,150]`; a device without a vibration motor → no exception
-- [ ] 7.4 Implement; `flutter test test/ui/zikr/view_models test/data/services` passes
+- [x] 7.1 Contract pull request (`Part of #7`): `ZikrState`, `ZikrController` with the design.md methods (bodies may throw `UnimplementedError`), `zikrControllerProvider`, `ZikrHaptics`, `hapticsProvider`, and `FakeZikrController` and `FakeHaptics` in `testing/fakes/`; merged first so the frontend can start task 8
+- [x] 7.2 Tests with `FakeClock`, `FakeHaptics` and `FakeZikrRepository`: 100 `tap` calls without waiting → after `idle()` the repository has 100; vibrations 97 × tap, 2 × stageDone, 1 × sequenceDone; the 100th tap ends the round (`openSession()` is null); 101st tap → new session, count 1, and `dayTotals` for today is 101; `restore()` in a new controller on the same repository → same number; the repository throws on the 5th tap → number 4, `saveFailed == true`, the next tap works; `undo` from stage 1, count 0 → stage 0, count 32; `undo` at 0 → nothing changes; `undo` after completion at 100 → 99, not complete; switching the sequence finishes the previous session and its taps stay in the history. They fail first
+- [x] 7.3 Tests for `VibrationHaptics` through a mocked platform channel: `tap` → 40 ms; `stageDone` → 400 ms; `sequenceDone` → pattern `[0,150,120,150,120,150]`; a device without a vibration motor → no exception
+- [x] 7.4 Implement; `flutter test test/ui/zikr/view_models test/data/services` passes
 
 ## 8. Count screen (#8, frontend: NodirbekXaydarov)
 

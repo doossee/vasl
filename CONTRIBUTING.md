@@ -23,7 +23,7 @@ Found a problem in a plan, a spec or the architecture? Comment on the issue. Do 
    - app (in `app/`): after changing tables or ARB files, regenerate (`dart run build_runner build --delete-conflicting-outputs`, `flutter gen-l10n`); then `dart format .`, `flutter analyze` (no issues), `flutter test` (all pass);
    - firmware: `firmware/host-test/run.sh` ends with `ALL PASSED`.
 6. Open a pull request into `master` using the template; tick your boxes in `tasks.md`. Write `Closes #N` only in the pull request that finishes the issue; a contract pull request says `Part of #N`.
-7. Review: CI green → the other developer approves → you squash-merge. The founder's approval is needed only for releases.
+7. Merge: CI green → you squash-merge. No approval is required; the other developer's review is requested and welcome, and any review thread is resolved before merging. The founder approves only releases.
 
 You cannot push to `master`; GitHub enforces this.
 
