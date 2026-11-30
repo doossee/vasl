@@ -135,11 +135,25 @@ final zikrControllerProvider = NotifierProvider<ZikrController, ZikrState>(ZikrC
 // testing/fakes/fake_zikr_controller.dart — part of the contract pull request
 
 // lib/ui/core/theme/vasl_theme.dart — task 2
-class VaslColors extends ThemeExtension<VaslColors> { final Color background, text, muted, hairline, accent; }
+class VaslColors extends ThemeExtension<VaslColors> { final Color background, text, muted, hairline, accent, error; }
 ThemeData vaslTheme(Brightness b);   // ThemeData and ThemeExtension from package:material_ui (Decision 14)
 double contrastRatio(Color a, Color b);
 const String? arabicFontFamily;   // 'Amiri' if the founder agrees to the font, otherwise null
+TextStyle arabicStyle(BuildContext context);   // the "arabic" role of the type table, right to left
 // font files: assets/fonts/Amiri-Regular.ttf and assets/fonts/OFL.txt
+
+// lib/ui/core/theme/vasl_tokens.dart — task 2 (values and rules: "Design tokens")
+abstract final class VaslSpace {
+  static const double s4 = 4, s8 = 8, s12 = 12, s16 = 16, s24 = 24, s32 = 32, s48 = 48, s64 = 64;
+  static const double screenEdge = s24;   // left and right padding of every screen
+  static const double sectionGap = s32;   // between groups; inside a group s8 or s12
+}
+abstract final class VaslRadius { static const double small = 8, large = 16; }
+abstract final class VaslSize { static const double target = 48, hairline = 1, icon = 24, iconInline = 20; }
+abstract final class VaslMotion {
+  static const Duration short = Duration(milliseconds: 150), medium = Duration(milliseconds: 250);
+  static const Curve curve = Curves.easeOut;
+}
 
 // lib/ui/settings/view_models/settings_view_model.dart — task 3
 class AppSettings { final ThemeMode themeMode; final Locale? locale; }
@@ -187,7 +201,34 @@ A future plugin is added to these lists in the change that adds it. Task 2 adds 
 
 The error color (Claude's call; contrast 8.8 dark, 6.5 light) is used only for field errors and the save-failure message. No filled cards; dividers are thin lines; one accent color. Widgets read colors only from `VaslColors`.
 
-`ColorScheme` for Material widgets: `primary` and `secondary` = accent, `onPrimary` and `onSecondary` = background, `surface` = background, `onSurface` = text, `onSurfaceVariant` = muted, `outline` and `outlineVariant` = hairline, `error` = error, `onError` = background.
+`ColorScheme` for Material widgets: `primary` and `secondary` = accent, `onPrimary` and `onSecondary` = background, `surface` = background, `onSurface` = text, `onSurfaceVariant` = muted, `outline` = muted (borders of text fields and outlined buttons; hairline has 1.4 : 1, below the 3 : 1 that WCAG 1.4.11 asks of controls), `outlineVariant` = hairline (dividers only), `error` = error, `onError` = background.
+
+## Design tokens (task 2)
+
+From `docs/design-profile.md`: people of all ages count with one hand, without looking, at night and in the mosque. Widgets take spacing, sizes, radius and motion only from `vasl_tokens.dart` and text styles only from the theme; no bare numbers or hex values in widgets.
+
+Type: the system typeface (Roboto on Android, SF on iOS); Arabic in `arabicFontFamily`.
+
+| Role | Size / line height | Weight | Color | Material `TextTheme` slots |
+|---|---|---|---|---|
+| counter | 96 / 100 | 300 | text | `displayLarge` |
+| numeral | 48 / 52 | 300 | text | `displayMedium`, `displaySmall` |
+| title | 20 / 28 | 500 | text | `headlineLarge`, `headlineMedium`, `headlineSmall`, `titleLarge` |
+| body | 16 / 24 | 400; 500 in `titleMedium` and `labelLarge` | text | `titleMedium`, `bodyLarge`, `bodyMedium`, `labelLarge` |
+| caption | 14 / 20 | 400; 500 in `titleSmall` | muted | `titleSmall`, `bodySmall`, `labelMedium`, `labelSmall` |
+| arabic | 28 / 50 | 400 | text | `arabicStyle`, right to left |
+
+Counter and numeral use tabular figures (`FontFeature.tabularFigures()`), so the number does not shift while counting. No text is smaller than 14.
+
+Rules:
+- **Spacing:** only the `VaslSpace` scale; screens are padded by `screenEdge`; groups are separated by `sectionGap`, items inside a group by `s8` or `s12`.
+- **Depth:** thin lines only, no shadows: `elevation` 0 for cards, dialogs, sheets and bars; dialogs and sheets have a `hairline` border and a scrim behind them.
+- **Shapes:** text fields and chips `VaslRadius.small`; dialogs and sheets `VaslRadius.large`; buttons are pills (`StadiumBorder`), like the oval of the ring's mark.
+- **Targets:** every control is at least `VaslSize.target` × `VaslSize.target`; the counting area is the largest target on its screen.
+- **Icons:** Material Icons, outlined variants (`Icons.*_outlined`), `VaslSize.icon` in bars and `VaslSize.iconInline` next to text.
+- **Motion:** quiet and short, `VaslMotion.short` or `VaslMotion.medium` with `VaslMotion.curve`, no bounce. The number changes at the touch, never after an animation. When the system asks to reduce motion (`MediaQuery.disableAnimationsOf`), transitions are instant.
+- **Sound:** none.
+- **Text size:** layouts hold at system font scale 2.0 and with strings 1.5 × longer than English.
 
 ## Strings
 
