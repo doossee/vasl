@@ -9,3 +9,4 @@ app/.dart_tool/
 key.properties
 .claude/settings.local.json
 .superpowers/
+.env

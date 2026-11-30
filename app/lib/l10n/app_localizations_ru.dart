@@ -11,4 +11,103 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appName => 'vasl';
+
+  @override
+  String get tabHome => 'Главная';
+
+  @override
+  String get tabZikr => 'Зикр';
+
+  @override
+  String get tabSettings => 'Настройки';
+
+  @override
+  String get zikrToday => 'зикр сегодня';
+
+  @override
+  String get ringNotConnected => 'кольцо не подключено';
+
+  @override
+  String ofTarget(int n) {
+    return 'из $n';
+  }
+
+  @override
+  String totalCount(int n) {
+    return 'всего $n';
+  }
+
+  @override
+  String get sourceScreen => 'экран';
+
+  @override
+  String get customZikr => 'Свой зикр';
+
+  @override
+  String get phrase => 'Фраза';
+
+  @override
+  String get target => 'Цель';
+
+  @override
+  String get phraseRequired => 'Введите фразу';
+
+  @override
+  String get targetRange => 'Число от 1 до 99999';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get history => 'История';
+
+  @override
+  String get day => 'День';
+
+  @override
+  String get week => 'Неделя';
+
+  @override
+  String get month => 'Месяц';
+
+  @override
+  String get saveFailed =>
+      'Не удалось сохранить счёт. Проверьте свободное место.';
+
+  @override
+  String get theme => 'Тема';
+
+  @override
+  String get themeSystem => 'Системная';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get language => 'Язык';
+
+  @override
+  String get languageSystem => 'Как в телефоне';
+
+  @override
+  String get undo => '−1';
+
+  @override
+  String countOfTarget(int count, int target) {
+    return '$count из $target';
+  }
+
+  @override
+  String deleteCustomTitle(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get cancel => 'Отмена';
 }

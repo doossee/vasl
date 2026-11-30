@@ -101,11 +101,191 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'uz', scriptCode: 'Cyrl'),
   ];
 
-  /// No description provided for @appName.
+  /// The wordmark; always lowercase.
   ///
   /// In en, this message translates to:
   /// **'vasl'**
   String get appName;
+
+  /// Label of the Home tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// Label of the Zikr tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Zikr'**
+  String get tabZikr;
+
+  /// Label of the Settings tab and title of the Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tabSettings;
+
+  /// Caption under today's zikr total on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'zikr today'**
+  String get zikrToday;
+
+  /// Ring status line on Home while no ring is connected.
+  ///
+  /// In en, this message translates to:
+  /// **'ring not connected'**
+  String get ringNotConnected;
+
+  /// Under the counter: the target of the current stage.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n}'**
+  String ofTarget(int n);
+
+  /// Total of all touches in the round or the history range.
+  ///
+  /// In en, this message translates to:
+  /// **'total {n}'**
+  String totalCount(int n);
+
+  /// Where the count comes from: touching the screen.
+  ///
+  /// In en, this message translates to:
+  /// **'screen'**
+  String get sourceScreen;
+
+  /// Picker entry and form title for the person's own zikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom zikr'**
+  String get customZikr;
+
+  /// Label of the phrase field in the custom zikr form.
+  ///
+  /// In en, this message translates to:
+  /// **'Phrase'**
+  String get phrase;
+
+  /// Label of the target field in the custom zikr form.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get target;
+
+  /// Field error: the phrase is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a phrase'**
+  String get phraseRequired;
+
+  /// Field error: the target is not a number from 1 to 99999.
+  ///
+  /// In en, this message translates to:
+  /// **'A number from 1 to 99999'**
+  String get targetRange;
+
+  /// Button that saves a custom zikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Title of the History screen.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// History range: one day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get day;
+
+  /// History range: the week from Monday.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// History range: the calendar month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get month;
+
+  /// Shown when a touch could not be written to storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the count. Check free space.'**
+  String get saveFailed;
+
+  /// Settings section: the color theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// Theme option: follow the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// Theme option: light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Theme option: dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// Settings section: the interface language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// Language option: follow the phone's language.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get languageSystem;
+
+  /// Button that removes the last counted touch.
+  ///
+  /// In en, this message translates to:
+  /// **'−1'**
+  String get undo;
+
+  /// Screen reader label of the counter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {target}'**
+  String countOfTarget(int count, int target);
+
+  /// Confirmation title before deleting a custom zikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String deleteCustomTitle(String name);
+
+  /// Confirms deleting a custom zikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// Closes a dialog without changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate
