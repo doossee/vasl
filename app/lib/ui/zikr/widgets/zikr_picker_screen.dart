@@ -160,7 +160,8 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.only(top: VaslSpace.s12, bottom: VaslSpace.s12),
       child: Semantics(
         header: true,
-        child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+        // Not muted: the header can scroll over the ring.
+        child: Text(text, style: Theme.of(context).textTheme.titleMedium),
       ),
     );
   }

@@ -18,7 +18,11 @@ class VaslBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _BackdropPainter(style, VaslColors.of(context).accent),
+      painter: _BackdropPainter(
+        style,
+        VaslColors.of(context).accent,
+        Theme.of(context).brightness,
+      ),
       isComplex: style == VaslBackdropStyle.ring,
       child: child,
     );
@@ -26,10 +30,11 @@ class VaslBackdrop extends StatelessWidget {
 }
 
 class _BackdropPainter extends CustomPainter {
-  const _BackdropPainter(this.style, this.accent);
+  const _BackdropPainter(this.style, this.accent, this.brightness);
 
   final VaslBackdropStyle style;
   final Color accent;
+  final Brightness brightness;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -51,7 +56,9 @@ class _BackdropPainter extends CustomPainter {
             side,
           ),
           accent,
-          opacity: VaslTint.art,
+          opacity: brightness == Brightness.dark
+              ? VaslTint.artOnDark
+              : VaslTint.artOnLight,
         );
       case VaslBackdropStyle.waves:
         _wave(canvas, size, level: 0.80, height: 0.05, phase: 0.4, strength: 1);
@@ -152,5 +159,7 @@ class _BackdropPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BackdropPainter old) =>
-      old.style != style || old.accent != accent;
+      old.style != style ||
+      old.accent != accent ||
+      old.brightness != brightness;
 }
