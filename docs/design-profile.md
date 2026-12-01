@@ -1,6 +1,6 @@
 # Design profile: Vasl
 
-Written on 2026-11-29 with the `design-profile` skill of the founder's design plugin; updated on 2026-11-30 after a review of the screen mockups by the plugin's `design-reviewer`, and on 2026-12-01 with the founder's decision on the count screen's tabs. Every line is **found** (with its source), **told** (by the founder, with the date) or **assumed**. Design agents and reviewers read this file. The tokens themselves live in `openspec/changes/add-zikr-foundation/design.md`, section "Design tokens".
+Written on 2026-11-29 with the `design-profile` skill of the founder's design plugin; updated on 2026-11-30 after a review of the screen mockups by the plugin's `design-reviewer`, and on 2026-12-01 with the founder's decision on the count screen's tabs and a second review with plugin 0.11.0. The `design-profile` skill and the reviewer were removed from the plugin in 0.9.0; screens are now checked in three stages: `design-system` (the token check), `practical-ui` (PU-* rules and `checklist.md`) and `ux-rules` (LAW-* rules and WCAG 2.2). Every line is **found** (with its source), **told** (by the founder, with the date) or **assumed**. Design agents and reviewers read this file. The tokens themselves live in `openspec/changes/add-zikr-foundation/design.md`, section "Design tokens".
 
 ## Product
 
@@ -47,18 +47,19 @@ WCAG 2.2 AA (**assumed** default). Contrast of 4.5 or more for text is already a
 - Flutter; Material 3 widgets from the `material_ui` package (found: `design.md` Decision 14).
 - Themes: system, light, dark (found: specs `app-settings`).
 - Typefaces: interface text uses the system typeface, Roboto on Android and SF on iOS (told 2026-11-29). Arabic text uses Amiri 1.003 (told 2026-11-30, issue #2). Prayer names use a serif face (found: app design §6); which one is not decided (open issue).
-- Colour tokens (found: `design.md` Palette; contrast against the background computed on 2026-11-29 and rechecked on 2026-11-30):
+- Colour tokens (found: `design.md` Palette; contrast against the background computed on 2026-11-29, rechecked on 2026-11-30 and 2026-12-01; the plugin's token check passes every text, border and focus pair):
 
 | Role | Dark | Light | Contrast on background, dark / light |
 |---|---|---|---|
 | background | `#0B0B0B` | `#F7F5F0` | — |
 | text | `#F1EFE8` | `#2C2C2A` | 17.1 / 12.8 |
-| muted | `#888780` | `#5F5E5A` | 5.5 / 6.0 |
+| muted | `#B4B2A9` | `#5F5E5A` | 9.3 / 6.0 (APCA Lc 60 / 76) |
 | hairline | `#2C2C2A` | `#D3D1C7` | 1.4 / 1.4: dividers only |
 | accent | `#5DCAA5` | `#0F6E56` | 9.8 / 5.7 |
 | error | `#F09595` | `#A32D2D` | 8.9 / 6.5 |
 
-- Pairs that must never be the only sign of a state (found: review 2026-11-30): accent against muted is 1.8 : 1 dark and 1.05 : 1 light, so a selected tab, segment or item also changes shape or weight (an outline, a check mark, weight 500); a `hairline` fill is 1.4 : 1, so it never marks a selection and never draws a track or outline that carries meaning (use `muted`, or `accent` with `background` text: 9.8 / 5.7).
+- Pairs that must never be the only sign of a state (found: review 2026-11-30): accent against muted is 1.06 : 1 dark and 1.05 : 1 light, so a selected tab, segment or item also changes shape or weight (an outline, a check mark, weight 500); a `hairline` fill is 1.4 : 1, so it never marks a selection and never draws a track or outline that carries meaning (use `muted`, or `accent` with `background` text: 9.8 / 5.7).
+- The accent marks only what can be pressed and progress graphics; text that cannot be pressed uses text or muted (told 2026-12-01; `design.md` Palette).
 - Type, spacing, radius, size and motion tokens: `design.md`, "Design tokens" (added 2026-11-29). Missing roles: the next prayer's name and time (28 sp in the mockups) and the serif face for prayer names; add them before the prayer screens are built.
 
 ## Brand
@@ -87,26 +88,47 @@ References, for their principles and not their looks (found: app design §6): Pi
 - 2026-11-30: Arabic text uses Amiri 1.003 (told, issue #2). Reason: classic naskh, the same on every phone. Cost: about 0.5 MB in the app.
 - 2026-11-30: −1 sits at the top right of the count screen, above the counting area; only "total" stays at the bottom (told; `tasks.md` 8.3). Reason: at the bottom it sat where the thumb counts without looking, so an accidental −1 was likely. Cost: −1 cannot be reached with the counting thumb (a rare action).
 - 2026-12-01: the count screen hides the tab bar; a 48 dp back arrow at the top left and the system back lead to the zikr list, and the round stays open (told; specs `app-shell`, `tasks.md` 11.3). Reason: under the counting area the tab bar sat where the thumb counts without looking, so counting could switch the tab. Cost: another tab is two touches away from the count screen.
+- 2026-12-01: dark `muted` is `#B4B2A9`, not `#888780` (told; `design.md` Palette, `tasks.md` 2.5). Reason: `#888780` passes WCAG (5.5) but scores APCA Lc 38 on the dark background, too faint for "of 33", "total" and dates read by older people at night (`practical-ui` PU-COL-2). Cost: muted and text are closer (1.85 : 1), so hierarchy rests more on size and weight.
+- 2026-12-01: the accent marks only what can be pressed and progress graphics (told; `design.md` Palette). Reason: green text that cannot be pressed ("in 42 min", "Done…") teaches that green is not a button (PU-COL-7). Cost: the done message and countdowns are quieter.
+- 2026-12-01: picking another zikr while a round is unfinished asks first (told; specs `zikr-counting`, `tasks.md` 9.3). Reason: one touch on the list silently ended a round and lost its place, for example 12 of 33 in the second stage. Cost: one more touch when switching on purpose.
 - Only finished features get a tab: Home, Zikr and Settings now; Prayer and Qibla join later, five tabs in all (found: specs `app-shell`, app design §7).
 
 ## Thresholds
 
-The plugin's keys end in `-web`; this is a Flutter app, so its values are in dp and sp.
+Values in dp and sp (a Flutter app); rule IDs are the plugin's.
 
-- `text.body-web` = 16 sp for body text, and nothing smaller than 14 sp: all ages (told 2026-11-29).
-- `act.target-web` = 48 dp: Material's size; older people, one hand.
-- `act.danger-gap` = 16 dp between −1 and the counting area (review 2026-11-30, `tasks.md` 8.3): a touch just below −1 must not count, and a touch just above the counting area must not undo.
-- `state.text-expansion` = 1.5 ×: Uzbek and Russian strings are long.
-- `motion.frequent-max` = 250 ms; counting never waits for an animation.
+- Body text 16 sp, nothing smaller than 14 sp: all ages (told 2026-11-29). PU-TYPE-5 asks 18 for long reading; Vasl has none.
+- Targets 48 dp with at least 8 dp between them (PU-BTN-9, Material).
+- 16 dp between −1 and the counting area (review 2026-11-30, `tasks.md` 8.3; LAW-FITTS): a touch just below −1 must not count, and a touch just above the counting area must not undo.
+- Contrast: WCAG 4.5 : 1 for text and 3 : 1 for control borders; in the dark theme also APCA Lc 60 for text under 24 sp (PU-COL-2).
+- Strings fit at 1.5 × the English length: Uzbek and Russian are long.
+- Motion at most 250 ms; counting never waits for an animation (LAW-DOHERTY allows 400 ms; ours is stricter).
+
+## Where Vasl differs from `practical-ui`
+
+The product's decisions win (the skill's own rule); each line is the difference, found in the review of 2026-12-01.
+
+- PU-TYPE-3: three weights; 300 only for the 48 and 96 sp numerals ("large thin numerals", app design §6), 500 for titles and labels.
+- PU-TYPE-1 and 2: Amiri for Arabic; a serif face for prayer names in rows, not only in headings.
+- PU-TYPE-7: caption 14/20 is a little tighter than body 16/24; no effect on reading.
+- PU-COL-11: dark is the base theme ("like the ring").
+- PU-COL-4 and 8: one state colour (error) and no state surfaces; nothing else needs them yet.
+- PU-LAY-6: no shadows, thin lines only.
+- PU-COPY-2: captions start lowercase ("zikr today", "total 12").
+- PU-BTN-1: a secondary button is a `muted` outline with accent text; a tertiary button has no underline.
+- PU-FORM-7: a field's error sits under it (Material); the hint sits above it.
+- PU-LESS-1: the source line "screen" and "ring not connected" are shown although they never change in this version (specs `zikr-counting`, `app-shell`).
+- PU-BASE-3: from launch, counting takes two touches (the Zikr tab, then the row); the spec sets it.
 
 ## Open issues
 
 - "Week" in History: a calendar week from Monday (specs `zikr-history`) or the last 7 days (mockups). With a calendar week, future days show a dash, not 0.
 - The prayer day streak: what the person sees after a missed prayer. If the streak drops to zero, it may push people to mark "on time" for the number; options are week dots without a number, or a count that never resets.
 - The brand glow colour: turquoise (app accent) or amber (3D model, earlier logo concepts). `docs/brand.md` says the backlight colour is chosen in the app; whether the app accent follows that choice is unknown, and a free colour cannot keep the contrast above.
-- Short Uzbek labels for five tabs, chosen with a native speaker.
+- Tab labels: "Настройки" needs about 71 dp at 14 sp; with five tabs a 320 dp phone gives 64 dp each, so it does not fit even in Russian, and at font scale 2.0 it does not fit with three tabs (review 2026-12-01). Decide whether labels wrap to two lines or stop growing past a scale, and choose short Uzbek labels with a native speaker.
+- "ring not connected" on Home in a version without a ring reads like a fault (review 2026-12-01); hide it until the ring layer exists, or later make it a way into the ring screen.
 - The serif face for prayer names, and its Cyrillic and Uzbek coverage.
-- Task frequencies and everyday products are assumed: check them with five people (`ui-rules`, `user-test.md`); the same test can show whether people find the way out of the count screen.
+- Task frequencies and everyday products are assumed: check them with five people (`ux-rules`, LAW-AESTHETIC-USABILITY: watch what people do); the same test can show whether people find the way out of the count screen.
 
 ## Out of scope
 

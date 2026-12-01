@@ -103,11 +103,21 @@ Every touch SHALL belong to the local calendar day on which it was made, and −
 - **THEN** the second day has 0 and the first day still has 1
 
 ### Requirement: Switching zikr keeps history
-Starting a different sequence SHALL finish the current round; its touches MUST stay in the history.
+Starting a different sequence SHALL finish the current round; its touches MUST stay in the history. While the current round is unfinished (its count is above 0 and its sequence is not complete), the app SHALL first ask the person to confirm, naming the round and its place in it; if the person cancels, the round MUST stay open unchanged.
 
 #### Scenario: Switch mid-round
-- **WHEN** the person has 10 in one sequence and starts another
+- **WHEN** the person has 10 in one sequence, starts another and confirms
 - **THEN** the new sequence starts at 0 and today's total still includes the 10
+
+#### Scenario: Cancel the switch
+- **WHEN** a round of "After prayer" is open at 45 (12 of 33 in the second stage) and the person picks another zikr
+- **THEN** the app asks "Finish “After prayer” at 12 of 33?"
+- **AND WHEN** the person cancels
+- **THEN** "After prayer" stays open at 45
+
+#### Scenario: Nothing to lose
+- **WHEN** the open round is at 0 or its sequence is complete and the person picks another zikr
+- **THEN** the other zikr opens at 0 without a question
 
 ### Requirement: Source of each touch
 Every counted touch SHALL record its source, screen or ring, and the count screen SHALL show the current source.

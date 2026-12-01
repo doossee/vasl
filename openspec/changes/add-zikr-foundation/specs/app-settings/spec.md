@@ -14,7 +14,7 @@ The person SHALL be able to choose System, Light or Dark. Each theme MUST use th
 - **THEN** the whole app switches to the light palette at once
 
 #### Scenario: Contrast
-- **WHEN** the muted color #888780 is drawn on the dark background #0B0B0B
+- **WHEN** the muted color #B4B2A9 is drawn on the dark background #0B0B0B
 - **THEN** the contrast ratio is at least 4.5
 
 ### Requirement: Interface languages

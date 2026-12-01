@@ -194,12 +194,12 @@ A future plugin is added to these lists in the change that adds it. Task 2 adds 
 |---|---|---|
 | background | `#0B0B0B` | `#F7F5F0` |
 | text | `#F1EFE8` | `#2C2C2A` |
-| muted | `#888780` | `#5F5E5A` |
+| muted | `#B4B2A9` | `#5F5E5A` |
 | hairline | `#2C2C2A` | `#D3D1C7` |
 | accent | `#5DCAA5` | `#0F6E56` |
 | error | `#F09595` | `#A32D2D` |
 
-The error color (Claude's call; contrast 8.8 dark, 6.5 light) is used only for field errors and the save-failure message. No filled cards; dividers are thin lines; one accent color. Widgets read colors only from `VaslColors`.
+Dark `muted` was `#888780` until 2026-12-01; the founder chose `#B4B2A9` after a design review (APCA Lc 38 → 60 on the dark background; WCAG 5.5 → 9.3), so captions stay readable at night. The error color (Claude's call; contrast 8.8 dark, 6.5 light) is used only for field errors and the save-failure message. No filled cards; dividers are thin lines; one accent color. The accent marks only what can be pressed (buttons, links, the selected state of a control) and progress graphics (stage bars, history bars, week dots, the connected ring's mark, the compass needle); text that cannot be pressed uses `text` or `muted` (founder's decision 2026-12-01). Widgets read colors only from `VaslColors`.
 
 `ColorScheme` for Material widgets: `primary` and `secondary` = accent, `onPrimary` and `onSecondary` = background, `surface` = background, `onSurface` = text, `onSurfaceVariant` = muted, `outline` = muted (borders of text fields and outlined buttons; hairline has 1.4 : 1, below the 3 : 1 that WCAG 1.4.11 asks of controls), `outlineVariant` = hairline (dividers only), `error` = error, `onError` = background.
 
@@ -248,7 +248,8 @@ Drafts; the founder checks the Uzbek. Keys are the ARB keys.
 | phrase | Фраза | Ibora | Ибора | Phrase |
 | target | Цель | Maqsad | Мақсад | Target |
 | phraseRequired | Введите фразу | Iborani kiriting | Иборани киритинг | Enter a phrase |
-| targetRange | Число от 1 до 99999 | 1 dan 99999 gacha son | 1 дан 99999 гача сон | A number from 1 to 99999 |
+| targetRange | Число от 1 до 99 999 | 1 dan 99 999 gacha son | 1 дан 99 999 гача сон | A number from 1 to 99,999 |
+| targetHint | Сколько раз повторить, от 1 до 99 999 | Necha marta takrorlash: 1 dan 99 999 gacha | Неча марта такрорлаш: 1 дан 99 999 гача | How many times to repeat, from 1 to 99,999 |
 | save | Сохранить | Saqlash | Сақлаш | Save |
 | history | История | Tarix | Тарих | History |
 | day / week / month | День / Неделя / Месяц | Kun / Hafta / Oy | Кун / Ҳафта / Ой | Day / Week / Month |
@@ -262,6 +263,10 @@ Drafts; the founder checks the Uzbek. Keys are the ARB keys.
 | deleteCustomTitle | Удалить «{name}»? | «{name}» o‘chirilsinmi? | «{name}» ўчирилсинми? | Delete “{name}”? |
 | delete | Удалить | O‘chirish | Ўчириш | Delete |
 | cancel | Отмена | Bekor qilish | Бекор қилиш | Cancel |
+| countHint | Коснитесь экрана, чтобы считать | Sanash uchun ekranga teging | Санаш учун экранга тегинг | Touch the screen to count |
+| roundDone | Готово. Следующее касание начнёт новый круг | Tayyor. Keyingi teginish yangi davrani boshlaydi | Тайёр. Кейинги тегиниш янги даврани бошлайди | Done. The next touch starts a new round |
+| finishRoundTitle | Закончить «{name}» на {count} из {target}? | «{name}» {target} dan {count} da tugatilsinmi? | «{name}» {target} дан {count} да тугатилсинми? | Finish “{name}” at {count} of {target}? |
+| finishRound | Закончить | Tugatish | Тугатиш | Finish |
 
 Language names in the language picker are not translated; each is written in its own language: O‘zbekcha, Ўзбекча, Русский, English. Names of ready-made zikrs ("After prayer" and others) come from the catalog's `name` map, not from ARB files. History's total uses `totalCount`.
 
