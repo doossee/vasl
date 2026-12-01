@@ -38,6 +38,23 @@ On launch, if a round is open, the Zikr tab SHALL show it with its current numbe
 - **WHEN** a round is open at 21 and the person launches the app and opens Zikr
 - **THEN** that round is shown at 21
 
+### Requirement: No tabs on the count screen
+While the count screen is shown, the tab bar SHALL be hidden, so the thumb that counts cannot switch tabs. A back arrow at the top left of the count screen, at least 48 × 48 dp, and the system back SHALL lead to the zikr list with the tab bar; the round MUST stay open.
+
+#### Scenario: Count screen
+- **WHEN** the count screen is shown
+- **THEN** no tab bar is visible and a back arrow is at the top left
+
+#### Scenario: Back to the list
+- **WHEN** a round is open at 21 and the person presses the back arrow
+- **THEN** the zikr list is shown with the tab bar and its first row is that round at 21
+- **AND WHEN** the person opens that row
+- **THEN** the count screen shows 21
+
+#### Scenario: System back
+- **WHEN** the count screen is shown and the person presses the system back
+- **THEN** the zikr list is shown and the app stays open
+
 ### Requirement: No network
 The app MUST NOT use the network. The Android release build MUST NOT request the INTERNET permission.
 

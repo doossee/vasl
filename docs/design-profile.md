@@ -1,6 +1,6 @@
 # Design profile: Vasl
 
-Written on 2026-11-29 with the `design-profile` skill of the founder's design plugin; updated on 2026-11-30 after a review of the screen mockups by the plugin's `design-reviewer`. Every line is **found** (with its source), **told** (by the founder, with the date) or **assumed**. Design agents and reviewers read this file. The tokens themselves live in `openspec/changes/add-zikr-foundation/design.md`, section "Design tokens".
+Written on 2026-11-29 with the `design-profile` skill of the founder's design plugin; updated on 2026-11-30 after a review of the screen mockups by the plugin's `design-reviewer`, and on 2026-12-01 with the founder's decision on the count screen's tabs. Every line is **found** (with its source), **told** (by the founder, with the date) or **assumed**. Design agents and reviewers read this file. The tokens themselves live in `openspec/changes/add-zikr-foundation/design.md`, section "Design tokens".
 
 ## Product
 
@@ -86,6 +86,7 @@ References, for their principles and not their looks (found: app design §6): Pi
 - 2026-11-29: Material's `outline` is `muted` and `outlineVariant` is `hairline` (found: `design.md`). Reason: borders of fields and buttons need 3 : 1 (WCAG 1.4.11); `hairline` gives 1.4 : 1.
 - 2026-11-30: Arabic text uses Amiri 1.003 (told, issue #2). Reason: classic naskh, the same on every phone. Cost: about 0.5 MB in the app.
 - 2026-11-30: −1 sits at the top right of the count screen, above the counting area; only "total" stays at the bottom (told; `tasks.md` 8.3). Reason: at the bottom it sat where the thumb counts without looking, so an accidental −1 was likely. Cost: −1 cannot be reached with the counting thumb (a rare action).
+- 2026-12-01: the count screen hides the tab bar; a 48 dp back arrow at the top left and the system back lead to the zikr list, and the round stays open (told; specs `app-shell`, `tasks.md` 11.3). Reason: under the counting area the tab bar sat where the thumb counts without looking, so counting could switch the tab. Cost: another tab is two touches away from the count screen.
 - Only finished features get a tab: Home, Zikr and Settings now; Prayer and Qibla join later, five tabs in all (found: specs `app-shell`, app design §7).
 
 ## Thresholds
@@ -100,13 +101,12 @@ The plugin's keys end in `-web`; this is a Flutter app, so its values are in dp 
 
 ## Open issues
 
-- How the count screen sits in the Zikr tab (task 11): a tab bar under the counting area would be switched by the counting thumb, but without tabs the screen needs a visible way out. Proposal from the review: no tab bar on the count screen and a 48 dp back arrow at the top left, leading to the zikr list.
 - "Week" in History: a calendar week from Monday (specs `zikr-history`) or the last 7 days (mockups). With a calendar week, future days show a dash, not 0.
 - The prayer day streak: what the person sees after a missed prayer. If the streak drops to zero, it may push people to mark "on time" for the number; options are week dots without a number, or a count that never resets.
 - The brand glow colour: turquoise (app accent) or amber (3D model, earlier logo concepts). `docs/brand.md` says the backlight colour is chosen in the app; whether the app accent follows that choice is unknown, and a free colour cannot keep the contrast above.
 - Short Uzbek labels for five tabs, chosen with a native speaker.
 - The serif face for prayer names, and its Cyrillic and Uzbek coverage.
-- Task frequencies and everyday products are assumed: check them with five people (`ui-rules`, `user-test.md`); the same test can settle the first open issue.
+- Task frequencies and everyday products are assumed: check them with five people (`ui-rules`, `user-test.md`); the same test can show whether people find the way out of the count screen.
 
 ## Out of scope
 

@@ -71,6 +71,7 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 - [ ] 11.1 Tests with the real controller on `FakeZikrRepository`: exactly 3 tabs; after 5 touches on "Zikr", Home shows 5; with `FakeClock` at 23:59:59, set the clock to 00:00:01 and `pump(2 s)` → Home shows 0 without a restart; the ring line says "ring not connected"; changing theme and language in settings changes the screen immediately; on launch with an open session, Zikr shows its number; with no open session, Zikr shows the picker. They fail first
 - [ ] 11.2 Implement `todayProvider` (design.md Decision 12), `HomeScreen`, `VaslTab`, `vaslTabs`, and wire them in `app.dart` and `main.dart`; `flutter test` (all) passes and `flutter analyze` is clean
+- [ ] 11.3 No tabs on the count screen (founder's decision 2026-12-01; specs `app-shell`, "No tabs on the count screen"): while the Zikr tab shows `ZikrCountScreen`, the tab bar is hidden; a back arrow (Material's `BackButton`, at least 48 × 48 dp) sits at the left of the 8.3 top row, before the name; the arrow and the system back lead to `ZikrPickerScreen` with the tab bar, and the round stays open. Test first: with a round open at 21 the tab bar is not found and the back arrow is; pressing the arrow shows the picker with the tab bar and a first row at 21; opening that row shows 21 again; a simulated system back on the count screen shows the picker; at 320×568 with `textScaler` 2.0 the top row (back arrow, name with source, −1) does not overflow
 
 ## 12. Release build and phone check (#12, backend: sisharpchi)
 
