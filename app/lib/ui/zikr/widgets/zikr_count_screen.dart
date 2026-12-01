@@ -8,6 +8,8 @@ import '../../../domain/models/zikr_progress.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
+import '../../core/widgets/vasl_backdrop.dart';
+import '../../core/widgets/vasl_card.dart';
 import '../../settings/view_models/settings_view_model.dart';
 import '../view_models/zikr_controller.dart';
 
@@ -42,7 +44,10 @@ class ZikrCountScreen extends ConsumerWidget {
                   key: const Key('zikr-area'),
                   behavior: HitTestBehavior.opaque,
                   onPointerDown: (_) => count(),
-                  child: _CountArea(state),
+                  child: VaslBackdrop(
+                    style: VaslBackdropStyle.horizon,
+                    child: _CountArea(state),
+                  ),
                 ),
               ),
             ),
@@ -119,20 +124,33 @@ class _CountArea extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (arabic != null) ...[
+                      if (progress.isComplete) ...[
+                        const Center(child: _DoneMark()),
+                        const SizedBox(height: VaslSpace.s24),
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            l10n.zikrDone,
+                            style: text.titleLarge,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ] else ...[
+                        if (arabic != null) ...[
+                          Text(
+                            arabic,
+                            style: arabicStyle(context),
+                            textDirection: TextDirection.rtl,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: VaslSpace.s8),
+                        ],
                         Text(
-                          arabic,
-                          style: arabicStyle(context),
-                          textDirection: TextDirection.rtl,
+                          phrase.translitFor(tag),
+                          style: text.bodyLarge,
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: VaslSpace.s8),
                       ],
-                      Text(
-                        phrase.translitFor(tag),
-                        style: text.bodyLarge,
-                        textAlign: TextAlign.center,
-                      ),
                       const SizedBox(height: VaslSpace.sectionGap),
                       Semantics(
                         container: true,
@@ -184,6 +202,38 @@ class _CountArea extends StatelessWidget {
   }
 }
 
+/// A glowing ring with a check: the sequence is complete.
+class _DoneMark extends StatelessWidget {
+  const _DoneMark();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = VaslColors.of(context);
+
+    return Container(
+      width: VaslSpace.s64 + VaslSpace.s32,
+      height: VaslSpace.s64 + VaslSpace.s32,
+      decoration: ShapeDecoration(
+        color: colors.background,
+        shape: CircleBorder(
+          side: BorderSide(color: colors.accent, width: VaslSpace.s4),
+        ),
+        shadows: [
+          BoxShadow(
+            color: colors.accent.withValues(alpha: VaslTint.glow),
+            blurRadius: VaslSpace.s32,
+          ),
+        ],
+      ),
+      child: Icon(
+        Icons.check_outlined,
+        size: VaslSize.target,
+        color: colors.accent,
+      ),
+    );
+  }
+}
+
 class _Source extends StatelessWidget {
   const _Source(this.label);
 
@@ -191,20 +241,10 @@ class _Source extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = VaslColors.of(context);
-
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: VaslSpace.s16,
-          height: VaslSpace.s8,
-          decoration: ShapeDecoration(
-            shape: OvalBorder(
-              side: BorderSide(color: colors.accent, width: VaslSize.hairline),
-            ),
-          ),
-        ),
+        const VaslMark(),
         const SizedBox(width: VaslSpace.s8),
         Text(label, style: Theme.of(context).textTheme.bodySmall),
       ],
@@ -243,9 +283,10 @@ class _StageBars extends StatelessWidget {
                 ),
                 child: FractionallySizedBox(
                   widthFactor: _fill(index, target),
+                  heightFactor: 1,
                   child: DecoratedBox(
                     decoration: ShapeDecoration(
-                      color: colors.accent,
+                      gradient: accentGradient(colors),
                       shape: const StadiumBorder(),
                     ),
                   ),

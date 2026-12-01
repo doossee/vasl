@@ -80,6 +80,25 @@ double contrastRatio(Color a, Color b) {
   return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
 }
 
+/// The accent as light on metal; `background` reads on every part of it.
+List<Color> accentShades(VaslColors colors) {
+  final darker = colors.background.computeLuminance() < 0.5
+      ? colors.background
+      : colors.text;
+  final lighter = darker == colors.background ? colors.text : colors.accent;
+  return [
+    Color.lerp(colors.accent, lighter, VaslTint.sheen)!,
+    colors.accent,
+    Color.lerp(colors.accent, darker, VaslTint.shade)!,
+  ];
+}
+
+LinearGradient accentGradient(
+  VaslColors colors, {
+  AlignmentGeometry begin = AlignmentDirectional.centerStart,
+  AlignmentGeometry end = AlignmentDirectional.centerEnd,
+}) => LinearGradient(begin: begin, end: end, colors: accentShades(colors));
+
 TextStyle arabicStyle(BuildContext context) {
   return TextStyle(
     fontFamily: arabicFontFamily,
@@ -108,6 +127,15 @@ ThemeData vaslTheme(Brightness brightness) {
     ),
     textStyle: WidgetStatePropertyAll(text.labelLarge),
   );
+  final surface = Color.alphaBlend(
+    colors.text.withValues(alpha: VaslTint.card),
+    colors.background,
+  );
+  OutlineInputBorder field(Color color, [double width = VaslSize.hairline]) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(VaslRadius.small),
+        borderSide: BorderSide(color: color, width: width),
+      );
 
   return ThemeData(
     brightness: brightness,
@@ -177,17 +205,92 @@ ThemeData vaslTheme(Brightness brightness) {
       subtitleTextStyle: text.bodySmall,
     ),
     inputDecorationTheme: InputDecorationThemeData(
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(VaslRadius.small),
-      ),
+      filled: true,
+      fillColor: surface,
+      contentPadding: const EdgeInsets.all(VaslSpace.s16),
+      hintStyle: text.bodyLarge?.copyWith(color: colors.muted),
+      errorMaxLines: 3,
+      border: field(colors.muted),
+      enabledBorder: field(colors.muted),
+      focusedBorder: field(colors.accent, VaslSize.hairline * 2),
+      errorBorder: field(colors.error),
+      focusedErrorBorder: field(colors.error, VaslSize.hairline * 2),
     ),
     chipTheme: ChipThemeData(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(VaslRadius.small),
       ),
     ),
-    filledButtonTheme: FilledButtonThemeData(style: button),
-    outlinedButtonTheme: OutlinedButtonThemeData(style: button),
+    filledButtonTheme: FilledButtonThemeData(
+      style: button.copyWith(
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(
+            horizontal: VaslSpace.s24,
+            vertical: VaslSpace.s16,
+          ),
+        ),
+        backgroundBuilder: (context, states, child) => DecoratedBox(
+          decoration: ShapeDecoration(
+            shape: const StadiumBorder(),
+            gradient: states.contains(WidgetState.disabled)
+                ? null
+                : accentGradient(colors),
+            shadows: [
+              if (!states.contains(WidgetState.disabled))
+                BoxShadow(
+                  color: colors.accent.withValues(alpha: VaslTint.glow),
+                  blurRadius: VaslSpace.s16,
+                ),
+            ],
+          ),
+          child: child,
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: button.copyWith(
+        side: const WidgetStatePropertyAll(BorderSide.none),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? colors.muted
+              : colors.text,
+        ),
+        iconColor: WidgetStatePropertyAll(colors.accent),
+        // A gradient edge around a tinted fill.
+        backgroundBuilder: (context, states, child) {
+          final disabled = states.contains(WidgetState.disabled);
+          return DecoratedBox(
+            decoration: ShapeDecoration(
+              shape: const StadiumBorder(),
+              color: disabled ? colors.hairline : null,
+              gradient: disabled ? null : accentGradient(colors),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(VaslSize.hairline),
+              child: DecoratedBox(
+                decoration: ShapeDecoration(
+                  shape: const StadiumBorder(),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color.alphaBlend(
+                        colors.accent.withValues(
+                          alpha: disabled ? 0 : VaslTint.selected,
+                        ),
+                        colors.background,
+                      ),
+                      surface,
+                    ],
+                  ),
+                ),
+                child: child,
+              ),
+            ),
+          );
+        },
+      ),
+    ),
     textButtonTheme: TextButtonThemeData(style: button),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: button.copyWith(elevation: const WidgetStatePropertyAll(0)),
@@ -209,6 +312,7 @@ TextTheme _textTheme(VaslColors colors) {
     return TextStyle(
       fontSize: size,
       height: lineHeight / size,
+      letterSpacing: 0,
       fontWeight: weight,
       color: color,
       leadingDistribution: TextLeadingDistribution.even,

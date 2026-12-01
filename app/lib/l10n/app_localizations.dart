@@ -286,6 +286,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// Header of the ready-made zikrs in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made zikrs'**
+  String get readyZikrs;
+
+  /// Header of the person's own zikrs in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'My zikrs'**
+  String get myZikrs;
+
+  /// Shown on the count screen when the sequence is complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Zikr complete'**
+  String get zikrDone;
 }
 
 class _AppLocalizationsDelegate

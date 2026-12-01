@@ -30,5 +30,8 @@
   "countOfTarget": "{target} dan {count}",
   "deleteCustomTitle": "«{name}» o‘chirilsinmi?",
   "delete": "O‘chirish",
-  "cancel": "Bekor qilish"
+  "cancel": "Bekor qilish",
+  "readyZikrs": "Tayyor zikrlar",
+  "myZikrs": "Mening zikrlarim",
+  "zikrDone": "Zikr yakunlandi"
 }
