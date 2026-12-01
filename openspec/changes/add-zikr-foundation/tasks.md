@@ -78,11 +78,11 @@ Each group is one GitHub issue and one pull request; groups 6 and 7 start with a
 
 ## 12. Release build and phone check (#12, backend: sisharpchi)
 
-- [ ] 12.1 Integration test `integration_test/count_survives_restart_test.dart` on an emulator or phone: 7 touches, tear down the app and its database, start again → 7; result pasted in the pull request
+- [x] 12.1 Integration test `integration_test/count_survives_restart_test.dart` on an emulator or phone: 7 touches, tear down the app and its database, start again → 7; result pasted in the pull request
 - [ ] 12.2 `flutter build apk --debug --dart-define=VASL_SHOW_DRAFTS=true` prints `✓ Built build/app/outputs/flutter-apk/app-debug.apk`; `flutter build ios --no-codesign` builds (on a Mac)
-- [ ] 12.3 `flutter build apk --release`, then `apkanalyzer manifest permissions <apk>` shows no `android.permission.INTERNET`
-- [ ] 12.4 `.github/workflows/release.yml`: on `release: published` with a tag `app-v*`, build the release APK signed with the key from repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) and upload it to that release; without the secrets it fails with a message naming them
-- [ ] 12.5 Write `docs/testing/plan-1-phone-check.md` for the founder, one step at a time with the expected screen: install; 33 touches and vibration; close from recent apps and open → same number; reboot → same number; change language and theme; note phone model and Android version
+- [x] 12.3 `flutter build apk --release`, then `apkanalyzer manifest permissions <apk>` shows no `android.permission.INTERNET`
+- [x] 12.4 `.github/workflows/release.yml`: on `release: published` with a tag `app-v*`, build the release APK signed with the key from repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) and upload it to that release; without the secrets it fails with a message naming them
+- [x] 12.5 Write `docs/testing/plan-1-phone-check.md` for the founder, one step at a time with the expected screen: install; 33 touches and vibration; close from recent apps and open → same number; reboot → same number; change language and theme; note phone model and Android version
 - [ ] 12.6 Send the debug APK to the founder; he posts the result in the issue and closes it (the pull request says `Part of #12`); whatever is found becomes new issues before the next change
 
 ## Workflow follow-up
