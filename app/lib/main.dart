@@ -7,10 +7,14 @@ import 'ui/zikr/view_models/zikr_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final container = ProviderContainer();
+  runApp(await prepareApp(ProviderContainer()));
+}
+
+Future<Widget> prepareApp(ProviderContainer container) async {
   await container.read(appSettingsProvider.notifier).loaded;
   await container.read(zikrControllerProvider.notifier).restore();
-  runApp(
-    UncontrolledProviderScope(container: container, child: const VaslApp()),
+  return UncontrolledProviderScope(
+    container: container,
+    child: const VaslApp(),
   );
 }
