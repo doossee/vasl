@@ -22,6 +22,15 @@ flutter run
 
 If Flutter lists several devices, choose one with `flutter run -d <device-id>`.
 
+## Build for iOS
+
+On macOS with Xcode 26.1.1 or newer, run from `app/`. The build flag
+compiles the location plugin with foreground-only authorization support.
+
+```sh
+BYPASS_PERMISSION_LOCATION_ALWAYS=1 flutter build ios --no-codesign
+```
+
 ## Run the checks
 
 Run these commands from `app/`.
