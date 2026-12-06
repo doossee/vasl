@@ -2,9 +2,13 @@ import 'dart:async';
 
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vasl/data/database/app_database.dart';
+import 'package:vasl/data/repositories/prayer_city_asset.dart';
 import 'package:vasl/data/repositories/prayer_location_repository.dart';
+import 'package:vasl/data/repositories/prayer_location_repository_local.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/data/repositories/settings_repository_prefs.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
@@ -12,6 +16,7 @@ import 'package:vasl/data/repositories/zikr_repository_drift.dart';
 import 'package:vasl/data/repositories/zikr_repository_memory.dart';
 import 'package:vasl/data/services/haptics.dart';
 import 'package:vasl/data/services/haptics_vibration.dart';
+import 'package:vasl/data/services/location/foreground_location_geolocator.dart';
 import 'package:vasl/domain/catalog/zikr_catalog.dart';
 import 'package:vasl/domain/models/calendar.dart';
 import 'package:vasl/domain/models/zikr.dart';
@@ -27,8 +32,11 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 );
 
 final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
-  (ref) =>
-      throw UnimplementedError('Prayer location implementation follows #73'),
+  (ref) => LocalPrayerLocationRepository(
+    loadCatalog: () => loadPrayerCityCatalog(rootBundle),
+    preferences: SharedPreferencesAsync(),
+    location: GeolocatorForegroundLocation(),
+  ),
 );
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
