@@ -15,6 +15,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: 3.5.0
+  geolocator: 14.1.2
   intl: 0.20.3
   material_ui: 1.11.1
   shared_preferences: 2.5.6
@@ -34,6 +35,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/OFL.txt
+    - assets/cities/ATTRIBUTION.md
+    - assets/cities/prayer_cities.json
   fonts:
     - family: Amiri
       fonts:
