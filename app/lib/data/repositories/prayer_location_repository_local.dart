@@ -7,12 +7,10 @@ import 'prayer_location_repository.dart';
 
 class LocalPrayerLocationRepository implements PrayerLocationRepository {
   LocalPrayerLocationRepository({
-    required Future<PrayerCityCatalog> Function() loadCatalog,
-    required SharedPreferencesAsync preferences,
-    required ForegroundLocation location,
-  }) : _loadCatalog = loadCatalog,
-       _preferences = preferences,
-       _location = location;
+    required this._loadCatalog,
+    required this._preferences,
+    required this._location,
+  });
 
   static const _selectedCityKey = 'settings.prayerCityId';
 

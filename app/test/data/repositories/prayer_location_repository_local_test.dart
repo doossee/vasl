@@ -74,7 +74,7 @@ void main() {
     () async {
       final preferences = _TestPreferences({
         'settings.prayerCityId': tashkent.id,
-      })..failWrites = true;
+      }, failWrites: true);
       final repository = LocalPrayerLocationRepository(
         loadCatalog: () async => catalog,
         preferences: preferences,
@@ -99,10 +99,10 @@ void main() {
 }
 
 class _TestPreferences implements SharedPreferencesAsync {
-  _TestPreferences(this.values);
+  _TestPreferences(this.values, {this.failWrites = false});
 
   final Map<String, int> values;
-  bool failWrites = false;
+  final bool failWrites;
 
   @override
   Future<int?> getInt(String key) async => values[key];
