@@ -18,6 +18,8 @@ We do not have our own ring yet. The first version of the app is a **standalone*
 
 **Non-goals (not done in v1):** publishing to the App Store and Google Play; account and cloud; ads and paid features; blocking apps until prayer; Apple Watch; prayer times at mosques; paid themes and icons; the final binary ring protocol (will come when it is known who writes the firmware; SPEC §11a).
 
+**Backlog (founder's decision 2026-12-07):** the issues #30–#93 that sisharpchi planned from the reference audit (`docs/planning/reference-app-backlog.md`, `docs/planning/issue-ownership.md`) stay. They extend this design with a prayer-based day planner, habit history and life-area statistics, a prayer and fasting journal, a reading journal and learning cards. Each is built through its own OpenSpec change, approved by the founder. The non-goals above stay the default: an issue that touches one of them (accounts #41, supporter features #42, mosque timetables #44, app blocking #45, invitations #59, Apple Watch #66) starts as a review, and only its approved OpenSpec change lifts the non-goal for that feature. Worship stays free.
+
 **Anti-goals (failure, even if it "works"):**
 - the zikr count is lost or resets by itself (SPEC 9a, R1);
 - a prayer reminder did not arrive;
@@ -163,6 +165,8 @@ Minimal model as in SPEC §7, plus:
 ## 12. Who decided what
 
 **Decided by the founder:** a standalone app for testing with the founder's acquaintances; option 1 for the ring connection; the Colmi R02 comes first; Weslamic is not needed; taps are the main feature, both sensitivity and gestures are configurable; style: dark "like the ring" with the lightness of Pillars, plus a light theme; almost all Pillars features, including the qibla compass; two phases; in phase 1 only the founder wears the Colmi R02, his phone is Android; we reflash the Colmi R02.
+
+**Decided by the founder later:** 2026-12-07: sisharpchi manages the project; the backlog #30–#93 stays (§2); for prayer location, the choices of `add-prayer-location` (a GeoNames city catalog on the phone, foreground-only `geolocator`, the nearest listed city offered only with confirmation).
 
 **Decided by me (can be changed):** Android is tested first; distribution method; manual theme choice in settings; one slider instead of "strict / sensitive" modes; the "Tap check" screen; 5 tabs; developer mode with a virtual ring and CSV recording; counting with the screen off; prayer streak = consecutive days when all five are logged "on time" or "late", a missed prayer breaks it; notifications "off / vibration / short / full adhan"; Hijri adjustment ±1 day; turquoise accent by default; the app tracks zikr stages, the ring only gives "+1"; prototype A firmware is separate work; location is checked when the app is opened, without background access; if the calculation does not match the official schedule, we embed the tables.
 

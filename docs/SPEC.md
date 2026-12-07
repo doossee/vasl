@@ -235,6 +235,8 @@ The final protocol (binary, versioned, with transfer of the prayer schedule and 
 
 Phase 2: widgets, fasting tracking, pause (menstruation), Fajr alarm, tahajjud and Duha.
 
+Backlog (founder's decision 2026-12-07): issues #30–#93, planned from the reference audit in `docs/planning/`: a prayer-based day planner, habit history, a prayer and fasting journal, a reading journal, learning cards, and reviews of items that are non-goals in v1. Details and limits: app design §2.
+
 **Good defaults.** Most users change nothing.
 
 ### Data model (minimum)

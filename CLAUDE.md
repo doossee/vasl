@@ -19,7 +19,8 @@ Full product spec: `docs/SPEC.md`. **Read it before any work.** Name and brand: 
 
 ## Roles (decision 2026-11-27)
 - **Developers** write the code (app, firmware) and build the hardware. They set up their own tools.
-- **The founder together with Claude** own tasks, architecture, specs, splitting the work and the process. In the founder's sessions Claude does not write product code: it writes OpenSpec changes, docs and issues, and reviews pull requests.
+- **sisharpchi manages the project (decision 2026-12-07):** he plans the backlog and the issues (`docs/planning/`), writes OpenSpec changes and splits the work. The founder approves new scope, often in chat; the change or its pull request records the approval.
+- **The founder** approves scope and releases. In the founder's sessions Claude does not write product code and does not create issues or tasks that compete with sisharpchi's plan: it answers the founder's questions, records his decisions in the docs and reviews pull requests when asked.
 - When working for a developer: follow `AGENTS.md`, the assigned issue and its task group. Changes to the spec, architecture or scope go to the founder first.
 - **Merging (decision 2026-11-29):** a pull request is merged by its author once CI is green; no approval is required, neither the founder's nor another developer's. The other developer's review is requested but optional. The founder approves only releases (only he creates release tags).
 
@@ -37,4 +38,4 @@ Full product spec: `docs/SPEC.md`. **Read it before any work.** Name and brand: 
 - `app/` (in progress): Flutter, 5 tabs. Approved design: `docs/superpowers/specs/2026-11-23-vasl-app-design.md`. Architecture: `docs/architecture.md`.
 
 ## Current stage
-M1: the hardware developer builds Prototype A and does the first firmware upload (#13–#16). App: OpenSpec change `openspec/changes/add-zikr-foundation/` (issues #1–#12) is with the developers. Next changes to write: ring layer, prayer and qibla, Colmi R02, distribution.
+M1: the hardware developer builds Prototype A and does the first firmware upload (#13–#16). App: `add-zikr-foundation` (#1–#12) is merged, but its `tasks.md` still has open boxes: 2.5, 8.3, 8.4, 9.3 and 11.3 (the founder's design decisions of 2026-11-30 and 2026-12-01), 1.7, 12.2 and 12.6 (the first APK for the founder). Prayer: `add-prayer-location`, `add-prayer-timetable` and `add-prayer-reminders`, approved by the founder. The rest of the backlog, #30–#93, is planned in `docs/planning/` (approved 2026-12-07; app design §2).
