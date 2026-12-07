@@ -10,6 +10,10 @@ Use a debug build on a physical Android device. Install it with a temporary, dis
 2. Exempt only the test package in those settings, return to the app and rerun with `--dart-define=VASL_TEST_BATTERY_EXEMPT=true`. The app should now report unrestricted battery access and the pending test alarm should still be unique.
 3. While outside the test app, confirm one Fajr notification arrives and no cancelled Dhuhr notification arrives. Remove the temporary test package afterward.
 
+### Recorded run
+
+On 2026-12-07, a physical Xiaomi 2201116PG running Android 13 passed the restricted test (`+1: All tests passed!`). Android opened `android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS` in Xiaomi Power Keeper. After the test package was added to Android's battery exemption list through ADB, the exempt run reported unrestricted access and passed again. With the app in the background, Android reported one active notification tagged `vasl.prayer.device-test.fajr` and zero tagged `vasl.prayer.device-test.dhuhr`. The test package and its temporary exemption were removed. The regular Vasl installation was still present.
+
 ## Apple platforms and audio
 
 iOS uses system local notifications. The vibration preference schedules a silent notification. iOS controls whether a silent notification produces haptic feedback. The adhan modes use the default notification sound until approved recordings are available. Full adhan playback, interruption and device evidence with those recordings are tracked in #53.

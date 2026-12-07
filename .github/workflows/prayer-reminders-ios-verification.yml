@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   ios-simulator:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     defaults:
       run:
@@ -24,4 +24,7 @@ jobs:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
-      - run: flutter build ios --simulator --debug
+      - run: |
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          flutter build ios --simulator --debug
