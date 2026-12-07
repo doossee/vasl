@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as zone_data;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:vasl/domain/models/hijri_calendar.dart';
 import 'package:vasl/domain/models/prayer_calculation.dart';
 import 'package:vasl/domain/models/prayer_city.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
@@ -39,7 +40,8 @@ class LocalPrayerRepository implements PrayerRepository {
     final settings = await loadSettings();
     final zone = _getLocation(city.timeZoneId);
     final now = _clock().toUtc();
-    final today = date ?? _civilDate(now, zone);
+    final currentDay = _civilDate(now, zone);
+    final displayedDay = date ?? currentDay;
     final dailyTimes = <DateTime, Map<PrayerTime, DateTime>>{};
 
     Map<PrayerTime, DateTime> calculate(DateTime day) {
@@ -50,7 +52,7 @@ class LocalPrayerRepository implements PrayerRepository {
         Duration(minutes: settings.offsets[prayer] ?? 0);
 
     final entries = {
-      for (final entry in calculate(today).entries)
+      for (final entry in calculate(displayedDay).entries)
         entry.key: entry.value.add(offset(entry.key)),
     };
 
@@ -75,9 +77,19 @@ class LocalPrayerRepository implements PrayerRepository {
       }
     }
 
+    final sunset = calculate(displayedDay)[PrayerTime.maghrib];
+    final afterSunset =
+        displayedDay == currentDay && sunset != null && !now.isBefore(sunset);
+    final hijriDay = DateTime.utc(
+      displayedDay.year,
+      displayedDay.month,
+      displayedDay.day + (afterSunset ? 1 : 0) + settings.hijriCorrection,
+    );
+
     return PrayerTimetable(
       city: city,
-      date: today,
+      date: displayedDay,
+      hijriDate: islamicCivilDate(hijriDay),
       entries: entries,
       nextPrayer: next,
     );

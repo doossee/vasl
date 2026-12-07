@@ -54,6 +54,67 @@ LocalPrayerRepository _open(
 
 void main() {
   test(
+    'the Hijri day advances at sunset and stays the same at midnight',
+    () async {
+      final before = _open(
+        DateTime.utc(2026, 12, 6, 11, 56, 59),
+        city: tashkent,
+      );
+      final atSunset = _open(DateTime.utc(2026, 12, 6, 11, 57), city: tashkent);
+      final midnight = _open(DateTime.utc(2026, 12, 6, 19), city: tashkent);
+
+      expect((await before.load())?.hijriDate, (year: 1448, month: 6, day: 25));
+      expect((await atSunset.load())?.hijriDate, (
+        year: 1448,
+        month: 6,
+        day: 26,
+      ));
+      final midnightTimetable = await midnight.load();
+      expect(midnightTimetable?.date, DateTime.utc(2026, 12, 7));
+      expect(midnightTimetable?.hijriDate, (year: 1448, month: 6, day: 26));
+    },
+  );
+
+  test('the manual prayer offset does not change the Hijri boundary', () async {
+    final repository = _open(DateTime.utc(2026, 12, 6, 11, 57), city: tashkent);
+    await repository.saveSettings(
+      PrayerCalculationSettings(
+        offsets: {PrayerTime.maghrib: 2},
+        hijriCorrection: 1,
+      ),
+    );
+
+    final timetable = await repository.load();
+
+    expect(timetable?.hijriDate, (year: 1448, month: 6, day: 27));
+    expect(
+      timetable?.entries[PrayerTime.maghrib],
+      DateTime.utc(2026, 12, 6, 11, 59),
+    );
+  });
+
+  test(
+    'explicit daytime dates span the end of a civil Islamic leap year',
+    () async {
+      final repository = _open(DateTime.utc(2026, 12, 6), city: tashkent);
+      final endOfYear = await repository.load(date: DateTime.utc(2026, 6, 16));
+      final startOfYear = await repository.load(
+        date: DateTime.utc(2026, 6, 17),
+      );
+
+      expect(endOfYear?.hijriDate, (year: 1447, month: 12, day: 30));
+      expect(startOfYear?.hijriDate, (year: 1448, month: 1, day: 1));
+      await repository.saveSettings(
+        PrayerCalculationSettings(hijriCorrection: -1),
+      );
+      expect(
+        (await repository.load(date: DateTime.utc(2026, 6, 17)))?.hijriDate,
+        (year: 1447, month: 12, day: 30),
+      );
+    },
+  );
+
+  test(
     'saving a method refreshes both the daily list and the next prayer',
     () async {
       final repository = _open(

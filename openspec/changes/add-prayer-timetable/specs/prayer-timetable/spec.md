@@ -56,3 +56,19 @@ The app SHALL provide an offline Hijri date with a manual correction of minus on
 
 - **WHEN** the active Hijri correction is zero and the person saves plus one day
 - **THEN** the effective correction is one day
+
+#### Scenario: Hijri day changes at the selected city's sunset
+
+- **WHEN** Tashkent is selected, its 2026-12-06 sunset fixture is 11:57 UTC and the manual Hijri correction is zero
+- **THEN** at 11:56:59 UTC the result is 1448-06-25 and at 11:57 UTC it is 1448-06-26
+- **AND** at 19:00 UTC the civil date is 2026-12-07 and the Hijri date is still 1448-06-26
+
+#### Scenario: Hijri correction does not use the manual prayer offset
+
+- **WHEN** the same selected city's local sunset is 2026-12-06 11:57 UTC, Maghrib has an offset of +2 minutes, the manual Hijri correction is +1 day and the instant is 11:57 UTC
+- **THEN** the Hijri date is 1448-06-27 and the adjusted Maghrib row is 11:59 UTC
+
+#### Scenario: The civil Islamic calendar rolls over a leap year
+
+- **WHEN** the person requests the daytime dates for 2026-06-16 and 2026-06-17
+- **THEN** the respective Hijri dates are 1447-12-30 and 1448-01-01
