@@ -1,0 +1,47 @@
+## ADDED Requirements
+
+### Requirement: Offline timetable for the confirmed city
+
+The app SHALL use the confirmed city's civil date and offer Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha times offline. With no confirmed city it SHALL report that the timetable is unavailable.
+
+#### Scenario: No city is selected
+
+- **WHEN** no city is confirmed and the person opens the timetable offline on 2026-12-06
+- **THEN** the timetable is unavailable
+
+#### Scenario: A confirmed city determines the civil day
+
+- **WHEN** Tashkent is confirmed and the instant is 2026-12-06 19:00 UTC
+- **THEN** the timetable's civil date is 2026-12-07
+
+### Requirement: Next obligatory prayer
+
+The app SHALL supply the next future obligatory prayer, including the next day's Fajr after Isha, without counting sunrise as an obligatory prayer.
+
+#### Scenario: After the last prayer
+
+- **WHEN** the supplied timetable has Isha at 2026-12-06 13:15 UTC and the next day's Fajr at 2026-12-07 01:10 UTC, and the instant is 2026-12-06 13:16 UTC
+- **THEN** the next prayer is Fajr at 2026-12-07 01:10 UTC
+
+### Requirement: Calculation preferences
+
+The app SHALL default to Hanafi Asr and SHALL recalculate the daily entries and the next prayer after a confirmed calculation method or minute offset change.
+
+#### Scenario: A confirmed offset changes the next prayer
+
+- **WHEN** a timetable fixture has Asr at 2026-12-06 10:12 UTC and Maghrib at 11:57 UTC, and at 10:13 UTC the person confirms an Asr offset of +2 minutes
+- **THEN** the daily entry and next prayer both show Asr at 10:14 UTC
+
+#### Scenario: A confirmed method replaces the previous selection
+
+- **WHEN** the active method is Muslim World League and the person saves Karachi
+- **THEN** the active settings report Karachi and the timetable uses its corresponding schedules
+
+### Requirement: Manual Hijri correction
+
+The app SHALL provide an offline Hijri date with a manual correction of minus one, zero or plus one day.
+
+#### Scenario: Save a one-day correction
+
+- **WHEN** the active Hijri correction is zero and the person saves plus one day
+- **THEN** the effective correction is one day

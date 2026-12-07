@@ -9,6 +9,7 @@ import 'package:vasl/data/database/app_database.dart';
 import 'package:vasl/data/repositories/prayer_city_asset.dart';
 import 'package:vasl/data/repositories/prayer_location_repository.dart';
 import 'package:vasl/data/repositories/prayer_location_repository_local.dart';
+import 'package:vasl/data/repositories/prayer_repository.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/data/repositories/settings_repository_prefs.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
@@ -37,6 +38,10 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
     preferences: SharedPreferencesAsync(),
     location: GeolocatorForegroundLocation(),
   ),
+);
+
+final prayerRepositoryProvider = Provider<PrayerRepository>(
+  (ref) => throw UnimplementedError('Prayer timetable is not implemented'),
 );
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
