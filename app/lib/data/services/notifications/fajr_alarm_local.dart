@@ -143,7 +143,18 @@ class LocalFajrAlarm implements FajrAlarm {
     PrayerTimetable today,
     int offsetMinutes,
   ) async {
-    final firstDate = today.date;
+    final settings = await _timetable.loadSettings();
+    final fajrAdjustment = settings.offsets[PrayerTime.fajr] ?? 0;
+    // Search source dates relative to the adjusted trigger, not wall midnight.
+    final reference = tz.TZDateTime.from(
+      _clock().subtract(Duration(minutes: fajrAdjustment + offsetMinutes)),
+      prayerTimeZone(today.city.timeZoneId),
+    );
+    final firstDate = DateTime.utc(
+      reference.year,
+      reference.month,
+      reference.day - 1,
+    );
     final afterCycle = DateTime.utc(
       firstDate.year + 1,
       firstDate.month,
@@ -154,7 +165,9 @@ class LocalFajrAlarm implements FajrAlarm {
       date.isBefore(afterCycle);
       date = date.add(const Duration(days: 1))
     ) {
-      final day = date == firstDate ? today : await _timetable.load(date: date);
+      final day = date == today.date
+          ? today
+          : await _timetable.load(date: date);
       // A confirmation can change while the repository is loading another date.
       if (day == null) continue;
       if (day.city.id != today.city.id) return null;

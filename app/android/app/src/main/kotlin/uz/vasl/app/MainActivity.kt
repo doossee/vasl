@@ -29,6 +29,9 @@ class MainActivity : FlutterActivity() {
         widgetSnapshotChannel.setMethodCallHandler(widgetStore::handle)
         val alarms = PrayerReminderAlarms(this)
         reminderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "uz.vasl.app/prayer_reminders")
+        PrayerReminderReceiver.onFajrAlarmDelivered = {
+            reminderChannel.invokeMethod("fajrAlarmDelivered", null)
+        }
         reminderChannel.setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
@@ -74,6 +77,7 @@ class MainActivity : FlutterActivity() {
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         unregisterReceiver(clockChanges)
+        PrayerReminderReceiver.onFajrAlarmDelivered = null
         reminderChannel.setMethodCallHandler(null)
         widgetSnapshotChannel.setMethodCallHandler(null)
         super.cleanUpFlutterEngine(flutterEngine)
