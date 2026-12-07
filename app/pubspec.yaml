@@ -39,6 +39,7 @@ flutter:
     - assets/fonts/OFL.txt
     - assets/cities/ATTRIBUTION.md
     - assets/cities/prayer_cities.json
+    - assets/prayer/uzbekistan-2026-2027.json
   fonts:
     - family: Amiri
       fonts:

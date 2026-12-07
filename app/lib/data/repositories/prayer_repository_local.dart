@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as zone_data;
 import 'package:timezone/timezone.dart' as tz;
-import 'package:vasl/domain/models/hijri_calendar.dart';
 import 'package:vasl/domain/models/additional_prayer_times.dart';
+import 'package:vasl/domain/models/hijri_calendar.dart';
 import 'package:vasl/domain/models/prayer_calculation.dart';
 import 'package:vasl/domain/models/prayer_city.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
 
 import 'prayer_repository.dart';
+import 'prayer_timetable_asset.dart';
 
 final _getLocation = _initializeZones();
 
@@ -24,6 +25,7 @@ class LocalPrayerRepository implements PrayerRepository {
     required this._clock,
     required this._preferences,
     this._calculate = calculatePrayerTimes,
+    this._loadRegionalTable,
   });
 
   static const _settingsKey = 'settings.prayerCalculation';
@@ -32,6 +34,7 @@ class LocalPrayerRepository implements PrayerRepository {
   final DateTime Function() _clock;
   final SharedPreferencesAsync _preferences;
   final DailyPrayerCalculator _calculate;
+  final Future<RegionalPrayerTable> Function()? _loadRegionalTable;
 
   @override
   Future<PrayerTimetable?> load({DateTime? date}) async {
@@ -43,10 +46,29 @@ class LocalPrayerRepository implements PrayerRepository {
     final now = _clock().toUtc();
     final currentDay = _civilDate(now, zone);
     final displayedDay = date ?? currentDay;
+    final useTable =
+        city.countryCode == 'UZ' &&
+        settings.method == PrayerMethod.localDefault &&
+        settings.asrRule == PrayerAsrRule.hanafi &&
+        settings.highLatitudeRule == null &&
+        settings.fajrAngle == null &&
+        settings.ishaAngle == null;
+    final table = useTable ? await _loadRegionalTable?.call() : null;
+    final displayedRow = table?.find(city.id, displayedDay);
     final dailyTimes = <DateTime, Map<PrayerTime, DateTime>>{};
 
     Map<PrayerTime, DateTime> calculate(DateTime day) {
-      return dailyTimes.putIfAbsent(day, () => _calculate(city, day, settings));
+      return dailyTimes.putIfAbsent(day, () {
+        final row = day == displayedDay
+            ? displayedRow
+            : table?.find(city.id, day);
+        if (row == null) return _calculate(city, day, settings);
+
+        return {
+          for (final prayer in PrayerTime.values)
+            prayer: _inZone(day, zone, row.localMinutes[prayer.index]),
+        };
+      });
     }
 
     Duration offset(PrayerTime prayer) =>
@@ -104,6 +126,7 @@ class LocalPrayerRepository implements PrayerRepository {
     return PrayerTimetable(
       city: city,
       date: displayedDay,
+      source: displayedRow?.source ?? PrayerTimetableSource.calculated,
       hijriDate: islamicCivilDate(hijriDay),
       entries: entries,
       nextPrayer: next,
@@ -158,4 +181,15 @@ class LocalPrayerRepository implements PrayerRepository {
 DateTime _civilDate(DateTime instant, tz.Location zone) {
   final local = tz.TZDateTime.from(instant, zone);
   return DateTime.utc(local.year, local.month, local.day);
+}
+
+DateTime _inZone(DateTime civilDay, tz.Location zone, int minute) {
+  return tz.TZDateTime(
+    zone,
+    civilDay.year,
+    civilDay.month,
+    civilDay.day,
+    minute ~/ 60,
+    minute % 60,
+  ).toUtc();
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vasl/data/repositories/prayer_repository_local.dart';
+import 'package:vasl/data/repositories/prayer_timetable_asset.dart';
 import 'package:vasl/domain/models/prayer_city.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
 
@@ -58,6 +59,76 @@ LocalPrayerRepository _open(
 );
 
 void main() {
+  const sourceFixture = '''
+{
+  "start": "2026-12-07",
+  "board": {"1512569": {"2026-12-07": [370,450,740,912,1016,1095]}},
+  "regional": {"1512569": [[370,455,734,913,1018,1099],
+                           [371,456,734,913,1018,1099]]}
+}
+''';
+
+  test(
+    'the Board day wins and the next prayer can use the following regional day',
+    () async {
+      final repository = LocalPrayerRepository(
+        loadCity: () async => tashkent,
+        clock: () => DateTime.utc(2026, 12, 7, 13, 16),
+        preferences: _MemoryPreferences({}),
+        loadRegionalTable: () async =>
+            RegionalPrayerTable.decode(sourceFixture),
+        calculate: _calculateFixture,
+      );
+      await repository.saveSettings(
+        PrayerCalculationSettings(offsets: {PrayerTime.sunrise: 5}),
+      );
+
+      final day = await repository.load();
+
+      expect(day?.source, PrayerTimetableSource.muslimBoard);
+      expect(
+        day?.entries[PrayerTime.sunrise],
+        DateTime.utc(2026, 12, 7, 2, 35),
+      );
+      expect(day?.additionalTimes?.duha, DateTime.utc(2026, 12, 7, 2, 50));
+      expect(day?.nextPrayer, (
+        prayer: PrayerTime.fajr,
+        at: DateTime.utc(2026, 12, 8, 1, 11),
+      ));
+      final regional = await repository.load(date: DateTime.utc(2026, 12, 8));
+      expect(regional?.source, PrayerTimetableSource.regionalSnapshot);
+      expect(
+        regional?.entries[PrayerTime.fajr],
+        DateTime.utc(2026, 12, 8, 1, 11),
+      );
+      expect(
+        (await repository.load(date: DateTime.utc(2026, 12, 9)))?.source,
+        PrayerTimetableSource.calculated,
+      );
+    },
+  );
+
+  test('explicit calculation overrides bypass the regional table', () async {
+    final repository = LocalPrayerRepository(
+      loadCity: () async => tashkent,
+      clock: () => DateTime.utc(2026, 12, 7),
+      preferences: _MemoryPreferences({}),
+      loadRegionalTable: () async => RegionalPrayerTable.decode(sourceFixture),
+      calculate: _calculateFixture,
+    );
+    for (final settings in [
+      PrayerCalculationSettings(method: PrayerMethod.karachi),
+      PrayerCalculationSettings(asrRule: PrayerAsrRule.standard),
+      PrayerCalculationSettings(fajrAngle: 18),
+    ]) {
+      await repository.saveSettings(settings);
+      final day = await repository.load();
+
+      expect(day?.source, PrayerTimetableSource.calculated);
+      expect(day?.entries[PrayerTime.fajr], DateTime.utc(2026, 12, 7, 1, 10));
+    }
+  });
+
   test('Uzbekistan Duha starts 20 minutes after base sunrise', () async {
     final repository = _open(DateTime.utc(2026, 12, 6), city: tashkent);
     await repository.saveSettings(

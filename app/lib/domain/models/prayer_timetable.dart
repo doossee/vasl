@@ -4,6 +4,8 @@ enum PrayerTime { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 enum PrayerMethod { localDefault, muslimWorldLeague, karachi, custom }
 
+enum PrayerTimetableSource { calculated, muslimBoard, regionalSnapshot }
+
 enum PrayerAsrRule { hanafi, standard }
 
 enum PrayerHighLatitudeRule { middleOfNight, seventhOfNight, twilightAngle }
@@ -45,6 +47,7 @@ class PrayerTimetable {
     required this.city,
     required this.date,
     required Map<PrayerTime, DateTime> entries,
+    this.source = PrayerTimetableSource.calculated,
     this.hijriDate,
     this.nextPrayer,
     this.additionalTimes,
@@ -54,6 +57,7 @@ class PrayerTimetable {
 
   /// The selected city's civil date encoded as UTC midnight.
   final DateTime date;
+  final PrayerTimetableSource source;
   final HijriDate? hijriDate;
 
   /// The available events for [date], represented as UTC instants.

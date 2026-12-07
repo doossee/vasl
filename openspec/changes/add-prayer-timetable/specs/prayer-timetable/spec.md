@@ -99,3 +99,22 @@ The app SHALL provide an approximate Duha start 20 minutes after the selected Uz
 
 - **WHEN** the Tashkent fixture for 2026-12-07 has no sunrise entry
 - **THEN** the Duha estimate is unavailable
+
+### Requirement: Regional timetable source priority
+
+For a covered Uzbekistan city and a date with a bundled local timetable, the default Hanafi schedule SHALL select a complete Muslim Board row when available, otherwise the complete regional snapshot row. An explicit calculation override or missing row SHALL use the astronomical calculation. Manual minute offsets SHALL be applied after source selection.
+
+#### Scenario: The Muslim Board row takes priority on a covered date
+
+- **WHEN** for Tashkent on 2026-12-07 the Board row has sunrise at 07:30 and the regional row has 07:35, and the person uses the default Hanafi schedule
+- **THEN** the displayed sunrise is 07:30 and the source is the Muslim Board
+
+#### Scenario: The regional row covers a date without a Board row
+
+- **WHEN** the regional fixture for Tashkent on 2026-12-08 has Fajr at 06:11 and no Board row exists
+- **THEN** the default timetable uses Fajr at 06:11 and identifies the regional snapshot
+
+#### Scenario: An explicit method uses calculation instead of the local table
+
+- **WHEN** Karachi is selected for Tashkent on 2026-12-07 even though a local row exists
+- **THEN** the displayed source is the astronomical calculation
