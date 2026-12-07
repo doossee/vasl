@@ -8,10 +8,12 @@ class PrayerReminderLifecycle extends StatefulWidget {
     super.key,
     required this.reconcile,
     required this.child,
+    this.onPause,
   });
 
   final Future<void> Function() reconcile;
   final Widget child;
+  final VoidCallback? onPause;
 
   @override
   State<PrayerReminderLifecycle> createState() =>
@@ -24,7 +26,10 @@ class _PrayerReminderLifecycleState extends State<PrayerReminderLifecycle> {
   @override
   void initState() {
     super.initState();
-    _listener = AppLifecycleListener(onResume: () => unawaited(_reconcile()));
+    _listener = AppLifecycleListener(
+      onResume: () => unawaited(_reconcile()),
+      onPause: widget.onPause,
+    );
     prayerReminderChannel.setMethodCallHandler((call) async {
       if (call.method == 'changed') await _reconcile();
     });
@@ -41,8 +46,8 @@ class _PrayerReminderLifecycleState extends State<PrayerReminderLifecycle> {
         FlutterErrorDetails(
           exception: error,
           stack: stack,
-          library: 'Vasl prayer reminders',
-          context: ErrorDescription('while reconciling local prayer reminders'),
+          library: 'Vasl prayer services',
+          context: ErrorDescription('while refreshing local prayer services'),
         ),
       );
     }
@@ -52,6 +57,7 @@ class _PrayerReminderLifecycleState extends State<PrayerReminderLifecycle> {
   void dispose() {
     prayerReminderChannel.setMethodCallHandler(null);
     _listener.dispose();
+    widget.onPause?.call();
     super.dispose();
   }
 
