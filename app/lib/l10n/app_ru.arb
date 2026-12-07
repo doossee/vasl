@@ -33,5 +33,11 @@
   "cancel": "Отмена",
   "readyZikrs": "Готовые зикры",
   "myZikrs": "Мои зикры",
-  "zikrDone": "Зикр завершён"
+  "zikrDone": "Зикр завершён",
+  "prayerRemindersTitle": "Напоминания о намазе",
+  "prayerReminderFajr": "Фаджр",
+  "prayerReminderDhuhr": "Зухр",
+  "prayerReminderAsr": "Аср",
+  "prayerReminderMaghrib": "Магриб",
+  "prayerReminderIsha": "Иша"
 }

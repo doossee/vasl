@@ -118,6 +118,24 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get zikrDone => 'Zikr yakunlandi';
+
+  @override
+  String get prayerRemindersTitle => 'Namoz eslatmalari';
+
+  @override
+  String get prayerReminderFajr => 'Bomdod';
+
+  @override
+  String get prayerReminderDhuhr => 'Peshin';
+
+  @override
+  String get prayerReminderAsr => 'Asr';
+
+  @override
+  String get prayerReminderMaghrib => 'Shom';
+
+  @override
+  String get prayerReminderIsha => 'Xufton';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -233,4 +251,22 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get zikrDone => 'Зикр якунланди';
+
+  @override
+  String get prayerRemindersTitle => 'Намоз эслатмалари';
+
+  @override
+  String get prayerReminderFajr => 'Бомдод';
+
+  @override
+  String get prayerReminderDhuhr => 'Пешин';
+
+  @override
+  String get prayerReminderAsr => 'Аср';
+
+  @override
+  String get prayerReminderMaghrib => 'Шом';
+
+  @override
+  String get prayerReminderIsha => 'Хуфтон';
 }

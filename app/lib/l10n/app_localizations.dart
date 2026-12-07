@@ -304,6 +304,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zikr complete'**
   String get zikrDone;
+
+  /// No description provided for @prayerRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer reminders'**
+  String get prayerRemindersTitle;
+
+  /// No description provided for @prayerReminderFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr'**
+  String get prayerReminderFajr;
+
+  /// No description provided for @prayerReminderDhuhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr'**
+  String get prayerReminderDhuhr;
+
+  /// No description provided for @prayerReminderAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr'**
+  String get prayerReminderAsr;
+
+  /// No description provided for @prayerReminderMaghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib'**
+  String get prayerReminderMaghrib;
+
+  /// No description provided for @prayerReminderIsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha'**
+  String get prayerReminderIsha;
 }
 
 class _AppLocalizationsDelegate

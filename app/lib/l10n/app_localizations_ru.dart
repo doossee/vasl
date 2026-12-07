@@ -119,4 +119,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get zikrDone => 'Зикр завершён';
+
+  @override
+  String get prayerRemindersTitle => 'Напоминания о намазе';
+
+  @override
+  String get prayerReminderFajr => 'Фаджр';
+
+  @override
+  String get prayerReminderDhuhr => 'Зухр';
+
+  @override
+  String get prayerReminderAsr => 'Аср';
+
+  @override
+  String get prayerReminderMaghrib => 'Магриб';
+
+  @override
+  String get prayerReminderIsha => 'Иша';
 }

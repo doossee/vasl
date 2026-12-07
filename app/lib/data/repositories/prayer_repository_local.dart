@@ -26,6 +26,7 @@ class LocalPrayerRepository implements PrayerRepository {
     required this._preferences,
     this._calculate = calculatePrayerTimes,
     this._loadRegionalTable,
+    this._onChanged,
   });
 
   static const _settingsKey = 'settings.prayerCalculation';
@@ -35,6 +36,7 @@ class LocalPrayerRepository implements PrayerRepository {
   final SharedPreferencesAsync _preferences;
   final DailyPrayerCalculator _calculate;
   final Future<RegionalPrayerTable> Function()? _loadRegionalTable;
+  final Future<void> Function()? _onChanged;
 
   @override
   Future<PrayerTimetable?> load({DateTime? date}) async {
@@ -159,8 +161,8 @@ class LocalPrayerRepository implements PrayerRepository {
   }
 
   @override
-  Future<void> saveSettings(PrayerCalculationSettings settings) {
-    return _preferences.setString(
+  Future<void> saveSettings(PrayerCalculationSettings settings) async {
+    await _preferences.setString(
       _settingsKey,
       jsonEncode({
         'method': settings.method.name,
@@ -175,6 +177,7 @@ class LocalPrayerRepository implements PrayerRepository {
         'hijriCorrection': settings.hijriCorrection,
       }),
     );
+    await _onChanged?.call();
   }
 }
 

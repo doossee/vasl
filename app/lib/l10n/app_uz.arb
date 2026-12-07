@@ -33,5 +33,11 @@
   "cancel": "Bekor qilish",
   "readyZikrs": "Tayyor zikrlar",
   "myZikrs": "Mening zikrlarim",
-  "zikrDone": "Zikr yakunlandi"
+  "zikrDone": "Zikr yakunlandi",
+  "prayerRemindersTitle": "Namoz eslatmalari",
+  "prayerReminderFajr": "Bomdod",
+  "prayerReminderDhuhr": "Peshin",
+  "prayerReminderAsr": "Asr",
+  "prayerReminderMaghrib": "Shom",
+  "prayerReminderIsha": "Xufton"
 }

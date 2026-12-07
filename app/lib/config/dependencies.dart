@@ -20,10 +20,14 @@ import 'package:vasl/data/repositories/zikr_repository_memory.dart';
 import 'package:vasl/data/services/haptics.dart';
 import 'package:vasl/data/services/haptics_vibration.dart';
 import 'package:vasl/data/services/location/foreground_location_geolocator.dart';
+import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
+import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
 import 'package:vasl/domain/catalog/zikr_catalog.dart';
 import 'package:vasl/domain/models/calendar.dart';
 import 'package:vasl/domain/models/zikr.dart';
+
+import 'prayer_reminder_labels.dart';
 
 /// The browser is only for looking at screens while developing: drift has no
 /// database there, and the app is released for Android and iOS.
@@ -40,6 +44,7 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
     loadCatalog: () => loadPrayerCityCatalog(rootBundle),
     preferences: SharedPreferencesAsync(),
     location: GeolocatorForegroundLocation(),
+    onChanged: () => ref.read(prayerRemindersProvider).reconcile(),
   ),
 );
 
@@ -52,12 +57,30 @@ final prayerRepositoryProvider = Provider<PrayerRepository>((ref) {
     clock: ref.watch(clockProvider),
     preferences: SharedPreferencesAsync(),
     loadRegionalTable: () => timetable,
+    onChanged: () => ref.read(prayerRemindersProvider).reconcile(),
   );
 });
 
-final prayerRemindersProvider = Provider<PrayerReminders>(
-  (ref) => throw UnimplementedError('Prayer reminder platform integration'),
-);
+final Provider<PrayerReminders> prayerRemindersProvider =
+    Provider<PrayerReminders>((ref) {
+      final settings = ref.watch(settingsRepositoryProvider);
+      return LocalPrayerReminders(
+        timetable: ref.watch(prayerRepositoryProvider),
+        clock: ref.watch(clockProvider),
+        preferences: SharedPreferencesAsync(),
+        scheduler: MethodChannelPrayerReminderScheduler(
+          supported:
+              !kIsWeb &&
+              (defaultTargetPlatform == TargetPlatform.android ||
+                  defaultTargetPlatform == TargetPlatform.iOS),
+          labels: (prayer) async => prayerReminderLabels(
+            prayer,
+            storedLocale: (await settings.load()).localeTag,
+            deviceLocales: PlatformDispatcher.instance.locales,
+          ),
+        ),
+      );
+    });
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final database = AppDatabase(driftDatabase(name: 'vasl'));

@@ -118,4 +118,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zikrDone => 'Zikr complete';
+
+  @override
+  String get prayerRemindersTitle => 'Prayer reminders';
+
+  @override
+  String get prayerReminderFajr => 'Fajr';
+
+  @override
+  String get prayerReminderDhuhr => 'Dhuhr';
+
+  @override
+  String get prayerReminderAsr => 'Asr';
+
+  @override
+  String get prayerReminderMaghrib => 'Maghrib';
+
+  @override
+  String get prayerReminderIsha => 'Isha';
 }
