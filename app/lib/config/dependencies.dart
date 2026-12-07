@@ -20,6 +20,7 @@ import 'package:vasl/data/repositories/zikr_repository_memory.dart';
 import 'package:vasl/data/services/haptics.dart';
 import 'package:vasl/data/services/haptics_vibration.dart';
 import 'package:vasl/data/services/location/foreground_location_geolocator.dart';
+import 'package:vasl/data/services/notifications/fajr_alarm.dart';
 import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
@@ -84,6 +85,10 @@ final Provider<PrayerReminders> prayerRemindersProvider =
         ),
       );
     });
+
+final fajrAlarmProvider = Provider<FajrAlarm>(
+  (ref) => throw UnimplementedError('Fajr alarm scheduling'),
+);
 
 final prayerWidgetSnapshotsProvider = Provider<PrayerWidgetSnapshots>(
   (ref) => ref.watch(localPrayerWidgetSnapshotsProvider),

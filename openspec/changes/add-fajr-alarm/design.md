@@ -1,9 +1,13 @@
 # Fajr wake-up alarm design
 
-## Product decision pending
+The approved policy uses a whole-minute offset after Fajr, beginning at zero and ending one minute before sunrise. The initial offset is ten minutes. A date is ineligible when the saved offset falls outside its window. Only future instants are scheduled. Use the confirmed city's adjusted timetable and preserve the offset across city changes and shortened windows.
 
-[Pillars' public feature description](https://thepillarsapp.com/prayer-tracker-app) says the chosen wake-up time is relative to Fajr and updates with Fajr and sunrise. Its [FAQ](https://thepillarsapp.com/faqs) documents a slider and iPhone support. These sources do not specify the slider increments, defaults, or what happens when the chosen offset reaches sunrise. The Vasl reference walkthrough records smart alarms as unverified. Obtain a Vasl decision on the anchor, permitted offsets and sunrise boundary before finalizing the preview and timing scenarios.
+## Contract
 
-## Integration
+In `app/lib/domain/models/fajr_alarm.dart`, add `FajrAlarmPreference`, `FajrAlarmPreview` and `FajrAlarmState`. The preview carries Fajr, sunrise and the trigger as UTC instants. The state carries the preference, today's maximum offset, the next preview, and the platform permission failure if any. Disabled alarms still have a preview.
 
-Read the confirmed city's timetable through the existing repository and use the injected clock for date rollover. Expose the preview, enabled state, and permission failure to #54 through a service interface and a Riverpod provider. Publish the fake and shared contract tests with the interface. Keep the wake-up alarm identity separate from the existing per-prayer reminders so cancellation cannot remove a Fajr prayer reminder.
+Add `FajrAlarm` in `app/lib/data/services/notifications/fajr_alarm.dart` with `read()`, `save(preference)`, `reconcile()` and `openSettings(recovery)`. Add `fajrAlarmProvider` in `config/dependencies.dart`, `FakeFajrAlarm` under `app/testing/fakes/`, and shared tests under `app/test/data/services/`.
+
+## Production
+
+Implement `LocalFajrAlarm` in `app/lib/data/services/notifications/fajr_alarm_local.dart` with the prayer repository, injected clock, SharedPreferences, and the existing platform scheduler channel. Give it a dedicated identifier and system sound channel. Isolate that identifier from per-prayer reminder reconciliation. Refresh on entry, resume, confirmed city and timetable changes, and confirmed-city midnight and trigger while active. Use exact Android alarms and iOS local notification authorization. Document platform limitations.

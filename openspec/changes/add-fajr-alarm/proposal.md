@@ -18,4 +18,4 @@ The existing Fajr prayer reminder and a wake-up alarm serve different purposes. 
 
 ## Impact
 
-Backend issue #80 builds on #31 and #52. Frontend issue #54 owns presentation. The timing policy is pending a product decision, as described in the design.
+Backend issue #80 builds on #31 and #52. Frontend issue #54 owns presentation. The wake-up offset follows the Fajr window of the confirmed city.
