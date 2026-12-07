@@ -14,10 +14,10 @@ Android protects the journal key with Android Keystore. iOS uses Keychain with `
 
 On each OS, use synthetic test records and current builds on two test phones. Never reset a personal phone for this check.
 
-Use the device test's fixture phases, so this procedure also works before the journal screens ship. Run each phase with a fresh invocation.
+Use the device test's fixture phases, so this procedure also works before the journal screens ship. Run each phase with a fresh invocation and keep the app installed so its local state survives.
 
 ```sh
-flutter test integration_test/prayer_journal_protection_device_test.dart \
+flutter test --no-uninstall integration_test/prayer_journal_protection_device_test.dart \
   -d <device> --dart-define=VASL_JOURNAL_TRANSFER_PHASE=<phase>
 ```
 
