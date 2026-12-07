@@ -85,3 +85,17 @@ The app SHALL calculate the middle of the night and the start of its last third 
 
 - **WHEN** the selected 2026-12-07 fixture has no Fajr for the following date
 - **THEN** the middle of the night and last third are unavailable
+
+### Requirement: Approximate Duha start in Uzbekistan
+
+The app SHALL provide an approximate Duha start 20 minutes after the selected Uzbekistan city's unadjusted sunrise, when that time is before Dhuhr. Duha SHALL remain separate from the next obligatory prayer. The estimate SHALL be unavailable outside Uzbekistan or without the required sunrise and Dhuhr times.
+
+#### Scenario: A manual sunrise offset does not move the Duha estimate
+
+- **WHEN** the Tashkent fixture has sunrise at 02:29 UTC and Dhuhr at 07:19 UTC on 2026-12-06 and the user adds five minutes to the sunrise row
+- **THEN** the sunrise row shows 02:34 UTC and the Duha estimate is 02:49 UTC
+
+#### Scenario: Sunrise is unavailable
+
+- **WHEN** the Tashkent fixture for 2026-12-07 has no sunrise entry
+- **THEN** the Duha estimate is unavailable

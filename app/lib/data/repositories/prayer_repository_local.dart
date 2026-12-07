@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as zone_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:vasl/domain/models/hijri_calendar.dart';
-import 'package:vasl/domain/models/night_prayer_times.dart';
+import 'package:vasl/domain/models/additional_prayer_times.dart';
 import 'package:vasl/domain/models/prayer_calculation.dart';
 import 'package:vasl/domain/models/prayer_city.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
@@ -52,8 +52,9 @@ class LocalPrayerRepository implements PrayerRepository {
     Duration offset(PrayerTime prayer) =>
         Duration(minutes: settings.offsets[prayer] ?? 0);
 
+    final baseEntries = calculate(displayedDay);
     final entries = {
-      for (final entry in calculate(displayedDay).entries)
+      for (final entry in baseEntries.entries)
         entry.key: entry.value.add(offset(entry.key)),
     };
 
@@ -78,15 +79,19 @@ class LocalPrayerRepository implements PrayerRepository {
       }
     }
 
-    final sunset = calculate(displayedDay)[PrayerTime.maghrib];
+    final sunset = baseEntries[PrayerTime.maghrib];
     final followingDay = DateTime.utc(
       displayedDay.year,
       displayedDay.month,
       displayedDay.day + 1,
     );
-    final night = nightPrayerTimes(
-      sunset,
-      sunset == null ? null : calculate(followingDay)[PrayerTime.fajr],
+    final additional = additionalPrayerTimes(
+      sunrise: city.countryCode == 'UZ'
+          ? baseEntries[PrayerTime.sunrise]
+          : null,
+      dhuhr: baseEntries[PrayerTime.dhuhr],
+      sunset: sunset,
+      dawn: sunset == null ? null : calculate(followingDay)[PrayerTime.fajr],
     );
     final afterSunset =
         displayedDay == currentDay && sunset != null && !now.isBefore(sunset);
@@ -102,7 +107,7 @@ class LocalPrayerRepository implements PrayerRepository {
       hijriDate: islamicCivilDate(hijriDay),
       entries: entries,
       nextPrayer: next,
-      additionalTimes: night,
+      additionalTimes: additional,
     );
   }
 

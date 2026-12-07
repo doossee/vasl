@@ -30,6 +30,8 @@ Map<PrayerTime, DateTime> _calculateFixture(
   }
   if (date == DateTime.utc(2026, 12, 6)) {
     return {
+      PrayerTime.sunrise: DateTime.utc(2026, 12, 6, 2, 29),
+      PrayerTime.dhuhr: DateTime.utc(2026, 12, 6, 7, 19),
       PrayerTime.asr: DateTime.utc(
         2026,
         12,
@@ -56,6 +58,30 @@ LocalPrayerRepository _open(
 );
 
 void main() {
+  test('Uzbekistan Duha starts 20 minutes after base sunrise', () async {
+    final repository = _open(DateTime.utc(2026, 12, 6), city: tashkent);
+    await repository.saveSettings(
+      PrayerCalculationSettings(offsets: {PrayerTime.sunrise: 5}),
+    );
+
+    final day = await repository.load();
+
+    expect(day?.entries[PrayerTime.sunrise], DateTime.utc(2026, 12, 6, 2, 34));
+    expect(day?.additionalTimes?.duha, DateTime.utc(2026, 12, 6, 2, 49));
+    expect(day?.nextPrayer?.prayer, isNot(PrayerTime.sunrise));
+  });
+
+  test(
+    'Duha is unavailable outside the reviewed rule or without sunrise',
+    () async {
+      final abroad = _open(DateTime.utc(2026, 12, 6), city: _berlin);
+      final withoutSunrise = _open(DateTime.utc(2026, 12, 7), city: tashkent);
+
+      expect((await abroad.load())?.additionalTimes?.duha, isNull);
+      expect((await withoutSunrise.load())?.additionalTimes?.duha, isNull);
+    },
+  );
+
   test('night times use unadjusted sunset and the following dawn', () async {
     final repository = _open(DateTime.utc(2026, 12, 6, 11), city: tashkent);
     await repository.saveSettings(
