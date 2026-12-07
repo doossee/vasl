@@ -158,5 +158,11 @@
   "zikrDone": "Zikr complete",
   "@zikrDone": {
     "description": "Shown on the count screen when the sequence is complete."
-  }
+  },
+  "prayerRemindersTitle": "Prayer reminders",
+  "prayerReminderFajr": "Fajr",
+  "prayerReminderDhuhr": "Dhuhr",
+  "prayerReminderAsr": "Asr",
+  "prayerReminderMaghrib": "Maghrib",
+  "prayerReminderIsha": "Isha"
 }

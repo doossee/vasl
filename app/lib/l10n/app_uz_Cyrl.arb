@@ -33,5 +33,11 @@
   "cancel": "Бекор қилиш",
   "readyZikrs": "Тайёр зикрлар",
   "myZikrs": "Менинг зикрларим",
-  "zikrDone": "Зикр якунланди"
+  "zikrDone": "Зикр якунланди",
+  "prayerRemindersTitle": "Намоз эслатмалари",
+  "prayerReminderFajr": "Бомдод",
+  "prayerReminderDhuhr": "Пешин",
+  "prayerReminderAsr": "Аср",
+  "prayerReminderMaghrib": "Шом",
+  "prayerReminderIsha": "Хуфтон"
 }

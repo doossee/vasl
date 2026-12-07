@@ -10,6 +10,7 @@ class LocalPrayerLocationRepository implements PrayerLocationRepository {
     required this._loadCatalog,
     required this._preferences,
     required this._location,
+    this._onChanged,
   });
 
   static const _selectedCityKey = 'settings.prayerCityId';
@@ -17,6 +18,7 @@ class LocalPrayerLocationRepository implements PrayerLocationRepository {
   final Future<PrayerCityCatalog> Function() _loadCatalog;
   final SharedPreferencesAsync _preferences;
   final ForegroundLocation _location;
+  final Future<void> Function()? _onChanged;
   Future<PrayerCityCatalog>? _loadingCatalog;
 
   Future<PrayerCityCatalog> _catalog() async {
@@ -45,6 +47,7 @@ class LocalPrayerLocationRepository implements PrayerLocationRepository {
       throw ArgumentError.value(cityId, 'cityId', 'Unknown city');
     }
     await _preferences.setInt(_selectedCityKey, cityId);
+    await _onChanged?.call();
   }
 
   @override

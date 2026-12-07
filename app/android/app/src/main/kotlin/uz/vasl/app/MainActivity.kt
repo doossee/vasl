@@ -1,5 +1,82 @@
 package uz.vasl.app
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterActivity()
+class MainActivity : FlutterActivity() {
+    private lateinit var reminderChannel: MethodChannel
+
+    private val clockChanges = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            reminderChannel.invokeMethod("changed", null)
+        }
+    }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        val alarms = PrayerReminderAlarms(this)
+        reminderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "uz.vasl.app/prayer_reminders")
+        reminderChannel.setMethodCallHandler { call, result ->
+            try {
+                when (call.method) {
+                    "status" -> result.success(alarms.status())
+                    "pending" -> result.success(alarms.pending())
+                    "schedule" -> {
+                        alarms.schedule(
+                            requireNotNull(call.argument<String>("id")),
+                            requireNotNull(call.argument<Number>("at")).toLong(),
+                            requireNotNull(call.argument<String>("mode")),
+                            requireNotNull(call.argument<String>("title")),
+                            requireNotNull(call.argument<String>("channel")),
+                        )
+                        result.success(null)
+                    }
+                    "cancel" -> {
+                        alarms.cancel(requireNotNull(call.argument<String>("id")))
+                        result.success(null)
+                    }
+                    "openSettings" -> {
+                        alarms.openSettings(requireNotNull(call.argument<String>("recovery")))
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            } catch (error: RuntimeException) {
+                result.error("prayer_reminders", error.message, null)
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            addAction(Intent.ACTION_TIME_CHANGED)
+            if (Build.VERSION.SDK_INT >= 31) {
+                addAction(android.app.AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED)
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(clockChanges, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(clockChanges, filter)
+        }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        unregisterReceiver(clockChanges)
+        reminderChannel.setMethodCallHandler(null)
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == reminderRequestCode) reminderChannel.invokeMethod("changed", null)
+    }
+}
