@@ -21,6 +21,7 @@ import 'package:vasl/data/services/haptics.dart';
 import 'package:vasl/data/services/haptics_vibration.dart';
 import 'package:vasl/data/services/location/foreground_location_geolocator.dart';
 import 'package:vasl/data/services/notifications/fajr_alarm.dart';
+import 'package:vasl/data/services/notifications/fajr_alarm_local.dart';
 import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
@@ -65,30 +66,54 @@ final prayerRepositoryProvider = Provider<PrayerRepository>((ref) {
   );
 });
 
+final _prayerSchedulerProvider = Provider<MethodChannelPrayerReminderScheduler>(
+  (ref) {
+    final settings = ref.watch(settingsRepositoryProvider);
+    return MethodChannelPrayerReminderScheduler(
+      supported:
+          !kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS),
+      labels: (prayer) async => prayerReminderLabels(
+        prayer,
+        storedLocale: (await settings.load()).localeTag,
+        deviceLocales: PlatformDispatcher.instance.locales,
+      ),
+    );
+  },
+);
+
 final Provider<PrayerReminders> prayerRemindersProvider =
-    Provider<PrayerReminders>((ref) {
-      final settings = ref.watch(settingsRepositoryProvider);
-      return LocalPrayerReminders(
+    Provider<PrayerReminders>(
+      (ref) => LocalPrayerReminders(
         timetable: ref.watch(prayerRepositoryProvider),
         clock: ref.watch(clockProvider),
         preferences: SharedPreferencesAsync(),
-        scheduler: MethodChannelPrayerReminderScheduler(
-          supported:
-              !kIsWeb &&
-              (defaultTargetPlatform == TargetPlatform.android ||
-                  defaultTargetPlatform == TargetPlatform.iOS),
-          labels: (prayer) async => prayerReminderLabels(
-            prayer,
-            storedLocale: (await settings.load()).localeTag,
-            deviceLocales: PlatformDispatcher.instance.locales,
-          ),
-        ),
-      );
-    });
+        scheduler: ref.watch(_prayerSchedulerProvider),
+      ),
+    );
 
 final fajrAlarmProvider = Provider<FajrAlarm>(
-  (ref) => throw UnimplementedError('Fajr alarm scheduling'),
+  (ref) => ref.watch(localFajrAlarmProvider),
 );
+
+final localFajrAlarmProvider = Provider<LocalFajrAlarm>((ref) {
+  final alarm = LocalFajrAlarm(
+    timetable: ref.watch(prayerRepositoryProvider),
+    clock: ref.watch(clockProvider),
+    preferences: SharedPreferencesAsync(),
+    scheduler: ref.watch(_prayerSchedulerProvider),
+    reportError: (error, stack) => FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: error,
+        stack: stack,
+        library: 'Vasl Fajr alarm',
+      ),
+    ),
+  );
+  ref.onDispose(alarm.pause);
+  return alarm;
+});
 
 final prayerWidgetSnapshotsProvider = Provider<PrayerWidgetSnapshots>(
   (ref) => ref.watch(localPrayerWidgetSnapshotsProvider),
@@ -122,6 +147,7 @@ Future<void> _refreshPrayerServices(Ref ref) async {
   await Future.wait([
     ref.read(prayerRemindersProvider).reconcile(),
     ref.read(prayerWidgetSnapshotsProvider).refresh(),
+    ref.read(fajrAlarmProvider).reconcile(),
   ]);
 }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
+import 'package:vasl/data/services/notifications/prayer_reminder_scheduler.dart';
 import 'package:vasl/domain/models/prayer_reminder.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
 
@@ -33,6 +34,10 @@ void main() {
           },
           'pending' => {
             id: {'at': at.millisecondsSinceEpoch, 'mode': 'vibration'},
+            fajrWakeUpAlarmId: {
+              'at': at.millisecondsSinceEpoch,
+              'mode': 'wakeUp',
+            },
           },
           _ => null,
         };
@@ -69,6 +74,21 @@ void main() {
       expect(calls.last.arguments, {'id': id});
     },
   );
+
+  test('the wake-up alarm uses its own identifier and delivery mode', () async {
+    await scheduler.scheduleFajrAlarm(at);
+    expect(await scheduler.pendingFajrAlarm(), at);
+    await scheduler.cancelFajrAlarm();
+    expect(calls.map((call) => call.method), ['schedule', 'pending', 'cancel']);
+    expect(calls.first.arguments, {
+      'id': fajrWakeUpAlarmId,
+      'at': at.millisecondsSinceEpoch,
+      'mode': 'wakeUp',
+      'title': 'Fajr',
+      'channel': 'Prayer reminders',
+    });
+    expect(calls.last.arguments, {'id': fajrWakeUpAlarmId});
+  });
 
   test(
     'preserves permission flags and sends the exact recovery action',

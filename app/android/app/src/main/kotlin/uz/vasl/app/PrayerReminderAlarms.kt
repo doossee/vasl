@@ -11,6 +11,9 @@ import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -18,6 +21,7 @@ import android.provider.Settings
 import org.json.JSONObject
 
 internal const val reminderRequestCode = 52
+private const val fajrWakeUpId = "vasl.prayer.wake-up.fajr"
 
 internal class PrayerReminderAlarms(private val activity: Activity) {
     private val alarms = activity.getSystemService(AlarmManager::class.java)
@@ -55,7 +59,8 @@ internal class PrayerReminderAlarms(private val activity: Activity) {
 
     fun schedule(id: String, at: Long, mode: String, title: String, channel: String) {
         require(id.startsWith("vasl.prayer."))
-        require(mode in setOf("vibration", "shortAdhan", "fullAdhan"))
+        val wakeUp = id == fajrWakeUpId
+        require(if (wakeUp) mode == "wakeUp" else mode in setOf("vibration", "shortAdhan", "fullAdhan"))
         check(exactAllowed) { "Exact alarm access was revoked" }
         if (Build.VERSION.SDK_INT >= 26) {
             val silent = mode == "vibration"
@@ -63,6 +68,12 @@ internal class PrayerReminderAlarms(private val activity: Activity) {
                 NotificationChannel(reminderChannelId(mode), channel, NotificationManager.IMPORTANCE_HIGH).apply {
                     enableVibration(silent)
                     if (silent) setSound(null, null)
+                    if (wakeUp) {
+                        setSound(
+                            RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
+                            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build(),
+                        )
+                    }
                 },
             )
         }
@@ -73,7 +84,14 @@ internal class PrayerReminderAlarms(private val activity: Activity) {
         check(preferences.edit().putString(id, reminder.toString()).commit())
         val intent = checkNotNull(alarmIntent(id, PendingIntent.FLAG_CANCEL_CURRENT))
         try {
-            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent)
+            if (wakeUp) {
+                val show = PendingIntent.getActivity(
+                    activity, 0, Intent(activity, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
+                )
+                alarms.setAlarmClock(AlarmManager.AlarmClockInfo(at, show), intent)
+            } else {
+                alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent)
+            }
         } catch (error: RuntimeException) {
             intent.cancel()
             preferences.edit().remove(id).apply()
@@ -136,8 +154,11 @@ internal class PrayerReminderAlarms(private val activity: Activity) {
 private fun scheduledReminders(context: Context) =
     context.getSharedPreferences("vasl.prayer.alarms", Context.MODE_PRIVATE)
 
-private fun reminderChannelId(mode: String) =
-    if (mode == "vibration") "vasl.prayer.vibration" else "vasl.prayer.sound"
+private fun reminderChannelId(mode: String) = when (mode) {
+    "vibration" -> "vasl.prayer.vibration"
+    "wakeUp" -> "vasl.prayer.wake-up"
+    else -> "vasl.prayer.sound"
+}
 
 class PrayerReminderReceiver : BroadcastReceiver() {
     @Suppress("DEPRECATION")
@@ -163,6 +184,16 @@ class PrayerReminderReceiver : BroadcastReceiver() {
                 if (mode == "vibration") Notification.DEFAULT_VIBRATE else Notification.DEFAULT_SOUND,
             )
         }
+        if (id == fajrWakeUpId) {
+            builder.setCategory(Notification.CATEGORY_ALARM)
+            if (Build.VERSION.SDK_INT < 26) {
+                builder.setDefaults(0).setSound(
+                    RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
+                    AudioManager.STREAM_ALARM,
+                )
+            }
+        }
+
         val notification = builder
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(reminder.getString("title"))
