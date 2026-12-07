@@ -1,23 +1,16 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:timezone/data/latest_all.dart' as zone_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:vasl/domain/models/additional_prayer_times.dart';
 import 'package:vasl/domain/models/hijri_calendar.dart';
 import 'package:vasl/domain/models/prayer_calculation.dart';
 import 'package:vasl/domain/models/prayer_city.dart';
+import 'package:vasl/domain/models/prayer_civil_time.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
 
 import 'prayer_repository.dart';
 import 'prayer_timetable_asset.dart';
-
-final _getLocation = _initializeZones();
-
-tz.Location Function(String) _initializeZones() {
-  zone_data.initializeTimeZones();
-  return tz.getLocation;
-}
 
 class LocalPrayerRepository implements PrayerRepository {
   LocalPrayerRepository({
@@ -44,7 +37,7 @@ class LocalPrayerRepository implements PrayerRepository {
     if (city == null) return null;
 
     final settings = await loadSettings();
-    final zone = _getLocation(city.timeZoneId);
+    final zone = prayerTimeZone(city.timeZoneId);
     final now = _clock().toUtc();
     final currentDay = _civilDate(now, zone);
     final displayedDay = date ?? currentDay;

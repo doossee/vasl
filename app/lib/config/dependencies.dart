@@ -23,7 +23,9 @@ import 'package:vasl/data/services/location/foreground_location_geolocator.dart'
 import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
+import 'package:vasl/data/services/widgets/prayer_widget_snapshot_channel.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshots.dart';
+import 'package:vasl/data/services/widgets/prayer_widget_snapshots_local.dart';
 import 'package:vasl/domain/catalog/zikr_catalog.dart';
 import 'package:vasl/domain/models/calendar.dart';
 import 'package:vasl/domain/models/zikr.dart';
@@ -45,7 +47,7 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
     loadCatalog: () => loadPrayerCityCatalog(rootBundle),
     preferences: SharedPreferencesAsync(),
     location: GeolocatorForegroundLocation(),
-    onChanged: () => ref.read(prayerRemindersProvider).reconcile(),
+    onChanged: () => _refreshPrayerServices(ref),
   ),
 );
 
@@ -58,7 +60,7 @@ final prayerRepositoryProvider = Provider<PrayerRepository>((ref) {
     clock: ref.watch(clockProvider),
     preferences: SharedPreferencesAsync(),
     loadRegionalTable: () => timetable,
-    onChanged: () => ref.read(prayerRemindersProvider).reconcile(),
+    onChanged: () => _refreshPrayerServices(ref),
   );
 });
 
@@ -84,10 +86,39 @@ final Provider<PrayerReminders> prayerRemindersProvider =
     });
 
 final prayerWidgetSnapshotsProvider = Provider<PrayerWidgetSnapshots>(
-  (ref) => throw UnimplementedError(
-    'Override with a prayer widget snapshot service',
-  ),
+  (ref) => ref.watch(localPrayerWidgetSnapshotsProvider),
 );
+
+final localPrayerWidgetSnapshotsProvider = Provider<LocalPrayerWidgetSnapshots>(
+  (ref) {
+    final timetable = ref.watch(prayerRepositoryProvider);
+    final channel = PrayerWidgetSnapshotChannel(
+      supported: !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
+    );
+    final snapshots = LocalPrayerWidgetSnapshots(
+      clock: ref.watch(clockProvider),
+      load: () => loadPrayerWidgetSnapshot(timetable),
+      readPayload: channel.read,
+      publish: channel.publish,
+      reportError: (error, stack) => FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'Vasl prayer widget snapshots',
+        ),
+      ),
+    );
+    ref.onDispose(snapshots.pause);
+    return snapshots;
+  },
+);
+
+Future<void> _refreshPrayerServices(Ref ref) async {
+  await Future.wait([
+    ref.read(prayerRemindersProvider).reconcile(),
+    ref.read(prayerWidgetSnapshotsProvider).refresh(),
+  ]);
+}
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final database = AppDatabase(driftDatabase(name: 'vasl'));

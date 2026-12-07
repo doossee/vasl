@@ -11,9 +11,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final container = ProviderContainer();
   final app = await prepareApp(container);
+  final widgetSnapshots = container.read(localPrayerWidgetSnapshotsProvider);
   runApp(
     PrayerReminderLifecycle(
-      reconcile: () => container.read(prayerRemindersProvider).reconcile(),
+      reconcile: () async {
+        await Future.wait([
+          container.read(prayerRemindersProvider).reconcile(),
+          widgetSnapshots.resume(),
+        ]);
+      },
+      onPause: widgetSnapshots.pause,
       child: app,
     ),
   );

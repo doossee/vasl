@@ -11,6 +11,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private lateinit var reminderChannel: MethodChannel
+    private lateinit var widgetSnapshotChannel: MethodChannel
 
     private val clockChanges = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -20,6 +21,12 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val widgetStore = PrayerWidgetSnapshotStore(applicationContext)
+        widgetSnapshotChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "uz.vasl.app/prayer_widget_snapshot",
+        )
+        widgetSnapshotChannel.setMethodCallHandler(widgetStore::handle)
         val alarms = PrayerReminderAlarms(this)
         reminderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "uz.vasl.app/prayer_reminders")
         reminderChannel.setMethodCallHandler { call, result ->
@@ -68,6 +75,7 @@ class MainActivity : FlutterActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         unregisterReceiver(clockChanges)
         reminderChannel.setMethodCallHandler(null)
+        widgetSnapshotChannel.setMethodCallHandler(null)
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
