@@ -31,7 +31,9 @@ class _PrayerReminderLifecycleState extends State<PrayerReminderLifecycle> {
       onPause: widget.onPause,
     );
     prayerReminderChannel.setMethodCallHandler((call) async {
-      if (call.method == 'changed') await _reconcile();
+      if (call.method == 'changed' || call.method == 'fajrAlarmDelivered') {
+        await _reconcile();
+      }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_reconcile());

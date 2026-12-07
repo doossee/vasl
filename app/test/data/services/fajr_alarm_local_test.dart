@@ -49,6 +49,48 @@ void main() {
     },
   );
 
+  test('a previous source date still has an alarm after midnight', () async {
+    final scheduler = _Scheduler();
+    final now = DateTime.utc(2026, 12, 6, 19);
+    final repository = FakePrayerRepository((date, settings) {
+      final source = date ?? DateTime.utc(2026, 12, 7);
+      DateTime adjusted(PrayerTime prayer, Duration fromMidnight) => source
+          .add(fromMidnight)
+          .add(Duration(minutes: settings.offsets[prayer] ?? 0));
+
+      return PrayerTimetable(
+        city: tashkent,
+        date: source,
+        entries: {
+          PrayerTime.fajr: adjusted(
+            PrayerTime.fajr,
+            const Duration(hours: 1, minutes: 30),
+          ),
+          PrayerTime.sunrise: adjusted(
+            PrayerTime.sunrise,
+            const Duration(hours: 2, minutes: 30),
+          ),
+        },
+      );
+    });
+    await repository.saveSettings(
+      PrayerCalculationSettings(
+        offsets: {PrayerTime.fajr: 1080, PrayerTime.sunrise: 1080},
+      ),
+    );
+    final service = LocalFajrAlarm(
+      timetable: repository,
+      clock: () => now,
+      preferences: _Preferences(),
+      scheduler: scheduler,
+    );
+
+    final state = await service.save(const FajrAlarmPreference(enabled: true));
+
+    expect(state.next?.at, DateTime.utc(2026, 12, 6, 19, 40));
+    expect(scheduler.alarms[fajrWakeUpAlarmId], state.next?.at);
+  });
+
   test('permission revoked during scheduling is returned as state', () async {
     final scheduler = _Scheduler()..revokeOnSchedule = true;
     final service = _open(

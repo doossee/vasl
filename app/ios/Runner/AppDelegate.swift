@@ -29,6 +29,9 @@ import UserNotifications
     )
     channel.setMethodCallHandler(prayerReminders.handle)
     reminderChannel = channel
+    prayerReminders.onFajrAlarmDelivered = { [weak self] in
+      self?.reminderChannel?.invokeMethod("fajrAlarmDelivered", arguments: nil)
+    }
   }
 
   @objc private func reminderClockChanged() {
@@ -39,6 +42,7 @@ import UserNotifications
 private final class PrayerReminders: NSObject, UNUserNotificationCenterDelegate {
   private let center = UNUserNotificationCenter.current()
   private let prefix = "vasl.prayer."
+  var onFajrAlarmDelivered: (() -> Void)?
 
   func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
     let arguments = call.arguments as? [String: Any] ?? [:]
@@ -154,6 +158,11 @@ private final class PrayerReminders: NSObject, UNUserNotificationCenterDelegate 
       completionHandler([.banner, .list, .sound])
     } else {
       completionHandler([.alert, .sound])
+    }
+    if notification.request.identifier == "vasl.prayer.wake-up.fajr" {
+      DispatchQueue.main.async { [weak self] in
+        self?.onFajrAlarmDelivered?()
+      }
     }
   }
 }

@@ -161,6 +161,10 @@ private fun reminderChannelId(mode: String) = when (mode) {
 }
 
 class PrayerReminderReceiver : BroadcastReceiver() {
+    companion object {
+        internal var onFajrAlarmDelivered: (() -> Unit)? = null
+    }
+
     @Suppress("DEPRECATION")
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.data?.lastPathSegment ?: return
@@ -201,5 +205,6 @@ class PrayerReminderReceiver : BroadcastReceiver() {
             .setAutoCancel(true)
             .build()
         manager.notify(id, 0, notification)
+        if (id == fajrWakeUpId) onFajrAlarmDelivered?.invoke()
     }
 }

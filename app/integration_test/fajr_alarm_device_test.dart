@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -47,5 +49,31 @@ void main() {
       (await scheduler.pending())[reminderId]?.at.millisecondsSinceEpoch,
       original.millisecondsSinceEpoch,
     );
+  });
+
+  testWidgets('the OS reports delivery to the running app', (tester) async {
+    final providers = ProviderContainer();
+    addTearDown(providers.dispose);
+    final scheduler = MethodChannelPrayerReminderScheduler(
+      supported: true,
+      labels: (_) async =>
+          (title: 'Fajr delivery test', channel: 'Device test'),
+    );
+    final delivered = Completer<void>();
+    prayerReminderChannel.setMethodCallHandler((call) async {
+      if (call.method == 'fajrAlarmDelivered' && !delivered.isCompleted) {
+        delivered.complete();
+      }
+    });
+    addTearDown(() async {
+      prayerReminderChannel.setMethodCallHandler(null);
+      await scheduler.cancelFajrAlarm();
+    });
+    await tester.runAsync(() async {
+      final now = providers.read(clockProvider)().toUtc();
+      await scheduler.scheduleFajrAlarm(now.add(const Duration(seconds: 5)));
+      await delivered.future.timeout(const Duration(seconds: 30));
+      expect(await scheduler.pendingFajrAlarm(), isNull);
+    });
   });
 }

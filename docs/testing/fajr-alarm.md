@@ -1,6 +1,6 @@
 # Fajr wake-up alarm device check
 
-Issue #80 keeps one pending wake-up alarm at the next future trigger allowed by the confirmed city's Fajr and sunrise. The person can choose whole minutes starting at Fajr. The default is ten minutes. A date is skipped when its window cannot fit the saved offset. The search considers one year of civil dates to cover seasonal window changes. Rescheduling runs on app open or resume, after city, timetable or system clock changes, and at the city's midnight while the app is active. Open the app again to schedule later occurrences after leaving it inactive.
+Issue #80 keeps one pending wake-up alarm at the next future trigger allowed by the confirmed city's Fajr and sunrise. The person can choose whole minutes starting at Fajr. The default is ten minutes. A date is skipped when its window cannot fit the saved offset. The search considers one year of civil dates to cover seasonal window changes. Rescheduling runs on app open or resume, after city, timetable or system clock changes, and while the app is active at the city's midnight or after the notification is delivered. Open the app again to schedule later occurrences after leaving it inactive.
 
 ## Android
 
