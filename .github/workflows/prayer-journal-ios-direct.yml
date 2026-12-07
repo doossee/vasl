@@ -1,0 +1,44 @@
+name: Prayer journal direct iOS simulator probe
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/prayer-journal-ios-direct.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ios-direct:
+    runs-on: macos-26
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - run: flutter pub get
+      - name: Build the device test as an iOS app
+        run: flutter build ios --simulator --no-codesign --debug --target integration_test/prayer_journal_protection_device_test.dart
+      - name: Run the tests through CoreSimulator
+        timeout-minutes: 4
+        run: |
+          device="$(xcrun simctl list devices available --json | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k in reversed(sorted(d)) if "iOS" in k for x in d[k] if x["name"].startswith("iPhone")))')"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" build/ios/iphonesimulator/Runner.app
+          xcrun simctl spawn "$device" log stream --style compact --level debug --predicate 'process == "Runner"' > "$RUNNER_TEMP/vasl-ios-unified.log" 2>&1 &
+          xcrun simctl launch --console "$device" uz.vasl.app > "$RUNNER_TEMP/vasl-ios-console.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if grep -q VASL_JOURNAL_NATIVE_SMOKE_OK "$RUNNER_TEMP/vasl-ios-console.log" "$RUNNER_TEMP/vasl-ios-unified.log"; then
+              grep -h VASL_JOURNAL_NATIVE_SMOKE_OK "$RUNNER_TEMP/vasl-ios-console.log" "$RUNNER_TEMP/vasl-ios-unified.log"
+              exit 0
+            fi
+            sleep 1
+          done
+          tail -60 "$RUNNER_TEMP/vasl-ios-console.log" "$RUNNER_TEMP/vasl-ios-unified.log"
+          exit 1

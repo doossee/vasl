@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +36,7 @@ void main() {
       protection.open(tampered),
       throwsA(isA<PlatformException>()),
     );
+    debugPrint('VASL_JOURNAL_NATIVE_SMOKE_OK');
   });
 }
 
