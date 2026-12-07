@@ -14,6 +14,17 @@ The app SHALL use the confirmed city's civil date and offer Fajr, sunrise, Dhuhr
 - **WHEN** Tashkent is confirmed and the instant is 2026-12-06 19:00 UTC
 - **THEN** the timetable's civil date is 2026-12-07
 
+#### Scenario: A selected city observes daylight saving
+
+- **WHEN** Berlin is confirmed and the instant is 2026-03-29 22:30 UTC
+- **THEN** the timetable's civil date is 2026-03-30
+
+
+#### Scenario: A polar day cannot yield the astronomical timetable
+
+- **WHEN** Tromso is selected for 2026-06-21 with the middle-of-night high-latitude rule and sunrise is unavailable
+- **THEN** the timetable marks events unavailable for that date
+
 ### Requirement: Next obligatory prayer
 
 The app SHALL supply the next future obligatory prayer, including the next day's Fajr after Isha, without counting sunrise as an obligatory prayer.

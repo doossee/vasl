@@ -1,0 +1,153 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vasl/data/repositories/prayer_repository_local.dart';
+import 'package:vasl/domain/models/prayer_city.dart';
+import 'package:vasl/domain/models/prayer_timetable.dart';
+
+import 'prayer_location_repository_contract.dart' show tashkent;
+import 'prayer_repository_contract.dart';
+
+const PrayerCity _berlin = (
+  id: 2950159,
+  name: 'Berlin',
+  countryCode: 'DE',
+  administrativeCode: '16',
+  latitude: 52.52437,
+  longitude: 13.41053,
+  timeZoneId: 'Europe/Berlin',
+);
+
+Map<PrayerTime, DateTime> _calculateFixture(
+  PrayerCity city,
+  DateTime date,
+  PrayerCalculationSettings settings,
+) {
+  if (date == DateTime.utc(2026, 12, 7)) {
+    return {PrayerTime.fajr: DateTime.utc(2026, 12, 7, 1, 10)};
+  }
+  if (date == DateTime.utc(2026, 12, 6)) {
+    return {
+      PrayerTime.asr: DateTime.utc(
+        2026,
+        12,
+        6,
+        10,
+        settings.method == PrayerMethod.muslimWorldLeague ? 15 : 12,
+      ),
+      PrayerTime.maghrib: DateTime.utc(2026, 12, 6, 11, 57),
+      PrayerTime.isha: DateTime.utc(2026, 12, 6, 13, 15),
+    };
+  }
+  return {};
+}
+
+LocalPrayerRepository _open(
+  DateTime now, {
+  PrayerCity? city,
+  _MemoryPreferences? preferences,
+}) => LocalPrayerRepository(
+  loadCity: () async => city,
+  clock: () => now,
+  preferences: preferences ?? _MemoryPreferences({}),
+  calculate: _calculateFixture,
+);
+
+void main() {
+  test(
+    'saving a method refreshes both the daily list and the next prayer',
+    () async {
+      final repository = _open(
+        DateTime.utc(2026, 12, 6, 10, 13),
+        city: tashkent,
+      );
+      await repository.saveSettings(
+        PrayerCalculationSettings(method: PrayerMethod.muslimWorldLeague),
+      );
+      final before = await repository.load();
+
+      await repository.saveSettings(
+        PrayerCalculationSettings(method: PrayerMethod.karachi),
+      );
+      final after = await repository.load();
+
+      expect(
+        before?.entries[PrayerTime.asr],
+        DateTime.utc(2026, 12, 6, 10, 15),
+      );
+      expect(before?.nextPrayer?.prayer, PrayerTime.asr);
+      expect(after?.entries[PrayerTime.asr], DateTime.utc(2026, 12, 6, 10, 12));
+      expect(after?.nextPrayer, (
+        prayer: PrayerTime.maghrib,
+        at: DateTime.utc(2026, 12, 6, 11, 57),
+      ));
+    },
+  );
+
+  prayerRepositoryContract(
+    withoutCity: () => _open(DateTime.utc(2026, 12, 6)),
+    withTashkentFixture: (now) => _open(now, city: tashkent),
+  );
+
+  test('the selected city civil day honors daylight saving', () async {
+    final repository = _open(DateTime.utc(2026, 3, 29, 22, 30), city: _berlin);
+
+    expect((await repository.load())?.date, DateTime.utc(2026, 3, 30));
+  });
+
+  test(
+    'settings survive reopening and failed writes retain prior values',
+    () async {
+      final storage = <String, String>{};
+      final now = DateTime.utc(2026, 12, 6, 10, 13);
+      LocalPrayerRepository reopen({bool failWrite = false}) => _open(
+        now,
+        city: tashkent,
+        preferences: _MemoryPreferences(storage, failWrite: failWrite),
+      );
+      await reopen().saveSettings(
+        PrayerCalculationSettings(
+          method: PrayerMethod.custom,
+          asrRule: PrayerAsrRule.standard,
+          highLatitudeRule: PrayerHighLatitudeRule.seventhOfNight,
+          fajrAngle: 18,
+          ishaAngle: 17,
+          offsets: {PrayerTime.asr: 2},
+          hijriCorrection: -1,
+        ),
+      );
+
+      await expectLater(
+        reopen(failWrite: true).saveSettings(PrayerCalculationSettings()),
+        throwsStateError,
+      );
+
+      final saved = await reopen().loadSettings();
+      expect(saved.method, PrayerMethod.custom);
+      expect(saved.asrRule, PrayerAsrRule.standard);
+      expect(saved.highLatitudeRule, PrayerHighLatitudeRule.seventhOfNight);
+      expect(saved.fajrAngle, 18);
+      expect(saved.ishaAngle, 17);
+      expect(saved.offsets, {PrayerTime.asr: 2});
+      expect(saved.hijriCorrection, -1);
+    },
+  );
+}
+
+class _MemoryPreferences implements SharedPreferencesAsync {
+  _MemoryPreferences(this._strings, {this.failWrite = false});
+
+  final Map<String, String> _strings;
+  final bool failWrite;
+
+  @override
+  Future<String?> getString(String key) async => _strings[key];
+
+  @override
+  Future<void> setString(String key, String value) async {
+    if (failWrite) throw StateError('Write failed');
+    _strings[key] = value;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}

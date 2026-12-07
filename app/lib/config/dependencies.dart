@@ -10,6 +10,7 @@ import 'package:vasl/data/repositories/prayer_city_asset.dart';
 import 'package:vasl/data/repositories/prayer_location_repository.dart';
 import 'package:vasl/data/repositories/prayer_location_repository_local.dart';
 import 'package:vasl/data/repositories/prayer_repository.dart';
+import 'package:vasl/data/repositories/prayer_repository_local.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/data/repositories/settings_repository_prefs.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
@@ -41,7 +42,11 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
 );
 
 final prayerRepositoryProvider = Provider<PrayerRepository>(
-  (ref) => throw UnimplementedError('Prayer timetable is not implemented'),
+  (ref) => LocalPrayerRepository(
+    loadCity: ref.watch(prayerLocationRepositoryProvider).loadSelectedCity,
+    clock: ref.watch(clockProvider),
+    preferences: SharedPreferencesAsync(),
+  ),
 );
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
