@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vasl/data/database/app_database.dart';
 import 'package:vasl/data/repositories/prayer_city_asset.dart';
 import 'package:vasl/data/repositories/prayer_journal_repository.dart';
+import 'package:vasl/data/repositories/prayer_journal_repository_drift.dart';
 import 'package:vasl/data/repositories/prayer_location_repository.dart';
 import 'package:vasl/data/repositories/prayer_location_repository_local.dart';
 import 'package:vasl/data/repositories/prayer_repository.dart';
@@ -26,6 +27,7 @@ import 'package:vasl/data/services/notifications/fajr_alarm_local.dart';
 import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
+import 'package:vasl/data/services/prayer_journal_protection.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshot_channel.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshots.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshots_local.dart';
@@ -54,9 +56,18 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
   ),
 );
 
-final prayerJournalRepositoryProvider = Provider<PrayerJournalRepository>(
-  (ref) => throw UnimplementedError('Prayer journal storage is not wired yet.'),
-);
+final prayerJournalRepositoryProvider = Provider<PrayerJournalRepository>((
+  ref,
+) {
+  final protection = PrayerJournalProtection();
+  return DriftPrayerJournalRepository(
+    ref.watch(appDatabaseProvider),
+    clock: ref.watch(clockProvider),
+    timetable: ref.watch(prayerRepositoryProvider),
+    protect: protection.seal,
+    unprotect: protection.open,
+  );
+});
 
 final prayerRepositoryProvider = Provider<PrayerRepository>((ref) {
   late final timetable = rootBundle
