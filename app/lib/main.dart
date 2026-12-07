@@ -12,15 +12,20 @@ Future<void> main() async {
   final container = ProviderContainer();
   final app = await prepareApp(container);
   final widgetSnapshots = container.read(localPrayerWidgetSnapshotsProvider);
+  final fajrAlarm = container.read(localFajrAlarmProvider);
   runApp(
     PrayerReminderLifecycle(
       reconcile: () async {
         await Future.wait([
           container.read(prayerRemindersProvider).reconcile(),
           widgetSnapshots.resume(),
+          fajrAlarm.resume(),
         ]);
       },
-      onPause: widgetSnapshots.pause,
+      onPause: () {
+        widgetSnapshots.pause();
+        fajrAlarm.pause();
+      },
       child: app,
     ),
   );

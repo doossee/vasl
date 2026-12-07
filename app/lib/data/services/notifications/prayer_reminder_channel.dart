@@ -6,7 +6,8 @@ import 'prayer_reminder_scheduler.dart';
 
 const prayerReminderChannel = MethodChannel('uz.vasl.app/prayer_reminders');
 
-class MethodChannelPrayerReminderScheduler implements PrayerReminderScheduler {
+class MethodChannelPrayerReminderScheduler
+    implements PrayerReminderScheduler, FajrAlarmScheduler {
   MethodChannelPrayerReminderScheduler({
     required this._supported,
     required this._labels,
@@ -46,8 +47,8 @@ class MethodChannelPrayerReminderScheduler implements PrayerReminderScheduler {
 
   @override
   Future<Map<String, ScheduledPrayerReminder>> pending() async {
-    final pending = (await prayerReminderChannel
-        .invokeMapMethod<String, Map<Object?, Object?>>('pending'))!;
+    final pending = await _pending();
+    pending.remove(fajrWakeUpAlarmId);
     return pending.map((id, value) {
       return MapEntry(id, (
         at: DateTime.fromMillisecondsSinceEpoch(
@@ -58,6 +59,33 @@ class MethodChannelPrayerReminderScheduler implements PrayerReminderScheduler {
       ));
     });
   }
+
+  Future<Map<String, Map<Object?, Object?>>> _pending() async =>
+      (await prayerReminderChannel
+          .invokeMapMethod<String, Map<Object?, Object?>>('pending'))!;
+
+  @override
+  Future<DateTime?> pendingFajrAlarm() async {
+    final alarm = (await _pending())[fajrWakeUpAlarmId];
+    return alarm == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(alarm['at'] as int, isUtc: true);
+  }
+
+  @override
+  Future<void> scheduleFajrAlarm(DateTime at) async {
+    final labels = await _labels(PrayerTime.fajr);
+    await prayerReminderChannel.invokeMethod<void>('schedule', {
+      'id': fajrWakeUpAlarmId,
+      'at': at.millisecondsSinceEpoch,
+      'mode': 'wakeUp',
+      'title': labels.title,
+      'channel': labels.channel,
+    });
+  }
+
+  @override
+  Future<void> cancelFajrAlarm() => cancel(fajrWakeUpAlarmId);
 
   @override
   Future<void> schedule(String id, ScheduledPrayerReminder reminder) async {
