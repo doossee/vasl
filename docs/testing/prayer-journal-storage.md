@@ -14,10 +14,17 @@ Android protects the journal key with Android Keystore. iOS uses Keychain with `
 
 On each OS, use synthetic test records and current builds on two test phones. Never reset a personal phone for this check.
 
-1. On the source phone, mark Fajr on December 6, 2026 as late, start a two-day exemption on December 4, 2026 and record a missed fast for March 5, 2026 without a reason. Record one zikr tap.
-2. Reopen the app on the source. Verify the three journal records and the zikr tap are present.
-3. Run both the OS backup-and-restore flow and its direct device transfer flow, with the destination using a distinct device key. Verify that the destination has none of the three journal records. Record what the OS restored for zikr and verify that the source still has its entire journal.
-4. Create a synthetic journal entry on the destination and reopen. Verify that only the new destination entry appears.
-5. Record the two OS versions, which transfer flow ran and the source and destination results in #74.
+Use the device test's fixture phases, so this procedure also works before the journal screens ship. Run each phase with a fresh invocation.
 
-The platform integration test exercises the encryption channel. Step 3 needs the actual OS transfer flows.
+```sh
+flutter test integration_test/prayer_journal_protection_device_test.dart \
+  -d <device> --dart-define=VASL_JOURNAL_TRANSFER_PHASE=<phase>
+```
+
+1. Run `seed` on the source phone. It records Fajr on December 6, 2026 as late, a two-day exemption starting December 4, 2026 and one missed fast for March 5, 2026 without a reason. Record one zikr tap with the normal app.
+2. Run `source` after reopening on the same phone. Verify the zikr tap remains visible in the app.
+3. Run the OS backup-and-restore flow on the two phones. Run `destination` on the phone that received the backup. It checks that the source journal is absent and adds a different test entry on the destination. Run `destination-reopen` to check that only the new test entry survived reopening.
+4. Repeat step 3 using direct device transfer and a clean destination on that OS. Run `source` again on the original phone.
+5. Record versions, transfer mode, phase output and what the OS restored for zikr in #74.
+
+The default device test exercises the encryption channel. Steps 3 and 4 need the actual OS transfer flows.

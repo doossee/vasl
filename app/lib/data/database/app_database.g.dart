@@ -936,7 +936,7 @@ class $PrayerJournalVaultsTable extends PrayerJournalVaults
     'id',
     aliasedName,
     false,
-    check: () => id.equals(1),
+    check: () => const CustomExpression<bool>('id = 1'),
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );

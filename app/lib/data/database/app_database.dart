@@ -33,7 +33,7 @@ class CustomSequences extends Table {
 
 /// The journal payload is sealed before it reaches SQLite.
 class PrayerJournalVaults extends Table {
-  IntColumn get id => integer().check(id.equals(1))();
+  IntColumn get id => integer().check(const CustomExpression<bool>('id = 1'))();
   BlobColumn get payload => blob()();
 
   @override
