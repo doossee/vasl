@@ -83,34 +83,43 @@ void main() {
       PrayerTime.isha: PrayerMark.onTime,
     });
   });
-  test('only sealed bytes enter SQLite and a foreign key opens an empty journal', () async {
-    final database = AppDatabase(NativeDatabase.memory());
-    addTearDown(database.close);
-    final ciphertext = Uint8List.fromList([12, 34, 56, 78]);
-    final original = DriftPrayerJournalRepository(
-      database,
-      clock: journalClock,
-      timetable: journalTimetable(),
-      protect: (_) async => ciphertext,
-      unprotect: (_) async => null,
-    );
-    final missed = DateTime.utc(2026, 3, 5);
-    await original.saveMissedFast(missed, reason: 'synthetic reason');
+  test(
+    'only sealed bytes enter SQLite and a foreign key opens an empty journal',
+    () async {
+      final database = AppDatabase(NativeDatabase.memory());
+      addTearDown(database.close);
+      final ciphertext = Uint8List.fromList([12, 34, 56, 78]);
+      final original = DriftPrayerJournalRepository(
+        database,
+        clock: journalClock,
+        timetable: journalTimetable(),
+        protect: (_) async => ciphertext,
+        unprotect: (_) async => null,
+      );
+      final missed = DateTime.utc(2026, 3, 5);
+      await original.saveMissedFast(missed, reason: 'synthetic reason');
 
-    final stored = await database.select(database.prayerJournalVaults).getSingle();
-    expect(stored.payload, orderedEquals(ciphertext));
+      final stored = await database
+          .select(database.prayerJournalVaults)
+          .getSingle();
+      expect(stored.payload, orderedEquals(ciphertext));
 
-    final restored = DriftPrayerJournalRepository(
-      database,
-      clock: journalClock,
-      timetable: journalTimetable(),
-      protect: (_) async => throw StateError('Read must not create a key'),
-      unprotect: (data) async {
-        expect(data, orderedEquals(ciphertext));
-        return null;
-      },
-    );
-    expect((await restored.loadFastingLedger()).entries, isEmpty);
-    expect((await database.select(database.prayerJournalVaults).getSingle()).payload, orderedEquals(ciphertext));
-  });
+      final restored = DriftPrayerJournalRepository(
+        database,
+        clock: journalClock,
+        timetable: journalTimetable(),
+        protect: (_) async => throw StateError('Read must not create a key'),
+        unprotect: (data) async {
+          expect(data, orderedEquals(ciphertext));
+          return null;
+        },
+      );
+      expect((await restored.loadFastingLedger()).entries, isEmpty);
+      expect(
+        (await database.select(database.prayerJournalVaults).getSingle())
+            .payload,
+        orderedEquals(ciphertext),
+      );
+    },
+  );
 }
