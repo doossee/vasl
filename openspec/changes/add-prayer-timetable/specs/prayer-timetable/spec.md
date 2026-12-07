@@ -19,7 +19,6 @@ The app SHALL use the confirmed city's civil date and offer Fajr, sunrise, Dhuhr
 - **WHEN** Berlin is confirmed and the instant is 2026-03-29 22:30 UTC
 - **THEN** the timetable's civil date is 2026-03-30
 
-
 #### Scenario: A polar day cannot yield the astronomical timetable
 
 - **WHEN** Tromso is selected for 2026-06-21 with the middle-of-night high-latitude rule and sunrise is unavailable
@@ -45,8 +44,8 @@ The app SHALL default to Hanafi Asr and SHALL recalculate the daily entries and 
 
 #### Scenario: A confirmed method replaces the previous selection
 
-- **WHEN** the active method is Muslim World League and the person saves Karachi
-- **THEN** the active settings report Karachi and the timetable uses its corresponding schedules
+- **WHEN** the Muslim World League fixture has Asr at 10:15 UTC, the Karachi fixture has Asr at 10:12 UTC and Maghrib at 11:57 UTC, and the person saves Karachi at 2026-12-06 10:13 UTC
+- **THEN** the active settings report Karachi, the daily Asr row is 10:12 UTC and the next prayer is Maghrib at 11:57 UTC
 
 ### Requirement: Manual Hijri correction
 
@@ -72,3 +71,17 @@ The app SHALL provide an offline Hijri date with a manual correction of minus on
 
 - **WHEN** the person requests the daytime dates for 2026-06-16 and 2026-06-17
 - **THEN** the respective Hijri dates are 1447-12-30 and 1448-01-01
+
+### Requirement: Sunset-to-dawn night times
+
+The app SHALL calculate the middle of the night and the start of its last third from unadjusted sunset on the selected civil date to true dawn on the following date. If either boundary is unavailable or the interval is empty or reversed, the derived times SHALL be unavailable.
+
+#### Scenario: Night times span midnight
+
+- **WHEN** the supplied sunset is 2026-12-06 11:57 UTC and the following Fajr is 2026-12-07 01:10 UTC, with a manual Maghrib offset of +2 minutes
+- **THEN** the middle of the night is 2026-12-06 18:33:30 UTC and its last third begins at 20:45:40 UTC
+
+#### Scenario: Dawn is unavailable
+
+- **WHEN** the selected 2026-12-07 fixture has no Fajr for the following date
+- **THEN** the middle of the night and last third are unavailable

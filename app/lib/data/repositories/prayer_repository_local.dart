@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as zone_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:vasl/domain/models/hijri_calendar.dart';
+import 'package:vasl/domain/models/night_prayer_times.dart';
 import 'package:vasl/domain/models/prayer_calculation.dart';
 import 'package:vasl/domain/models/prayer_city.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
@@ -78,6 +79,15 @@ class LocalPrayerRepository implements PrayerRepository {
     }
 
     final sunset = calculate(displayedDay)[PrayerTime.maghrib];
+    final followingDay = DateTime.utc(
+      displayedDay.year,
+      displayedDay.month,
+      displayedDay.day + 1,
+    );
+    final night = nightPrayerTimes(
+      sunset,
+      sunset == null ? null : calculate(followingDay)[PrayerTime.fajr],
+    );
     final afterSunset =
         displayedDay == currentDay && sunset != null && !now.isBefore(sunset);
     final hijriDay = DateTime.utc(
@@ -92,6 +102,7 @@ class LocalPrayerRepository implements PrayerRepository {
       hijriDate: islamicCivilDate(hijriDay),
       entries: entries,
       nextPrayer: next,
+      additionalTimes: night,
     );
   }
 

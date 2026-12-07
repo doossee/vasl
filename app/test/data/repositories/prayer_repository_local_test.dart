@@ -23,7 +23,10 @@ Map<PrayerTime, DateTime> _calculateFixture(
   PrayerCalculationSettings settings,
 ) {
   if (date == DateTime.utc(2026, 12, 7)) {
-    return {PrayerTime.fajr: DateTime.utc(2026, 12, 7, 1, 10)};
+    return {
+      PrayerTime.fajr: DateTime.utc(2026, 12, 7, 1, 10),
+      PrayerTime.maghrib: DateTime.utc(2026, 12, 7, 11, 57),
+    };
   }
   if (date == DateTime.utc(2026, 12, 6)) {
     return {
@@ -53,6 +56,24 @@ LocalPrayerRepository _open(
 );
 
 void main() {
+  test('night times use unadjusted sunset and the following dawn', () async {
+    final repository = _open(DateTime.utc(2026, 12, 6, 11), city: tashkent);
+    await repository.saveSettings(
+      PrayerCalculationSettings(offsets: {PrayerTime.maghrib: 2}),
+    );
+
+    final times = (await repository.load())?.additionalTimes;
+
+    expect(times?.middleOfNight, DateTime.utc(2026, 12, 6, 18, 33, 30));
+    expect(times?.lastThird, DateTime.utc(2026, 12, 6, 20, 45, 40));
+  });
+
+  test('night times are unavailable when following dawn is absent', () async {
+    final repository = _open(DateTime.utc(2026, 12, 7, 11), city: tashkent);
+
+    expect((await repository.load())?.additionalTimes, isNull);
+  });
+
   test(
     'the Hijri day advances at sunset and stays the same at midnight',
     () async {
