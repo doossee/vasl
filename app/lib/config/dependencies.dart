@@ -23,6 +23,7 @@ import 'package:vasl/data/services/location/foreground_location_geolocator.dart'
 import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
+import 'package:vasl/data/services/widgets/prayer_widget_snapshots.dart';
 import 'package:vasl/domain/catalog/zikr_catalog.dart';
 import 'package:vasl/domain/models/calendar.dart';
 import 'package:vasl/domain/models/zikr.dart';
@@ -81,6 +82,12 @@ final Provider<PrayerReminders> prayerRemindersProvider =
         ),
       );
     });
+
+final prayerWidgetSnapshotsProvider = Provider<PrayerWidgetSnapshots>(
+  (ref) => throw UnimplementedError(
+    'Override with a prayer widget snapshot service',
+  ),
+);
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final database = AppDatabase(driftDatabase(name: 'vasl'));
