@@ -61,6 +61,20 @@ class PlannerSeries extends Table {
   TextColumn get scheduleJson => text()();
 }
 
+@DataClassName('ReadingBookRecord')
+class ReadingBooks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text()();
+  IntColumn get totalPages =>
+      integer().check(const CustomExpression<bool>('total_pages > 0'))();
+  TextColumn get categoryKey => text()();
+  IntColumn get currentPage => integer()
+      .withDefault(const Constant(0))
+      .check(
+        const CustomExpression<bool>('current_page BETWEEN 0 AND total_pages'),
+      )();
+}
+
 @DriftDatabase(
   tables: [
     ZikrSessions,
@@ -69,13 +83,14 @@ class PlannerSeries extends Table {
     PrayerJournalVaults,
     PlannerActivities,
     PlannerSeries,
+    ReadingBooks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -89,6 +104,7 @@ class AppDatabase extends _$AppDatabase {
       },
       from3To4: (migrator, schema) =>
           migrator.createTable(schema.plannerSeries),
+      from4To5: (migrator, schema) => migrator.createTable(schema.readingBooks),
     ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
