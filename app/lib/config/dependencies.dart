@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vasl/data/database/app_database.dart';
+import 'package:vasl/data/repositories/planner_recurrence_repository.dart';
 import 'package:vasl/data/repositories/planner_repository.dart';
 import 'package:vasl/data/repositories/planner_repository_drift.dart';
 import 'package:vasl/data/repositories/prayer_city_asset.dart';
@@ -59,6 +60,11 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
     onChanged: () => _refreshPrayerServices(ref),
   ),
 );
+
+final plannerRecurrenceRepositoryProvider =
+    Provider<PlannerRecurrenceRepository>(
+      (ref) => throw UnimplementedError('Planner recurrence persistence'),
+    );
 
 final plannerRepositoryProvider = Provider<PlannerRepository>(
   (ref) => DriftPlannerRepository(ref.watch(appDatabaseProvider)),
