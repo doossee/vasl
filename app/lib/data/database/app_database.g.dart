@@ -924,6 +924,201 @@ class CustomSequencesCompanion extends UpdateCompanion<CustomSequence> {
   }
 }
 
+class $PrayerJournalVaultsTable extends PrayerJournalVaults
+    with TableInfo<$PrayerJournalVaultsTable, PrayerJournalVault> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PrayerJournalVaultsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('id = 1'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> payload = GeneratedColumn<Uint8List>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, payload];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'prayer_journal_vaults';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PrayerJournalVault> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PrayerJournalVault map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PrayerJournalVault(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $PrayerJournalVaultsTable createAlias(String alias) {
+    return $PrayerJournalVaultsTable(attachedDatabase, alias);
+  }
+}
+
+class PrayerJournalVault extends DataClass
+    implements Insertable<PrayerJournalVault> {
+  final int id;
+  final Uint8List payload;
+  const PrayerJournalVault({required this.id, required this.payload});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['payload'] = Variable<Uint8List>(payload);
+    return map;
+  }
+
+  PrayerJournalVaultsCompanion toCompanion(bool nullToAbsent) {
+    return PrayerJournalVaultsCompanion(id: Value(id), payload: Value(payload));
+  }
+
+  factory PrayerJournalVault.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PrayerJournalVault(
+      id: serializer.fromJson<int>(json['id']),
+      payload: serializer.fromJson<Uint8List>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'payload': serializer.toJson<Uint8List>(payload),
+    };
+  }
+
+  PrayerJournalVault copyWith({int? id, Uint8List? payload}) =>
+      PrayerJournalVault(id: id ?? this.id, payload: payload ?? this.payload);
+  PrayerJournalVault copyWithCompanion(PrayerJournalVaultsCompanion data) {
+    return PrayerJournalVault(
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PrayerJournalVault(')
+          ..write('id: $id, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, $driftBlobEquality.hash(payload));
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PrayerJournalVault &&
+          other.id == this.id &&
+          $driftBlobEquality.equals(other.payload, this.payload));
+}
+
+class PrayerJournalVaultsCompanion extends UpdateCompanion<PrayerJournalVault> {
+  final Value<int> id;
+  final Value<Uint8List> payload;
+  const PrayerJournalVaultsCompanion({
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+  });
+  PrayerJournalVaultsCompanion.insert({
+    this.id = const Value.absent(),
+    required Uint8List payload,
+  }) : payload = Value(payload);
+  static Insertable<PrayerJournalVault> custom({
+    Expression<int>? id,
+    Expression<Uint8List>? payload,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+    });
+  }
+
+  PrayerJournalVaultsCompanion copyWith({
+    Value<int>? id,
+    Value<Uint8List>? payload,
+  }) {
+    return PrayerJournalVaultsCompanion(
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<Uint8List>(payload.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PrayerJournalVaultsCompanion(')
+          ..write('id: $id, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -932,6 +1127,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CustomSequencesTable customSequences = $CustomSequencesTable(
     this,
   );
+  late final $PrayerJournalVaultsTable prayerJournalVaults =
+      $PrayerJournalVaultsTable(this);
   late final Index zikrTapsSession = Index(
     'zikr_taps_session',
     'CREATE INDEX zikr_taps_session ON zikr_taps (session_id)',
@@ -948,6 +1145,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     zikrSessions,
     zikrTaps,
     customSequences,
+    prayerJournalVaults,
     zikrTapsSession,
     zikrTapsDay,
   ];
@@ -1719,6 +1917,162 @@ typedef $$CustomSequencesTableProcessedTableManager =
       CustomSequence,
       PrefetchHooks Function()
     >;
+typedef $$PrayerJournalVaultsTableCreateCompanionBuilder =
+    PrayerJournalVaultsCompanion Function({
+      Value<int> id,
+      required Uint8List payload,
+    });
+typedef $$PrayerJournalVaultsTableUpdateCompanionBuilder =
+    PrayerJournalVaultsCompanion Function({
+      Value<int> id,
+      Value<Uint8List> payload,
+    });
+
+class $$PrayerJournalVaultsTableFilterComposer
+    extends Composer<_$AppDatabase, $PrayerJournalVaultsTable> {
+  $$PrayerJournalVaultsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PrayerJournalVaultsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PrayerJournalVaultsTable> {
+  $$PrayerJournalVaultsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PrayerJournalVaultsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PrayerJournalVaultsTable> {
+  $$PrayerJournalVaultsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$PrayerJournalVaultsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PrayerJournalVaultsTable,
+          PrayerJournalVault,
+          $$PrayerJournalVaultsTableFilterComposer,
+          $$PrayerJournalVaultsTableOrderingComposer,
+          $$PrayerJournalVaultsTableAnnotationComposer,
+          $$PrayerJournalVaultsTableCreateCompanionBuilder,
+          $$PrayerJournalVaultsTableUpdateCompanionBuilder,
+          (
+            PrayerJournalVault,
+            BaseReferences<
+              _$AppDatabase,
+              $PrayerJournalVaultsTable,
+              PrayerJournalVault
+            >,
+          ),
+          PrayerJournalVault,
+          PrefetchHooks Function()
+        > {
+  $$PrayerJournalVaultsTableTableManager(
+    _$AppDatabase db,
+    $PrayerJournalVaultsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PrayerJournalVaultsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PrayerJournalVaultsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PrayerJournalVaultsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<Uint8List> payload = const Value.absent(),
+          }) => PrayerJournalVaultsCompanion(id: id, payload: payload),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required Uint8List payload,
+          }) => PrayerJournalVaultsCompanion.insert(id: id, payload: payload),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PrayerJournalVaultsTable, PrayerJournalVault>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PrayerJournalVaultsTable,
+                    PrayerJournalVault
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PrayerJournalVaultsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PrayerJournalVaultsTable,
+      PrayerJournalVault,
+      $$PrayerJournalVaultsTableFilterComposer,
+      $$PrayerJournalVaultsTableOrderingComposer,
+      $$PrayerJournalVaultsTableAnnotationComposer,
+      $$PrayerJournalVaultsTableCreateCompanionBuilder,
+      $$PrayerJournalVaultsTableUpdateCompanionBuilder,
+      (
+        PrayerJournalVault,
+        BaseReferences<
+          _$AppDatabase,
+          $PrayerJournalVaultsTable,
+          PrayerJournalVault
+        >,
+      ),
+      PrayerJournalVault,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1729,4 +2083,6 @@ class $AppDatabaseManager {
       $$ZikrTapsTableTableManager(_db, _db.zikrTaps);
   $$CustomSequencesTableTableManager get customSequences =>
       $$CustomSequencesTableTableManager(_db, _db.customSequences);
+  $$PrayerJournalVaultsTableTableManager get prayerJournalVaults =>
+      $$PrayerJournalVaultsTableTableManager(_db, _db.prayerJournalVaults);
 }

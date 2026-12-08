@@ -1,5 +1,7 @@
 import 'package:drift/drift.dart';
 
+import 'app_database.steps.dart';
+
 part 'app_database.g.dart';
 
 @DataClassName('ZikrSessionRecord')
@@ -29,15 +31,30 @@ class CustomSequences extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [ZikrSessions, ZikrTaps, CustomSequences])
+/// The journal payload is sealed before it reaches SQLite.
+class PrayerJournalVaults extends Table {
+  IntColumn get id => integer().check(const CustomExpression<bool>('id = 1'))();
+  BlobColumn get payload => blob()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [ZikrSessions, ZikrTaps, CustomSequences, PrayerJournalVaults],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: stepByStep(
+      from1To2: (migrator, schema) =>
+          migrator.createTable(schema.prayerJournalVaults),
+    ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
 }

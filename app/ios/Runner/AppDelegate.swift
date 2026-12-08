@@ -1,10 +1,13 @@
+import CryptoKit
 import Flutter
+import Security
 import UIKit
 import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private let prayerReminders = PrayerReminders()
+  private var journalProtectionChannel: FlutterMethodChannel?
   private var reminderChannel: FlutterMethodChannel?
 
   override func application(
@@ -23,6 +26,14 @@ import UserNotifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let protectionChannel = FlutterMethodChannel(
+      name: "uz.vasl.app/prayer_journal_protection",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    let protection = PrayerJournalProtection()
+    protectionChannel.setMethodCallHandler(protection.handle)
+    journalProtectionChannel = protectionChannel
+
     let channel = FlutterMethodChannel(
       name: "uz.vasl.app/prayer_reminders",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
@@ -164,5 +175,84 @@ private final class PrayerReminders: NSObject, UNUserNotificationCenterDelegate 
         self?.onFajrAlarmDelivered?()
       }
     }
+  }
+}
+
+private struct PrayerJournalProtection {
+  private enum ProtectionError: Error {
+    case keychain
+    case invalidPayload
+  }
+
+  private var query: [String: Any] {
+    [
+      kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: "uz.vasl.app",
+      kSecAttrAccount as String: "prayerJournal.v1",
+    ]
+  }
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard call.method == "seal" || call.method == "open" else {
+      result(FlutterMethodNotImplemented)
+      return
+    }
+    do {
+      guard let payload = (call.arguments as? FlutterStandardTypedData)?.data else {
+        throw ProtectionError.invalidPayload
+      }
+      let existing = try loadKey()
+      if call.method == "seal" {
+        let key = try existing ?? createKey()
+        guard let sealed = try AES.GCM.seal(payload, using: key).combined else {
+          throw ProtectionError.invalidPayload
+        }
+        result(FlutterStandardTypedData(bytes: identifier(for: key) + sealed))
+      } else {
+        guard payload.count >= 16 + 12 + 16 else {
+          throw ProtectionError.invalidPayload
+        }
+        guard let key = existing, payload.prefix(16) == identifier(for: key) else {
+          result(nil)
+          return
+        }
+        let sealed = try AES.GCM.SealedBox(combined: Data(payload.dropFirst(16)))
+        result(FlutterStandardTypedData(bytes: try AES.GCM.open(sealed, using: key)))
+      }
+    } catch {
+      result(FlutterError(
+        code: "journal_protection",
+        message: "Could not access the protected journal",
+        details: nil
+      ))
+    }
+  }
+
+  private func identifier(for key: SymmetricKey) -> Data {
+    key.withUnsafeBytes { Data(SHA256.hash(data: Data($0)).prefix(16)) }
+  }
+
+  private func loadKey() throws -> SymmetricKey? {
+    var attributes = query
+    attributes[kSecReturnData as String] = true
+    attributes[kSecMatchLimit as String] = kSecMatchLimitOne
+    var item: CFTypeRef?
+    let status = SecItemCopyMatching(attributes as CFDictionary, &item)
+    if status == errSecItemNotFound { return nil }
+    guard status == errSecSuccess, let data = item as? Data, data.count == 32 else {
+      throw ProtectionError.keychain
+    }
+    return SymmetricKey(data: data)
+  }
+
+  private func createKey() throws -> SymmetricKey {
+    let key = SymmetricKey(size: .bits256)
+    var attributes = query
+    attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+    attributes[kSecValueData as String] = key.withUnsafeBytes { Data($0) }
+    let status = SecItemAdd(attributes as CFDictionary, nil)
+    if status == errSecDuplicateItem, let existing = try loadKey() { return existing }
+    guard status == errSecSuccess else { throw ProtectionError.keychain }
+    return key
   }
 }
