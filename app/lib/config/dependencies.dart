@@ -25,6 +25,7 @@ import 'package:vasl/data/repositories/zikr_repository.dart';
 import 'package:vasl/data/repositories/zikr_repository_drift.dart';
 import 'package:vasl/data/repositories/zikr_repository_memory.dart';
 import 'package:vasl/data/services/habit_analytics.dart';
+import 'package:vasl/data/services/habit_analytics_local.dart';
 import 'package:vasl/data/services/haptics.dart';
 import 'package:vasl/data/services/haptics_vibration.dart';
 import 'package:vasl/data/services/location/foreground_location_geolocator.dart';
@@ -67,7 +68,10 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
 );
 
 final habitAnalyticsProvider = Provider<HabitAnalytics>(
-  (ref) => throw UnimplementedError('Override the analytics contract in tests'),
+  (ref) => LocalHabitAnalytics(
+    ref.watch(plannerRepositoryProvider),
+    ref.watch(_plannerScheduleStoreProvider),
+  ),
 );
 
 final _plannerScheduleStoreProvider = Provider<PlannerScheduleStore>(

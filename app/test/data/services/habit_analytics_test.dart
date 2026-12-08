@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vasl/domain/models/habit_analytics.dart';
 
 import '../../../testing/fakes/fake_habit_analytics.dart';
+import 'habit_analytics_contract.dart';
 
 void main() {
   final end = DateTime.utc(2026, 12, 4);
@@ -36,13 +37,10 @@ void main() {
         },
       );
 
-      final snapshot = await fake.load(end, period);
+      final snapshot = await checkFirstWeek(fake);
 
       expect(snapshot.habits, isEmpty);
       expect(snapshot.completionPercent, isNull);
-      expect(snapshot.current, totals);
-      expect(snapshot.previous, isNull);
-      expect(snapshot.categoryChanges, isNull);
     },
   );
 

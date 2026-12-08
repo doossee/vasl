@@ -50,6 +50,9 @@ String _encode(PlannerSchedule schedule) => jsonEncode({
       },
   ],
   'overrides': schedule.overrides.values.map(_writeDraft).toList(),
+  'completedDates': [
+    for (final date in schedule.completedDates) date.millisecondsSinceEpoch,
+  ]..sort(),
 });
 
 Map<String, Object?> _writeDraft(PlannerActivityDraft draft) => {
@@ -91,6 +94,10 @@ PlannerSchedule _decode(String payload) {
           ),
         ),
     overrides: {for (final draft in overrides) draft.start.date: draft},
+    completedDates: {
+      for (final date in (data['completedDates'] as List<dynamic>? ?? const []))
+        DateTime.fromMillisecondsSinceEpoch(date as int, isUtc: true),
+    },
   );
 }
 
