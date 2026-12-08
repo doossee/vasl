@@ -15,7 +15,9 @@ void readingRepositoryContract(ReadingRepository Function() repository) {
 
       final book = await books.create(example);
 
-      expect(book.draft, example);
+      expect(book.draft.title, 'Example');
+      expect(book.draft.totalPages, 100);
+      expect(book.draft.category, ReadingCategory.general);
       expect(book.currentPage, 0);
       expect(book.progressPercentage, 0);
       expect(book.isComplete, isFalse);
