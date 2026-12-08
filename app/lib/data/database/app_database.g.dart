@@ -1695,6 +1695,215 @@ class PlannerActivitiesCompanion
   }
 }
 
+class $PlannerSeriesTable extends PlannerSeries
+    with TableInfo<$PlannerSeriesTable, PlannerSeriesRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlannerSeriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _scheduleJsonMeta = const VerificationMeta(
+    'scheduleJson',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleJson = GeneratedColumn<String>(
+    'schedule_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, scheduleJson];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'planner_series';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlannerSeriesRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('schedule_json')) {
+      context.handle(
+        _scheduleJsonMeta,
+        scheduleJson.isAcceptableOrUnknown(
+          data['schedule_json']!,
+          _scheduleJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_scheduleJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlannerSeriesRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlannerSeriesRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      scheduleJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_json'],
+      )!,
+    );
+  }
+
+  @override
+  $PlannerSeriesTable createAlias(String alias) {
+    return $PlannerSeriesTable(attachedDatabase, alias);
+  }
+}
+
+class PlannerSeriesRecord extends DataClass
+    implements Insertable<PlannerSeriesRecord> {
+  final int id;
+  final String scheduleJson;
+  const PlannerSeriesRecord({required this.id, required this.scheduleJson});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['schedule_json'] = Variable<String>(scheduleJson);
+    return map;
+  }
+
+  PlannerSeriesCompanion toCompanion(bool nullToAbsent) {
+    return PlannerSeriesCompanion(
+      id: Value(id),
+      scheduleJson: Value(scheduleJson),
+    );
+  }
+
+  factory PlannerSeriesRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlannerSeriesRecord(
+      id: serializer.fromJson<int>(json['id']),
+      scheduleJson: serializer.fromJson<String>(json['scheduleJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'scheduleJson': serializer.toJson<String>(scheduleJson),
+    };
+  }
+
+  PlannerSeriesRecord copyWith({int? id, String? scheduleJson}) =>
+      PlannerSeriesRecord(
+        id: id ?? this.id,
+        scheduleJson: scheduleJson ?? this.scheduleJson,
+      );
+  PlannerSeriesRecord copyWithCompanion(PlannerSeriesCompanion data) {
+    return PlannerSeriesRecord(
+      id: data.id.present ? data.id.value : this.id,
+      scheduleJson: data.scheduleJson.present
+          ? data.scheduleJson.value
+          : this.scheduleJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlannerSeriesRecord(')
+          ..write('id: $id, ')
+          ..write('scheduleJson: $scheduleJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, scheduleJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlannerSeriesRecord &&
+          other.id == this.id &&
+          other.scheduleJson == this.scheduleJson);
+}
+
+class PlannerSeriesCompanion extends UpdateCompanion<PlannerSeriesRecord> {
+  final Value<int> id;
+  final Value<String> scheduleJson;
+  const PlannerSeriesCompanion({
+    this.id = const Value.absent(),
+    this.scheduleJson = const Value.absent(),
+  });
+  PlannerSeriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String scheduleJson,
+  }) : scheduleJson = Value(scheduleJson);
+  static Insertable<PlannerSeriesRecord> custom({
+    Expression<int>? id,
+    Expression<String>? scheduleJson,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (scheduleJson != null) 'schedule_json': scheduleJson,
+    });
+  }
+
+  PlannerSeriesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? scheduleJson,
+  }) {
+    return PlannerSeriesCompanion(
+      id: id ?? this.id,
+      scheduleJson: scheduleJson ?? this.scheduleJson,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (scheduleJson.present) {
+      map['schedule_json'] = Variable<String>(scheduleJson.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlannerSeriesCompanion(')
+          ..write('id: $id, ')
+          ..write('scheduleJson: $scheduleJson')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1707,6 +1916,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $PrayerJournalVaultsTable(this);
   late final $PlannerActivitiesTable plannerActivities =
       $PlannerActivitiesTable(this);
+  late final $PlannerSeriesTable plannerSeries = $PlannerSeriesTable(this);
   late final Index zikrTapsSession = Index(
     'zikr_taps_session',
     'CREATE INDEX zikr_taps_session ON zikr_taps (session_id)',
@@ -1733,6 +1943,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     customSequences,
     prayerJournalVaults,
     plannerActivities,
+    plannerSeries,
     zikrTapsSession,
     zikrTapsDay,
     plannerActivitiesDate,
@@ -2966,6 +3177,154 @@ typedef $$PlannerActivitiesTableProcessedTableManager =
       PlannerActivityRecord,
       PrefetchHooks Function()
     >;
+typedef $$PlannerSeriesTableCreateCompanionBuilder =
+    PlannerSeriesCompanion Function({
+      Value<int> id,
+      required String scheduleJson,
+    });
+typedef $$PlannerSeriesTableUpdateCompanionBuilder =
+    PlannerSeriesCompanion Function({
+      Value<int> id,
+      Value<String> scheduleJson,
+    });
+
+class $$PlannerSeriesTableFilterComposer
+    extends Composer<_$AppDatabase, $PlannerSeriesTable> {
+  $$PlannerSeriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleJson => $composableBuilder(
+    column: $table.scheduleJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlannerSeriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlannerSeriesTable> {
+  $$PlannerSeriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleJson => $composableBuilder(
+    column: $table.scheduleJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlannerSeriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlannerSeriesTable> {
+  $$PlannerSeriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get scheduleJson => $composableBuilder(
+    column: $table.scheduleJson,
+    builder: (column) => column,
+  );
+}
+
+class $$PlannerSeriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlannerSeriesTable,
+          PlannerSeriesRecord,
+          $$PlannerSeriesTableFilterComposer,
+          $$PlannerSeriesTableOrderingComposer,
+          $$PlannerSeriesTableAnnotationComposer,
+          $$PlannerSeriesTableCreateCompanionBuilder,
+          $$PlannerSeriesTableUpdateCompanionBuilder,
+          (
+            PlannerSeriesRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $PlannerSeriesTable,
+              PlannerSeriesRecord
+            >,
+          ),
+          PlannerSeriesRecord,
+          PrefetchHooks Function()
+        > {
+  $$PlannerSeriesTableTableManager(_$AppDatabase db, $PlannerSeriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlannerSeriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlannerSeriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlannerSeriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> scheduleJson = const Value.absent(),
+          }) => PlannerSeriesCompanion(id: id, scheduleJson: scheduleJson),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String scheduleJson,
+              }) => PlannerSeriesCompanion.insert(
+                id: id,
+                scheduleJson: scheduleJson,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlannerSeriesTable, PlannerSeriesRecord>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PlannerSeriesTable,
+                    PlannerSeriesRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlannerSeriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlannerSeriesTable,
+      PlannerSeriesRecord,
+      $$PlannerSeriesTableFilterComposer,
+      $$PlannerSeriesTableOrderingComposer,
+      $$PlannerSeriesTableAnnotationComposer,
+      $$PlannerSeriesTableCreateCompanionBuilder,
+      $$PlannerSeriesTableUpdateCompanionBuilder,
+      (
+        PlannerSeriesRecord,
+        BaseReferences<_$AppDatabase, $PlannerSeriesTable, PlannerSeriesRecord>,
+      ),
+      PlannerSeriesRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2980,4 +3339,6 @@ class $AppDatabaseManager {
       $$PrayerJournalVaultsTableTableManager(_db, _db.prayerJournalVaults);
   $$PlannerActivitiesTableTableManager get plannerActivities =>
       $$PlannerActivitiesTableTableManager(_db, _db.plannerActivities);
+  $$PlannerSeriesTableTableManager get plannerSeries =>
+      $$PlannerSeriesTableTableManager(_db, _db.plannerSeries);
 }

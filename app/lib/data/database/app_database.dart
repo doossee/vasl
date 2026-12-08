@@ -55,6 +55,12 @@ class PlannerActivities extends Table {
   IntColumn get completedStartUs => integer().nullable()();
 }
 
+@DataClassName('PlannerSeriesRecord')
+class PlannerSeries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get scheduleJson => text()();
+}
+
 @DriftDatabase(
   tables: [
     ZikrSessions,
@@ -62,13 +68,14 @@ class PlannerActivities extends Table {
     CustomSequences,
     PrayerJournalVaults,
     PlannerActivities,
+    PlannerSeries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -80,6 +87,8 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createIndex(schema.plannerActivitiesDate);
         await migrator.createIndex(schema.plannerActivitiesCompletion);
       },
+      from3To4: (migrator, schema) =>
+          migrator.createTable(schema.plannerSeries),
     ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );

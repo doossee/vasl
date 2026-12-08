@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vasl/data/database/app_database.dart';
 import 'package:vasl/data/repositories/planner_recurrence_repository.dart';
+import 'package:vasl/data/repositories/planner_recurrence_repository_drift.dart';
+import 'package:vasl/data/repositories/planner_recurrence_repository_local.dart';
 import 'package:vasl/data/repositories/planner_repository.dart';
 import 'package:vasl/data/repositories/planner_repository_drift.dart';
 import 'package:vasl/data/repositories/prayer_city_asset.dart';
@@ -30,6 +32,8 @@ import 'package:vasl/data/services/notifications/fajr_alarm_local.dart';
 import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
+import 'package:vasl/data/services/planner_recurrence_day.dart';
+import 'package:vasl/data/services/planner_recurrence_day_local.dart';
 import 'package:vasl/data/services/planner_timeline.dart';
 import 'package:vasl/data/services/planner_timeline_local.dart';
 import 'package:vasl/data/services/prayer_journal_protection.dart';
@@ -61,10 +65,23 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
   ),
 );
 
+final _plannerScheduleStoreProvider = Provider<PlannerScheduleStore>(
+  (ref) => DriftPlannerScheduleStore(ref.watch(appDatabaseProvider)),
+);
+
 final plannerRecurrenceRepositoryProvider =
     Provider<PlannerRecurrenceRepository>(
-      (ref) => throw UnimplementedError('Planner recurrence persistence'),
+      (ref) => LocalPlannerRecurrenceRepository(
+        ref.watch(_plannerScheduleStoreProvider),
+      ),
     );
+
+final plannerRecurrenceDayProvider = Provider<PlannerRecurrenceDay>(
+  (ref) => LocalPlannerRecurrenceDay(
+    ref.watch(_plannerScheduleStoreProvider),
+    ref.watch(plannerTimelineProvider),
+  ),
+);
 
 final plannerRepositoryProvider = Provider<PlannerRepository>(
   (ref) => DriftPlannerRepository(ref.watch(appDatabaseProvider)),
