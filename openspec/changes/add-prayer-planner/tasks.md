@@ -1,6 +1,6 @@
 ## 1. Planner storage and intervals (#75, sisharpchi)
 
-- [ ] 1.1 Write the contract tests first, then publish the repository and timeline interfaces, providers and reusable fakes.
+- [x] 1.1 Write the contract tests first, then publish the repository and timeline interfaces, providers and reusable fakes.
 - [ ] 1.2 Run the shared repository tests against Drift. Verify local create, edit, completion, cancellation, reopen and migration from existing databases.
 - [ ] 1.3 Test exact Maghrib, civil midnight, travel and an unavailable timetable before implementing the timeline service.
 
