@@ -1904,6 +1904,371 @@ class PlannerSeriesCompanion extends UpdateCompanion<PlannerSeriesRecord> {
   }
 }
 
+class $ReadingBooksTable extends ReadingBooks
+    with TableInfo<$ReadingBooksTable, ReadingBookRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReadingBooksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalPagesMeta = const VerificationMeta(
+    'totalPages',
+  );
+  @override
+  late final GeneratedColumn<int> totalPages = GeneratedColumn<int>(
+    'total_pages',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('total_pages > 0'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryKeyMeta = const VerificationMeta(
+    'categoryKey',
+  );
+  @override
+  late final GeneratedColumn<String> categoryKey = GeneratedColumn<String>(
+    'category_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentPageMeta = const VerificationMeta(
+    'currentPage',
+  );
+  @override
+  late final GeneratedColumn<int> currentPage = GeneratedColumn<int>(
+    'current_page',
+    aliasedName,
+    false,
+    check: () =>
+        const CustomExpression<bool>('current_page BETWEEN 0 AND total_pages'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    totalPages,
+    categoryKey,
+    currentPage,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reading_books';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReadingBookRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('total_pages')) {
+      context.handle(
+        _totalPagesMeta,
+        totalPages.isAcceptableOrUnknown(data['total_pages']!, _totalPagesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_totalPagesMeta);
+    }
+    if (data.containsKey('category_key')) {
+      context.handle(
+        _categoryKeyMeta,
+        categoryKey.isAcceptableOrUnknown(
+          data['category_key']!,
+          _categoryKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryKeyMeta);
+    }
+    if (data.containsKey('current_page')) {
+      context.handle(
+        _currentPageMeta,
+        currentPage.isAcceptableOrUnknown(
+          data['current_page']!,
+          _currentPageMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReadingBookRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReadingBookRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      totalPages: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_pages'],
+      )!,
+      categoryKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_key'],
+      )!,
+      currentPage: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_page'],
+      )!,
+    );
+  }
+
+  @override
+  $ReadingBooksTable createAlias(String alias) {
+    return $ReadingBooksTable(attachedDatabase, alias);
+  }
+}
+
+class ReadingBookRecord extends DataClass
+    implements Insertable<ReadingBookRecord> {
+  final int id;
+  final String title;
+  final int totalPages;
+  final String categoryKey;
+  final int currentPage;
+  const ReadingBookRecord({
+    required this.id,
+    required this.title,
+    required this.totalPages,
+    required this.categoryKey,
+    required this.currentPage,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['total_pages'] = Variable<int>(totalPages);
+    map['category_key'] = Variable<String>(categoryKey);
+    map['current_page'] = Variable<int>(currentPage);
+    return map;
+  }
+
+  ReadingBooksCompanion toCompanion(bool nullToAbsent) {
+    return ReadingBooksCompanion(
+      id: Value(id),
+      title: Value(title),
+      totalPages: Value(totalPages),
+      categoryKey: Value(categoryKey),
+      currentPage: Value(currentPage),
+    );
+  }
+
+  factory ReadingBookRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReadingBookRecord(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      totalPages: serializer.fromJson<int>(json['totalPages']),
+      categoryKey: serializer.fromJson<String>(json['categoryKey']),
+      currentPage: serializer.fromJson<int>(json['currentPage']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'totalPages': serializer.toJson<int>(totalPages),
+      'categoryKey': serializer.toJson<String>(categoryKey),
+      'currentPage': serializer.toJson<int>(currentPage),
+    };
+  }
+
+  ReadingBookRecord copyWith({
+    int? id,
+    String? title,
+    int? totalPages,
+    String? categoryKey,
+    int? currentPage,
+  }) => ReadingBookRecord(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    totalPages: totalPages ?? this.totalPages,
+    categoryKey: categoryKey ?? this.categoryKey,
+    currentPage: currentPage ?? this.currentPage,
+  );
+  ReadingBookRecord copyWithCompanion(ReadingBooksCompanion data) {
+    return ReadingBookRecord(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      totalPages: data.totalPages.present
+          ? data.totalPages.value
+          : this.totalPages,
+      categoryKey: data.categoryKey.present
+          ? data.categoryKey.value
+          : this.categoryKey,
+      currentPage: data.currentPage.present
+          ? data.currentPage.value
+          : this.currentPage,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReadingBookRecord(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('totalPages: $totalPages, ')
+          ..write('categoryKey: $categoryKey, ')
+          ..write('currentPage: $currentPage')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, title, totalPages, categoryKey, currentPage);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReadingBookRecord &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.totalPages == this.totalPages &&
+          other.categoryKey == this.categoryKey &&
+          other.currentPage == this.currentPage);
+}
+
+class ReadingBooksCompanion extends UpdateCompanion<ReadingBookRecord> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<int> totalPages;
+  final Value<String> categoryKey;
+  final Value<int> currentPage;
+  const ReadingBooksCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.totalPages = const Value.absent(),
+    this.categoryKey = const Value.absent(),
+    this.currentPage = const Value.absent(),
+  });
+  ReadingBooksCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required int totalPages,
+    required String categoryKey,
+    this.currentPage = const Value.absent(),
+  }) : title = Value(title),
+       totalPages = Value(totalPages),
+       categoryKey = Value(categoryKey);
+  static Insertable<ReadingBookRecord> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<int>? totalPages,
+    Expression<String>? categoryKey,
+    Expression<int>? currentPage,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (totalPages != null) 'total_pages': totalPages,
+      if (categoryKey != null) 'category_key': categoryKey,
+      if (currentPage != null) 'current_page': currentPage,
+    });
+  }
+
+  ReadingBooksCompanion copyWith({
+    Value<int>? id,
+    Value<String>? title,
+    Value<int>? totalPages,
+    Value<String>? categoryKey,
+    Value<int>? currentPage,
+  }) {
+    return ReadingBooksCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      totalPages: totalPages ?? this.totalPages,
+      categoryKey: categoryKey ?? this.categoryKey,
+      currentPage: currentPage ?? this.currentPage,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (totalPages.present) {
+      map['total_pages'] = Variable<int>(totalPages.value);
+    }
+    if (categoryKey.present) {
+      map['category_key'] = Variable<String>(categoryKey.value);
+    }
+    if (currentPage.present) {
+      map['current_page'] = Variable<int>(currentPage.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReadingBooksCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('totalPages: $totalPages, ')
+          ..write('categoryKey: $categoryKey, ')
+          ..write('currentPage: $currentPage')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1917,6 +2282,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PlannerActivitiesTable plannerActivities =
       $PlannerActivitiesTable(this);
   late final $PlannerSeriesTable plannerSeries = $PlannerSeriesTable(this);
+  late final $ReadingBooksTable readingBooks = $ReadingBooksTable(this);
   late final Index zikrTapsSession = Index(
     'zikr_taps_session',
     'CREATE INDEX zikr_taps_session ON zikr_taps (session_id)',
@@ -1944,6 +2310,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     prayerJournalVaults,
     plannerActivities,
     plannerSeries,
+    readingBooks,
     zikrTapsSession,
     zikrTapsDay,
     plannerActivitiesDate,
@@ -3325,6 +3692,219 @@ typedef $$PlannerSeriesTableProcessedTableManager =
       PlannerSeriesRecord,
       PrefetchHooks Function()
     >;
+typedef $$ReadingBooksTableCreateCompanionBuilder =
+    ReadingBooksCompanion Function({
+      Value<int> id,
+      required String title,
+      required int totalPages,
+      required String categoryKey,
+      Value<int> currentPage,
+    });
+typedef $$ReadingBooksTableUpdateCompanionBuilder =
+    ReadingBooksCompanion Function({
+      Value<int> id,
+      Value<String> title,
+      Value<int> totalPages,
+      Value<String> categoryKey,
+      Value<int> currentPage,
+    });
+
+class $$ReadingBooksTableFilterComposer
+    extends Composer<_$AppDatabase, $ReadingBooksTable> {
+  $$ReadingBooksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalPages => $composableBuilder(
+    column: $table.totalPages,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentPage => $composableBuilder(
+    column: $table.currentPage,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReadingBooksTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReadingBooksTable> {
+  $$ReadingBooksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalPages => $composableBuilder(
+    column: $table.totalPages,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get currentPage => $composableBuilder(
+    column: $table.currentPage,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReadingBooksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReadingBooksTable> {
+  $$ReadingBooksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get totalPages => $composableBuilder(
+    column: $table.totalPages,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get currentPage => $composableBuilder(
+    column: $table.currentPage,
+    builder: (column) => column,
+  );
+}
+
+class $$ReadingBooksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReadingBooksTable,
+          ReadingBookRecord,
+          $$ReadingBooksTableFilterComposer,
+          $$ReadingBooksTableOrderingComposer,
+          $$ReadingBooksTableAnnotationComposer,
+          $$ReadingBooksTableCreateCompanionBuilder,
+          $$ReadingBooksTableUpdateCompanionBuilder,
+          (
+            ReadingBookRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $ReadingBooksTable,
+              ReadingBookRecord
+            >,
+          ),
+          ReadingBookRecord,
+          PrefetchHooks Function()
+        > {
+  $$ReadingBooksTableTableManager(_$AppDatabase db, $ReadingBooksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReadingBooksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReadingBooksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReadingBooksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<int> totalPages = const Value.absent(),
+                Value<String> categoryKey = const Value.absent(),
+                Value<int> currentPage = const Value.absent(),
+              }) => ReadingBooksCompanion(
+                id: id,
+                title: title,
+                totalPages: totalPages,
+                categoryKey: categoryKey,
+                currentPage: currentPage,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String title,
+                required int totalPages,
+                required String categoryKey,
+                Value<int> currentPage = const Value.absent(),
+              }) => ReadingBooksCompanion.insert(
+                id: id,
+                title: title,
+                totalPages: totalPages,
+                categoryKey: categoryKey,
+                currentPage: currentPage,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReadingBooksTable, ReadingBookRecord>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ReadingBooksTable,
+                    ReadingBookRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReadingBooksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReadingBooksTable,
+      ReadingBookRecord,
+      $$ReadingBooksTableFilterComposer,
+      $$ReadingBooksTableOrderingComposer,
+      $$ReadingBooksTableAnnotationComposer,
+      $$ReadingBooksTableCreateCompanionBuilder,
+      $$ReadingBooksTableUpdateCompanionBuilder,
+      (
+        ReadingBookRecord,
+        BaseReferences<_$AppDatabase, $ReadingBooksTable, ReadingBookRecord>,
+      ),
+      ReadingBookRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3341,4 +3921,6 @@ class $AppDatabaseManager {
       $$PlannerActivitiesTableTableManager(_db, _db.plannerActivities);
   $$PlannerSeriesTableTableManager get plannerSeries =>
       $$PlannerSeriesTableTableManager(_db, _db.plannerSeries);
+  $$ReadingBooksTableTableManager get readingBooks =>
+      $$ReadingBooksTableTableManager(_db, _db.readingBooks);
 }
