@@ -19,6 +19,7 @@ import 'package:vasl/data/repositories/prayer_location_repository_local.dart';
 import 'package:vasl/data/repositories/prayer_repository.dart';
 import 'package:vasl/data/repositories/prayer_repository_local.dart';
 import 'package:vasl/data/repositories/prayer_timetable_asset.dart';
+import 'package:vasl/data/repositories/reading_repository.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/data/repositories/settings_repository_prefs.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
@@ -53,6 +54,10 @@ import 'prayer_reminder_labels.dart';
 const _browserDevelopment = kIsWeb && kDebugMode;
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+final readingRepositoryProvider = Provider<ReadingRepository>(
+  (_) => throw UnimplementedError('Reading journal storage is not wired'),
+);
 
 final settingsRepositoryProvider = Provider<SettingsRepository>(
   (ref) => SettingsRepositoryPrefs(),
