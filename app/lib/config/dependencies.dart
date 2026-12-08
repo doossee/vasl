@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vasl/data/database/app_database.dart';
 import 'package:vasl/data/repositories/planner_repository.dart';
+import 'package:vasl/data/repositories/planner_repository_drift.dart';
 import 'package:vasl/data/repositories/prayer_city_asset.dart';
 import 'package:vasl/data/repositories/prayer_journal_repository.dart';
 import 'package:vasl/data/repositories/prayer_journal_repository_drift.dart';
@@ -29,6 +30,7 @@ import 'package:vasl/data/services/notifications/prayer_reminder_channel.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders.dart';
 import 'package:vasl/data/services/notifications/prayer_reminders_local.dart';
 import 'package:vasl/data/services/planner_timeline.dart';
+import 'package:vasl/data/services/planner_timeline_local.dart';
 import 'package:vasl/data/services/prayer_journal_protection.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshot_channel.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshots.dart';
@@ -59,11 +61,15 @@ final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
 );
 
 final plannerRepositoryProvider = Provider<PlannerRepository>(
-  (ref) => throw UnimplementedError('Planner storage is not installed'),
+  (ref) => DriftPlannerRepository(ref.watch(appDatabaseProvider)),
 );
 
 final plannerTimelineProvider = Provider<PlannerTimeline>(
-  (ref) => throw UnimplementedError('Planner timeline is not installed'),
+  (ref) => LocalPlannerTimeline(
+    ref.watch(plannerRepositoryProvider),
+    ref.watch(prayerRepositoryProvider),
+    clock: ref.watch(clockProvider),
+  ),
 );
 
 final prayerJournalRepositoryProvider = Provider<PrayerJournalRepository>((

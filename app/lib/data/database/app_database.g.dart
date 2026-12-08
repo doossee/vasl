@@ -1119,6 +1119,582 @@ class PrayerJournalVaultsCompanion extends UpdateCompanion<PrayerJournalVault> {
   }
 }
 
+class $PlannerActivitiesTable extends PlannerActivities
+    with TableInfo<$PlannerActivitiesTable, PlannerActivityRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlannerActivitiesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryKeyMeta = const VerificationMeta(
+    'categoryKey',
+  );
+  @override
+  late final GeneratedColumn<String> categoryKey = GeneratedColumn<String>(
+    'category_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationUsMeta = const VerificationMeta(
+    'durationUs',
+  );
+  @override
+  late final GeneratedColumn<int> durationUs = GeneratedColumn<int>(
+    'duration_us',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localDateMsMeta = const VerificationMeta(
+    'localDateMs',
+  );
+  @override
+  late final GeneratedColumn<int> localDateMs = GeneratedColumn<int>(
+    'local_date_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startMinuteMeta = const VerificationMeta(
+    'startMinute',
+  );
+  @override
+  late final GeneratedColumn<int> startMinute = GeneratedColumn<int>(
+    'start_minute',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _prayerMeta = const VerificationMeta('prayer');
+  @override
+  late final GeneratedColumn<String> prayer = GeneratedColumn<String>(
+    'prayer',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _offsetUsMeta = const VerificationMeta(
+    'offsetUs',
+  );
+  @override
+  late final GeneratedColumn<int> offsetUs = GeneratedColumn<int>(
+    'offset_us',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _completedStartUsMeta = const VerificationMeta(
+    'completedStartUs',
+  );
+  @override
+  late final GeneratedColumn<int> completedStartUs = GeneratedColumn<int>(
+    'completed_start_us',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    categoryKey,
+    durationUs,
+    localDateMs,
+    startMinute,
+    prayer,
+    offsetUs,
+    completedStartUs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'planner_activities';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlannerActivityRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('category_key')) {
+      context.handle(
+        _categoryKeyMeta,
+        categoryKey.isAcceptableOrUnknown(
+          data['category_key']!,
+          _categoryKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryKeyMeta);
+    }
+    if (data.containsKey('duration_us')) {
+      context.handle(
+        _durationUsMeta,
+        durationUs.isAcceptableOrUnknown(data['duration_us']!, _durationUsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_durationUsMeta);
+    }
+    if (data.containsKey('local_date_ms')) {
+      context.handle(
+        _localDateMsMeta,
+        localDateMs.isAcceptableOrUnknown(
+          data['local_date_ms']!,
+          _localDateMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_localDateMsMeta);
+    }
+    if (data.containsKey('start_minute')) {
+      context.handle(
+        _startMinuteMeta,
+        startMinute.isAcceptableOrUnknown(
+          data['start_minute']!,
+          _startMinuteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('prayer')) {
+      context.handle(
+        _prayerMeta,
+        prayer.isAcceptableOrUnknown(data['prayer']!, _prayerMeta),
+      );
+    }
+    if (data.containsKey('offset_us')) {
+      context.handle(
+        _offsetUsMeta,
+        offsetUs.isAcceptableOrUnknown(data['offset_us']!, _offsetUsMeta),
+      );
+    }
+    if (data.containsKey('completed_start_us')) {
+      context.handle(
+        _completedStartUsMeta,
+        completedStartUs.isAcceptableOrUnknown(
+          data['completed_start_us']!,
+          _completedStartUsMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlannerActivityRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlannerActivityRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      categoryKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_key'],
+      )!,
+      durationUs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_us'],
+      )!,
+      localDateMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_date_ms'],
+      )!,
+      startMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_minute'],
+      ),
+      prayer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prayer'],
+      ),
+      offsetUs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}offset_us'],
+      ),
+      completedStartUs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completed_start_us'],
+      ),
+    );
+  }
+
+  @override
+  $PlannerActivitiesTable createAlias(String alias) {
+    return $PlannerActivitiesTable(attachedDatabase, alias);
+  }
+}
+
+class PlannerActivityRecord extends DataClass
+    implements Insertable<PlannerActivityRecord> {
+  final int id;
+  final String title;
+  final String categoryKey;
+  final int durationUs;
+  final int localDateMs;
+  final int? startMinute;
+  final String? prayer;
+  final int? offsetUs;
+  final int? completedStartUs;
+  const PlannerActivityRecord({
+    required this.id,
+    required this.title,
+    required this.categoryKey,
+    required this.durationUs,
+    required this.localDateMs,
+    this.startMinute,
+    this.prayer,
+    this.offsetUs,
+    this.completedStartUs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['category_key'] = Variable<String>(categoryKey);
+    map['duration_us'] = Variable<int>(durationUs);
+    map['local_date_ms'] = Variable<int>(localDateMs);
+    if (!nullToAbsent || startMinute != null) {
+      map['start_minute'] = Variable<int>(startMinute);
+    }
+    if (!nullToAbsent || prayer != null) {
+      map['prayer'] = Variable<String>(prayer);
+    }
+    if (!nullToAbsent || offsetUs != null) {
+      map['offset_us'] = Variable<int>(offsetUs);
+    }
+    if (!nullToAbsent || completedStartUs != null) {
+      map['completed_start_us'] = Variable<int>(completedStartUs);
+    }
+    return map;
+  }
+
+  PlannerActivitiesCompanion toCompanion(bool nullToAbsent) {
+    return PlannerActivitiesCompanion(
+      id: Value(id),
+      title: Value(title),
+      categoryKey: Value(categoryKey),
+      durationUs: Value(durationUs),
+      localDateMs: Value(localDateMs),
+      startMinute: startMinute == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startMinute),
+      prayer: prayer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(prayer),
+      offsetUs: offsetUs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(offsetUs),
+      completedStartUs: completedStartUs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedStartUs),
+    );
+  }
+
+  factory PlannerActivityRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlannerActivityRecord(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      categoryKey: serializer.fromJson<String>(json['categoryKey']),
+      durationUs: serializer.fromJson<int>(json['durationUs']),
+      localDateMs: serializer.fromJson<int>(json['localDateMs']),
+      startMinute: serializer.fromJson<int?>(json['startMinute']),
+      prayer: serializer.fromJson<String?>(json['prayer']),
+      offsetUs: serializer.fromJson<int?>(json['offsetUs']),
+      completedStartUs: serializer.fromJson<int?>(json['completedStartUs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'categoryKey': serializer.toJson<String>(categoryKey),
+      'durationUs': serializer.toJson<int>(durationUs),
+      'localDateMs': serializer.toJson<int>(localDateMs),
+      'startMinute': serializer.toJson<int?>(startMinute),
+      'prayer': serializer.toJson<String?>(prayer),
+      'offsetUs': serializer.toJson<int?>(offsetUs),
+      'completedStartUs': serializer.toJson<int?>(completedStartUs),
+    };
+  }
+
+  PlannerActivityRecord copyWith({
+    int? id,
+    String? title,
+    String? categoryKey,
+    int? durationUs,
+    int? localDateMs,
+    Value<int?> startMinute = const Value.absent(),
+    Value<String?> prayer = const Value.absent(),
+    Value<int?> offsetUs = const Value.absent(),
+    Value<int?> completedStartUs = const Value.absent(),
+  }) => PlannerActivityRecord(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    categoryKey: categoryKey ?? this.categoryKey,
+    durationUs: durationUs ?? this.durationUs,
+    localDateMs: localDateMs ?? this.localDateMs,
+    startMinute: startMinute.present ? startMinute.value : this.startMinute,
+    prayer: prayer.present ? prayer.value : this.prayer,
+    offsetUs: offsetUs.present ? offsetUs.value : this.offsetUs,
+    completedStartUs: completedStartUs.present
+        ? completedStartUs.value
+        : this.completedStartUs,
+  );
+  PlannerActivityRecord copyWithCompanion(PlannerActivitiesCompanion data) {
+    return PlannerActivityRecord(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      categoryKey: data.categoryKey.present
+          ? data.categoryKey.value
+          : this.categoryKey,
+      durationUs: data.durationUs.present
+          ? data.durationUs.value
+          : this.durationUs,
+      localDateMs: data.localDateMs.present
+          ? data.localDateMs.value
+          : this.localDateMs,
+      startMinute: data.startMinute.present
+          ? data.startMinute.value
+          : this.startMinute,
+      prayer: data.prayer.present ? data.prayer.value : this.prayer,
+      offsetUs: data.offsetUs.present ? data.offsetUs.value : this.offsetUs,
+      completedStartUs: data.completedStartUs.present
+          ? data.completedStartUs.value
+          : this.completedStartUs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlannerActivityRecord(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('categoryKey: $categoryKey, ')
+          ..write('durationUs: $durationUs, ')
+          ..write('localDateMs: $localDateMs, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('prayer: $prayer, ')
+          ..write('offsetUs: $offsetUs, ')
+          ..write('completedStartUs: $completedStartUs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    title,
+    categoryKey,
+    durationUs,
+    localDateMs,
+    startMinute,
+    prayer,
+    offsetUs,
+    completedStartUs,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlannerActivityRecord &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.categoryKey == this.categoryKey &&
+          other.durationUs == this.durationUs &&
+          other.localDateMs == this.localDateMs &&
+          other.startMinute == this.startMinute &&
+          other.prayer == this.prayer &&
+          other.offsetUs == this.offsetUs &&
+          other.completedStartUs == this.completedStartUs);
+}
+
+class PlannerActivitiesCompanion
+    extends UpdateCompanion<PlannerActivityRecord> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<String> categoryKey;
+  final Value<int> durationUs;
+  final Value<int> localDateMs;
+  final Value<int?> startMinute;
+  final Value<String?> prayer;
+  final Value<int?> offsetUs;
+  final Value<int?> completedStartUs;
+  const PlannerActivitiesCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.categoryKey = const Value.absent(),
+    this.durationUs = const Value.absent(),
+    this.localDateMs = const Value.absent(),
+    this.startMinute = const Value.absent(),
+    this.prayer = const Value.absent(),
+    this.offsetUs = const Value.absent(),
+    this.completedStartUs = const Value.absent(),
+  });
+  PlannerActivitiesCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required String categoryKey,
+    required int durationUs,
+    required int localDateMs,
+    this.startMinute = const Value.absent(),
+    this.prayer = const Value.absent(),
+    this.offsetUs = const Value.absent(),
+    this.completedStartUs = const Value.absent(),
+  }) : title = Value(title),
+       categoryKey = Value(categoryKey),
+       durationUs = Value(durationUs),
+       localDateMs = Value(localDateMs);
+  static Insertable<PlannerActivityRecord> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<String>? categoryKey,
+    Expression<int>? durationUs,
+    Expression<int>? localDateMs,
+    Expression<int>? startMinute,
+    Expression<String>? prayer,
+    Expression<int>? offsetUs,
+    Expression<int>? completedStartUs,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (categoryKey != null) 'category_key': categoryKey,
+      if (durationUs != null) 'duration_us': durationUs,
+      if (localDateMs != null) 'local_date_ms': localDateMs,
+      if (startMinute != null) 'start_minute': startMinute,
+      if (prayer != null) 'prayer': prayer,
+      if (offsetUs != null) 'offset_us': offsetUs,
+      if (completedStartUs != null) 'completed_start_us': completedStartUs,
+    });
+  }
+
+  PlannerActivitiesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? title,
+    Value<String>? categoryKey,
+    Value<int>? durationUs,
+    Value<int>? localDateMs,
+    Value<int?>? startMinute,
+    Value<String?>? prayer,
+    Value<int?>? offsetUs,
+    Value<int?>? completedStartUs,
+  }) {
+    return PlannerActivitiesCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      categoryKey: categoryKey ?? this.categoryKey,
+      durationUs: durationUs ?? this.durationUs,
+      localDateMs: localDateMs ?? this.localDateMs,
+      startMinute: startMinute ?? this.startMinute,
+      prayer: prayer ?? this.prayer,
+      offsetUs: offsetUs ?? this.offsetUs,
+      completedStartUs: completedStartUs ?? this.completedStartUs,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (categoryKey.present) {
+      map['category_key'] = Variable<String>(categoryKey.value);
+    }
+    if (durationUs.present) {
+      map['duration_us'] = Variable<int>(durationUs.value);
+    }
+    if (localDateMs.present) {
+      map['local_date_ms'] = Variable<int>(localDateMs.value);
+    }
+    if (startMinute.present) {
+      map['start_minute'] = Variable<int>(startMinute.value);
+    }
+    if (prayer.present) {
+      map['prayer'] = Variable<String>(prayer.value);
+    }
+    if (offsetUs.present) {
+      map['offset_us'] = Variable<int>(offsetUs.value);
+    }
+    if (completedStartUs.present) {
+      map['completed_start_us'] = Variable<int>(completedStartUs.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlannerActivitiesCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('categoryKey: $categoryKey, ')
+          ..write('durationUs: $durationUs, ')
+          ..write('localDateMs: $localDateMs, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('prayer: $prayer, ')
+          ..write('offsetUs: $offsetUs, ')
+          ..write('completedStartUs: $completedStartUs')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1129,6 +1705,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $PrayerJournalVaultsTable prayerJournalVaults =
       $PrayerJournalVaultsTable(this);
+  late final $PlannerActivitiesTable plannerActivities =
+      $PlannerActivitiesTable(this);
   late final Index zikrTapsSession = Index(
     'zikr_taps_session',
     'CREATE INDEX zikr_taps_session ON zikr_taps (session_id)',
@@ -1136,6 +1714,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index zikrTapsDay = Index(
     'zikr_taps_day',
     'CREATE INDEX zikr_taps_day ON zikr_taps (day)',
+  );
+  late final Index plannerActivitiesDate = Index(
+    'planner_activities_date',
+    'CREATE INDEX planner_activities_date ON planner_activities (local_date_ms)',
+  );
+  late final Index plannerActivitiesCompletion = Index(
+    'planner_activities_completion',
+    'CREATE INDEX planner_activities_completion ON planner_activities (completed_start_us)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -1146,8 +1732,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     zikrTaps,
     customSequences,
     prayerJournalVaults,
+    plannerActivities,
     zikrTapsSession,
     zikrTapsDay,
+    plannerActivitiesDate,
+    plannerActivitiesCompletion,
   ];
 }
 
@@ -2073,6 +2662,310 @@ typedef $$PrayerJournalVaultsTableProcessedTableManager =
       PrayerJournalVault,
       PrefetchHooks Function()
     >;
+typedef $$PlannerActivitiesTableCreateCompanionBuilder =
+    PlannerActivitiesCompanion Function({
+      Value<int> id,
+      required String title,
+      required String categoryKey,
+      required int durationUs,
+      required int localDateMs,
+      Value<int?> startMinute,
+      Value<String?> prayer,
+      Value<int?> offsetUs,
+      Value<int?> completedStartUs,
+    });
+typedef $$PlannerActivitiesTableUpdateCompanionBuilder =
+    PlannerActivitiesCompanion Function({
+      Value<int> id,
+      Value<String> title,
+      Value<String> categoryKey,
+      Value<int> durationUs,
+      Value<int> localDateMs,
+      Value<int?> startMinute,
+      Value<String?> prayer,
+      Value<int?> offsetUs,
+      Value<int?> completedStartUs,
+    });
+
+class $$PlannerActivitiesTableFilterComposer
+    extends Composer<_$AppDatabase, $PlannerActivitiesTable> {
+  $$PlannerActivitiesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationUs => $composableBuilder(
+    column: $table.durationUs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localDateMs => $composableBuilder(
+    column: $table.localDateMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get prayer => $composableBuilder(
+    column: $table.prayer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get offsetUs => $composableBuilder(
+    column: $table.offsetUs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get completedStartUs => $composableBuilder(
+    column: $table.completedStartUs,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlannerActivitiesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlannerActivitiesTable> {
+  $$PlannerActivitiesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationUs => $composableBuilder(
+    column: $table.durationUs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localDateMs => $composableBuilder(
+    column: $table.localDateMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get prayer => $composableBuilder(
+    column: $table.prayer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get offsetUs => $composableBuilder(
+    column: $table.offsetUs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get completedStartUs => $composableBuilder(
+    column: $table.completedStartUs,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlannerActivitiesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlannerActivitiesTable> {
+  $$PlannerActivitiesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationUs => $composableBuilder(
+    column: $table.durationUs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get localDateMs => $composableBuilder(
+    column: $table.localDateMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get prayer =>
+      $composableBuilder(column: $table.prayer, builder: (column) => column);
+
+  GeneratedColumn<int> get offsetUs =>
+      $composableBuilder(column: $table.offsetUs, builder: (column) => column);
+
+  GeneratedColumn<int> get completedStartUs => $composableBuilder(
+    column: $table.completedStartUs,
+    builder: (column) => column,
+  );
+}
+
+class $$PlannerActivitiesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlannerActivitiesTable,
+          PlannerActivityRecord,
+          $$PlannerActivitiesTableFilterComposer,
+          $$PlannerActivitiesTableOrderingComposer,
+          $$PlannerActivitiesTableAnnotationComposer,
+          $$PlannerActivitiesTableCreateCompanionBuilder,
+          $$PlannerActivitiesTableUpdateCompanionBuilder,
+          (
+            PlannerActivityRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $PlannerActivitiesTable,
+              PlannerActivityRecord
+            >,
+          ),
+          PlannerActivityRecord,
+          PrefetchHooks Function()
+        > {
+  $$PlannerActivitiesTableTableManager(
+    _$AppDatabase db,
+    $PlannerActivitiesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlannerActivitiesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlannerActivitiesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlannerActivitiesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> categoryKey = const Value.absent(),
+                Value<int> durationUs = const Value.absent(),
+                Value<int> localDateMs = const Value.absent(),
+                Value<int?> startMinute = const Value.absent(),
+                Value<String?> prayer = const Value.absent(),
+                Value<int?> offsetUs = const Value.absent(),
+                Value<int?> completedStartUs = const Value.absent(),
+              }) => PlannerActivitiesCompanion(
+                id: id,
+                title: title,
+                categoryKey: categoryKey,
+                durationUs: durationUs,
+                localDateMs: localDateMs,
+                startMinute: startMinute,
+                prayer: prayer,
+                offsetUs: offsetUs,
+                completedStartUs: completedStartUs,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String title,
+                required String categoryKey,
+                required int durationUs,
+                required int localDateMs,
+                Value<int?> startMinute = const Value.absent(),
+                Value<String?> prayer = const Value.absent(),
+                Value<int?> offsetUs = const Value.absent(),
+                Value<int?> completedStartUs = const Value.absent(),
+              }) => PlannerActivitiesCompanion.insert(
+                id: id,
+                title: title,
+                categoryKey: categoryKey,
+                durationUs: durationUs,
+                localDateMs: localDateMs,
+                startMinute: startMinute,
+                prayer: prayer,
+                offsetUs: offsetUs,
+                completedStartUs: completedStartUs,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlannerActivitiesTable, PlannerActivityRecord>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PlannerActivitiesTable,
+                    PlannerActivityRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlannerActivitiesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlannerActivitiesTable,
+      PlannerActivityRecord,
+      $$PlannerActivitiesTableFilterComposer,
+      $$PlannerActivitiesTableOrderingComposer,
+      $$PlannerActivitiesTableAnnotationComposer,
+      $$PlannerActivitiesTableCreateCompanionBuilder,
+      $$PlannerActivitiesTableUpdateCompanionBuilder,
+      (
+        PlannerActivityRecord,
+        BaseReferences<
+          _$AppDatabase,
+          $PlannerActivitiesTable,
+          PlannerActivityRecord
+        >,
+      ),
+      PlannerActivityRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2085,4 +2978,6 @@ class $AppDatabaseManager {
       $$CustomSequencesTableTableManager(_db, _db.customSequences);
   $$PrayerJournalVaultsTableTableManager get prayerJournalVaults =>
       $$PrayerJournalVaultsTableTableManager(_db, _db.prayerJournalVaults);
+  $$PlannerActivitiesTableTableManager get plannerActivities =>
+      $$PlannerActivitiesTableTableManager(_db, _db.plannerActivities);
 }
