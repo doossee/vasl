@@ -85,11 +85,14 @@ class PlannerSchedule {
   PlannerSchedule({
     required Iterable<PlannerSeriesDraft> segments,
     Map<DateTime, PlannerActivityDraft> overrides = const {},
-  }) : segments = List.unmodifiable(segments),
+    Set<DateTime> completedDates = const {},
+  }) : completedDates = Set.unmodifiable(completedDates),
+       segments = List.unmodifiable(segments),
        overrides = Map.unmodifiable(overrides);
 
   final List<PlannerSeriesDraft> segments;
   final Map<DateTime, PlannerActivityDraft> overrides;
+  final Set<DateTime> completedDates;
 
   PlannerSchedule editFrom(PlannerSeriesDraft replacement) {
     final date = replacement.activity.start.date;
@@ -103,6 +106,7 @@ class PlannerSchedule {
         ),
         replacement,
       ],
+      completedDates: completedDates.where((day) => day.isBefore(date)).toSet(),
       overrides: Map.fromEntries(
         overrides.entries.where((entry) => entry.key.isBefore(date)),
       ),
@@ -110,6 +114,30 @@ class PlannerSchedule {
   }
 
   PlannerSchedule editOccurrence(DateTime date, PlannerActivityDraft draft) {
+    _requireOccurrence(date);
+    return PlannerSchedule(
+      segments: segments,
+      overrides: {...overrides, date: draft},
+      completedDates: completedDates,
+    );
+  }
+
+  PlannerSchedule setCompleted(DateTime date, bool completed) {
+    _requireOccurrence(date);
+    final updated = {...completedDates};
+    if (completed) {
+      updated.add(date);
+    } else {
+      updated.remove(date);
+    }
+    return PlannerSchedule(
+      segments: segments,
+      overrides: overrides,
+      completedDates: updated,
+    );
+  }
+
+  void _requireOccurrence(DateTime date) {
     final segment = segments.lastWhere(
       (segment) => !segment.activity.start.date.isAfter(date),
       orElse: () => throw StateError('No occurrence on this date'),
@@ -117,10 +145,6 @@ class PlannerSchedule {
     if (!repeatsOn(segment, date)) {
       throw StateError('No occurrence on this date');
     }
-    return PlannerSchedule(
-      segments: segments,
-      overrides: {...overrides, date: draft},
-    );
   }
 
   Iterable<PlannerOccurrence> occurrences(
