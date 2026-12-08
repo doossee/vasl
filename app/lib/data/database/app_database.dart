@@ -40,20 +40,46 @@ class PrayerJournalVaults extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+@DataClassName('PlannerActivityRecord')
+@TableIndex(name: 'planner_activities_date', columns: {#localDateMs})
+@TableIndex(name: 'planner_activities_completion', columns: {#completedStartUs})
+class PlannerActivities extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text()();
+  TextColumn get categoryKey => text()();
+  IntColumn get durationUs => integer()();
+  IntColumn get localDateMs => integer()();
+  IntColumn get startMinute => integer().nullable()();
+  TextColumn get prayer => text().nullable()();
+  IntColumn get offsetUs => integer().nullable()();
+  IntColumn get completedStartUs => integer().nullable()();
+}
+
 @DriftDatabase(
-  tables: [ZikrSessions, ZikrTaps, CustomSequences, PrayerJournalVaults],
+  tables: [
+    ZikrSessions,
+    ZikrTaps,
+    CustomSequences,
+    PrayerJournalVaults,
+    PlannerActivities,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: stepByStep(
       from1To2: (migrator, schema) =>
           migrator.createTable(schema.prayerJournalVaults),
+      from2To3: (migrator, schema) async {
+        await migrator.createTable(schema.plannerActivities);
+        await migrator.createIndex(schema.plannerActivitiesDate);
+        await migrator.createIndex(schema.plannerActivitiesCompletion);
+      },
     ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
