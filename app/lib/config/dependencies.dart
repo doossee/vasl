@@ -26,6 +26,7 @@ import 'package:vasl/data/repositories/settings_repository_prefs.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
 import 'package:vasl/data/repositories/zikr_repository_drift.dart';
 import 'package:vasl/data/repositories/zikr_repository_memory.dart';
+import 'package:vasl/data/services/compass/qibla.dart';
 import 'package:vasl/data/services/habit_analytics.dart';
 import 'package:vasl/data/services/habit_analytics_local.dart';
 import 'package:vasl/data/services/haptics.dart';
@@ -55,6 +56,11 @@ import 'prayer_reminder_labels.dart';
 const _browserDevelopment = kIsWeb && kDebugMode;
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+final qiblaProvider = Provider<Qibla>(
+  (ref) =>
+      throw UnimplementedError('The offline qibla service is not wired yet.'),
+);
 
 final readingRepositoryProvider = Provider<ReadingRepository>(
   (ref) => DriftReadingRepository(ref.watch(appDatabaseProvider)),
