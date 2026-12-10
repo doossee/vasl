@@ -26,7 +26,9 @@ import 'package:vasl/data/repositories/settings_repository_prefs.dart';
 import 'package:vasl/data/repositories/zikr_repository.dart';
 import 'package:vasl/data/repositories/zikr_repository_drift.dart';
 import 'package:vasl/data/repositories/zikr_repository_memory.dart';
+import 'package:vasl/data/services/compass/compass_channel.dart';
 import 'package:vasl/data/services/compass/qibla.dart';
+import 'package:vasl/data/services/compass/qibla_local.dart';
 import 'package:vasl/data/services/habit_analytics.dart';
 import 'package:vasl/data/services/habit_analytics_local.dart';
 import 'package:vasl/data/services/haptics.dart';
@@ -57,11 +59,20 @@ const _browserDevelopment = kIsWeb && kDebugMode;
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-final qiblaProvider = Provider<Qibla>(
-  (ref) =>
-      throw UnimplementedError('The offline qibla service is not wired yet.'),
-);
-
+final qiblaProvider = Provider<Qibla>((ref) {
+  final loadCity = ref.watch(prayerLocationRepositoryProvider).loadSelectedCity;
+  final clock = ref.watch(clockProvider);
+  final compass = CompassChannel(
+    supported:
+        !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS),
+  );
+  return LocalQibla(
+    loadCity: loadCity,
+    watchHeading: (city) => compass.watch(city, clock()),
+  );
+});
 final readingRepositoryProvider = Provider<ReadingRepository>(
   (ref) => DriftReadingRepository(ref.watch(appDatabaseProvider)),
 );

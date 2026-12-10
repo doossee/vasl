@@ -7,9 +7,12 @@ import android.content.IntentFilter
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var compass: QiblaCompass? = null
+    private var compassChannel: EventChannel? = null
     private lateinit var journalProtectionChannel: MethodChannel
     private lateinit var reminderChannel: MethodChannel
     private lateinit var widgetSnapshotChannel: MethodChannel
@@ -22,6 +25,10 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val compassHandler = QiblaCompass(this)
+        compass = compassHandler
+        compassChannel = EventChannel(flutterEngine.dartExecutor.binaryMessenger, "uz.vasl.app/compass")
+        compassChannel?.setStreamHandler(compassHandler)
         journalProtectionChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             "uz.vasl.app/prayer_journal_protection",
@@ -82,12 +89,26 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        compass?.onCancel(null)
+        compassChannel?.setStreamHandler(null)
+        compassChannel = null
+        compass = null
         unregisterReceiver(clockChanges)
         PrayerReminderReceiver.onFajrAlarmDelivered = null
         journalProtectionChannel.setMethodCallHandler(null)
         reminderChannel.setMethodCallHandler(null)
         widgetSnapshotChannel.setMethodCallHandler(null)
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        compass?.resume()
+    }
+
+    override fun onPause() {
+        compass?.pause()
+        super.onPause()
     }
 
     override fun onRequestPermissionsResult(

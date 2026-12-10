@@ -1,3 +1,4 @@
+import CoreLocation
 import CryptoKit
 import Flutter
 import Security
@@ -6,6 +7,8 @@ import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private let compass = QiblaCompass()
+  private var compassChannel: FlutterEventChannel?
   private let prayerReminders = PrayerReminders()
   private var journalProtectionChannel: FlutterMethodChannel?
   private var reminderChannel: FlutterMethodChannel?
@@ -26,6 +29,12 @@ import UserNotifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let headingChannel = FlutterEventChannel(
+      name: "uz.vasl.app/compass",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    headingChannel.setStreamHandler(compass)
+    compassChannel = headingChannel
     let protectionChannel = FlutterMethodChannel(
       name: "uz.vasl.app/prayer_journal_protection",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
@@ -254,5 +263,104 @@ private struct PrayerJournalProtection {
     if status == errSecDuplicateItem, let existing = try loadKey() { return existing }
     guard status == errSecSuccess else { throw ProtectionError.keychain }
     return key
+  }
+}
+
+private final class QiblaCompass: NSObject, FlutterStreamHandler, CLLocationManagerDelegate {
+  private lazy var manager: CLLocationManager = {
+    let manager = CLLocationManager()
+    manager.delegate = self
+    manager.desiredAccuracy = kCLLocationAccuracyKilometer
+    return manager
+  }()
+  private var sink: FlutterEventSink?
+  private var updating = false
+
+  override init() {
+    super.init()
+    let notifications = NotificationCenter.default
+    notifications.addObserver(
+      self, selector: #selector(refresh), name: UIApplication.didBecomeActiveNotification,
+      object: nil
+    )
+    notifications.addObserver(
+      self, selector: #selector(pause), name: UIApplication.willResignActiveNotification,
+      object: nil
+    )
+  }
+
+  func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink)
+    -> FlutterError? {
+    sink = events
+    refresh()
+    return nil
+  }
+
+  func onCancel(withArguments arguments: Any?) -> FlutterError? {
+    sink = nil
+    pause()
+    return nil
+  }
+
+  @objc private func refresh() {
+    guard sink != nil, UIApplication.shared.applicationState == .active else { return }
+    let authorized = manager.authorizationStatus == .authorizedWhenInUse
+      || manager.authorizationStatus == .authorizedAlways
+    guard CLLocationManager.headingAvailable(), authorized else {
+      pause()
+      return
+    }
+    guard !updating else { return }
+    manager.headingOrientation = displayOrientation
+    updating = true
+    manager.startUpdatingLocation()
+    manager.startUpdatingHeading()
+  }
+
+  @objc private func pause() {
+    if updating {
+      updating = false
+      manager.stopUpdatingHeading()
+      manager.stopUpdatingLocation()
+    }
+    sink?([String: Any]())
+  }
+
+  func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    refresh()
+  }
+
+  func locationManager(_ manager: CLLocationManager, didUpdateHeading heading: CLHeading) {
+    guard updating else { return }
+    let orientation = displayOrientation
+    if manager.headingOrientation != orientation {
+      manager.headingOrientation = orientation
+      return
+    }
+    if heading.headingAccuracy < 0 {
+      sink?(["needsCalibration": true])
+    } else if heading.trueHeading >= 0 {
+      sink?(["heading": heading.trueHeading])
+    } else {
+      sink?([String: Any]())
+    }
+  }
+
+  func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+    if updating {
+      sink?([String: Any]())
+    }
+  }
+
+  private var displayOrientation: CLDeviceOrientation {
+    let scene = UIApplication.shared.connectedScenes
+      .compactMap { $0 as? UIWindowScene }
+      .first { $0.activationState == .foregroundActive }
+    switch scene?.interfaceOrientation {
+    case .landscapeLeft: return .landscapeRight
+    case .landscapeRight: return .landscapeLeft
+    case .portraitUpsideDown: return .portraitUpsideDown
+    default: return .portrait
+    }
   }
 }
