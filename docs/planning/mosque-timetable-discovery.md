@@ -16,7 +16,7 @@ Adhan marks the start of the prayer window. Iqama calls the congregation to begi
 
 The audit found identifiable mosque notices in Tashkent and Samarkand. Qashqadaryo has a regional publishing lead. This sample cannot establish nationwide mosque coverage, publisher guarantees or permission to redistribute a schedule.
 
-## Proposed offline pilot
+## Approved pilot source and fallback
 
 Use the chosen mosque's own dated congregation announcement as the source for a manually entered schedule, starting with Islom Ota in Tashkent. Keep the entry on the phone. The person confirms the mosque, source reference, local time zone, civil date or effective range, and congregation times. If the source only gives an effective start, require the person to confirm the end from the mosque before treating the schedule as valid beyond that date. A corrected notice supersedes the applicable entry for the same mosque and date.
 
@@ -30,11 +30,11 @@ The dates and times below are future test inputs. The confirmed validity range i
 
 | Scenario | Given | Expected |
 | --- | --- | --- |
-| Different prayer start and congregation times | Tashkent and Islom Ota selected on 2026-12-07. The Board Dhuhr is 12:20. The person has confirmed the mosque's 13:00 Dhuhr for 2026-12-04 through 2026-12-10. | With the phone offline, display 12:20 as the city prayer start and 13:00 as the mosque's congregation time, with their respective sources. The city reminder still uses 12:20. |
+| Different prayer start and congregation times | Tashkent and Islom Ota selected on 2026-12-07. The Board Dhuhr is 12:20 and there are no prayer or reminder offsets. The person has confirmed the mosque's 13:00 Dhuhr for 2026-12-04 through 2026-12-10. | With the phone offline, display 12:20 as the city prayer start and 13:00 as the mosque's congregation time, with their respective sources. The city reminder still uses 12:20. |
 | Expired congregation time | Same mosque on 2026-12-11, with the same confirmed entry and no replacement. The city Dhuhr fixture is 12:21. | Display 12:21 as the city prayer start and mark congregation time unavailable. |
 | Missing congregation time | Same city and date on 2026-12-07. The confirmed mosque entry contains no Dhuhr time. | Display 12:20 as the city prayer start and mark congregation time unavailable. |
 | Different mosque | On 2026-12-07 the person selects another Tashkent mosque. The only confirmed entry is Islom Ota's. | Display 12:20 as the city prayer start and mark congregation time unavailable for the selected mosque. |
 
-## Decision needed
+## Decision and next step
 
-Approve the named mosque's own dated announcement for a manually entered, offline Uzbekistan pilot, with the #31 city timetable as the fallback, or keep mosque timetables deferred. The app design keeps the feature out of v1 until a dedicated OpenSpec change is approved. If an automatic feed is pursued later, first obtain a named publisher's agreement on access, reuse, mosque identifiers, coverage, effective dates, updates and withdrawals. [App design §2 and §12](../superpowers/specs/2026-11-23-vasl-app-design.md)
+On 2026-12-10 the requester approved Islom Ota's dated announcement as the source for a manually entered, offline pilot and the #31 city timetable as the fallback. Use the scenarios above to draft a dedicated OpenSpec change before starting the pilot implementation. The app design keeps mosque timetables out of v1 until that change is approved. If an automatic feed is pursued later, first obtain a named publisher's agreement on access, reuse, mosque identifiers, coverage, effective dates, updates and withdrawals. [App design §2 and §12](../superpowers/specs/2026-11-23-vasl-app-design.md)
