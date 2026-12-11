@@ -49,6 +49,7 @@ For any AI coding agent working in this repository (Claude Code, Cursor, Codex, 
 - Commit secrets, keystores, `key.properties`, `.env` files, or names of people.
 - Send repository content anywhere except the person's own coding agent, or suggest publishing it.
 - Invent a value the spec does not give. Ask.
+- Add a GitHub Actions workflow on a macOS runner: one macOS minute uses ten of the account's included minutes. Check iOS on a Mac locally; a macOS workflow needs the founder's approval and runs only by hand (`workflow_dispatch`).
 
 ## Language
 
