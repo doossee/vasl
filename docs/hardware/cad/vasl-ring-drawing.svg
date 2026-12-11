@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 842" width="1190" height="842" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#5b6470" stroke-width="0.8"/></pattern></defs>
+<rect width="1190" height="842" fill="#ffffff"/>
+<rect x="16" y="16" width="1158" height="810" fill="none" stroke="#111418" stroke-width="1.5"/>
+<text x="40.0" y="52.0" font-size="14" text-anchor="start" fill="#111418" font-weight="700">FRONT VIEW (along the finger)</text>
+<circle cx="250" cy="330" r="142.2" fill="none" stroke="#111418" stroke-width="1.8"/>
+<circle cx="250" cy="330" r="113.4" fill="none" stroke="#111418" stroke-width="1.8"/>
+<circle cx="250" cy="330" r="129.0" fill="none" stroke="#5b6470" stroke-width="0.8"/>
+<circle cx="250" cy="330" r="120.6" fill="none" stroke="#5b6470" stroke-width="0.8"/>
+<line x1="93.8" y1="330.0" x2="406.2" y2="330.0" stroke="#5b6470" stroke-width="0.8" stroke-dasharray="10 4 2 4"/>
+<line x1="250.0" y1="173.8" x2="250.0" y2="486.2" stroke="#5b6470" stroke-width="0.8" stroke-dasharray="10 4 2 4"/>
+<path d="M 225.1 190.0 A 142.2 142.2 0 0 1 274.9 190.0" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<line x1="250.0" y1="187.8" x2="69.8" y2="187.8" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="250.0" y1="472.2" x2="69.8" y2="472.2" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="73.8" y1="187.8" x2="73.8" y2="472.2" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="65.8" y="334.0" font-size="13" text-anchor="end" fill="#1d4ed8" font-weight="400">Ø23.7</text>
+<line x1="136.6" y1="330.0" x2="136.6" y2="386.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="363.4" y1="330.0" x2="363.4" y2="386.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="136.6" y1="390.0" x2="363.4" y2="390.0" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="250.0" y="384.0" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="400">Ø18.9 (size 9)</text>
+<line x1="320.0" y1="161.8" x2="280.0" y2="190.8" stroke="#1d4ed8" stroke-width="1" marker-end="url(#a)"/>
+<text x="324.0" y="165.8" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="400">mark (detail B)</text>
+<text x="250.0" y="135.8" font-size="15" text-anchor="middle" fill="#111418" font-weight="700">A</text>
+<text x="250.0" y="568.2" font-size="15" text-anchor="middle" fill="#111418" font-weight="700">A</text>
+<line x1="250.0" y1="141.8" x2="250.0" y2="167.8" stroke="#111418" stroke-width="2.2"/>
+<line x1="250.0" y1="492.2" x2="250.0" y2="552.2" stroke="#111418" stroke-width="2.2"/>
+<text x="440.0" y="52.0" font-size="14" text-anchor="start" fill="#111418" font-weight="700">SECTION A-A (band profile)</text>
+<path d="M 500.0 214.0 L 500.1 211.1 L 500.4 208.3 L 500.8 205.4 L 501.5 202.6 L 502.3 199.9 L 503.3 197.2 L 504.5 194.5 L 505.9 192.0 L 507.4 189.6 L 509.1 187.2 L 510.9 185.0 L 512.9 182.9 L 515.0 180.9 L 517.2 179.1 L 519.6 177.4 L 522.0 175.9 L 524.5 174.5 L 527.2 173.3 L 529.9 172.3 L 532.6 171.5 L 535.4 170.8 L 538.3 170.4 L 541.1 170.1 L 544.0 170.0 L 696.0 170.0 L 698.9 170.1 L 701.7 170.4 L 704.6 170.8 L 707.4 171.5 L 710.1 172.3 L 712.8 173.3 L 715.5 174.5 L 718.0 175.9 L 720.4 177.4 L 722.8 179.1 L 725.0 180.9 L 727.1 182.9 L 729.1 185.0 L 730.9 187.2 L 732.6 189.6 L 734.1 192.0 L 735.5 194.5 L 736.7 197.2 L 737.7 199.9 L 738.5 202.6 L 739.2 205.4 L 739.6 208.3 L 739.9 211.1 L 740.0 214.0 L 740.0 242.0 L 739.9 243.6 L 739.8 245.1 L 739.5 246.7 L 739.2 248.2 L 738.7 249.7 L 738.2 251.2 L 737.5 252.6 L 736.8 254.0 L 736.0 255.3 L 735.0 256.6 L 734.0 257.8 L 733.0 259.0 L 731.8 260.0 L 730.6 261.0 L 729.3 262.0 L 728.0 262.8 L 726.6 263.5 L 725.2 264.2 L 723.7 264.7 L 722.2 265.2 L 720.7 265.5 L 719.1 265.8 L 717.6 265.9 L 716.0 266.0 L 524.0 266.0 L 522.4 265.9 L 520.9 265.8 L 519.3 265.5 L 517.8 265.2 L 516.3 264.7 L 514.8 264.2 L 513.4 263.5 L 512.0 262.8 L 510.7 262.0 L 509.4 261.0 L 508.2 260.0 L 507.0 259.0 L 506.0 257.8 L 505.0 256.6 L 504.0 255.3 L 503.2 254.0 L 502.5 252.6 L 501.8 251.2 L 501.3 249.7 L 500.8 248.2 L 500.5 246.7 L 500.2 245.1 L 500.1 243.6 L 500.0 242.0 Z" fill="url(#h)" stroke="#111418" stroke-width="1.8"/>
+<line x1="500.0" y1="242.0" x2="500.0" y2="316.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="740.0" y1="242.0" x2="740.0" y2="316.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="500.0" y1="312.0" x2="740.0" y2="312.0" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="620.0" y="306.0" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="400">6.0</text>
+<line x1="544.0" y1="170.0" x2="544.0" y2="136.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="696.0" y1="170.0" x2="696.0" y2="136.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="544.0" y1="140.0" x2="696.0" y2="140.0" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="620.0" y="134.0" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="400">3.8 flat</text>
+<line x1="696.0" y1="170.0" x2="784.0" y2="170.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="716.0" y1="266.0" x2="784.0" y2="266.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="780.0" y1="170.0" x2="780.0" y2="266.0" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="788.0" y="222.0" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="400">2.4</text>
+<line x1="460.0" y1="130.0" x2="512.9" y2="182.9" stroke="#1d4ed8" stroke-width="1" marker-end="url(#a)"/>
+<text x="456.0" y="134.0" font-size="13" text-anchor="end" fill="#1d4ed8" font-weight="400">R1.1</text>
+<line x1="460.0" y1="306.0" x2="507.0" y2="259.0" stroke="#1d4ed8" stroke-width="1" marker-end="url(#a)"/>
+<text x="456.0" y="310.0" font-size="13" text-anchor="end" fill="#1d4ed8" font-weight="400">R0.6</text>
+<text x="620.0" y="108.0" font-size="12" text-anchor="middle" fill="#5b6470" font-weight="400">outside</text>
+<text x="620.0" y="358.0" font-size="12" text-anchor="middle" fill="#5b6470" font-weight="400">inside (finger)</text>
+<text x="830.0" y="52.0" font-size="14" text-anchor="start" fill="#111418" font-weight="700">DETAIL B: MARK (view from above)</text>
+<path d="M 940.2 156.4 L 1059.8 156.4 A 48.6 48.6 0 0 1 1059.8 253.6 L 940.2 253.6 A 48.6 48.6 0 0 1 940.2 156.4 Z" fill="none" stroke="#111418" stroke-width="1.6"/>
+<path d="M 940.2 175.6 L 1059.8 175.6 A 29.4 29.4 0 0 1 1059.8 234.4 L 940.2 234.4 A 29.4 29.4 0 0 1 940.2 175.6 Z" fill="none" stroke="#111418" stroke-width="1.6"/>
+<path d="M 940.2 166.0 L 1059.8 166.0 A 39.0 39.0 0 0 1 1059.8 244.0 L 940.2 244.0 A 39.0 39.0 0 0 1 940.2 166.0 Z" fill="none" stroke="#5b6470" stroke-width="0.9" stroke-dasharray="8 3 2 3"/>
+<line x1="901.2" y1="205.0" x2="901.2" y2="130.4" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="1098.8" y1="205.0" x2="1098.8" y2="130.4" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="901.2" y1="134.4" x2="1098.8" y2="134.4" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1000.0" y="128.4" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="400">3.8 centreline</text>
+<line x1="891.6" y1="205.0" x2="891.6" y2="297.6" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="1108.4" y1="205.0" x2="1108.4" y2="297.6" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="891.6" y1="293.6" x2="1108.4" y2="293.6" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1000.0" y="287.6" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="400">4.17 outer edge</text>
+<line x1="1059.8" y1="166.0" x2="1140.4" y2="166.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="1059.8" y1="244.0" x2="1140.4" y2="244.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="1136.4" y1="166.0" x2="1136.4" y2="244.0" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1144.4" y="209.0" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="400">1.5</text>
+<line x1="940.2" y1="156.4" x2="859.6" y2="156.4" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="940.2" y1="253.6" x2="859.6" y2="253.6" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="863.6" y1="156.4" x2="863.6" y2="253.6" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="855.6" y="209.0" font-size="13" text-anchor="end" fill="#1d4ed8" font-weight="400">1.87</text>
+<text x="1000.0" y="327.6" font-size="12" text-anchor="middle" fill="#5b6470" font-weight="400">long side runs around the ring</text>
+<text x="830.0" y="352.0" font-size="14" text-anchor="start" fill="#111418" font-weight="700">GROOVE SECTION</text>
+<path d="M 810 430 L 937.8 430 L 937.8 458.8 L 982.2 458.8 L 982.2 430 L 1110 430 L 1110 500 L 810 500 Z" fill="url(#h)" stroke="#111418" stroke-width="1.6"/>
+<line x1="937.8" y1="430.0" x2="937.8" y2="402.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="982.2" y1="430.0" x2="982.2" y2="402.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="937.8" y1="406.0" x2="982.2" y2="406.0" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="960.0" y="400.0" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="400">0.37</text>
+<line x1="982.2" y1="430.0" x2="1046.2" y2="430.0" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="982.2" y1="458.8" x2="1046.2" y2="458.8" stroke="#1d4ed8" stroke-width="0.8"/>
+<line x1="1042.2" y1="430.0" x2="1042.2" y2="458.8" stroke="#1d4ed8" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="1050.2" y="448.4" font-size="13" text-anchor="start" fill="#1d4ed8" font-weight="400">0.24 deep</text>
+<text x="960.0" y="530.0" font-size="12" text-anchor="middle" fill="#5b6470" font-weight="400">light comes from the groove bottom</text>
+<text x="40.0" y="586.0" font-size="14" text-anchor="start" fill="#111418" font-weight="700">NOTES</text>
+<text x="40.0" y="610.0" font-size="12.5" text-anchor="start" fill="#111418" font-weight="400">CONCEPT FOR DISCUSSION. All dimensions in mm; to be confirmed with the factory.</text>
+<text x="40.0" y="632.0" font-size="12.5" text-anchor="start" fill="#111418" font-weight="400">Wall 2.4 is the v1 target (2.4-2.7); the vibration motor and the battery may need up to ~3.0.</text>
+<text x="40.0" y="654.0" font-size="12.5" text-anchor="start" fill="#111418" font-weight="400">Material: titanium. Colour only by coating (PVD); v1 matte black. One body and mark geometry for all colours.</text>
+<text x="40.0" y="676.0" font-size="12.5" text-anchor="start" fill="#111418" font-weight="400">The outer shell only: the battery, board, motor and light guide inside are not modelled.</text>
+<text x="40.0" y="698.0" font-size="12.5" text-anchor="start" fill="#111418" font-weight="400">Groove bottom: flat in the CAD files; a round bottom (0.38 ball tool) is also acceptable.</text>
+<rect x="830" y="700" width="344" height="126" fill="none" stroke="#111418" stroke-width="1.5"/>
+<text x="846.0" y="732.0" font-size="20" text-anchor="start" fill="#111418" font-weight="700">VASL RING</text>
+<text x="846.0" y="758.0" font-size="13" text-anchor="start" fill="#111418" font-weight="400">Concept CAD, size 9</text>
+<text x="846.0" y="782.0" font-size="12" text-anchor="start" fill="#5b6470" font-weight="400">2026-12-10 · units mm · not to scale</text>
+<text x="846.0" y="804.0" font-size="12" text-anchor="start" fill="#5b6470" font-weight="400">Confidential: share only under an NDA</text>
+</svg>
