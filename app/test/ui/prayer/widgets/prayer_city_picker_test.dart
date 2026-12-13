@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,8 +27,8 @@ class _LocationRepository extends FakePrayerLocationRepository {
     super.access,
     super.accessAfterRequest,
     PrayerCity? deviceAt,
+    super.cities = const [tashkent, samarkand],
   }) : super(
-         cities: [tashkent, samarkand],
          devicePosition: deviceAt == null
              ? null
              : (latitude: deviceAt.latitude, longitude: deviceAt.longitude),
@@ -34,6 +36,7 @@ class _LocationRepository extends FakePrayerLocationRepository {
 
   int permissionRequests = 0;
   int checks = 0;
+  Completer<PrayerLocationCheck>? nextCheck;
   bool failSearch = false;
   bool failSave = false;
 
@@ -46,7 +49,9 @@ class _LocationRepository extends FakePrayerLocationRepository {
   @override
   Future<PrayerLocationCheck> checkForTravel() {
     checks++;
-    return super.checkForTravel();
+    final pending = nextCheck;
+    nextCheck = null;
+    return pending?.future ?? super.checkForTravel();
   }
 
   @override
@@ -101,6 +106,72 @@ Future<void> _searchFor(WidgetTester tester, String query) async {
 }
 
 void main() {
+  testWidgets('matching city names and time zones show different regions', (
+    tester,
+  ) async {
+    const PrayerCity illinois = (
+      id: 4250542,
+      name: 'Springfield',
+      countryCode: 'US',
+      administrativeCode: 'IL',
+      latitude: 39.80172,
+      longitude: -89.64371,
+      timeZoneId: 'America/Chicago',
+    );
+    const PrayerCity missouri = (
+      id: 4409896,
+      name: 'Springfield',
+      countryCode: 'US',
+      administrativeCode: 'MO',
+      latitude: 37.21533,
+      longitude: -93.29824,
+      timeZoneId: 'America/Chicago',
+    );
+    final repository = _LocationRepository(cities: [illinois, missouri]);
+
+    await _openApp(tester, repository);
+    await _openPicker(tester);
+    await _searchFor(tester, 'Springfield');
+
+    expect(find.widgetWithText(ListTile, 'Springfield'), findsNWidgets(2));
+    expect(find.text('US-IL · America/Chicago'), findsOneWidget);
+    await tester.tap(find.text('US-MO · America/Chicago'));
+    await tester.pumpAndSettle();
+    expect(await repository.loadSelectedCity(), missouri);
+  });
+
+  testWidgets(
+    'resuming during an explicit location fix rechecks after it ends',
+    (tester) async {
+      final repository = _LocationRepository(
+        accessAfterRequest: PrayerLocationAccess.available,
+        deviceAt: samarkand,
+      );
+      await repository.selectCity(tashkent.id);
+      await _openApp(tester, repository);
+      await _openPicker(tester);
+
+      final pendingFix = Completer<PrayerLocationCheck>();
+      repository.nextCheck = pendingFix;
+      await tester.tap(_useLocation);
+      await tester.pump();
+      expect(repository.checks, 2);
+
+      final binding = tester.binding;
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      pendingFix.complete((
+        access: PrayerLocationAccess.available,
+        suggestedCity: null,
+      ));
+      await tester.pumpAndSettle();
+
+      expect(repository.permissionRequests, 1);
+      expect(repository.checks, 3);
+      expect(find.text('Use Samarkand for prayer times?'), findsOneWidget);
+      expect(await repository.loadSelectedCity(), tashkent);
+    },
+  );
   testWidgets(
     'denied on startup still allows offline tash search and restore',
     (tester) async {

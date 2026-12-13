@@ -45,6 +45,7 @@ class PrayerLocationViewModel
       final repository = ref.read(prayerLocationRepositoryProvider);
       if (requestPermission) {
         final access = await repository.requestForegroundPermission();
+        _requestingPermission = false;
         if (!ref.mounted) return;
         if (access != PrayerLocationAccess.available) {
           state = AsyncData((access: access, suggestedCity: null));

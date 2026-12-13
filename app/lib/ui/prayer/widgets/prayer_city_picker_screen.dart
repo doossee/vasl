@@ -93,6 +93,9 @@ class _PrayerCityPickerScreenState
                 itemBuilder: (context, index) {
                   final city = cities[index];
                   final isSelected = selected?.id == city.id;
+                  final region = city.administrativeCode.isEmpty
+                      ? city.countryCode
+                      : '${city.countryCode}-${city.administrativeCode}';
                   return ListTile(
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: VaslSpace.screenEdge,
@@ -100,7 +103,7 @@ class _PrayerCityPickerScreenState
                     minTileHeight: VaslSize.target,
                     selected: isSelected,
                     title: Text(city.name),
-                    subtitle: Text(city.timeZoneId),
+                    subtitle: Text('$region · ${city.timeZoneId}'),
                     trailing: isSelected ? const Icon(Icons.check) : null,
                     onTap: _saving ? null : () => _select(city),
                   );
