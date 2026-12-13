@@ -39,5 +39,21 @@
   "prayerReminderDhuhr": "Зухр",
   "prayerReminderAsr": "Аср",
   "prayerReminderMaghrib": "Магриб",
-  "prayerReminderIsha": "Иша"
+  "prayerReminderIsha": "Иша",
+  "prayerCityTitle": "Город для намаза",
+  "prayerCityChoose": "Выберите город",
+  "prayerCitySearch": "Поиск города",
+  "prayerCityUseLocation": "Использовать моё местоположение",
+  "prayerCityLocationDenied": "Нет доступа к местоположению. Найдите город вручную.",
+  "prayerCityLocationBlocked": "Разрешите доступ в настройках устройства или найдите город вручную.",
+  "prayerCityLocationDisabled": "Включите геолокацию на устройстве или найдите город вручную.",
+  "prayerCityLocationAvailable": "Местоположение доступно.",
+  "prayerCityLocationError": "Не удалось проверить местоположение. Найдите город вручную.",
+  "prayerCityNoResults": "Города не найдены.",
+  "prayerCitySearchError": "Не удалось найти города.",
+  "prayerCityLoadError": "Не удалось загрузить город для намаза.",
+  "prayerCitySaveError": "Не удалось сохранить город для намаза.",
+  "prayerCitySuggestion": "Использовать город {city} для расчёта времени намаза?",
+  "prayerCityCurrent": "Текущий город: {city}",
+  "prayerCityConfirm": "Выбрать этот город"
 }

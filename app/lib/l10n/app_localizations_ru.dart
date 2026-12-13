@@ -137,4 +137,60 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get prayerReminderIsha => 'Иша';
+
+  @override
+  String get prayerCityTitle => 'Город для намаза';
+
+  @override
+  String get prayerCityChoose => 'Выберите город';
+
+  @override
+  String get prayerCitySearch => 'Поиск города';
+
+  @override
+  String get prayerCityUseLocation => 'Использовать моё местоположение';
+
+  @override
+  String get prayerCityLocationDenied =>
+      'Нет доступа к местоположению. Найдите город вручную.';
+
+  @override
+  String get prayerCityLocationBlocked =>
+      'Разрешите доступ в настройках устройства или найдите город вручную.';
+
+  @override
+  String get prayerCityLocationDisabled =>
+      'Включите геолокацию на устройстве или найдите город вручную.';
+
+  @override
+  String get prayerCityLocationAvailable => 'Местоположение доступно.';
+
+  @override
+  String get prayerCityLocationError =>
+      'Не удалось проверить местоположение. Найдите город вручную.';
+
+  @override
+  String get prayerCityNoResults => 'Города не найдены.';
+
+  @override
+  String get prayerCitySearchError => 'Не удалось найти города.';
+
+  @override
+  String get prayerCityLoadError => 'Не удалось загрузить город для намаза.';
+
+  @override
+  String get prayerCitySaveError => 'Не удалось сохранить город для намаза.';
+
+  @override
+  String prayerCitySuggestion(String city) {
+    return 'Использовать город $city для расчёта времени намаза?';
+  }
+
+  @override
+  String prayerCityCurrent(String city) {
+    return 'Текущий город: $city';
+  }
+
+  @override
+  String get prayerCityConfirm => 'Выбрать этот город';
 }

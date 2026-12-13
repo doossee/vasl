@@ -340,6 +340,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Isha'**
   String get prayerReminderIsha;
+
+  /// No description provided for @prayerCityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer city'**
+  String get prayerCityTitle;
+
+  /// No description provided for @prayerCityChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city'**
+  String get prayerCityChoose;
+
+  /// No description provided for @prayerCitySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cities'**
+  String get prayerCitySearch;
+
+  /// No description provided for @prayerCityUseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get prayerCityUseLocation;
+
+  /// No description provided for @prayerCityLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is off. You can search by city.'**
+  String get prayerCityLocationDenied;
+
+  /// No description provided for @prayerCityLocationBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location in system settings or search by city.'**
+  String get prayerCityLocationBlocked;
+
+  /// No description provided for @prayerCityLocationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on device location or search by city.'**
+  String get prayerCityLocationDisabled;
+
+  /// No description provided for @prayerCityLocationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is available.'**
+  String get prayerCityLocationAvailable;
+
+  /// No description provided for @prayerCityLocationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check location. You can search by city.'**
+  String get prayerCityLocationError;
+
+  /// No description provided for @prayerCityNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No cities found.'**
+  String get prayerCityNoResults;
+
+  /// No description provided for @prayerCitySearchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search for cities.'**
+  String get prayerCitySearchError;
+
+  /// No description provided for @prayerCityLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the prayer city.'**
+  String get prayerCityLoadError;
+
+  /// No description provided for @prayerCitySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the prayer city.'**
+  String get prayerCitySaveError;
+
+  /// No description provided for @prayerCitySuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {city} for prayer times?'**
+  String prayerCitySuggestion(String city);
+
+  /// No description provided for @prayerCityCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current city: {city}'**
+  String prayerCityCurrent(String city);
+
+  /// No description provided for @prayerCityConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this city'**
+  String get prayerCityConfirm;
 }
 
 class _AppLocalizationsDelegate

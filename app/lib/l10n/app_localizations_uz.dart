@@ -136,6 +136,62 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get prayerReminderIsha => 'Xufton';
+
+  @override
+  String get prayerCityTitle => 'Namoz uchun shahar';
+
+  @override
+  String get prayerCityChoose => 'Shaharni tanlang';
+
+  @override
+  String get prayerCitySearch => 'Shahar qidirish';
+
+  @override
+  String get prayerCityUseLocation => 'Joylashuvimdan foydalanish';
+
+  @override
+  String get prayerCityLocationDenied =>
+      'Joylashuvga ruxsat berilmagan. Shaharni qidirishingiz mumkin.';
+
+  @override
+  String get prayerCityLocationBlocked =>
+      'Qurilma sozlamalarida joylashuvga ruxsat bering yoki shaharni qidiring.';
+
+  @override
+  String get prayerCityLocationDisabled =>
+      'Qurilmada joylashuvni yoqing yoki shaharni qidiring.';
+
+  @override
+  String get prayerCityLocationAvailable => 'Joylashuvdan foydalanish mumkin.';
+
+  @override
+  String get prayerCityLocationError =>
+      'Joylashuvni tekshirib bo‘lmadi. Shaharni qidirishingiz mumkin.';
+
+  @override
+  String get prayerCityNoResults => 'Shaharlar topilmadi.';
+
+  @override
+  String get prayerCitySearchError => 'Shaharlarni qidirib bo‘lmadi.';
+
+  @override
+  String get prayerCityLoadError => 'Namoz uchun shaharni yuklab bo‘lmadi.';
+
+  @override
+  String get prayerCitySaveError => 'Namoz uchun shaharni saqlab bo‘lmadi.';
+
+  @override
+  String prayerCitySuggestion(String city) {
+    return 'Namoz vaqtlari uchun $city shahri tanlansinmi?';
+  }
+
+  @override
+  String prayerCityCurrent(String city) {
+    return 'Joriy shahar: $city';
+  }
+
+  @override
+  String get prayerCityConfirm => 'Shu shaharni tanlash';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -269,4 +325,60 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get prayerReminderIsha => 'Хуфтон';
+
+  @override
+  String get prayerCityTitle => 'Намоз учун шаҳар';
+
+  @override
+  String get prayerCityChoose => 'Шаҳарни танланг';
+
+  @override
+  String get prayerCitySearch => 'Шаҳар қидириш';
+
+  @override
+  String get prayerCityUseLocation => 'Жойлашувимдан фойдаланиш';
+
+  @override
+  String get prayerCityLocationDenied =>
+      'Жойлашувга рухсат берилмаган. Шаҳарни қидиришингиз мумкин.';
+
+  @override
+  String get prayerCityLocationBlocked =>
+      'Қурилма созламаларида жойлашувга рухсат беринг ёки шаҳарни қидиринг.';
+
+  @override
+  String get prayerCityLocationDisabled =>
+      'Қурилмада жойлашувни ёқинг ёки шаҳарни қидиринг.';
+
+  @override
+  String get prayerCityLocationAvailable => 'Жойлашувдан фойдаланиш мумкин.';
+
+  @override
+  String get prayerCityLocationError =>
+      'Жойлашувни текшириб бўлмади. Шаҳарни қидиришингиз мумкин.';
+
+  @override
+  String get prayerCityNoResults => 'Шаҳарлар топилмади.';
+
+  @override
+  String get prayerCitySearchError => 'Шаҳарларни қидириб бўлмади.';
+
+  @override
+  String get prayerCityLoadError => 'Намоз учун шаҳарни юклаб бўлмади.';
+
+  @override
+  String get prayerCitySaveError => 'Намоз учун шаҳарни сақлаб бўлмади.';
+
+  @override
+  String prayerCitySuggestion(String city) {
+    return 'Намоз вақтлари учун $city шаҳри танлансинми?';
+  }
+
+  @override
+  String prayerCityCurrent(String city) {
+    return 'Жорий шаҳар: $city';
+  }
+
+  @override
+  String get prayerCityConfirm => 'Шу шаҳарни танлаш';
 }

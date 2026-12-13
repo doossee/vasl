@@ -39,5 +39,21 @@
   "prayerReminderDhuhr": "Peshin",
   "prayerReminderAsr": "Asr",
   "prayerReminderMaghrib": "Shom",
-  "prayerReminderIsha": "Xufton"
+  "prayerReminderIsha": "Xufton",
+  "prayerCityTitle": "Namoz uchun shahar",
+  "prayerCityChoose": "Shaharni tanlang",
+  "prayerCitySearch": "Shahar qidirish",
+  "prayerCityUseLocation": "Joylashuvimdan foydalanish",
+  "prayerCityLocationDenied": "Joylashuvga ruxsat berilmagan. Shaharni qidirishingiz mumkin.",
+  "prayerCityLocationBlocked": "Qurilma sozlamalarida joylashuvga ruxsat bering yoki shaharni qidiring.",
+  "prayerCityLocationDisabled": "Qurilmada joylashuvni yoqing yoki shaharni qidiring.",
+  "prayerCityLocationAvailable": "Joylashuvdan foydalanish mumkin.",
+  "prayerCityLocationError": "Joylashuvni tekshirib bo‘lmadi. Shaharni qidirishingiz mumkin.",
+  "prayerCityNoResults": "Shaharlar topilmadi.",
+  "prayerCitySearchError": "Shaharlarni qidirib bo‘lmadi.",
+  "prayerCityLoadError": "Namoz uchun shaharni yuklab bo‘lmadi.",
+  "prayerCitySaveError": "Namoz uchun shaharni saqlab bo‘lmadi.",
+  "prayerCitySuggestion": "Namoz vaqtlari uchun {city} shahri tanlansinmi?",
+  "prayerCityCurrent": "Joriy shahar: {city}",
+  "prayerCityConfirm": "Shu shaharni tanlash"
 }
