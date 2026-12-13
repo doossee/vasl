@@ -193,4 +193,89 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get prayerCityConfirm => 'Выбрать этот город';
+
+  @override
+  String get tabPrayer => 'Намаз';
+
+  @override
+  String get prayerSunrise => 'Восход солнца';
+
+  @override
+  String get prayerNext => 'Следующий намаз';
+
+  @override
+  String get prayerToday => 'Сегодня';
+
+  @override
+  String get prayerPreviousDate => 'Предыдущая дата';
+
+  @override
+  String get prayerNextDate => 'Следующая дата';
+
+  @override
+  String get prayerTimetableNoCity =>
+      'Выберите город, чтобы увидеть время намаза.';
+
+  @override
+  String get prayerTimetableLoadError =>
+      'Не удалось загрузить расписание намазов.';
+
+  @override
+  String get prayerTimetableRetry => 'Повторить';
+
+  @override
+  String get prayerTimetableUnavailable => 'Недоступно';
+
+  @override
+  String get prayerHijriUnavailable => 'Дата по хиджре недоступна';
+
+  @override
+  String prayerHijriDate(String day, String month, String year) {
+    return 'Хиджра $day/$month/$year';
+  }
+
+  @override
+  String get prayerHijriCorrection => 'Поправка даты по хиджре';
+
+  @override
+  String get prayerHijriMinus => '−1 день';
+
+  @override
+  String get prayerHijriZero => '0 дней';
+
+  @override
+  String get prayerHijriPlus => '+1 день';
+
+  @override
+  String get prayerHijriSaveError =>
+      'Не удалось завершить обновление поправки даты по хиджре.';
+
+  @override
+  String prayerCountdownSpoken(int hours, int minutes, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours часа',
+      many: '$hours часов',
+      few: '$hours часа',
+      one: '$hours час',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes минуты',
+      many: '$minutes минут',
+      few: '$minutes минуты',
+      one: '$minutes минута',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds секунды',
+      many: '$seconds секунд',
+      few: '$seconds секунды',
+      one: '$seconds секунда',
+    );
+    return 'Осталось $_temp0, $_temp1 и $_temp2';
+  }
 }

@@ -194,5 +194,49 @@
       }
     }
   },
-  "prayerCityConfirm": "Use this city"
+  "prayerCityConfirm": "Use this city",
+  "tabPrayer": "Prayer",
+  "prayerSunrise": "Sunrise",
+  "prayerNext": "Next prayer",
+  "prayerToday": "Today",
+  "prayerPreviousDate": "Previous date",
+  "prayerNextDate": "Next date",
+  "prayerTimetableNoCity": "Choose a city to see prayer times.",
+  "prayerTimetableLoadError": "Could not load the prayer timetable.",
+  "prayerTimetableRetry": "Retry",
+  "prayerTimetableUnavailable": "Unavailable",
+  "prayerHijriUnavailable": "Hijri date unavailable",
+  "prayerHijriDate": "Hijri {day}/{month}/{year}",
+  "prayerHijriCorrection": "Hijri correction",
+  "prayerHijriMinus": "−1 day",
+  "prayerHijriZero": "0 days",
+  "prayerHijriPlus": "+1 day",
+  "prayerHijriSaveError": "Could not finish updating the Hijri correction.",
+  "prayerCountdownSpoken": "{hours, plural, one{1 hour} other{{hours} hours}}, {minutes, plural, one{1 minute} other{{minutes} minutes}}, {seconds, plural, one{1 second} other{{seconds} seconds}} remaining",
+  "@prayerHijriDate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "@prayerCountdownSpoken": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -192,4 +192,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerCityConfirm => 'Use this city';
+
+  @override
+  String get tabPrayer => 'Prayer';
+
+  @override
+  String get prayerSunrise => 'Sunrise';
+
+  @override
+  String get prayerNext => 'Next prayer';
+
+  @override
+  String get prayerToday => 'Today';
+
+  @override
+  String get prayerPreviousDate => 'Previous date';
+
+  @override
+  String get prayerNextDate => 'Next date';
+
+  @override
+  String get prayerTimetableNoCity => 'Choose a city to see prayer times.';
+
+  @override
+  String get prayerTimetableLoadError => 'Could not load the prayer timetable.';
+
+  @override
+  String get prayerTimetableRetry => 'Retry';
+
+  @override
+  String get prayerTimetableUnavailable => 'Unavailable';
+
+  @override
+  String get prayerHijriUnavailable => 'Hijri date unavailable';
+
+  @override
+  String prayerHijriDate(String day, String month, String year) {
+    return 'Hijri $day/$month/$year';
+  }
+
+  @override
+  String get prayerHijriCorrection => 'Hijri correction';
+
+  @override
+  String get prayerHijriMinus => '−1 day';
+
+  @override
+  String get prayerHijriZero => '0 days';
+
+  @override
+  String get prayerHijriPlus => '+1 day';
+
+  @override
+  String get prayerHijriSaveError =>
+      'Could not finish updating the Hijri correction.';
+
+  @override
+  String prayerCountdownSpoken(int hours, int minutes, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '1 second',
+    );
+    return '$_temp0, $_temp1, $_temp2 remaining';
+  }
 }

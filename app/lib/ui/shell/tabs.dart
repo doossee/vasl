@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../home/widgets/home_screen.dart';
+import '../prayer/widgets/prayer_timetable_screen.dart';
 import '../settings/widgets/settings_screen.dart';
 import '../zikr/widgets/zikr_tab.dart';
 
@@ -27,6 +28,11 @@ final List<VaslTab> vaslTabs = [
     icon: Icons.adjust_outlined,
     label: (l10n) => l10n.tabZikr,
     builder: (_) => const ZikrTab(),
+  ),
+  VaslTab(
+    icon: Icons.schedule_outlined,
+    label: (l10n) => l10n.tabPrayer,
+    builder: (_) => const PrayerTimetableScreen(),
   ),
   VaslTab(
     icon: Icons.settings_outlined,

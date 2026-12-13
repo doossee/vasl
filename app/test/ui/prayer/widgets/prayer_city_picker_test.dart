@@ -15,7 +15,7 @@ import '../../../../testing/fakes/fake_zikr_repository.dart';
 import '../../../data/repositories/prayer_location_repository_contract.dart'
     show samarkand, tashkent;
 
-final _settingsTab = find.byKey(const Key('tab-2'));
+final _settingsTab = find.byKey(const Key('tab-3'));
 final _citySetting = find.byKey(const Key('prayer-city-setting'));
 final _search = find.byType(TextField);
 final _useLocation = find.text('Use my location');
