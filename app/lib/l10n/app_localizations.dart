@@ -436,6 +436,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use this city'**
   String get prayerCityConfirm;
+
+  /// No description provided for @tabPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get tabPrayer;
+
+  /// No description provided for @prayerSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get prayerSunrise;
+
+  /// No description provided for @prayerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next prayer'**
+  String get prayerNext;
+
+  /// No description provided for @prayerToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get prayerToday;
+
+  /// No description provided for @prayerPreviousDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous date'**
+  String get prayerPreviousDate;
+
+  /// No description provided for @prayerNextDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next date'**
+  String get prayerNextDate;
+
+  /// No description provided for @prayerTimetableNoCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city to see prayer times.'**
+  String get prayerTimetableNoCity;
+
+  /// No description provided for @prayerTimetableLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the prayer timetable.'**
+  String get prayerTimetableLoadError;
+
+  /// No description provided for @prayerTimetableRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get prayerTimetableRetry;
+
+  /// No description provided for @prayerTimetableUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get prayerTimetableUnavailable;
+
+  /// No description provided for @prayerHijriUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri date unavailable'**
+  String get prayerHijriUnavailable;
+
+  /// No description provided for @prayerHijriDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri {day}/{month}/{year}'**
+  String prayerHijriDate(String day, String month, String year);
+
+  /// No description provided for @prayerHijriCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri correction'**
+  String get prayerHijriCorrection;
+
+  /// No description provided for @prayerHijriMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'−1 day'**
+  String get prayerHijriMinus;
+
+  /// No description provided for @prayerHijriZero.
+  ///
+  /// In en, this message translates to:
+  /// **'0 days'**
+  String get prayerHijriZero;
+
+  /// No description provided for @prayerHijriPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 day'**
+  String get prayerHijriPlus;
+
+  /// No description provided for @prayerHijriSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish updating the Hijri correction.'**
+  String get prayerHijriSaveError;
+
+  /// No description provided for @prayerCountdownSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{1 hour} other{{hours} hours}}, {minutes, plural, one{1 minute} other{{minutes} minutes}}, {seconds, plural, one{1 second} other{{seconds} seconds}} remaining'**
+  String prayerCountdownSpoken(int hours, int minutes, int seconds);
 }
 
 class _AppLocalizationsDelegate

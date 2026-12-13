@@ -31,7 +31,7 @@ Future<void> _pumpSettings(
     ),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('tab-2')));
+  await tester.tap(find.byKey(const Key('tab-3')));
   await tester.pumpAndSettle();
 }
 

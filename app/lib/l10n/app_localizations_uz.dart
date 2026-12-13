@@ -192,6 +192,66 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get prayerCityConfirm => 'Shu shaharni tanlash';
+
+  @override
+  String get tabPrayer => 'Namoz';
+
+  @override
+  String get prayerSunrise => 'Quyosh chiqishi';
+
+  @override
+  String get prayerNext => 'Keyingi namoz';
+
+  @override
+  String get prayerToday => 'Bugun';
+
+  @override
+  String get prayerPreviousDate => 'Oldingi sana';
+
+  @override
+  String get prayerNextDate => 'Keyingi sana';
+
+  @override
+  String get prayerTimetableNoCity =>
+      'Namoz vaqtlarini ko‘rish uchun shaharni tanlang.';
+
+  @override
+  String get prayerTimetableLoadError => 'Namoz jadvalini yuklab bo‘lmadi.';
+
+  @override
+  String get prayerTimetableRetry => 'Qayta urinish';
+
+  @override
+  String get prayerTimetableUnavailable => 'Mavjud emas';
+
+  @override
+  String get prayerHijriUnavailable => 'Hijriy sana mavjud emas';
+
+  @override
+  String prayerHijriDate(String day, String month, String year) {
+    return 'Hijriy $day/$month/$year';
+  }
+
+  @override
+  String get prayerHijriCorrection => 'Hijriy sanani tuzatish';
+
+  @override
+  String get prayerHijriMinus => '−1 kun';
+
+  @override
+  String get prayerHijriZero => '0 kun';
+
+  @override
+  String get prayerHijriPlus => '+1 kun';
+
+  @override
+  String get prayerHijriSaveError =>
+      'Hijriy sana tuzatishini yangilash yakunlanmadi.';
+
+  @override
+  String prayerCountdownSpoken(int hours, int minutes, int seconds) {
+    return '$hours soat, $minutes daqiqa, $seconds soniya qoldi';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -381,4 +441,64 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get prayerCityConfirm => 'Шу шаҳарни танлаш';
+
+  @override
+  String get tabPrayer => 'Намоз';
+
+  @override
+  String get prayerSunrise => 'Қуёш чиқиши';
+
+  @override
+  String get prayerNext => 'Кейинги намоз';
+
+  @override
+  String get prayerToday => 'Бугун';
+
+  @override
+  String get prayerPreviousDate => 'Олдинги сана';
+
+  @override
+  String get prayerNextDate => 'Кейинги сана';
+
+  @override
+  String get prayerTimetableNoCity =>
+      'Намоз вақтларини кўриш учун шаҳарни танланг.';
+
+  @override
+  String get prayerTimetableLoadError => 'Намоз жадвалини юклаб бўлмади.';
+
+  @override
+  String get prayerTimetableRetry => 'Қайта уриниш';
+
+  @override
+  String get prayerTimetableUnavailable => 'Мавжуд эмас';
+
+  @override
+  String get prayerHijriUnavailable => 'Ҳижрий сана мавжуд эмас';
+
+  @override
+  String prayerHijriDate(String day, String month, String year) {
+    return 'Ҳижрий $day/$month/$year';
+  }
+
+  @override
+  String get prayerHijriCorrection => 'Ҳижрий санани тузатиш';
+
+  @override
+  String get prayerHijriMinus => '−1 кун';
+
+  @override
+  String get prayerHijriZero => '0 кун';
+
+  @override
+  String get prayerHijriPlus => '+1 кун';
+
+  @override
+  String get prayerHijriSaveError =>
+      'Ҳижрий сана тузатишини янгилаш якунланмади.';
+
+  @override
+  String prayerCountdownSpoken(int hours, int minutes, int seconds) {
+    return '$hours соат, $minutes дақиқа, $seconds сония қолди';
+  }
 }
