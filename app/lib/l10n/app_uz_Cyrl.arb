@@ -39,5 +39,21 @@
   "prayerReminderDhuhr": "Пешин",
   "prayerReminderAsr": "Аср",
   "prayerReminderMaghrib": "Шом",
-  "prayerReminderIsha": "Хуфтон"
+  "prayerReminderIsha": "Хуфтон",
+  "prayerCityTitle": "Намоз учун шаҳар",
+  "prayerCityChoose": "Шаҳарни танланг",
+  "prayerCitySearch": "Шаҳар қидириш",
+  "prayerCityUseLocation": "Жойлашувимдан фойдаланиш",
+  "prayerCityLocationDenied": "Жойлашувга рухсат берилмаган. Шаҳарни қидиришингиз мумкин.",
+  "prayerCityLocationBlocked": "Қурилма созламаларида жойлашувга рухсат беринг ёки шаҳарни қидиринг.",
+  "prayerCityLocationDisabled": "Қурилмада жойлашувни ёқинг ёки шаҳарни қидиринг.",
+  "prayerCityLocationAvailable": "Жойлашувдан фойдаланиш мумкин.",
+  "prayerCityLocationError": "Жойлашувни текшириб бўлмади. Шаҳарни қидиришингиз мумкин.",
+  "prayerCityNoResults": "Шаҳарлар топилмади.",
+  "prayerCitySearchError": "Шаҳарларни қидириб бўлмади.",
+  "prayerCityLoadError": "Намоз учун шаҳарни юклаб бўлмади.",
+  "prayerCitySaveError": "Намоз учун шаҳарни сақлаб бўлмади.",
+  "prayerCitySuggestion": "Намоз вақтлари учун {city} шаҳри танлансинми?",
+  "prayerCityCurrent": "Жорий шаҳар: {city}",
+  "prayerCityConfirm": "Шу шаҳарни танлаш"
 }

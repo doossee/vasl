@@ -8,6 +8,8 @@ import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../../core/widgets/vasl_backdrop.dart';
 import '../../core/widgets/vasl_card.dart';
+import '../../prayer/view_models/prayer_location_view_model.dart';
+import '../../prayer/widgets/prayer_city_picker_screen.dart';
 import '../view_models/settings_view_model.dart';
 
 const _languageNames = {
@@ -25,6 +27,7 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(appSettingsProvider);
     final notifier = ref.read(appSettingsProvider.notifier);
+    final city = ref.watch(prayerCityProvider);
     final phoneLocale = resolveLocale(
       null,
       View.of(context).platformDispatcher.locales,
@@ -43,6 +46,27 @@ class SettingsScreen extends ConsumerWidget {
             bottom: VaslSpace.sectionGap,
           ),
           children: [
+            ListTile(
+              key: const Key('prayer-city-setting'),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: VaslSpace.screenEdge,
+              ),
+              title: Text(l10n.prayerCityTitle),
+              subtitle: switch (city) {
+                AsyncData(:final value) => Text(
+                  value?.name ?? l10n.prayerCityChoose,
+                ),
+                AsyncError() => Text(l10n.prayerCityLoadError),
+                _ => null,
+              },
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => const PrayerCityPickerScreen(),
+                ),
+              ),
+            ),
+            const SizedBox(height: VaslSpace.s24),
             _Title(l10n.theme),
             Padding(
               padding: const EdgeInsets.symmetric(

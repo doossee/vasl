@@ -136,4 +136,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerReminderIsha => 'Isha';
+
+  @override
+  String get prayerCityTitle => 'Prayer city';
+
+  @override
+  String get prayerCityChoose => 'Choose a city';
+
+  @override
+  String get prayerCitySearch => 'Search cities';
+
+  @override
+  String get prayerCityUseLocation => 'Use my location';
+
+  @override
+  String get prayerCityLocationDenied =>
+      'Location access is off. You can search by city.';
+
+  @override
+  String get prayerCityLocationBlocked =>
+      'Allow location in system settings or search by city.';
+
+  @override
+  String get prayerCityLocationDisabled =>
+      'Turn on device location or search by city.';
+
+  @override
+  String get prayerCityLocationAvailable => 'Location is available.';
+
+  @override
+  String get prayerCityLocationError =>
+      'Could not check location. You can search by city.';
+
+  @override
+  String get prayerCityNoResults => 'No cities found.';
+
+  @override
+  String get prayerCitySearchError => 'Could not search for cities.';
+
+  @override
+  String get prayerCityLoadError => 'Could not load the prayer city.';
+
+  @override
+  String get prayerCitySaveError => 'Could not save the prayer city.';
+
+  @override
+  String prayerCitySuggestion(String city) {
+    return 'Use $city for prayer times?';
+  }
+
+  @override
+  String prayerCityCurrent(String city) {
+    return 'Current city: $city';
+  }
+
+  @override
+  String get prayerCityConfirm => 'Use this city';
 }

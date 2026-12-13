@@ -164,5 +164,35 @@
   "prayerReminderDhuhr": "Dhuhr",
   "prayerReminderAsr": "Asr",
   "prayerReminderMaghrib": "Maghrib",
-  "prayerReminderIsha": "Isha"
+  "prayerReminderIsha": "Isha",
+  "prayerCityTitle": "Prayer city",
+  "prayerCityChoose": "Choose a city",
+  "prayerCitySearch": "Search cities",
+  "prayerCityUseLocation": "Use my location",
+  "prayerCityLocationDenied": "Location access is off. You can search by city.",
+  "prayerCityLocationBlocked": "Allow location in system settings or search by city.",
+  "prayerCityLocationDisabled": "Turn on device location or search by city.",
+  "prayerCityLocationAvailable": "Location is available.",
+  "prayerCityLocationError": "Could not check location. You can search by city.",
+  "prayerCityNoResults": "No cities found.",
+  "prayerCitySearchError": "Could not search for cities.",
+  "prayerCityLoadError": "Could not load the prayer city.",
+  "prayerCitySaveError": "Could not save the prayer city.",
+  "prayerCitySuggestion": "Use {city} for prayer times?",
+  "@prayerCitySuggestion": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerCityCurrent": "Current city: {city}",
+  "@prayerCityCurrent": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerCityConfirm": "Use this city"
 }
