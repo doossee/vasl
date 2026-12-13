@@ -269,4 +269,21 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0, $_temp1, $_temp2 remaining';
   }
+
+  @override
+  String get prayerAdditionalTimesTitle => 'Additional worship times';
+
+  @override
+  String get prayerAdditionalDuha => 'Approximate Duha start';
+
+  @override
+  String get prayerAdditionalMiddleOfNight => 'Middle of the night';
+
+  @override
+  String get prayerAdditionalLastThird => 'Start of the last third';
+
+  @override
+  String prayerAdditionalTimeOnDate(String time, String date) {
+    return '$time · $date';
+  }
 }

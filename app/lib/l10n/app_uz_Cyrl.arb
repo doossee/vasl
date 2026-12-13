@@ -73,5 +73,10 @@
   "prayerHijriZero": "0 кун",
   "prayerHijriPlus": "+1 кун",
   "prayerHijriSaveError": "Ҳижрий сана тузатишини янгилаш якунланмади.",
-  "prayerCountdownSpoken": "{hours} соат, {minutes} дақиқа, {seconds} сония қолди"
+  "prayerCountdownSpoken": "{hours} соат, {minutes} дақиқа, {seconds} сония қолди",
+  "prayerAdditionalTimesTitle": "Қўшимча ибодат вақтлари",
+  "prayerAdditionalDuha": "Зуҳо бошланишининг тахминий вақти",
+  "prayerAdditionalMiddleOfNight": "Туннинг ўртаси",
+  "prayerAdditionalLastThird": "Туннинг охирги учдан бир қисми бошланиши",
+  "prayerAdditionalTimeOnDate": "{time} · {date}"
 }

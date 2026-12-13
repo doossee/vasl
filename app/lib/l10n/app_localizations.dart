@@ -544,6 +544,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours, plural, one{1 hour} other{{hours} hours}}, {minutes, plural, one{1 minute} other{{minutes} minutes}}, {seconds, plural, one{1 second} other{{seconds} seconds}} remaining'**
   String prayerCountdownSpoken(int hours, int minutes, int seconds);
+
+  /// No description provided for @prayerAdditionalTimesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional worship times'**
+  String get prayerAdditionalTimesTitle;
+
+  /// No description provided for @prayerAdditionalDuha.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate Duha start'**
+  String get prayerAdditionalDuha;
+
+  /// No description provided for @prayerAdditionalMiddleOfNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle of the night'**
+  String get prayerAdditionalMiddleOfNight;
+
+  /// No description provided for @prayerAdditionalLastThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of the last third'**
+  String get prayerAdditionalLastThird;
+
+  /// A time and its localized date when a night event occurs after midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {date}'**
+  String prayerAdditionalTimeOnDate(String time, String date);
 }
 
 class _AppLocalizationsDelegate

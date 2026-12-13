@@ -278,4 +278,22 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return 'Осталось $_temp0, $_temp1 и $_temp2';
   }
+
+  @override
+  String get prayerAdditionalTimesTitle =>
+      'Дополнительное время для поклонения';
+
+  @override
+  String get prayerAdditionalDuha => 'Примерное начало духа';
+
+  @override
+  String get prayerAdditionalMiddleOfNight => 'Середина ночи';
+
+  @override
+  String get prayerAdditionalLastThird => 'Начало последней трети ночи';
+
+  @override
+  String prayerAdditionalTimeOnDate(String time, String date) {
+    return '$time · $date';
+  }
 }
