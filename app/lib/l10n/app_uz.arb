@@ -73,5 +73,10 @@
   "prayerHijriZero": "0 kun",
   "prayerHijriPlus": "+1 kun",
   "prayerHijriSaveError": "Hijriy sana tuzatishini yangilash yakunlanmadi.",
-  "prayerCountdownSpoken": "{hours} soat, {minutes} daqiqa, {seconds} soniya qoldi"
+  "prayerCountdownSpoken": "{hours} soat, {minutes} daqiqa, {seconds} soniya qoldi",
+  "prayerAdditionalTimesTitle": "Qo‘shimcha ibodat vaqtlari",
+  "prayerAdditionalDuha": "Zuho boshlanishining taxminiy vaqti",
+  "prayerAdditionalMiddleOfNight": "Tunning o‘rtasi",
+  "prayerAdditionalLastThird": "Tunning oxirgi uchdan bir qismi boshlanishi",
+  "prayerAdditionalTimeOnDate": "{time} · {date}"
 }

@@ -151,7 +151,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Monday, December 7, 2026'), findsOneWidget);
-    expect(find.text('Unavailable'), findsNWidgets(5));
+    // Five daily times and three additional times are unavailable.
+    expect(find.text('Unavailable'), findsNWidgets(8));
     expect(find.byKey(const Key('prayer-countdown')), findsNothing);
 
     await tester.tap(find.text('Today'));

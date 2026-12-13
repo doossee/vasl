@@ -252,6 +252,24 @@ class AppLocalizationsUz extends AppLocalizations {
   String prayerCountdownSpoken(int hours, int minutes, int seconds) {
     return '$hours soat, $minutes daqiqa, $seconds soniya qoldi';
   }
+
+  @override
+  String get prayerAdditionalTimesTitle => 'Qo‘shimcha ibodat vaqtlari';
+
+  @override
+  String get prayerAdditionalDuha => 'Zuho boshlanishining taxminiy vaqti';
+
+  @override
+  String get prayerAdditionalMiddleOfNight => 'Tunning o‘rtasi';
+
+  @override
+  String get prayerAdditionalLastThird =>
+      'Tunning oxirgi uchdan bir qismi boshlanishi';
+
+  @override
+  String prayerAdditionalTimeOnDate(String time, String date) {
+    return '$time · $date';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -500,5 +518,23 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String prayerCountdownSpoken(int hours, int minutes, int seconds) {
     return '$hours соат, $minutes дақиқа, $seconds сония қолди';
+  }
+
+  @override
+  String get prayerAdditionalTimesTitle => 'Қўшимча ибодат вақтлари';
+
+  @override
+  String get prayerAdditionalDuha => 'Зуҳо бошланишининг тахминий вақти';
+
+  @override
+  String get prayerAdditionalMiddleOfNight => 'Туннинг ўртаси';
+
+  @override
+  String get prayerAdditionalLastThird =>
+      'Туннинг охирги учдан бир қисми бошланиши';
+
+  @override
+  String prayerAdditionalTimeOnDate(String time, String date) {
+    return '$time · $date';
   }
 }

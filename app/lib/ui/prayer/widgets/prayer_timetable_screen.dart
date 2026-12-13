@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/prayer_timetable_view_model.dart';
+import 'prayer_additional_times_section.dart';
 import 'prayer_city_picker_screen.dart';
 
 class PrayerTimetableScreen extends ConsumerStatefulWidget {
@@ -197,6 +198,11 @@ class _TimetableDetails extends StatelessWidget {
               null => l10n.prayerTimetableUnavailable,
             },
           ),
+        const SizedBox(height: VaslSpace.sectionGap),
+        PrayerAdditionalTimesSection(
+          key: const Key('prayer-additional-times'),
+          timetable: timetable,
+        ),
         const SizedBox(height: VaslSpace.sectionGap),
         Wrap(
           alignment: WrapAlignment.spaceBetween,

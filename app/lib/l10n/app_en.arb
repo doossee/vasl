@@ -238,5 +238,21 @@
         "type": "int"
       }
     }
+  },
+  "prayerAdditionalTimesTitle": "Additional worship times",
+  "prayerAdditionalDuha": "Approximate Duha start",
+  "prayerAdditionalMiddleOfNight": "Middle of the night",
+  "prayerAdditionalLastThird": "Start of the last third",
+  "prayerAdditionalTimeOnDate": "{time} · {date}",
+  "@prayerAdditionalTimeOnDate": {
+    "description": "A time and its localized date when a night event occurs after midnight.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
