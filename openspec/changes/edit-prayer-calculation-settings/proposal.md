@@ -13,7 +13,3 @@ The Prayer tab shows the offline schedule, but the calculation settings supporte
 ## Scope
 
 Frontend #34. See product SPEC §3.2 and §7 and app design §7 and §9. The change uses the existing calculator, local tables, city picker and storage. It adds no dependency, font or asset.
-
-## Decision for approval
-
-The backend contract defines field types and unset values. It gives no permitted ranges for twilight angles or minute offsets. Confirm the input limits before implementation.

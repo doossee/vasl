@@ -21,7 +21,7 @@ NodirbekXaydarov owns the widgets, view model, four ARBs and tests. Use Vasl the
 
 ## Draft, save and refresh
 
-Show the stored method and Asr rule. The high-latitude choice includes the optional preset default and the three rules from the contract. Blank angle fields use the active method's values. Empty or zero offsets mean zero minutes. Accept decimal degrees and signed whole minutes with localized number entry. The supported ranges are pending approval.
+Show the stored method and Asr rule. The high-latitude choice includes the optional preset default and the three rules from the contract. Blank angle fields use the active method's values. Empty or zero offsets mean zero minutes. Accept finite decimal angles from 12° to 20° inclusive and signed whole-minute offsets from −60 to +60 inclusive. Accept a locale's decimal separator and a decimal point for angle input. These editor bounds cover the 12° France convention documented by [Adhan Dart](https://pub.dev/packages/adhan_dart) and the 20° Singapore Fajr preset documented by [Adhan](https://pub.dev/documentation/adhan/latest/index.html#calculationmethod). The one-hour offset bound leaves room for local corrections while catching large accidental entries. Show field-level errors and skip the write until all fields are valid.
 
 Keep form edits local until Save. Cancel and system Back discard the draft without calling the repository. Keep the form open on a save error. While saving, prevent a second submission and prevent closing the editor.
 

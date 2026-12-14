@@ -47,6 +47,25 @@ The timetable SHALL use the saved calculation settings with the confirmed city. 
 - **THEN** cancelling the suggestion retains the Tashkent Asr time of 15:14
 - **AND** confirming Samarkand uses its local timetable with Asr at 15:29 and retains the +2 minute offset
 
+### Requirement: Calculation override validation
+
+The editor SHALL accept finite Fajr and Isha angles from 12° to 20° inclusive and signed offsets from −60 to +60 whole minutes inclusive. It SHALL identify invalid fields and leave the saved settings intact until the values are valid.
+
+#### Scenario: Accept exact bounds
+
+- **WHEN** the person saves a Fajr angle of 12°, an Isha angle of 20°, a sunrise offset of −60 minutes and an Isha offset of +60 minutes
+- **THEN** reopening the editor shows the four saved values
+
+#### Scenario: Reject input outside the bounds
+
+- **WHEN** a person enters 11.9° for Fajr, 20.1° for Isha, −61 minutes for sunrise and +61 minutes for Isha, then selects Save
+- **THEN** each invalid input has a field-level error and the saved settings have not changed
+
+#### Scenario: Accept a localized decimal angle
+
+- **WHEN** the app language is Russian and the person saves a Fajr angle entered as `18,5`
+- **THEN** reopening the editor shows `18,5` degrees
+
 ### Requirement: Calculation settings recovery
 
 The editor SHALL explain invalid values and failed saves and retain the draft so the person can correct the input or retry. The Prayer tab SHALL retain its city selection and timetable retry actions when the timetable is unavailable.
