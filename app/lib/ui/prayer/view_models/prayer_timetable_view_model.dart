@@ -113,6 +113,10 @@ class PrayerTimetableViewModel extends AsyncNotifier<PrayerTimetableViewData?> {
 
   void refresh() {
     if (state.asData?.value?.savingCorrection ?? false) return;
+    if (ref.read(prayerCityProvider).hasError) {
+      ref.invalidate(prayerCityProvider);
+      return;
+    }
     ref.invalidateSelf();
   }
 
