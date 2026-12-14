@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vasl/app.dart';
 import 'package:vasl/config/dependencies.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
+import 'package:vasl/domain/models/prayer_city.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
 
 import '../../../../testing/fakes/fake_clock.dart';
@@ -75,21 +76,35 @@ class _Repository extends FakePrayerRepository {
   }
 }
 
+class _CityRepository extends FakePrayerLocationRepository {
+  _CityRepository() : super(cities: [tashkent]);
+
+  bool failLoad = true;
+
+  @override
+  Future<PrayerCity?> loadSelectedCity() async {
+    if (failLoad) throw StateError('Failed to load the selected city');
+    return super.loadSelectedCity();
+  }
+}
+
 Future<void> _openPrayer(
   WidgetTester tester,
   FakeClock clock,
   _Repository repository, {
   String locale = 'en',
   String theme = 'light',
+  FakePrayerLocationRepository? location,
 }) async {
-  final location = FakePrayerLocationRepository(cities: [tashkent]);
-  if (!repository.missing) await location.selectCity(tashkent.id);
+  final cityRepository =
+      location ?? FakePrayerLocationRepository(cities: [tashkent]);
+  if (!repository.missing) await cityRepository.selectCity(tashkent.id);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         clockProvider.overrideWithValue(clock.call),
         prayerRepositoryProvider.overrideWithValue(repository),
-        prayerLocationRepositoryProvider.overrideWithValue(location),
+        prayerLocationRepositoryProvider.overrideWithValue(cityRepository),
         settingsRepositoryProvider.overrideWithValue(
           FakeSettingsRepository(
             StoredSettings(localeTag: locale, themeMode: theme),
@@ -204,6 +219,27 @@ void main() {
       findsOneWidget,
     );
     expect((await repository.loadSettings()).hijriCorrection, 0);
+  });
+
+  testWidgets('Retry recovers after a cached city lookup failure', (
+    tester,
+  ) async {
+    final clock = FakeClock(DateTime.utc(2026, 12, 6, 13, 16));
+    final location = _CityRepository();
+    await _openPrayer(tester, clock, _Repository(clock), location: location);
+
+    final loadError = find.text('Could not load the prayer timetable.');
+    expect(loadError, findsOneWidget);
+    location.failLoad = false;
+    await tester.pumpAndSettle();
+    expect(loadError, findsOneWidget);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tashkent'), findsOneWidget);
+    expect(find.text('11:54:00'), findsOneWidget);
+    expect(loadError, findsNothing);
   });
 
   testWidgets('reads back the correction when a post-save refresh fails', (
