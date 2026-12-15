@@ -20,7 +20,7 @@ class PrayerTimetableViewData {
     required this.settings,
     required this.now,
     required this.followingToday,
-    this.savingCorrection = false,
+    this.savingSettings = false,
     this.correctionFailed = false,
   });
 
@@ -28,30 +28,33 @@ class PrayerTimetableViewData {
   final PrayerCalculationSettings settings;
   final DateTime now;
   final bool followingToday;
-  final bool savingCorrection;
+  final bool savingSettings;
   final bool correctionFailed;
 
   PrayerTimetableViewData copyWith({
     DateTime? now,
-    bool? savingCorrection,
+    bool? savingSettings,
     bool? correctionFailed,
   }) => PrayerTimetableViewData(
     timetable: timetable,
     settings: settings,
     now: now ?? this.now,
     followingToday: followingToday,
-    savingCorrection: savingCorrection ?? this.savingCorrection,
+    savingSettings: savingSettings ?? this.savingSettings,
     correctionFailed: correctionFailed ?? this.correctionFailed,
   );
 }
 
 class PrayerTimetableViewModel extends AsyncNotifier<PrayerTimetableViewData?> {
   DateTime? _selectedDate;
+  late Ref _activeRef;
+  bool _savingSettings = false;
   bool _correctionFailed = false;
 
   @override
   Future<PrayerTimetableViewData?> build() async {
     final lifecycle = ref;
+    _activeRef = lifecycle;
     final repository = lifecycle.watch(prayerRepositoryProvider);
     final clock = lifecycle.watch(clockProvider);
     await lifecycle.watch(prayerCityProvider.future);
@@ -76,7 +79,7 @@ class PrayerTimetableViewModel extends AsyncNotifier<PrayerTimetableViewData?> {
     final next = timetable.nextPrayer?.at;
     final timer = Timer.periodic(const Duration(seconds: 1), (_) {
       final data = state.asData?.value;
-      if (data == null || data.savingCorrection) return;
+      if (data == null || data.savingSettings) return;
       final tick = clock();
       final civilDate = _civilDate(tick, zone);
       if (civilDate != today ||
@@ -95,6 +98,7 @@ class PrayerTimetableViewModel extends AsyncNotifier<PrayerTimetableViewData?> {
       settings: settings,
       now: now,
       followingToday: date == null,
+      savingSettings: _savingSettings,
       correctionFailed: _correctionFailed,
     );
   }
@@ -112,7 +116,7 @@ class PrayerTimetableViewModel extends AsyncNotifier<PrayerTimetableViewData?> {
   }
 
   void refresh() {
-    if (state.asData?.value?.savingCorrection ?? false) return;
+    if (_savingSettings) return;
     if (ref.read(prayerCityProvider).hasError) {
       ref.invalidate(prayerCityProvider);
       return;
@@ -123,35 +127,64 @@ class PrayerTimetableViewModel extends AsyncNotifier<PrayerTimetableViewData?> {
   Future<void> saveCorrection(int correction) async {
     final data = state.asData?.value;
     if (data == null ||
-        data.savingCorrection ||
+        _savingSettings ||
         correction == data.settings.hijriCorrection) {
       return;
     }
-    final lifecycle = ref;
     final saved = data.settings;
+    await _saveSettings(
+      data,
+      PrayerCalculationSettings(
+        method: saved.method,
+        asrRule: saved.asrRule,
+        highLatitudeRule: saved.highLatitudeRule,
+        fajrAngle: saved.fajrAngle,
+        ishaAngle: saved.ishaAngle,
+        offsets: saved.offsets,
+        hijriCorrection: correction,
+      ),
+      savingCorrection: true,
+    );
+  }
+
+  Future<bool> saveCalculationSettings(PrayerCalculationSettings draft) async {
+    final data = state.asData?.value;
+    if (data == null || _savingSettings) return false;
+    return _saveSettings(
+      data,
+      PrayerCalculationSettings(
+        method: draft.method,
+        asrRule: draft.asrRule,
+        highLatitudeRule: draft.highLatitudeRule,
+        fajrAngle: draft.fajrAngle,
+        ishaAngle: draft.ishaAngle,
+        offsets: draft.offsets,
+        hijriCorrection: data.settings.hijriCorrection,
+      ),
+    );
+  }
+
+  Future<bool> _saveSettings(
+    PrayerTimetableViewData data,
+    PrayerCalculationSettings settings, {
+    bool savingCorrection = false,
+  }) async {
+    final repository = ref.read(prayerRepositoryProvider);
+    _savingSettings = true;
     _correctionFailed = false;
     state = AsyncData(
-      data.copyWith(savingCorrection: true, correctionFailed: false),
+      data.copyWith(savingSettings: true, correctionFailed: false),
     );
     try {
-      await lifecycle
-          .read(prayerRepositoryProvider)
-          .saveSettings(
-            PrayerCalculationSettings(
-              method: saved.method,
-              asrRule: saved.asrRule,
-              highLatitudeRule: saved.highLatitudeRule,
-              fajrAngle: saved.fajrAngle,
-              ishaAngle: saved.ishaAngle,
-              offsets: saved.offsets,
-              hijriCorrection: correction,
-            ),
-          );
+      await repository.saveSettings(settings);
+      return true;
     } catch (_) {
-      if (!lifecycle.mounted) return;
-      _correctionFailed = true;
+      _correctionFailed = savingCorrection;
+      return false;
+    } finally {
+      _savingSettings = false;
+      if (_activeRef.mounted) _activeRef.invalidateSelf();
     }
-    if (lifecycle.mounted) lifecycle.invalidateSelf();
   }
 }
 

@@ -296,4 +296,81 @@ class AppLocalizationsRu extends AppLocalizations {
   String prayerAdditionalTimeOnDate(String time, String date) {
     return '$time · $date';
   }
+
+  @override
+  String get prayerCalculationSettings => 'Настройки расчёта';
+
+  @override
+  String get prayerCalculationMethod => 'Метод';
+
+  @override
+  String get prayerCalculationLocal => 'Местный метод';
+
+  @override
+  String get prayerCalculationMwl => 'Всемирная исламская лига';
+
+  @override
+  String get prayerCalculationKarachi => 'Карачи';
+
+  @override
+  String get prayerCalculationCustom => 'Свой метод';
+
+  @override
+  String get prayerCalculationAsrRule => 'Правило асра';
+
+  @override
+  String get prayerCalculationHanafi => 'Ханафитское';
+
+  @override
+  String get prayerCalculationStandard => 'Стандартное';
+
+  @override
+  String get prayerCalculationHighLatitude => 'Правило для высоких широт';
+
+  @override
+  String get prayerCalculationRuleDefault => 'По умолчанию для метода';
+
+  @override
+  String get prayerCalculationSeventh => 'Одна седьмая ночи';
+
+  @override
+  String get prayerCalculationAngleRule => 'Угол сумерек';
+
+  @override
+  String get prayerCalculationAngles => 'Углы сумерек';
+
+  @override
+  String get prayerCalculationFajrAngle => 'Угол фаджра';
+
+  @override
+  String get prayerCalculationIshaAngle => 'Угол иша';
+
+  @override
+  String get prayerCalculationAngleDefault => 'По умолчанию';
+
+  @override
+  String get prayerCalculationDegrees => '°';
+
+  @override
+  String get prayerCalculationOffsets => 'Поправки времени';
+
+  @override
+  String get prayerCalculationMinutes => 'мин';
+
+  @override
+  String get prayerCalculationInvalid => 'Проверьте выделенные значения.';
+
+  @override
+  String prayerCalculationAngleError(int minimum, int maximum) {
+    return 'Введите угол от $minimum° до $maximum°.';
+  }
+
+  @override
+  String prayerCalculationOffsetError(String minimum, String maximum) {
+    return 'Введите целое число минут от $minimum до $maximum.';
+  }
+
+  @override
+  String get prayerCalculationSaveError =>
+      'Не удалось завершить обновление настроек расчёта.';
 }

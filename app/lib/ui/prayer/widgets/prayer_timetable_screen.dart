@@ -12,7 +12,9 @@ import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/prayer_timetable_view_model.dart';
 import 'prayer_additional_times_section.dart';
+import 'prayer_calculation_settings_screen.dart';
 import 'prayer_city_picker_screen.dart';
+import 'prayer_time_labels.dart';
 
 class PrayerTimetableScreen extends ConsumerStatefulWidget {
   const PrayerTimetableScreen({super.key});
@@ -79,6 +81,18 @@ class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
                       onBrowse: viewModel.browseBy,
                       onToday: viewModel.showToday,
                       onCorrection: viewModel.saveCorrection,
+                      onCalculationSettings: () => unawaited(
+                        Navigator.of(context).push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => PrayerCalculationSettingsScreen(
+                              settings: data.settings,
+                              onSave: (draft) => ref
+                                  .read(prayerTimetableProvider.notifier)
+                                  .saveCalculationSettings(draft),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
             ),
           ],
@@ -116,12 +130,14 @@ class _TimetableDetails extends StatelessWidget {
     required this.onBrowse,
     required this.onToday,
     required this.onCorrection,
+    required this.onCalculationSettings,
   });
 
   final PrayerTimetableViewData data;
   final ValueChanged<int> onBrowse;
   final VoidCallback onToday;
   final Future<void> Function(int) onCorrection;
+  final VoidCallback onCalculationSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +159,7 @@ class _TimetableDetails extends StatelessWidget {
           children: [
             _DateButton(
               label: l10n.prayerPreviousDate,
-              onPressed: data.savingCorrection ? null : () => onBrowse(-1),
+              onPressed: data.savingSettings ? null : () => onBrowse(-1),
               icon: Icons.chevron_left,
             ),
             Expanded(
@@ -156,7 +172,7 @@ class _TimetableDetails extends StatelessWidget {
             _DateButton(
               key: const Key('prayer-next-date'),
               label: l10n.prayerNextDate,
-              onPressed: data.savingCorrection ? null : () => onBrowse(1),
+              onPressed: data.savingSettings ? null : () => onBrowse(1),
               icon: Icons.chevron_right,
             ),
           ],
@@ -175,7 +191,7 @@ class _TimetableDetails extends StatelessWidget {
         if (!data.followingToday)
           Center(
             child: TextButton(
-              onPressed: data.savingCorrection ? null : onToday,
+              onPressed: data.savingSettings ? null : onToday,
               child: Text(l10n.prayerToday),
             ),
           ),
@@ -189,7 +205,7 @@ class _TimetableDetails extends StatelessWidget {
         const SizedBox(height: VaslSpace.sectionGap),
         for (final prayer in PrayerTime.values)
           _PrayerTimeRow(
-            label: _prayerName(l10n, prayer),
+            label: prayerName(l10n, prayer),
             value: switch (timetable.entries[prayer]) {
               final DateTime instant => dates.formatTimeOfDay(
                 TimeOfDay.fromDateTime(tz.TZDateTime.from(instant, zone)),
@@ -204,6 +220,15 @@ class _TimetableDetails extends StatelessWidget {
           timetable: timetable,
         ),
         const SizedBox(height: VaslSpace.sectionGap),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(
+            key: const Key('prayer-calculation-settings'),
+            onPressed: data.savingSettings ? null : onCalculationSettings,
+            child: Text(l10n.prayerCalculationSettings),
+          ),
+        ),
+        const SizedBox(height: VaslSpace.s16),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -213,7 +238,7 @@ class _TimetableDetails extends StatelessWidget {
             DropdownButton<int>(
               key: const Key('prayer-hijri-correction'),
               value: data.settings.hijriCorrection,
-              onChanged: data.savingCorrection
+              onChanged: data.savingSettings
                   ? null
                   : (value) {
                       if (value != null) unawaited(onCorrection(value));
@@ -295,7 +320,7 @@ class _Countdown extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l10n.prayerNext, style: theme.titleMedium),
-          Text(_prayerName(l10n, prayer), style: theme.headlineMedium),
+          Text(prayerName(l10n, prayer), style: theme.headlineMedium),
           Semantics(
             label: l10n.prayerCountdownSpoken(hours, minutes, partSeconds),
             excludeSemantics: true,
@@ -350,13 +375,3 @@ class _PrayerTimeRow extends StatelessWidget {
     );
   }
 }
-
-String _prayerName(AppLocalizations l10n, PrayerTime prayer) =>
-    switch (prayer) {
-      PrayerTime.fajr => l10n.prayerReminderFajr,
-      PrayerTime.sunrise => l10n.prayerSunrise,
-      PrayerTime.dhuhr => l10n.prayerReminderDhuhr,
-      PrayerTime.asr => l10n.prayerReminderAsr,
-      PrayerTime.maghrib => l10n.prayerReminderMaghrib,
-      PrayerTime.isha => l10n.prayerReminderIsha,
-    };

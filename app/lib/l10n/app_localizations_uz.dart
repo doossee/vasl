@@ -270,6 +270,83 @@ class AppLocalizationsUz extends AppLocalizations {
   String prayerAdditionalTimeOnDate(String time, String date) {
     return '$time · $date';
   }
+
+  @override
+  String get prayerCalculationSettings => 'Hisoblash sozlamalari';
+
+  @override
+  String get prayerCalculationMethod => 'Usul';
+
+  @override
+  String get prayerCalculationLocal => 'Mahalliy usul';
+
+  @override
+  String get prayerCalculationMwl => 'Musulmonlar jahon ligasi';
+
+  @override
+  String get prayerCalculationKarachi => 'Karochi';
+
+  @override
+  String get prayerCalculationCustom => 'Maxsus usul';
+
+  @override
+  String get prayerCalculationAsrRule => 'Asr qoidasi';
+
+  @override
+  String get prayerCalculationHanafi => 'Hanafiy';
+
+  @override
+  String get prayerCalculationStandard => 'Standart';
+
+  @override
+  String get prayerCalculationHighLatitude => 'Yuqori kenglik qoidasi';
+
+  @override
+  String get prayerCalculationRuleDefault => 'Usuldagi qoida';
+
+  @override
+  String get prayerCalculationSeventh => 'Tunning yettidan biri';
+
+  @override
+  String get prayerCalculationAngleRule => 'Shafaq burchagi';
+
+  @override
+  String get prayerCalculationAngles => 'Shafaq burchaklari';
+
+  @override
+  String get prayerCalculationFajrAngle => 'Bomdod burchagi';
+
+  @override
+  String get prayerCalculationIshaAngle => 'Xufton burchagi';
+
+  @override
+  String get prayerCalculationAngleDefault => 'Usul bo‘yicha';
+
+  @override
+  String get prayerCalculationDegrees => '°';
+
+  @override
+  String get prayerCalculationOffsets => 'Vaqt tuzatishlari';
+
+  @override
+  String get prayerCalculationMinutes => 'daq';
+
+  @override
+  String get prayerCalculationInvalid => 'Belgilangan qiymatlarni tekshiring.';
+
+  @override
+  String prayerCalculationAngleError(int minimum, int maximum) {
+    return '$minimum° dan $maximum° gacha burchak kiriting.';
+  }
+
+  @override
+  String prayerCalculationOffsetError(String minimum, String maximum) {
+    return '$minimum dan $maximum gacha butun daqiqa kiriting.';
+  }
+
+  @override
+  String get prayerCalculationSaveError =>
+      'Hisoblash sozlamalarini yangilab bo‘lmadi.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -537,4 +614,81 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String prayerAdditionalTimeOnDate(String time, String date) {
     return '$time · $date';
   }
+
+  @override
+  String get prayerCalculationSettings => 'Ҳисоблаш созламалари';
+
+  @override
+  String get prayerCalculationMethod => 'Усул';
+
+  @override
+  String get prayerCalculationLocal => 'Маҳаллий усул';
+
+  @override
+  String get prayerCalculationMwl => 'Мусулмонлар жаҳон лигаси';
+
+  @override
+  String get prayerCalculationKarachi => 'Карочи';
+
+  @override
+  String get prayerCalculationCustom => 'Махсус усул';
+
+  @override
+  String get prayerCalculationAsrRule => 'Аср қоидаси';
+
+  @override
+  String get prayerCalculationHanafi => 'Ҳанафий';
+
+  @override
+  String get prayerCalculationStandard => 'Стандарт';
+
+  @override
+  String get prayerCalculationHighLatitude => 'Юқори кенглик қоидаси';
+
+  @override
+  String get prayerCalculationRuleDefault => 'Усулдаги қоида';
+
+  @override
+  String get prayerCalculationSeventh => 'Туннинг еттидан бири';
+
+  @override
+  String get prayerCalculationAngleRule => 'Шафақ бурчаги';
+
+  @override
+  String get prayerCalculationAngles => 'Шафақ бурчаклари';
+
+  @override
+  String get prayerCalculationFajrAngle => 'Бомдод бурчаги';
+
+  @override
+  String get prayerCalculationIshaAngle => 'Хуфтон бурчаги';
+
+  @override
+  String get prayerCalculationAngleDefault => 'Усул бўйича';
+
+  @override
+  String get prayerCalculationDegrees => '°';
+
+  @override
+  String get prayerCalculationOffsets => 'Вақт тузатишлари';
+
+  @override
+  String get prayerCalculationMinutes => 'дақ';
+
+  @override
+  String get prayerCalculationInvalid => 'Белгиланган қийматларни текширинг.';
+
+  @override
+  String prayerCalculationAngleError(int minimum, int maximum) {
+    return '$minimum° дан $maximum° гача бурчак киритинг.';
+  }
+
+  @override
+  String prayerCalculationOffsetError(String minimum, String maximum) {
+    return '$minimum дан $maximum гача бутун дақиқа киритинг.';
+  }
+
+  @override
+  String get prayerCalculationSaveError =>
+      'Ҳисоблаш созламаларини янгилаб бўлмади.';
 }
