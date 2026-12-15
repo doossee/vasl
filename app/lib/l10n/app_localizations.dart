@@ -574,6 +574,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{time} · {date}'**
   String prayerAdditionalTimeOnDate(String time, String date);
+
+  /// No description provided for @prayerCalculationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation settings'**
+  String get prayerCalculationSettings;
+
+  /// No description provided for @prayerCalculationMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get prayerCalculationMethod;
+
+  /// No description provided for @prayerCalculationLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local default'**
+  String get prayerCalculationLocal;
+
+  /// No description provided for @prayerCalculationMwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim World League'**
+  String get prayerCalculationMwl;
+
+  /// No description provided for @prayerCalculationKarachi.
+  ///
+  /// In en, this message translates to:
+  /// **'Karachi'**
+  String get prayerCalculationKarachi;
+
+  /// No description provided for @prayerCalculationCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get prayerCalculationCustom;
+
+  /// No description provided for @prayerCalculationAsrRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr rule'**
+  String get prayerCalculationAsrRule;
+
+  /// No description provided for @prayerCalculationHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi'**
+  String get prayerCalculationHanafi;
+
+  /// No description provided for @prayerCalculationStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get prayerCalculationStandard;
+
+  /// No description provided for @prayerCalculationHighLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'High-latitude rule'**
+  String get prayerCalculationHighLatitude;
+
+  /// No description provided for @prayerCalculationRuleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use method default'**
+  String get prayerCalculationRuleDefault;
+
+  /// No description provided for @prayerCalculationSeventh.
+  ///
+  /// In en, this message translates to:
+  /// **'One seventh of the night'**
+  String get prayerCalculationSeventh;
+
+  /// No description provided for @prayerCalculationAngleRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Twilight angle'**
+  String get prayerCalculationAngleRule;
+
+  /// No description provided for @prayerCalculationAngles.
+  ///
+  /// In en, this message translates to:
+  /// **'Twilight angles'**
+  String get prayerCalculationAngles;
+
+  /// No description provided for @prayerCalculationFajrAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr angle'**
+  String get prayerCalculationFajrAngle;
+
+  /// No description provided for @prayerCalculationIshaAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha angle'**
+  String get prayerCalculationIshaAngle;
+
+  /// No description provided for @prayerCalculationAngleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Method default'**
+  String get prayerCalculationAngleDefault;
+
+  /// No description provided for @prayerCalculationDegrees.
+  ///
+  /// In en, this message translates to:
+  /// **'°'**
+  String get prayerCalculationDegrees;
+
+  /// No description provided for @prayerCalculationOffsets.
+  ///
+  /// In en, this message translates to:
+  /// **'Time offsets'**
+  String get prayerCalculationOffsets;
+
+  /// No description provided for @prayerCalculationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get prayerCalculationMinutes;
+
+  /// No description provided for @prayerCalculationInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted values.'**
+  String get prayerCalculationInvalid;
+
+  /// Validation message for a Fajr or Isha angle outside the supported range.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an angle from {minimum}° to {maximum}°.'**
+  String prayerCalculationAngleError(int minimum, int maximum);
+
+  /// Validation message for an invalid signed whole-minute timetable offset.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole minutes from {minimum} to {maximum}.'**
+  String prayerCalculationOffsetError(String minimum, String maximum);
+
+  /// No description provided for @prayerCalculationSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish updating the calculation settings.'**
+  String get prayerCalculationSaveError;
 }
 
 class _AppLocalizationsDelegate

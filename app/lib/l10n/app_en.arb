@@ -254,5 +254,51 @@
         "type": "String"
       }
     }
+  },
+  "prayerCalculationSettings": "Calculation settings",
+  "prayerCalculationMethod": "Method",
+  "prayerCalculationLocal": "Local default",
+  "prayerCalculationMwl": "Muslim World League",
+  "prayerCalculationKarachi": "Karachi",
+  "prayerCalculationCustom": "Custom",
+  "prayerCalculationAsrRule": "Asr rule",
+  "prayerCalculationHanafi": "Hanafi",
+  "prayerCalculationStandard": "Standard",
+  "prayerCalculationHighLatitude": "High-latitude rule",
+  "prayerCalculationRuleDefault": "Use method default",
+  "prayerCalculationSeventh": "One seventh of the night",
+  "prayerCalculationAngleRule": "Twilight angle",
+  "prayerCalculationAngles": "Twilight angles",
+  "prayerCalculationFajrAngle": "Fajr angle",
+  "prayerCalculationIshaAngle": "Isha angle",
+  "prayerCalculationAngleDefault": "Method default",
+  "prayerCalculationDegrees": "°",
+  "prayerCalculationOffsets": "Time offsets",
+  "prayerCalculationMinutes": "min",
+  "prayerCalculationInvalid": "Check the highlighted values.",
+  "prayerCalculationAngleError": "Enter an angle from {minimum}° to {maximum}°.",
+  "prayerCalculationOffsetError": "Enter whole minutes from {minimum} to {maximum}.",
+  "prayerCalculationSaveError": "Could not finish updating the calculation settings.",
+  "@prayerCalculationAngleError": {
+    "description": "Validation message for a Fajr or Isha angle outside the supported range.",
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "@prayerCalculationOffsetError": {
+    "description": "Validation message for an invalid signed whole-minute timetable offset.",
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      },
+      "maximum": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -286,4 +286,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String prayerAdditionalTimeOnDate(String time, String date) {
     return '$time · $date';
   }
+
+  @override
+  String get prayerCalculationSettings => 'Calculation settings';
+
+  @override
+  String get prayerCalculationMethod => 'Method';
+
+  @override
+  String get prayerCalculationLocal => 'Local default';
+
+  @override
+  String get prayerCalculationMwl => 'Muslim World League';
+
+  @override
+  String get prayerCalculationKarachi => 'Karachi';
+
+  @override
+  String get prayerCalculationCustom => 'Custom';
+
+  @override
+  String get prayerCalculationAsrRule => 'Asr rule';
+
+  @override
+  String get prayerCalculationHanafi => 'Hanafi';
+
+  @override
+  String get prayerCalculationStandard => 'Standard';
+
+  @override
+  String get prayerCalculationHighLatitude => 'High-latitude rule';
+
+  @override
+  String get prayerCalculationRuleDefault => 'Use method default';
+
+  @override
+  String get prayerCalculationSeventh => 'One seventh of the night';
+
+  @override
+  String get prayerCalculationAngleRule => 'Twilight angle';
+
+  @override
+  String get prayerCalculationAngles => 'Twilight angles';
+
+  @override
+  String get prayerCalculationFajrAngle => 'Fajr angle';
+
+  @override
+  String get prayerCalculationIshaAngle => 'Isha angle';
+
+  @override
+  String get prayerCalculationAngleDefault => 'Method default';
+
+  @override
+  String get prayerCalculationDegrees => '°';
+
+  @override
+  String get prayerCalculationOffsets => 'Time offsets';
+
+  @override
+  String get prayerCalculationMinutes => 'min';
+
+  @override
+  String get prayerCalculationInvalid => 'Check the highlighted values.';
+
+  @override
+  String prayerCalculationAngleError(int minimum, int maximum) {
+    return 'Enter an angle from $minimum° to $maximum°.';
+  }
+
+  @override
+  String prayerCalculationOffsetError(String minimum, String maximum) {
+    return 'Enter whole minutes from $minimum to $maximum.';
+  }
+
+  @override
+  String get prayerCalculationSaveError =>
+      'Could not finish updating the calculation settings.';
 }
