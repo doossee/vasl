@@ -826,6 +826,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{habit}, {date}, {state}'**
   String habitCalendarDayLabel(String habit, String date, String state);
+
+  /// No description provided for @habitAnalysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get habitAnalysisTitle;
+
+  /// No description provided for @habitAnalysisCompletedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed activity'**
+  String get habitAnalysisCompletedTime;
+
+  /// No description provided for @habitAnalysisLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading analysis…'**
+  String get habitAnalysisLoading;
+
+  /// No description provided for @habitAnalysisError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load analysis.'**
+  String get habitAnalysisError;
+
+  /// No description provided for @habitAnalysisEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed activity in these five areas.'**
+  String get habitAnalysisEmpty;
+
+  /// No description provided for @habitAnalysisPhysical.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical'**
+  String get habitAnalysisPhysical;
+
+  /// No description provided for @habitAnalysisSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get habitAnalysisSocial;
+
+  /// No description provided for @habitAnalysisFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial'**
+  String get habitAnalysisFinancial;
+
+  /// No description provided for @habitAnalysisEducational.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational'**
+  String get habitAnalysisEducational;
+
+  /// No description provided for @habitAnalysisSpiritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiritual'**
+  String get habitAnalysisSpiritual;
+
+  /// No description provided for @habitAnalysisOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other time'**
+  String get habitAnalysisOther;
+
+  /// No description provided for @habitAnalysisMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} min'**
+  String habitAnalysisMinutes(String value);
+
+  /// No description provided for @habitAnalysisLessThan.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than {duration}'**
+  String habitAnalysisLessThan(String duration);
+
+  /// No description provided for @habitAnalysisValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{area}, {duration}'**
+  String habitAnalysisValueLabel(String area, String duration);
 }
 
 class _AppLocalizationsDelegate

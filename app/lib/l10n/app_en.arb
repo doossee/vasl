@@ -373,5 +373,43 @@
         "type": "String"
       }
     }
+  },
+  "habitAnalysisTitle": "Analysis",
+  "habitAnalysisCompletedTime": "Completed activity",
+  "habitAnalysisLoading": "Loading analysis…",
+  "habitAnalysisError": "Could not load analysis.",
+  "habitAnalysisEmpty": "No completed activity in these five areas.",
+  "habitAnalysisPhysical": "Physical",
+  "habitAnalysisSocial": "Social",
+  "habitAnalysisFinancial": "Financial",
+  "habitAnalysisEducational": "Educational",
+  "habitAnalysisSpiritual": "Spiritual",
+  "habitAnalysisOther": "Other time",
+  "habitAnalysisMinutes": "{value} min",
+  "@habitAnalysisMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "habitAnalysisLessThan": "Less than {duration}",
+  "@habitAnalysisLessThan": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "habitAnalysisValueLabel": "{area}, {duration}",
+  "@habitAnalysisValueLabel": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
   }
 }

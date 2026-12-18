@@ -439,4 +439,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String habitCalendarDayLabel(String habit, String date, String state) {
     return '$habit, $date, $state';
   }
+
+  @override
+  String get habitAnalysisTitle => 'Analysis';
+
+  @override
+  String get habitAnalysisCompletedTime => 'Completed activity';
+
+  @override
+  String get habitAnalysisLoading => 'Loading analysis…';
+
+  @override
+  String get habitAnalysisError => 'Could not load analysis.';
+
+  @override
+  String get habitAnalysisEmpty => 'No completed activity in these five areas.';
+
+  @override
+  String get habitAnalysisPhysical => 'Physical';
+
+  @override
+  String get habitAnalysisSocial => 'Social';
+
+  @override
+  String get habitAnalysisFinancial => 'Financial';
+
+  @override
+  String get habitAnalysisEducational => 'Educational';
+
+  @override
+  String get habitAnalysisSpiritual => 'Spiritual';
+
+  @override
+  String get habitAnalysisOther => 'Other time';
+
+  @override
+  String habitAnalysisMinutes(String value) {
+    return '$value min';
+  }
+
+  @override
+  String habitAnalysisLessThan(String duration) {
+    return 'Less than $duration';
+  }
+
+  @override
+  String habitAnalysisValueLabel(String area, String duration) {
+    return '$area, $duration';
+  }
 }

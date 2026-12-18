@@ -120,5 +120,19 @@
   "habitCalendarEmpty": "Истории привычек пока нет.",
   "habitCalendarError": "Не удалось загрузить привычки.",
   "habitCalendarRetry": "Повторить",
-  "habitCalendarDayLabel": "{habit}, {date}, {state}"
+  "habitCalendarDayLabel": "{habit}, {date}, {state}",
+  "habitAnalysisTitle": "Анализ",
+  "habitAnalysisCompletedTime": "Выполненные дела",
+  "habitAnalysisLoading": "Загрузка анализа…",
+  "habitAnalysisError": "Не удалось загрузить анализ.",
+  "habitAnalysisEmpty": "В этих пяти сферах пока нет выполненных дел.",
+  "habitAnalysisPhysical": "Физическая",
+  "habitAnalysisSocial": "Социальная",
+  "habitAnalysisFinancial": "Финансовая",
+  "habitAnalysisEducational": "Образовательная",
+  "habitAnalysisSpiritual": "Духовная",
+  "habitAnalysisOther": "Время вне этих сфер",
+  "habitAnalysisMinutes": "{value} мин",
+  "habitAnalysisLessThan": "Меньше {duration}",
+  "habitAnalysisValueLabel": "{area}, {duration}"
 }
