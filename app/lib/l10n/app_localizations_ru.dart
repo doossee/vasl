@@ -373,4 +373,48 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get prayerCalculationSaveError =>
       'Не удалось завершить обновление настроек расчёта.';
+
+  @override
+  String get habitCalendarTitle => 'Привычки';
+
+  @override
+  String habitCalendarGridDays(int days) {
+    return 'Последние завершённые дни ($days)';
+  }
+
+  @override
+  String habitCalendarStreakDays(int days) {
+    return 'Период серии ($days дней)';
+  }
+
+  @override
+  String habitCalendarDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get habitCalendarCompleted => 'Выполнено';
+
+  @override
+  String get habitCalendarMissed => 'Пропущено';
+
+  @override
+  String get habitCalendarUnscheduled => 'Не запланировано';
+
+  @override
+  String get habitCalendarLoading => 'Загрузка привычек…';
+
+  @override
+  String get habitCalendarEmpty => 'Истории привычек пока нет.';
+
+  @override
+  String get habitCalendarError => 'Не удалось загрузить привычки.';
+
+  @override
+  String get habitCalendarRetry => 'Повторить';
+
+  @override
+  String habitCalendarDayLabel(String habit, String date, String state) {
+    return '$habit, $date, $state';
+  }
 }

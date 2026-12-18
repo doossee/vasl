@@ -718,6 +718,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not finish updating the calculation settings.'**
   String get prayerCalculationSaveError;
+
+  /// No description provided for @habitCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habitCalendarTitle;
+
+  /// No description provided for @habitCalendarGridDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} closed days'**
+  String habitCalendarGridDays(int days);
+
+  /// No description provided for @habitCalendarStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day streak period'**
+  String habitCalendarStreakDays(int days);
+
+  /// No description provided for @habitCalendarDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String habitCalendarDateRange(String start, String end);
+
+  /// No description provided for @habitCalendarCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get habitCalendarCompleted;
+
+  /// No description provided for @habitCalendarMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get habitCalendarMissed;
+
+  /// No description provided for @habitCalendarUnscheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Unscheduled'**
+  String get habitCalendarUnscheduled;
+
+  /// No description provided for @habitCalendarLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading habits…'**
+  String get habitCalendarLoading;
+
+  /// No description provided for @habitCalendarEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No habit history yet.'**
+  String get habitCalendarEmpty;
+
+  /// No description provided for @habitCalendarError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load habits.'**
+  String get habitCalendarError;
+
+  /// No description provided for @habitCalendarRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get habitCalendarRetry;
+
+  /// No description provided for @habitCalendarDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{habit}, {date}, {state}'**
+  String habitCalendarDayLabel(String habit, String date, String state);
 }
 
 class _AppLocalizationsDelegate
