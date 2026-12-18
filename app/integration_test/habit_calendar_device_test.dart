@@ -28,7 +28,7 @@ void main() {
     await binding.takeScreenshot(name);
   }
 
-  testWidgets('Shows both history ranges and a corrected occurrence', (
+  testWidgets('Shows empty, populated and corrected habit consistency', (
     tester,
   ) async {
     final database = AppDatabase(NativeDatabase.memory());
@@ -53,22 +53,19 @@ void main() {
     });
     final semantics = tester.ensureSemantics();
 
-    final december1 = DateTime.utc(2026, 12, 1);
-    final december3 = DateTime.utc(2026, 12, 3);
-    final seriesId = await providers
-        .read(plannerRecurrenceRepositoryProvider)
-        .create((
-          activity: (
-            title: 'Reflection',
-            categoryKey: 'spiritual',
-            duration: const Duration(minutes: 14),
-            start: PlannerFixedStart(date: december1, minuteOfDay: 540),
-          ),
-          repeat: PlannerRepeat.custom({DateTime.tuesday, DateTime.thursday}),
-        ));
-    final analytics = providers.read(habitAnalyticsProvider);
-    await analytics.setCompleted((seriesId: seriesId, date: december1), true);
-    await analytics.setCompleted((seriesId: seriesId, date: december3), true);
+    final planner = providers.read(plannerRecurrenceRepositoryProvider);
+    await planner.create((
+      activity: (
+        title: 'Reading',
+        categoryKey: 'spiritual',
+        duration: const Duration(minutes: 14),
+        start: PlannerFixedStart(
+          date: DateTime.utc(2026, 12, 5),
+          minuteOfDay: 540,
+        ),
+      ),
+      repeat: PlannerRepeat.custom({DateTime.saturday}),
+    ));
 
     if (capture) await binding.convertFlutterSurfaceToImage();
     await tester.pumpWidget(
@@ -78,7 +75,41 @@ void main() {
     final entry = find.byKey(const Key('open-habits'));
     await tester.tap(entry);
     await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Longest streak, 0 days'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Completion, No scheduled days'),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel('Active habits, 0'), findsOneWidget);
+    expect(find.text('No habit history yet.'), findsOneWidget);
+    expect(find.text('Reading'), findsNothing);
+    expect(find.text('0%'), findsNothing);
+    await screenshot(tester, 'habit-consistency-empty');
 
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    final december1 = DateTime.utc(2026, 12, 1);
+    final december3 = DateTime.utc(2026, 12, 3);
+    final seriesId = await planner.create((
+      activity: (
+        title: 'Reflection',
+        categoryKey: 'spiritual',
+        duration: const Duration(minutes: 14),
+        start: PlannerFixedStart(date: december1, minuteOfDay: 540),
+      ),
+      repeat: PlannerRepeat.custom({DateTime.tuesday, DateTime.thursday}),
+    ));
+    final analytics = providers.read(habitAnalyticsProvider);
+    await analytics.setCompleted((seriesId: seriesId, date: december1), true);
+    await analytics.setCompleted((seriesId: seriesId, date: december3), true);
+
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsLabel('Longest streak, 2 days'), findsOneWidget);
+    expect(find.bySemanticsLabel('Completion, 100%'), findsOneWidget);
+    expect(find.bySemanticsLabel('Active habits, 1'), findsOneWidget);
+    expect(find.text('Reading'), findsNothing);
     expect(find.text('Last 60 closed days'), findsOneWidget);
     expect(find.text('90-day streak period'), findsOneWidget);
     expect(find.text('Sep 6, 2026 – Dec 4, 2026'), findsOneWidget);
@@ -106,13 +137,16 @@ void main() {
       ),
       findsOneWidget,
     );
-    await screenshot(tester, 'habit-calendar-before');
+    await screenshot(tester, 'habit-consistency-before');
 
     await tester.pageBack();
     await tester.pumpAndSettle();
     await analytics.setCompleted((seriesId: seriesId, date: december3), false);
     await tester.tap(entry);
     await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Longest streak, 1 day'), findsOneWidget);
+    expect(find.bySemanticsLabel('Completion, 50%'), findsOneWidget);
+    expect(find.bySemanticsLabel('Active habits, 1'), findsOneWidget);
     expect(
       find.bySemanticsLabel('Reflection, Thursday, December 3, 2026, Missed'),
       findsOneWidget,
@@ -121,7 +155,7 @@ void main() {
       find.bySemanticsLabel('Reflection, Tuesday, December 1, 2026, Completed'),
       findsOneWidget,
     );
-    await screenshot(tester, 'habit-calendar-after');
+    await screenshot(tester, 'habit-consistency-after');
     semantics.dispose();
     await tester.pumpWidget(const SizedBox.shrink());
   });

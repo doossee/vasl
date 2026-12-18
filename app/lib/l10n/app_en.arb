@@ -301,6 +301,30 @@
       }
     }
   },
+  "habitConsistencyLongestStreak": "Longest streak",
+  "habitConsistencyStreakDays": "{count, plural, one{{count} day} other{{count} days}}",
+  "@habitConsistencyStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "habitConsistencyCompletion": "Completion",
+  "habitConsistencyNoScheduledDays": "No scheduled days",
+  "habitConsistencyActiveHabits": "Active habits",
+  "habitConsistencyMetricLabel": "{label}, {value}",
+  "@habitConsistencyMetricLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "habitCalendarTitle": "Habits",
   "habitCalendarGridDays": "Last {days} closed days",
   "@habitCalendarGridDays": {

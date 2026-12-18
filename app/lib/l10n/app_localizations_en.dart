@@ -365,6 +365,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not finish updating the calculation settings.';
 
   @override
+  String get habitConsistencyLongestStreak => 'Longest streak';
+
+  @override
+  String habitConsistencyStreakDays(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '$countString day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitConsistencyCompletion => 'Completion';
+
+  @override
+  String get habitConsistencyNoScheduledDays => 'No scheduled days';
+
+  @override
+  String get habitConsistencyActiveHabits => 'Active habits';
+
+  @override
+  String habitConsistencyMetricLabel(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
   String get habitCalendarTitle => 'Habits';
 
   @override
