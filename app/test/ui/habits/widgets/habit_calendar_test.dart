@@ -44,11 +44,14 @@ HabitSummary _reflection({bool corrected = false}) => (
   bestStreak: corrected ? 1 : 2,
 );
 
-HabitAnalyticsSnapshot _snapshot(List<HabitSummary> habits) => (
+HabitAnalyticsSnapshot _snapshot(
+  List<HabitSummary> habits, {
+  double? overallPercent,
+}) => (
   habitRange: (start: _firstDay, end: _afterLastDay),
   streakRange: (start: DateTime.utc(2026, 9, 6), end: _afterLastDay),
   habits: habits,
-  completionPercent: habits.firstOrNull?.completionPercent,
+  completionPercent: overallPercent ?? habits.firstOrNull?.completionPercent,
   current: (
     range: (start: DateTime.utc(2026, 11, 28), end: _afterLastDay),
     completedCount: 0,
@@ -118,7 +121,91 @@ Finder _reflectionDays() => find.byWidgetPredicate(
       widget.properties.label!.startsWith('Reflection, '),
 );
 
+void _expectEnglishSummary({
+  required String streak,
+  required String completion,
+  required String active,
+}) {
+  for (final (label, value) in [
+    ('Longest streak', streak),
+    ('Completion', completion),
+    ('Active habits', active),
+  ]) {
+    expect(find.text(label), findsOneWidget);
+    expect(find.text(value), findsOneWidget);
+    expect(find.bySemanticsLabel('$label, $value'), findsOneWidget);
+  }
+}
+
 void main() {
+  testWidgets('reads the weighted summary across all active habits', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final habit = _reflection(corrected: true);
+    final reflection = (
+      seriesId: habit.seriesId,
+      title: habit.title,
+      days: {...habit.days, _december(2): HabitDayState.completed},
+      completionPercent: 200 / 3,
+      currentStreak: 0,
+      bestStreak: 2,
+    );
+    final reading = (
+      seriesId: 2,
+      title: 'Reading',
+      days: {
+        ...habit.days,
+        _december(1): HabitDayState.unscheduled,
+        _december(3): HabitDayState.completed,
+      },
+      completionPercent: 100.0,
+      currentStreak: 1,
+      bestStreak: 1,
+    );
+    await _pumpApp(
+      tester,
+      FakeHabitAnalytics(
+        snapshots: {
+          _fixtureKey: _snapshot([reading, reflection], overallPercent: 75),
+        },
+      ),
+    );
+    await _open(tester);
+    _expectEnglishSummary(streak: '2 days', completion: '75%', active: '2');
+    semantics.dispose();
+  });
+
+  testWidgets('shows zero percent when the only scheduled day was missed', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final habit = _reflection();
+    final missed = (
+      seriesId: habit.seriesId,
+      title: habit.title,
+      days: {
+        ...habit.days,
+        _december(1): HabitDayState.missed,
+        _december(3): HabitDayState.unscheduled,
+      },
+      completionPercent: 0.0,
+      currentStreak: 0,
+      bestStreak: 0,
+    );
+    await _pumpApp(
+      tester,
+      FakeHabitAnalytics(
+        snapshots: {
+          _fixtureKey: _snapshot([missed]),
+        },
+      ),
+    );
+    await _open(tester);
+    _expectEnglishSummary(streak: '0 days', completion: '0%', active: '1');
+    semantics.dispose();
+  });
+
   testWidgets('shows 60 closed days and the distinct 90-day streak period', (
     tester,
   ) async {
@@ -196,6 +283,7 @@ void main() {
     );
     await _pumpApp(tester, analytics, confirmedCity: true);
     await _open(tester);
+    _expectEnglishSummary(streak: '2 days', completion: '100%', active: '1');
     expect(
       find.bySemanticsLabel(
         'Reflection, Thursday, December 3, 2026, Completed',
@@ -209,6 +297,7 @@ void main() {
       _reflection(corrected: true),
     ]);
     await _open(tester);
+    _expectEnglishSummary(streak: '1 day', completion: '50%', active: '1');
     expect(
       find.bySemanticsLabel('Reflection, Thursday, December 3, 2026, Missed'),
       findsOneWidget,
@@ -222,44 +311,90 @@ void main() {
   });
 
   testWidgets('announces loading, then shows an empty history', (tester) async {
+    final semantics = tester.ensureSemantics();
     final analytics = _PendingAnalytics();
     await _pumpApp(tester, analytics);
     expect(_entry, findsOneWidget);
     await tester.tap(_entry);
     await tester.pumpAndSettle();
     expect(find.text('Loading habits…'), findsOneWidget);
+    expect(find.text('Longest streak'), findsNothing);
 
+    // The backend omits stored series with no occurrences in the range.
     analytics.result.complete(_snapshot([]));
     await tester.pumpAndSettle();
     expect(find.text('No habit history yet.'), findsOneWidget);
+    _expectEnglishSummary(
+      streak: '0 days',
+      completion: 'No scheduled days',
+      active: '0',
+    );
+    expect(find.text('0%'), findsNothing);
     expect(find.text('Loading habits…'), findsNothing);
     expect(_reflectionDays(), findsNothing);
     expect(find.text('Retry'), findsNothing);
+    semantics.dispose();
   });
 
   testWidgets('retries a failed load and renders the returned habit', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     final analytics = FakeHabitAnalytics(snapshots: {});
     await _pumpApp(tester, analytics);
     await _open(tester);
     expect(find.text('Could not load habits.'), findsOneWidget);
+    expect(find.text('Longest streak'), findsNothing);
     expect(find.text('No habit history yet.'), findsNothing);
 
     analytics.snapshots[_fixtureKey] = _snapshot([_reflection()]);
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
     expect(find.text('Reflection'), findsOneWidget);
+    _expectEnglishSummary(streak: '2 days', completion: '100%', active: '1');
     expect(find.text('Could not load habits.'), findsNothing);
+    semantics.dispose();
   });
 
-  for (final (locale, title, completed) in [
-    ('en', 'Habits', 'Completed'),
-    ('ru', 'Привычки', 'Выполнено'),
-    ('uz', 'Odatlar', 'Bajarilgan'),
-    ('uz_Cyrl', 'Одатлар', 'Бажарилган'),
+  for (final (locale, title, completed, streak, days, completion, active) in [
+    (
+      'en',
+      'Habits',
+      'Completed',
+      'Longest streak',
+      '2 days',
+      'Completion',
+      'Active habits',
+    ),
+    (
+      'ru',
+      'Привычки',
+      'Выполнено',
+      'Лучшая серия',
+      '2 дня',
+      'Выполнение',
+      'Активные привычки',
+    ),
+    (
+      'uz',
+      'Odatlar',
+      'Bajarilgan',
+      'Eng uzun ketma-ketlik',
+      '2 kun',
+      'Bajarilish',
+      'Faol odatlar',
+    ),
+    (
+      'uz_Cyrl',
+      'Одатлар',
+      'Бажарилган',
+      'Энг узун кетма-кетлик',
+      '2 кун',
+      'Бажарилиш',
+      'Фаол одатлар',
+    ),
   ]) {
-    testWidgets('$locale legend and day labels fit at large text', (
+    testWidgets('$locale summary, legend and day labels fit at large text', (
       tester,
     ) async {
       final semantics = tester.ensureSemantics();
@@ -283,6 +418,21 @@ void main() {
       await _open(tester);
       expect(find.text(title), findsOneWidget);
       final vertical = find.byType(Scrollable).first;
+      for (final label in [streak, completion, active]) {
+        final metric = find.text(label);
+        await tester.scrollUntilVisible(metric, 128, scrollable: vertical);
+        await tester.pumpAndSettle();
+        final viewport = tester.getRect(vertical);
+        final center = tester.getCenter(metric);
+        expect(
+          viewport.contains(center),
+          isTrue,
+          reason: '$label at $center is visible in $viewport',
+        );
+        if (label == streak) {
+          expect(find.bySemanticsLabel('$streak, $days'), findsOneWidget);
+        }
+      }
       await tester.scrollUntilVisible(
         find.text(completed),
         128,

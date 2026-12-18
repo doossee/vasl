@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,9 +65,6 @@ class _Calendar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    if (snapshot.habits.isEmpty) {
-      return _CalendarMessage(message: l10n.habitCalendarEmpty);
-    }
     final streakRange = snapshot.streakRange;
     final lastClosedDate = streakRange.end.subtract(const Duration(days: 1));
     final dates = _calendarDateFormat(
@@ -77,15 +76,6 @@ class _Calendar extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(VaslSpace.screenEdge),
       children: [
-        Text(
-          l10n.habitCalendarGridDays(
-            snapshot.habitRange.end
-                .difference(snapshot.habitRange.start)
-                .inDays,
-          ),
-          style: text.titleLarge,
-        ),
-        const SizedBox(height: VaslSpace.s16),
         Text(
           l10n.habitCalendarStreakDays(
             streakRange.end.difference(streakRange.start).inDays,
@@ -100,30 +90,111 @@ class _Calendar extends StatelessWidget {
           style: text.bodySmall?.copyWith(color: VaslColors.of(context).muted),
         ),
         const SizedBox(height: VaslSpace.s16),
-        Wrap(
-          spacing: VaslSpace.s16,
-          runSpacing: VaslSpace.s8,
-          children: [
-            for (final state in [
-              HabitDayState.completed,
-              HabitDayState.missed,
-              HabitDayState.unscheduled,
-            ])
-              Row(
-                mainAxisSize: MainAxisSize.min,
+        _ConsistencySummary(snapshot: snapshot),
+        const SizedBox(height: VaslSpace.s16),
+        if (snapshot.habits.isEmpty)
+          Semantics(liveRegion: true, child: Text(l10n.habitCalendarEmpty))
+        else
+          ..._history(context),
+      ],
+    );
+  }
+
+  List<Widget> _history(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return [
+      Text(
+        l10n.habitCalendarGridDays(
+          snapshot.habitRange.end.difference(snapshot.habitRange.start).inDays,
+        ),
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      const SizedBox(height: VaslSpace.s16),
+      Wrap(
+        spacing: VaslSpace.s16,
+        runSpacing: VaslSpace.s8,
+        children: [
+          for (final state in [
+            HabitDayState.completed,
+            HabitDayState.missed,
+            HabitDayState.unscheduled,
+          ])
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _DayMark(state: state),
+                const SizedBox(width: VaslSpace.s8),
+                Flexible(child: Text(_stateLabel(l10n, state))),
+              ],
+            ),
+        ],
+      ),
+      const SizedBox(height: VaslSpace.s16),
+      for (final habit in snapshot.habits) ...[
+        const Divider(),
+        _HabitRow(key: ValueKey(habit.seriesId), habit: habit),
+      ],
+    ];
+  }
+}
+
+class _ConsistencySummary extends StatelessWidget {
+  const _ConsistencySummary({required this.snapshot});
+
+  final HabitAnalyticsSnapshot snapshot;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = l10n.localeName;
+    final longestStreak = snapshot.habits.fold(
+      0,
+      (longest, habit) => math.max(longest, habit.bestStreak),
+    );
+    final percent = snapshot.completionPercent;
+    final completion = percent == null
+        ? l10n.habitConsistencyNoScheduledDays
+        : NumberFormat.percentPattern(locale).format(percent / 100);
+    final text = Theme.of(context).textTheme;
+
+    return Column(
+      children: [
+        for (final (label, value) in [
+          (
+            l10n.habitConsistencyLongestStreak,
+            l10n.habitConsistencyStreakDays(longestStreak),
+          ),
+          (l10n.habitConsistencyCompletion, completion),
+          (
+            l10n.habitConsistencyActiveHabits,
+            NumberFormat.decimalPattern(locale).format(snapshot.habits.length),
+          ),
+        ])
+          Semantics(
+            container: true,
+            excludeSemantics: true,
+            label: l10n.habitConsistencyMetricLabel(label, value),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: VaslSpace.s4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _DayMark(state: state),
-                  const SizedBox(width: VaslSpace.s8),
-                  Flexible(child: Text(_stateLabel(l10n, state))),
+                  Expanded(child: Text(label, style: text.bodyMedium)),
+                  const SizedBox(width: VaslSpace.s16),
+                  Flexible(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text(
+                        value,
+                        style: text.titleMedium,
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
+                  ),
                 ],
               ),
-          ],
-        ),
-        const SizedBox(height: VaslSpace.s16),
-        for (final habit in snapshot.habits) ...[
-          const Divider(),
-          _HabitRow(key: ValueKey(habit.seriesId), habit: habit),
-        ],
+            ),
+          ),
       ],
     );
   }

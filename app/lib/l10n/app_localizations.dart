@@ -719,6 +719,42 @@ abstract class AppLocalizations {
   /// **'Could not finish updating the calculation settings.'**
   String get prayerCalculationSaveError;
 
+  /// No description provided for @habitConsistencyLongestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get habitConsistencyLongestStreak;
+
+  /// No description provided for @habitConsistencyStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String habitConsistencyStreakDays(int count);
+
+  /// No description provided for @habitConsistencyCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion'**
+  String get habitConsistencyCompletion;
+
+  /// No description provided for @habitConsistencyNoScheduledDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No scheduled days'**
+  String get habitConsistencyNoScheduledDays;
+
+  /// No description provided for @habitConsistencyActiveHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Active habits'**
+  String get habitConsistencyActiveHabits;
+
+  /// No description provided for @habitConsistencyMetricLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {value}'**
+  String habitConsistencyMetricLabel(String label, String value);
+
   /// No description provided for @habitCalendarTitle.
   ///
   /// In en, this message translates to:

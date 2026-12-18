@@ -375,6 +375,40 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось завершить обновление настроек расчёта.';
 
   @override
+  String get habitConsistencyLongestStreak => 'Лучшая серия';
+
+  @override
+  String habitConsistencyStreakDays(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString дня',
+      many: '$countString дней',
+      few: '$countString дня',
+      one: '$countString день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitConsistencyCompletion => 'Выполнение';
+
+  @override
+  String get habitConsistencyNoScheduledDays => 'Нет запланированных дней';
+
+  @override
+  String get habitConsistencyActiveHabits => 'Активные привычки';
+
+  @override
+  String habitConsistencyMetricLabel(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
   String get habitCalendarTitle => 'Привычки';
 
   @override

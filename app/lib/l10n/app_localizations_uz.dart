@@ -349,6 +349,32 @@ class AppLocalizationsUz extends AppLocalizations {
       'Hisoblash sozlamalarini yangilab bo‘lmadi.';
 
   @override
+  String get habitConsistencyLongestStreak => 'Eng uzun ketma-ketlik';
+
+  @override
+  String habitConsistencyStreakDays(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString kun';
+  }
+
+  @override
+  String get habitConsistencyCompletion => 'Bajarilish';
+
+  @override
+  String get habitConsistencyNoScheduledDays => 'Rejalashtirilgan kunlar yo‘q';
+
+  @override
+  String get habitConsistencyActiveHabits => 'Faol odatlar';
+
+  @override
+  String habitConsistencyMetricLabel(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
   String get habitCalendarTitle => 'Odatlar';
 
   @override
@@ -735,6 +761,32 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get prayerCalculationSaveError =>
       'Ҳисоблаш созламаларини янгилаб бўлмади.';
+
+  @override
+  String get habitConsistencyLongestStreak => 'Энг узун кетма-кетлик';
+
+  @override
+  String habitConsistencyStreakDays(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString кун';
+  }
+
+  @override
+  String get habitConsistencyCompletion => 'Бажарилиш';
+
+  @override
+  String get habitConsistencyNoScheduledDays => 'Режалаштирилган кунлар йўқ';
+
+  @override
+  String get habitConsistencyActiveHabits => 'Фаол одатлар';
+
+  @override
+  String habitConsistencyMetricLabel(String label, String value) {
+    return '$label, $value';
+  }
 
   @override
   String get habitCalendarTitle => 'Одатлар';
