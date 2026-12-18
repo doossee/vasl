@@ -102,5 +102,17 @@
   "prayerCalculationInvalid": "Belgilangan qiymatlarni tekshiring.",
   "prayerCalculationAngleError": "{minimum}° dan {maximum}° gacha burchak kiriting.",
   "prayerCalculationOffsetError": "{minimum} dan {maximum} gacha butun daqiqa kiriting.",
-  "prayerCalculationSaveError": "Hisoblash sozlamalarini yangilab bo‘lmadi."
+  "prayerCalculationSaveError": "Hisoblash sozlamalarini yangilab bo‘lmadi.",
+  "habitCalendarTitle": "Odatlar",
+  "habitCalendarGridDays": "Oxirgi {days} yakunlangan kun",
+  "habitCalendarStreakDays": "Ketma-ketlik davri ({days} kun)",
+  "habitCalendarDateRange": "{start} – {end}",
+  "habitCalendarCompleted": "Bajarilgan",
+  "habitCalendarMissed": "O‘tkazib yuborilgan",
+  "habitCalendarUnscheduled": "Rejalashtirilmagan",
+  "habitCalendarLoading": "Odatlar yuklanmoqda…",
+  "habitCalendarEmpty": "Odatlar tarixi hali yo‘q.",
+  "habitCalendarError": "Odatlarni yuklab bo‘lmadi.",
+  "habitCalendarRetry": "Qayta urinish",
+  "habitCalendarDayLabel": "{habit}, {date}, {state}"
 }

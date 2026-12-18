@@ -347,6 +347,50 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get prayerCalculationSaveError =>
       'Hisoblash sozlamalarini yangilab bo‘lmadi.';
+
+  @override
+  String get habitCalendarTitle => 'Odatlar';
+
+  @override
+  String habitCalendarGridDays(int days) {
+    return 'Oxirgi $days yakunlangan kun';
+  }
+
+  @override
+  String habitCalendarStreakDays(int days) {
+    return 'Ketma-ketlik davri ($days kun)';
+  }
+
+  @override
+  String habitCalendarDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get habitCalendarCompleted => 'Bajarilgan';
+
+  @override
+  String get habitCalendarMissed => 'O‘tkazib yuborilgan';
+
+  @override
+  String get habitCalendarUnscheduled => 'Rejalashtirilmagan';
+
+  @override
+  String get habitCalendarLoading => 'Odatlar yuklanmoqda…';
+
+  @override
+  String get habitCalendarEmpty => 'Odatlar tarixi hali yo‘q.';
+
+  @override
+  String get habitCalendarError => 'Odatlarni yuklab bo‘lmadi.';
+
+  @override
+  String get habitCalendarRetry => 'Qayta urinish';
+
+  @override
+  String habitCalendarDayLabel(String habit, String date, String state) {
+    return '$habit, $date, $state';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -691,4 +735,48 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get prayerCalculationSaveError =>
       'Ҳисоблаш созламаларини янгилаб бўлмади.';
+
+  @override
+  String get habitCalendarTitle => 'Одатлар';
+
+  @override
+  String habitCalendarGridDays(int days) {
+    return 'Охирги $days якунланган кун';
+  }
+
+  @override
+  String habitCalendarStreakDays(int days) {
+    return 'Кетма-кетлик даври ($days кун)';
+  }
+
+  @override
+  String habitCalendarDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get habitCalendarCompleted => 'Бажарилган';
+
+  @override
+  String get habitCalendarMissed => 'Ўтказиб юборилган';
+
+  @override
+  String get habitCalendarUnscheduled => 'Режалаштирилмаган';
+
+  @override
+  String get habitCalendarLoading => 'Одатлар юкланмоқда…';
+
+  @override
+  String get habitCalendarEmpty => 'Одатлар тарихи ҳали йўқ.';
+
+  @override
+  String get habitCalendarError => 'Одатларни юклаб бўлмади.';
+
+  @override
+  String get habitCalendarRetry => 'Қайта уриниш';
+
+  @override
+  String habitCalendarDayLabel(String habit, String date, String state) {
+    return '$habit, $date, $state';
+  }
 }

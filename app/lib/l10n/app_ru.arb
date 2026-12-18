@@ -102,5 +102,17 @@
   "prayerCalculationInvalid": "Проверьте выделенные значения.",
   "prayerCalculationAngleError": "Введите угол от {minimum}° до {maximum}°.",
   "prayerCalculationOffsetError": "Введите целое число минут от {minimum} до {maximum}.",
-  "prayerCalculationSaveError": "Не удалось завершить обновление настроек расчёта."
+  "prayerCalculationSaveError": "Не удалось завершить обновление настроек расчёта.",
+  "habitCalendarTitle": "Привычки",
+  "habitCalendarGridDays": "Последние завершённые дни ({days})",
+  "habitCalendarStreakDays": "Период серии ({days} дней)",
+  "habitCalendarDateRange": "{start} – {end}",
+  "habitCalendarCompleted": "Выполнено",
+  "habitCalendarMissed": "Пропущено",
+  "habitCalendarUnscheduled": "Не запланировано",
+  "habitCalendarLoading": "Загрузка привычек…",
+  "habitCalendarEmpty": "Истории привычек пока нет.",
+  "habitCalendarError": "Не удалось загрузить привычки.",
+  "habitCalendarRetry": "Повторить",
+  "habitCalendarDayLabel": "{habit}, {date}, {state}"
 }

@@ -102,5 +102,17 @@
   "prayerCalculationInvalid": "Белгиланган қийматларни текширинг.",
   "prayerCalculationAngleError": "{minimum}° дан {maximum}° гача бурчак киритинг.",
   "prayerCalculationOffsetError": "{minimum} дан {maximum} гача бутун дақиқа киритинг.",
-  "prayerCalculationSaveError": "Ҳисоблаш созламаларини янгилаб бўлмади."
+  "prayerCalculationSaveError": "Ҳисоблаш созламаларини янгилаб бўлмади.",
+  "habitCalendarTitle": "Одатлар",
+  "habitCalendarGridDays": "Охирги {days} якунланган кун",
+  "habitCalendarStreakDays": "Кетма-кетлик даври ({days} кун)",
+  "habitCalendarDateRange": "{start} – {end}",
+  "habitCalendarCompleted": "Бажарилган",
+  "habitCalendarMissed": "Ўтказиб юборилган",
+  "habitCalendarUnscheduled": "Режалаштирилмаган",
+  "habitCalendarLoading": "Одатлар юкланмоқда…",
+  "habitCalendarEmpty": "Одатлар тарихи ҳали йўқ.",
+  "habitCalendarError": "Одатларни юклаб бўлмади.",
+  "habitCalendarRetry": "Қайта уриниш",
+  "habitCalendarDayLabel": "{habit}, {date}, {state}"
 }

@@ -8,6 +8,7 @@ import '../../core/theme/vasl_tokens.dart';
 import '../../core/widgets/vasl_backdrop.dart';
 import '../../core/widgets/vasl_card.dart';
 import '../../core/widgets/vasl_ring_art.dart';
+import '../../habits/widgets/habit_calendar_screen.dart';
 import '../../history/widgets/history_screen.dart';
 import '../view_models/home_view_model.dart';
 
@@ -25,6 +26,18 @@ class HomeScreen extends ConsumerWidget {
         titleSpacing: VaslSpace.screenEdge,
         title: Text(l10n.appName, style: text.headlineLarge),
         actions: [
+          IconButton(
+            key: const Key('open-habits'),
+            onPressed: () => unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const HabitCalendarScreen(),
+                ),
+              ),
+            ),
+            tooltip: l10n.habitCalendarTitle,
+            icon: const Icon(Icons.calendar_today_outlined),
+          ),
           IconButton(
             key: const Key('open-history'),
             tooltip: l10n.history,

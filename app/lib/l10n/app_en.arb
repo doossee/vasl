@@ -300,5 +300,54 @@
         "type": "String"
       }
     }
+  },
+  "habitCalendarTitle": "Habits",
+  "habitCalendarGridDays": "Last {days} closed days",
+  "@habitCalendarGridDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "habitCalendarStreakDays": "{days}-day streak period",
+  "@habitCalendarStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "habitCalendarDateRange": "{start} – {end}",
+  "@habitCalendarDateRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "habitCalendarCompleted": "Completed",
+  "habitCalendarMissed": "Missed",
+  "habitCalendarUnscheduled": "Unscheduled",
+  "habitCalendarLoading": "Loading habits…",
+  "habitCalendarEmpty": "No habit history yet.",
+  "habitCalendarError": "Could not load habits.",
+  "habitCalendarRetry": "Retry",
+  "habitCalendarDayLabel": "{habit}, {date}, {state}",
+  "@habitCalendarDayLabel": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
   }
 }

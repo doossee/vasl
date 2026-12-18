@@ -363,4 +363,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get prayerCalculationSaveError =>
       'Could not finish updating the calculation settings.';
+
+  @override
+  String get habitCalendarTitle => 'Habits';
+
+  @override
+  String habitCalendarGridDays(int days) {
+    return 'Last $days closed days';
+  }
+
+  @override
+  String habitCalendarStreakDays(int days) {
+    return '$days-day streak period';
+  }
+
+  @override
+  String habitCalendarDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get habitCalendarCompleted => 'Completed';
+
+  @override
+  String get habitCalendarMissed => 'Missed';
+
+  @override
+  String get habitCalendarUnscheduled => 'Unscheduled';
+
+  @override
+  String get habitCalendarLoading => 'Loading habits…';
+
+  @override
+  String get habitCalendarEmpty => 'No habit history yet.';
+
+  @override
+  String get habitCalendarError => 'Could not load habits.';
+
+  @override
+  String get habitCalendarRetry => 'Retry';
+
+  @override
+  String habitCalendarDayLabel(String habit, String date, String state) {
+    return '$habit, $date, $state';
+  }
 }
