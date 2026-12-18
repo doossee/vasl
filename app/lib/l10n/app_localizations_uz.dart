@@ -417,6 +417,54 @@ class AppLocalizationsUz extends AppLocalizations {
   String habitCalendarDayLabel(String habit, String date, String state) {
     return '$habit, $date, $state';
   }
+
+  @override
+  String get habitAnalysisTitle => 'Tahlil';
+
+  @override
+  String get habitAnalysisCompletedTime => 'Bajarilgan ishlar';
+
+  @override
+  String get habitAnalysisLoading => 'Tahlil yuklanmoqda…';
+
+  @override
+  String get habitAnalysisError => 'Tahlilni yuklab bo‘lmadi.';
+
+  @override
+  String get habitAnalysisEmpty => 'Bu besh sohada bajarilgan ishlar yo‘q.';
+
+  @override
+  String get habitAnalysisPhysical => 'Jismoniy';
+
+  @override
+  String get habitAnalysisSocial => 'Ijtimoiy';
+
+  @override
+  String get habitAnalysisFinancial => 'Moliyaviy';
+
+  @override
+  String get habitAnalysisEducational => 'Ta’lim';
+
+  @override
+  String get habitAnalysisSpiritual => 'Ma’naviy';
+
+  @override
+  String get habitAnalysisOther => 'Boshqa sohalardagi vaqt';
+
+  @override
+  String habitAnalysisMinutes(String value) {
+    return '$value daq';
+  }
+
+  @override
+  String habitAnalysisLessThan(String duration) {
+    return '${duration}dan kam';
+  }
+
+  @override
+  String habitAnalysisValueLabel(String area, String duration) {
+    return '$area, $duration';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -830,5 +878,53 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String habitCalendarDayLabel(String habit, String date, String state) {
     return '$habit, $date, $state';
+  }
+
+  @override
+  String get habitAnalysisTitle => 'Таҳлил';
+
+  @override
+  String get habitAnalysisCompletedTime => 'Бажарилган ишлар';
+
+  @override
+  String get habitAnalysisLoading => 'Таҳлил юкланмоқда…';
+
+  @override
+  String get habitAnalysisError => 'Таҳлилни юклаб бўлмади.';
+
+  @override
+  String get habitAnalysisEmpty => 'Бу беш соҳада бажарилган ишлар йўқ.';
+
+  @override
+  String get habitAnalysisPhysical => 'Жисмоний';
+
+  @override
+  String get habitAnalysisSocial => 'Ижтимоий';
+
+  @override
+  String get habitAnalysisFinancial => 'Молиявий';
+
+  @override
+  String get habitAnalysisEducational => 'Таълим';
+
+  @override
+  String get habitAnalysisSpiritual => 'Маънавий';
+
+  @override
+  String get habitAnalysisOther => 'Бошқа соҳалардаги вақт';
+
+  @override
+  String habitAnalysisMinutes(String value) {
+    return '$value дақ';
+  }
+
+  @override
+  String habitAnalysisLessThan(String duration) {
+    return '$durationдан кам';
+  }
+
+  @override
+  String habitAnalysisValueLabel(String area, String duration) {
+    return '$area, $duration';
   }
 }

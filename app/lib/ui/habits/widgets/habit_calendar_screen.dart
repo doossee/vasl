@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/habit_calendar_view_model.dart';
+import 'habit_analysis_screen.dart';
 
 class HabitCalendarScreen extends ConsumerWidget {
   const HabitCalendarScreen({super.key});
@@ -19,7 +20,19 @@ class HabitCalendarScreen extends ConsumerWidget {
     final calendar = ref.watch(habitCalendarViewModelProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.habitCalendarTitle)),
+      appBar: AppBar(
+        title: Text(l10n.habitCalendarTitle),
+        actions: [
+          IconButton(
+            key: const Key('open-habit-analysis'),
+            tooltip: l10n.habitAnalysisTitle,
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => const HabitAnalysisScreen()),
+            ),
+            icon: const Icon(Icons.insights_outlined),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: calendar.when(
           data: (snapshot) => _Calendar(snapshot: snapshot),

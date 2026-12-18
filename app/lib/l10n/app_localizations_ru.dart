@@ -451,4 +451,53 @@ class AppLocalizationsRu extends AppLocalizations {
   String habitCalendarDayLabel(String habit, String date, String state) {
     return '$habit, $date, $state';
   }
+
+  @override
+  String get habitAnalysisTitle => 'Анализ';
+
+  @override
+  String get habitAnalysisCompletedTime => 'Выполненные дела';
+
+  @override
+  String get habitAnalysisLoading => 'Загрузка анализа…';
+
+  @override
+  String get habitAnalysisError => 'Не удалось загрузить анализ.';
+
+  @override
+  String get habitAnalysisEmpty =>
+      'В этих пяти сферах пока нет выполненных дел.';
+
+  @override
+  String get habitAnalysisPhysical => 'Физическая';
+
+  @override
+  String get habitAnalysisSocial => 'Социальная';
+
+  @override
+  String get habitAnalysisFinancial => 'Финансовая';
+
+  @override
+  String get habitAnalysisEducational => 'Образовательная';
+
+  @override
+  String get habitAnalysisSpiritual => 'Духовная';
+
+  @override
+  String get habitAnalysisOther => 'Время вне этих сфер';
+
+  @override
+  String habitAnalysisMinutes(String value) {
+    return '$value мин';
+  }
+
+  @override
+  String habitAnalysisLessThan(String duration) {
+    return 'Меньше $duration';
+  }
+
+  @override
+  String habitAnalysisValueLabel(String area, String duration) {
+    return '$area, $duration';
+  }
 }

@@ -120,5 +120,19 @@
   "habitCalendarEmpty": "Odatlar tarixi hali yo‘q.",
   "habitCalendarError": "Odatlarni yuklab bo‘lmadi.",
   "habitCalendarRetry": "Qayta urinish",
-  "habitCalendarDayLabel": "{habit}, {date}, {state}"
+  "habitCalendarDayLabel": "{habit}, {date}, {state}",
+  "habitAnalysisTitle": "Tahlil",
+  "habitAnalysisCompletedTime": "Bajarilgan ishlar",
+  "habitAnalysisLoading": "Tahlil yuklanmoqda…",
+  "habitAnalysisError": "Tahlilni yuklab bo‘lmadi.",
+  "habitAnalysisEmpty": "Bu besh sohada bajarilgan ishlar yo‘q.",
+  "habitAnalysisPhysical": "Jismoniy",
+  "habitAnalysisSocial": "Ijtimoiy",
+  "habitAnalysisFinancial": "Moliyaviy",
+  "habitAnalysisEducational": "Ta’lim",
+  "habitAnalysisSpiritual": "Ma’naviy",
+  "habitAnalysisOther": "Boshqa sohalardagi vaqt",
+  "habitAnalysisMinutes": "{value} daq",
+  "habitAnalysisLessThan": "{duration}dan kam",
+  "habitAnalysisValueLabel": "{area}, {duration}"
 }

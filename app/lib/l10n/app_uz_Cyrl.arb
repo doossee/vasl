@@ -120,5 +120,19 @@
   "habitCalendarEmpty": "Одатлар тарихи ҳали йўқ.",
   "habitCalendarError": "Одатларни юклаб бўлмади.",
   "habitCalendarRetry": "Қайта уриниш",
-  "habitCalendarDayLabel": "{habit}, {date}, {state}"
+  "habitCalendarDayLabel": "{habit}, {date}, {state}",
+  "habitAnalysisTitle": "Таҳлил",
+  "habitAnalysisCompletedTime": "Бажарилган ишлар",
+  "habitAnalysisLoading": "Таҳлил юкланмоқда…",
+  "habitAnalysisError": "Таҳлилни юклаб бўлмади.",
+  "habitAnalysisEmpty": "Бу беш соҳада бажарилган ишлар йўқ.",
+  "habitAnalysisPhysical": "Жисмоний",
+  "habitAnalysisSocial": "Ижтимоий",
+  "habitAnalysisFinancial": "Молиявий",
+  "habitAnalysisEducational": "Таълим",
+  "habitAnalysisSpiritual": "Маънавий",
+  "habitAnalysisOther": "Бошқа соҳалардаги вақт",
+  "habitAnalysisMinutes": "{value} дақ",
+  "habitAnalysisLessThan": "{duration}дан кам",
+  "habitAnalysisValueLabel": "{area}, {duration}"
 }
