@@ -5,19 +5,31 @@ import '../../../domain/models/habit_analytics.dart';
 import '../../prayer/view_models/prayer_location_view_model.dart';
 import 'habit_analytics_date.dart';
 
-final habitAnalysisViewModelProvider =
-    AsyncNotifierProvider.autoDispose<HabitAnalysisViewModel, ActivityTotals>(
-      HabitAnalysisViewModel.new,
-      retry: (_, _) => null,
+final habitAnalysisPeriodProvider =
+    NotifierProvider.autoDispose<HabitAnalysisPeriod, AnalyticsPeriod>(
+      HabitAnalysisPeriod.new,
     );
 
-class HabitAnalysisViewModel extends AsyncNotifier<ActivityTotals> {
+class HabitAnalysisPeriod extends Notifier<AnalyticsPeriod> {
   @override
-  Future<ActivityTotals> build() async {
+  AnalyticsPeriod build() => AnalyticsPeriod.week;
+
+  void select(AnalyticsPeriod period) => state = period;
+}
+
+final habitAnalysisViewModelProvider =
+    AsyncNotifierProvider.autoDispose<
+      HabitAnalysisViewModel,
+      HabitAnalyticsSnapshot
+    >(HabitAnalysisViewModel.new, retry: (_, _) => null);
+
+class HabitAnalysisViewModel extends AsyncNotifier<HabitAnalyticsSnapshot> {
+  @override
+  Future<HabitAnalyticsSnapshot> build() async {
+    final period = ref.watch(habitAnalysisPeriodProvider);
     final analytics = ref.watch(habitAnalyticsProvider);
     final lastClosedDate = await lastClosedHabitDate(ref);
-    final snapshot = await analytics.load(lastClosedDate, AnalyticsPeriod.week);
-    return snapshot.current;
+    return analytics.load(lastClosedDate, period);
   }
 
   void retry() {

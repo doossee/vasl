@@ -422,6 +422,50 @@ class AppLocalizationsUz extends AppLocalizations {
   String get habitAnalysisTitle => 'Tahlil';
 
   @override
+  String habitAnalysisDays(int days) {
+    return '$days kun';
+  }
+
+  @override
+  String get habitAnalysisCurrentPeriod => 'Joriy davr';
+
+  @override
+  String get habitAnalysisPreviousPeriod => 'Oldingi davr';
+
+  @override
+  String habitAnalysisCompletedCount(String count) {
+    return 'Bajarilgan mashg‘ulotlar: $count';
+  }
+
+  @override
+  String habitAnalysisTotalDuration(String duration) {
+    return 'Umumiy davomiylik: $duration';
+  }
+
+  @override
+  String habitAnalysisDailyAverage(String duration) {
+    return 'Kunlik o‘rtacha: $duration';
+  }
+
+  @override
+  String get habitAnalysisNoPrevious => 'Oldingi davrda yozuvlar yo‘q.';
+
+  @override
+  String habitAnalysisCurrentValue(String duration) {
+    return 'Joriy: $duration';
+  }
+
+  @override
+  String habitAnalysisPreviousValue(String duration) {
+    return 'Oldingi: $duration';
+  }
+
+  @override
+  String habitAnalysisChangeValue(String duration) {
+    return 'Farq: $duration';
+  }
+
+  @override
   String get habitAnalysisCompletedTime => 'Bajarilgan ishlar';
 
   @override
@@ -882,6 +926,50 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get habitAnalysisTitle => 'Таҳлил';
+
+  @override
+  String habitAnalysisDays(int days) {
+    return '$days кун';
+  }
+
+  @override
+  String get habitAnalysisCurrentPeriod => 'Жорий давр';
+
+  @override
+  String get habitAnalysisPreviousPeriod => 'Олдинги давр';
+
+  @override
+  String habitAnalysisCompletedCount(String count) {
+    return 'Бажарилган машғулотлар: $count';
+  }
+
+  @override
+  String habitAnalysisTotalDuration(String duration) {
+    return 'Умумий давомийлик: $duration';
+  }
+
+  @override
+  String habitAnalysisDailyAverage(String duration) {
+    return 'Кунлик ўртача: $duration';
+  }
+
+  @override
+  String get habitAnalysisNoPrevious => 'Олдинги даврда ёзувлар йўқ.';
+
+  @override
+  String habitAnalysisCurrentValue(String duration) {
+    return 'Жорий: $duration';
+  }
+
+  @override
+  String habitAnalysisPreviousValue(String duration) {
+    return 'Олдинги: $duration';
+  }
+
+  @override
+  String habitAnalysisChangeValue(String duration) {
+    return 'Фарқ: $duration';
+  }
 
   @override
   String get habitAnalysisCompletedTime => 'Бажарилган ишлар';

@@ -456,6 +456,58 @@ class AppLocalizationsRu extends AppLocalizations {
   String get habitAnalysisTitle => 'Анализ';
 
   @override
+  String habitAnalysisDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня',
+      many: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitAnalysisCurrentPeriod => 'Текущий период';
+
+  @override
+  String get habitAnalysisPreviousPeriod => 'Предыдущий период';
+
+  @override
+  String habitAnalysisCompletedCount(String count) {
+    return 'Завершено занятий: $count';
+  }
+
+  @override
+  String habitAnalysisTotalDuration(String duration) {
+    return 'Общая длительность: $duration';
+  }
+
+  @override
+  String habitAnalysisDailyAverage(String duration) {
+    return 'В среднем за день: $duration';
+  }
+
+  @override
+  String get habitAnalysisNoPrevious => 'В предыдущем периоде нет записей.';
+
+  @override
+  String habitAnalysisCurrentValue(String duration) {
+    return 'Сейчас: $duration';
+  }
+
+  @override
+  String habitAnalysisPreviousValue(String duration) {
+    return 'Ранее: $duration';
+  }
+
+  @override
+  String habitAnalysisChangeValue(String duration) {
+    return 'Изменение: $duration';
+  }
+
+  @override
   String get habitAnalysisCompletedTime => 'Выполненные дела';
 
   @override

@@ -375,6 +375,65 @@
     }
   },
   "habitAnalysisTitle": "Analysis",
+  "habitAnalysisDays": "{days} days",
+  "@habitAnalysisDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "habitAnalysisCurrentPeriod": "Current period",
+  "habitAnalysisPreviousPeriod": "Previous period",
+  "habitAnalysisCompletedCount": "Completed activities: {count}",
+  "@habitAnalysisCompletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "habitAnalysisTotalDuration": "Total duration: {duration}",
+  "@habitAnalysisTotalDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "habitAnalysisDailyAverage": "Daily average: {duration}",
+  "@habitAnalysisDailyAverage": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "habitAnalysisNoPrevious": "No records in the previous period.",
+  "habitAnalysisCurrentValue": "Current: {duration}",
+  "@habitAnalysisCurrentValue": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "habitAnalysisPreviousValue": "Previous: {duration}",
+  "@habitAnalysisPreviousValue": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "habitAnalysisChangeValue": "Change: {duration}",
+  "@habitAnalysisChangeValue": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "habitAnalysisCompletedTime": "Completed activity",
   "habitAnalysisLoading": "Loading analysis…",
   "habitAnalysisError": "Could not load analysis.",
