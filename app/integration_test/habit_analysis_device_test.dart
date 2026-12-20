@@ -20,7 +20,7 @@ void main() {
     binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
   }
 
-  testWidgets('shows the empty week and recorded life-area durations', (
+  testWidgets('shows empty, first and comparable periods from SQLite', (
     tester,
   ) async {
     final database = AppDatabase(NativeDatabase.memory());
@@ -48,16 +48,22 @@ void main() {
     final planner = providers.read(plannerRepositoryProvider);
     final date = DateTime.utc(2026, 12, 4);
 
-    Future<void> complete(String title, String category, int minutes) async {
+    Future<void> complete(
+      String title,
+      String category,
+      int minutes, {
+      DateTime? on,
+    }) async {
+      final day = on ?? date;
       final activity = await planner.create((
         title: title,
         categoryKey: category,
         duration: Duration(minutes: minutes),
-        start: PlannerFixedStart(date: date, minuteOfDay: 540),
+        start: PlannerFixedStart(date: day, minuteOfDay: 540),
       ));
       await planner.setCompletedStart(
         activity.id,
-        DateTime.utc(2026, 12, 4, 9),
+        day.add(const Duration(hours: 9)),
       );
     }
 
@@ -93,6 +99,10 @@ void main() {
     await tester.pumpAndSettle();
     await complete('Reflection', 'spiritual', 14);
     await openAnalysis();
+    expect(find.text('Completed activities: 1'), findsOneWidget);
+    expect(find.text('Daily average: 2 min'), findsOneWidget);
+    expect(find.text('No records in the previous period.'), findsOneWidget);
+    await screenshot('habit-period-first-week');
     expect(find.bySemanticsLabel('Spiritual, 14 min'), findsOneWidget);
     expect(find.text('0 min'), findsNWidgets(4));
 
@@ -118,6 +128,31 @@ void main() {
       findsNothing,
     );
     await screenshot('habit-analysis-populated');
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    final previousDay = DateTime.utc(2026, 11, 26);
+    await complete('Earlier reflection', 'spiritual', 7, on: previousDay);
+    await complete('Earlier walk', 'physical', 60, on: previousDay);
+    await openAnalysis();
+    expect(find.text('Total duration: 99 min'), findsOneWidget);
+    expect(find.text('Nov 21, 2026 – Nov 27, 2026'), findsOneWidget);
+    expect(find.text('Total duration: 67 min'), findsOneWidget);
+    await screenshot('habit-period-comparison');
+    await tester.scrollUntilVisible(find.text('Physical'), 160);
+    expect(find.text('Change: +7 min'), findsOneWidget);
+    expect(find.text('Change: -30 min'), findsOneWidget);
+    await screenshot('habit-period-area-changes');
+
+    await tester.scrollUntilVisible(find.text('30 days'), -160);
+    await tester.tap(find.text('30 days'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nov 5, 2026 – Dec 4, 2026'), findsOneWidget);
+    expect(find.text('Total duration: 166 min'), findsOneWidget);
+    await tester.tap(find.text('90 days'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sep 6, 2026 – Dec 4, 2026'), findsOneWidget);
+    expect(find.text('Daily average: 1.84 min'), findsOneWidget);
     semantics.dispose();
     await tester.pumpWidget(const SizedBox.shrink());
   });

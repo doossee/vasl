@@ -444,6 +444,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitAnalysisTitle => 'Analysis';
 
   @override
+  String habitAnalysisDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get habitAnalysisCurrentPeriod => 'Current period';
+
+  @override
+  String get habitAnalysisPreviousPeriod => 'Previous period';
+
+  @override
+  String habitAnalysisCompletedCount(String count) {
+    return 'Completed activities: $count';
+  }
+
+  @override
+  String habitAnalysisTotalDuration(String duration) {
+    return 'Total duration: $duration';
+  }
+
+  @override
+  String habitAnalysisDailyAverage(String duration) {
+    return 'Daily average: $duration';
+  }
+
+  @override
+  String get habitAnalysisNoPrevious => 'No records in the previous period.';
+
+  @override
+  String habitAnalysisCurrentValue(String duration) {
+    return 'Current: $duration';
+  }
+
+  @override
+  String habitAnalysisPreviousValue(String duration) {
+    return 'Previous: $duration';
+  }
+
+  @override
+  String habitAnalysisChangeValue(String duration) {
+    return 'Change: $duration';
+  }
+
+  @override
   String get habitAnalysisCompletedTime => 'Completed activity';
 
   @override

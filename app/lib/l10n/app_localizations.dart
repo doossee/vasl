@@ -833,6 +833,66 @@ abstract class AppLocalizations {
   /// **'Analysis'**
   String get habitAnalysisTitle;
 
+  /// No description provided for @habitAnalysisDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String habitAnalysisDays(int days);
+
+  /// No description provided for @habitAnalysisCurrentPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Current period'**
+  String get habitAnalysisCurrentPeriod;
+
+  /// No description provided for @habitAnalysisPreviousPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get habitAnalysisPreviousPeriod;
+
+  /// No description provided for @habitAnalysisCompletedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed activities: {count}'**
+  String habitAnalysisCompletedCount(String count);
+
+  /// No description provided for @habitAnalysisTotalDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Total duration: {duration}'**
+  String habitAnalysisTotalDuration(String duration);
+
+  /// No description provided for @habitAnalysisDailyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average: {duration}'**
+  String habitAnalysisDailyAverage(String duration);
+
+  /// No description provided for @habitAnalysisNoPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'No records in the previous period.'**
+  String get habitAnalysisNoPrevious;
+
+  /// No description provided for @habitAnalysisCurrentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Current: {duration}'**
+  String habitAnalysisCurrentValue(String duration);
+
+  /// No description provided for @habitAnalysisPreviousValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous: {duration}'**
+  String habitAnalysisPreviousValue(String duration);
+
+  /// No description provided for @habitAnalysisChangeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {duration}'**
+  String habitAnalysisChangeValue(String duration);
+
   /// No description provided for @habitAnalysisCompletedTime.
   ///
   /// In en, this message translates to:
