@@ -405,6 +405,68 @@ class AppLocalizationsUz extends AppLocalizations {
   String get plannerTimelineOtherArea => 'Hayotning boshqa sohasi';
 
   @override
+  String get plannerEditActivity => 'Mashg‘ulotni tahrirlash';
+
+  @override
+  String get plannerFixedTime => 'Aniq vaqt';
+
+  @override
+  String get plannerPrayerRelative => 'Namozga nisbatan';
+
+  @override
+  String get plannerPrayerRequired => 'Namozni tanlang.';
+
+  @override
+  String get plannerPrayerOffset =>
+      'Namozdan farqi, daqiqada (− oldin, + keyin)';
+
+  @override
+  String get plannerOffsetError => 'Daqiqalarni butun son bilan kiriting.';
+
+  @override
+  String plannerPrayerOffsetValue(String prayer, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$prayer: $minutesString daq farq';
+  }
+
+  @override
+  String get plannerActivityDetails => 'Mashg‘ulot tafsilotlari';
+
+  @override
+  String get plannerActivityLoadError => 'Mashg‘ulotni yuklab bo‘lmadi.';
+
+  @override
+  String get plannerActivityMissing => 'Bu mashg‘ulot endi mavjud emas.';
+
+  @override
+  String get plannerActivityNoStart => 'Boshlanish vaqti mavjud emas';
+
+  @override
+  String get plannerActivityCompleted => 'Bajarilgan';
+
+  @override
+  String get plannerActivityPending => 'Bajarilmagan';
+
+  @override
+  String get plannerActivityActionError =>
+      'Mashg‘ulotni o‘zgartirib bo‘lmadi. Qayta urinib ko‘ring.';
+
+  @override
+  String get plannerReopenActivity => 'Rejaga qaytarish';
+
+  @override
+  String get plannerCompleteActivity => 'Bajarildi deb belgilash';
+
+  @override
+  String get plannerRemoveActivity => 'Mashg‘ulotni o‘chirish';
+
+  @override
+  String get plannerRemoveConfirmation => 'Mashg‘ulot rejangizdan o‘chiriladi.';
+
+  @override
   String habitCalendarGridDays(int days) {
     return 'Oxirgi $days yakunlangan kun';
   }
@@ -989,6 +1051,68 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get plannerTimelineOtherArea => 'Ҳаётнинг бошқа соҳаси';
+
+  @override
+  String get plannerEditActivity => 'Машғулотни таҳрирлаш';
+
+  @override
+  String get plannerFixedTime => 'Аниқ вақт';
+
+  @override
+  String get plannerPrayerRelative => 'Намозга нисбатан';
+
+  @override
+  String get plannerPrayerRequired => 'Намозни танланг.';
+
+  @override
+  String get plannerPrayerOffset =>
+      'Намоздан фарқи, дақиқада (− олдин, + кейин)';
+
+  @override
+  String get plannerOffsetError => 'Дақиқаларни бутун сон билан киритинг.';
+
+  @override
+  String plannerPrayerOffsetValue(String prayer, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$prayer: $minutesString дақ фарқ';
+  }
+
+  @override
+  String get plannerActivityDetails => 'Машғулот тафсилотлари';
+
+  @override
+  String get plannerActivityLoadError => 'Машғулотни юклаб бўлмади.';
+
+  @override
+  String get plannerActivityMissing => 'Бу машғулот энди мавжуд эмас.';
+
+  @override
+  String get plannerActivityNoStart => 'Бошланиш вақти мавжуд эмас';
+
+  @override
+  String get plannerActivityCompleted => 'Бажарилган';
+
+  @override
+  String get plannerActivityPending => 'Бажарилмаган';
+
+  @override
+  String get plannerActivityActionError =>
+      'Машғулотни ўзгартириб бўлмади. Қайта уриниб кўринг.';
+
+  @override
+  String get plannerReopenActivity => 'Режага қайтариш';
+
+  @override
+  String get plannerCompleteActivity => 'Бажарилди деб белгилаш';
+
+  @override
+  String get plannerRemoveActivity => 'Машғулотни ўчириш';
+
+  @override
+  String get plannerRemoveConfirmation => 'Машғулот режангиздан ўчирилади.';
 
   @override
   String habitCalendarGridDays(int days) {

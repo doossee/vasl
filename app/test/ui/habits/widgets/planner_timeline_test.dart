@@ -52,6 +52,7 @@ Future<void> _open(
     ProviderScope(
       overrides: [
         prayerLocationRepositoryProvider.overrideWithValue(location),
+        plannerRepositoryProvider.overrideWithValue(activities),
         habitAnalyticsProvider.overrideWithValue(
           FakeHabitAnalytics(snapshots: {}),
         ),
@@ -87,12 +88,138 @@ class _FailsOnce extends FakePlannerTimeline {
   }
 }
 
+class _FailFirstRemoval extends FakePlannerRepository {
+  bool _failed = false;
+
+  @override
+  Future<void> remove(int id) async {
+    if (!_failed) {
+      _failed = true;
+      throw StateError('Temporary storage failure');
+    }
+    await super.remove(id);
+  }
+}
+
 void main() {
-  for (final (locale, title, active) in [
-    ('en', 'Day planner', 'Current interval'),
-    ('ru', 'План дня', 'Текущий период'),
-    ('uz', 'Kun rejasi', 'Joriy oraliq'),
-    ('uz_Cyrl', 'Кун режаси', 'Жорий оралиқ'),
+  testWidgets(
+    'adds a prayer-relative start and cancels edits without writing',
+    (tester) async {
+      final activities = FakePlannerRepository();
+      final date = DateTime.utc(2026, 12, 8);
+      await _open(tester, activities, () => DateTime.utc(2026, 12, 8, 9));
+      Future<void> press(Finder finder) async {
+        await tester.ensureVisible(finder);
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      Finder key(String value) => find.byKey(Key(value));
+      Future<void> fill(String field, String value) async {
+        await tester.ensureVisible(key(field));
+        await tester.enterText(key(field), value);
+      }
+
+      await press(key('planner-add-activity'));
+      await fill('activity-name', 'Reading');
+      await press(find.text('Relative to prayer'));
+      await press(key('activity-prayer'));
+      await press(find.text('Dhuhr').last);
+      await fill('activity-offset', '15');
+      await fill('activity-duration', '20');
+      await press(key('activity-area'));
+      await press(find.text('Educational').last);
+      await press(key('activity-save'));
+      final reading = (await activities.startingOnDates(
+        date,
+        DateTime.utc(2026, 12, 9),
+      )).single;
+      final start = reading.draft.start as PlannerPrayerStart;
+      expect(start.prayer, PrayerTime.dhuhr);
+      expect(start.offset, const Duration(minutes: 15));
+
+      await press(find.text('Reading'));
+      expect(find.text('12:35'), findsOneWidget);
+      await press(key('planner-edit-activity'));
+      expect(find.text('15'), findsOneWidget);
+      await fill('activity-offset', '-15');
+      await press(find.text('Cancel'));
+      expect(await activities.find(reading.id), reading);
+      expect(find.text('12:35'), findsOneWidget);
+    },
+  );
+
+  testWidgets('adds, edits, completes, reopens and removes Reading', (
+    tester,
+  ) async {
+    final activities = _FailFirstRemoval();
+    final date = DateTime.utc(2026, 12, 8);
+    await _open(tester, activities, () => DateTime.utc(2026, 12, 8, 9));
+
+    Future<void> press(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    Finder key(String value) => find.byKey(Key(value));
+    Future<void> fill(String field, String value) async {
+      await tester.ensureVisible(key(field));
+      await tester.enterText(key(field), value);
+    }
+
+    await press(key('planner-add-activity'));
+    await fill('activity-name', 'Reading');
+    await fill('activity-time', '09:00');
+    await fill('activity-duration', '20');
+    await press(key('activity-area'));
+    await press(find.text('Educational').last);
+    await press(key('activity-save'));
+    final reading = (await activities.startingOnDates(
+      date,
+      DateTime.utc(2026, 12, 9),
+    )).single;
+    expect(reading.draft.duration, const Duration(minutes: 20));
+    expect(reading.completedStart, isNull);
+
+    await press(find.text('Reading'));
+    await press(key('planner-edit-activity'));
+    await fill('activity-duration', '30');
+    await press(key('activity-save'));
+    expect(
+      (await activities.find(reading.id))?.draft.duration,
+      const Duration(minutes: 30),
+    );
+
+    await press(key('planner-complete-activity'));
+    expect(
+      (await activities.find(reading.id))?.completedStart,
+      DateTime.utc(2026, 12, 8, 4),
+    );
+    await press(key('planner-reopen-activity'));
+    expect((await activities.find(reading.id))?.completedStart, isNull);
+
+    await press(key('planner-remove-activity'));
+    await press(find.text('Cancel'));
+    expect(await activities.find(reading.id), isNotNull);
+    await press(key('planner-remove-activity'));
+    await press(key('planner-confirm-remove'));
+    expect(
+      find.text('Could not change the activity. Try again.'),
+      findsOneWidget,
+    );
+    expect(await activities.find(reading.id), isNotNull);
+    await press(key('planner-remove-activity'));
+    await press(key('planner-confirm-remove'));
+    expect(await activities.find(reading.id), isNull);
+    expect(find.text('No activities planned for this day.'), findsOneWidget);
+  });
+
+  for (final (locale, title, active, edit) in [
+    ('en', 'Day planner', 'Current interval', 'Edit activity'),
+    ('ru', 'План дня', 'Текущий период', 'Изменить занятие'),
+    ('uz', 'Kun rejasi', 'Joriy oraliq', 'Mashg‘ulotni tahrirlash'),
+    ('uz_Cyrl', 'Кун режаси', 'Жорий оралиқ', 'Машғулотни таҳрирлаш'),
   ]) {
     testWidgets('$locale exposes the interval at 2× text on a small screen', (
       tester,
@@ -105,9 +232,19 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
+      final activities = FakePlannerRepository();
+      await activities.create((
+        title: 'Reading',
+        categoryKey: 'learning',
+        duration: const Duration(minutes: 20),
+        start: PlannerFixedStart(
+          date: DateTime.utc(2026, 12, 8),
+          minuteOfDay: 17 * 60,
+        ),
+      ));
       await _open(
         tester,
-        FakePlannerRepository(),
+        activities,
         () => DateTime.utc(2026, 12, 8, 12),
         locale: locale,
       );
@@ -115,6 +252,16 @@ void main() {
       await tester.scrollUntilVisible(find.text(active), 100);
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel(active), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Reading'), 100);
+      await tester.tap(find.text('Reading'));
+      await tester.pumpAndSettle();
+      final editButton = find.byKey(const Key('planner-edit-activity'));
+      await tester.scrollUntilVisible(editButton, 100);
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(edit), findsOneWidget);
+      await tester.tap(editButton);
+      await tester.pumpAndSettle();
+      expect(find.text(edit), findsOneWidget);
       expect(tester.takeException(), isNull);
       semantics.dispose();
     });
