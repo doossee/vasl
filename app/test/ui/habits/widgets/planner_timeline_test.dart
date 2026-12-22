@@ -101,18 +101,145 @@ class _FailFirstRemoval extends FakePlannerRepository {
   }
 }
 
+Future<void> _press(WidgetTester tester, Finder finder) async {
+  expect(finder, findsOneWidget);
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+class _FailFirstActivityCreate extends FakePlannerRepository {
+  bool _failed = false;
+
+  @override
+  Future<PlannerActivity> create(PlannerActivityDraft draft) async {
+    if (!_failed) {
+      _failed = true;
+      throw StateError('Temporary storage failure');
+    }
+    return super.create(draft);
+  }
+}
+
 void main() {
+  testWidgets('cancels the Reading draft started from Maghrib on December 8', (
+    tester,
+  ) async {
+    final activities = FakePlannerRepository();
+    final date = DateTime.utc(2026, 12, 8);
+    final nextDate = DateTime.utc(2026, 12, 9);
+    await activities.create((
+      title: 'Walk',
+      categoryKey: 'physical',
+      duration: const Duration(minutes: 20),
+      start: PlannerFixedStart(date: date, minuteOfDay: 17 * 60),
+    ));
+    final before = await activities.startingOnDates(date, nextDate);
+    await _open(tester, activities, () => DateTime.utc(2026, 12, 9, 3));
+
+    await _press(tester, find.byKey(const Key('planner-quick-add-maghrib')));
+    await tester.enterText(
+      find.byKey(const Key('planner-quick-title')),
+      'Reading',
+    );
+    await _press(tester, find.byKey(const Key('planner-quick-details')));
+
+    expect(find.text('Reading'), findsOneWidget);
+    expect(find.text('12/8/2026'), findsOneWidget);
+    final prayer = tester.widget<DropdownButtonFormField<PrayerTime>>(
+      find.byKey(const Key('activity-prayer')),
+    );
+    expect(prayer.initialValue, PrayerTime.maghrib);
+    expect(await activities.startingOnDates(date, nextDate), before);
+
+    await _press(tester, find.text('Cancel'));
+    expect(find.byKey(const Key('planner-quick-add-maghrib')), findsOneWidget);
+    expect(find.text('Walk'), findsOneWidget);
+    expect(find.text('Reading'), findsNothing);
+    expect(await activities.startingOnDates(date, nextDate), before);
+  });
+
+  for (final fixed in [false, true]) {
+    testWidgets(
+      'saves Fajr quick entry with a ${fixed ? 'fixed' : 'prayer'} start',
+      (tester) async {
+        final activities = _FailFirstActivityCreate();
+        final opening = DateTime.utc(2026, 12, 8);
+        final anchor = DateTime.utc(2026, 12, 9);
+        final end = DateTime.utc(2026, 12, 10);
+        await _open(tester, activities, () => DateTime.utc(2026, 12, 8, 12));
+        expect(
+          find.text('No activities planned for this day.'),
+          findsOneWidget,
+        );
+        Finder key(String value) => find.byKey(Key(value));
+        Future<void> fill(String field, String value) async {
+          await tester.ensureVisible(key(field));
+          await tester.pumpAndSettle();
+          await tester.enterText(key(field), value);
+        }
+
+        await _press(tester, key('planner-quick-add-fajr'));
+        await fill('planner-quick-title', 'Reading');
+        await _press(tester, key('planner-quick-details'));
+        expect(find.text('12/9/2026'), findsOneWidget);
+        if (fixed) {
+          await _press(tester, find.text('Fixed time'));
+          await fill('activity-time', '08:00');
+        } else {
+          final prayer = tester.widget<DropdownButtonFormField<PrayerTime>>(
+            key('activity-prayer'),
+          );
+          expect(prayer.initialValue, PrayerTime.fajr);
+          expect(find.text('0'), findsOneWidget);
+          await fill('activity-offset', '15');
+        }
+        await fill('activity-duration', '20');
+        await _press(tester, key('activity-area'));
+        await _press(tester, find.text('Educational').last);
+        await _press(tester, key('activity-save'));
+        expect(
+          find.text('Could not save the activity. Try again.'),
+          findsOneWidget,
+        );
+        expect(await activities.startingOnDates(opening, end), isEmpty);
+        await _press(tester, key('activity-save'));
+
+        expect(await activities.startingOnDates(opening, anchor), isEmpty);
+        final stored = (await activities.startingOnDates(
+          anchor,
+          end,
+        )).single.draft;
+        expect(stored.title, 'Reading');
+        expect(stored.duration, const Duration(minutes: 20));
+        expect(stored.categoryKey, 'educational');
+        expect(stored.start.date, anchor);
+        if (fixed) {
+          expect((stored.start as PlannerFixedStart).minuteOfDay, 8 * 60);
+        } else {
+          final start = stored.start as PlannerPrayerStart;
+          expect(start.prayer, PrayerTime.fajr);
+          expect(start.offset, const Duration(minutes: 15));
+        }
+        expect(
+          find.descendant(
+            of: key('planner-interval-fajr'),
+            matching: find.text('Reading'),
+          ),
+          findsOneWidget,
+        );
+      },
+    );
+  }
+
   testWidgets(
     'adds a prayer-relative start and cancels edits without writing',
     (tester) async {
       final activities = FakePlannerRepository();
       final date = DateTime.utc(2026, 12, 8);
       await _open(tester, activities, () => DateTime.utc(2026, 12, 8, 9));
-      Future<void> press(Finder finder) async {
-        await tester.ensureVisible(finder);
-        await tester.tap(finder);
-        await tester.pumpAndSettle();
-      }
+      Future<void> press(Finder finder) => _press(tester, finder);
 
       Finder key(String value) => find.byKey(Key(value));
       Future<void> fill(String field, String value) async {
@@ -156,11 +283,7 @@ void main() {
     final date = DateTime.utc(2026, 12, 8);
     await _open(tester, activities, () => DateTime.utc(2026, 12, 8, 9));
 
-    Future<void> press(Finder finder) async {
-      await tester.ensureVisible(finder);
-      await tester.tap(finder);
-      await tester.pumpAndSettle();
-    }
+    Future<void> press(Finder finder) => _press(tester, finder);
 
     Finder key(String value) => find.byKey(Key(value));
     Future<void> fill(String field, String value) async {
@@ -212,14 +335,40 @@ void main() {
     await press(key('planner-remove-activity'));
     await press(key('planner-confirm-remove'));
     expect(await activities.find(reading.id), isNull);
-    expect(find.text('No activities planned for this day.'), findsOneWidget);
+    final empty = find.text('No activities planned for this day.');
+    await tester.scrollUntilVisible(empty, -100);
+    expect(empty, findsOneWidget);
   });
 
-  for (final (locale, title, active, edit) in [
-    ('en', 'Day planner', 'Current interval', 'Edit activity'),
-    ('ru', 'План дня', 'Текущий период', 'Изменить занятие'),
-    ('uz', 'Kun rejasi', 'Joriy oraliq', 'Mashg‘ulotni tahrirlash'),
-    ('uz_Cyrl', 'Кун режаси', 'Жорий оралиқ', 'Машғулотни таҳрирлаш'),
+  for (final (locale, title, active, edit, quickLabel) in [
+    (
+      'en',
+      'Day planner',
+      'Current interval',
+      'Edit activity',
+      'Add activity: Maghrib',
+    ),
+    (
+      'ru',
+      'План дня',
+      'Текущий период',
+      'Изменить занятие',
+      'Добавить занятие: Магриб',
+    ),
+    (
+      'uz',
+      'Kun rejasi',
+      'Joriy oraliq',
+      'Mashg‘ulotni tahrirlash',
+      'Mashg‘ulot qo‘shish: Shom',
+    ),
+    (
+      'uz_Cyrl',
+      'Кун режаси',
+      'Жорий оралиқ',
+      'Машғулотни таҳрирлаш',
+      'Машғулот қўшиш: Шом',
+    ),
   ]) {
     testWidgets('$locale exposes the interval at 2× text on a small screen', (
       tester,
@@ -252,6 +401,20 @@ void main() {
       await tester.scrollUntilVisible(find.text(active), 100);
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel(active), findsOneWidget);
+      await tester.scrollUntilVisible(find.text(quickLabel), 100);
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(quickLabel), findsOneWidget);
+      await _press(tester, find.text(quickLabel));
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.bySemanticsLabel(quickLabel),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('planner-quick-title')), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.text('Reading'), 100);
       await tester.tap(find.text('Reading'));
       await tester.pumpAndSettle();
@@ -282,10 +445,12 @@ void main() {
         tester.widget<Text>(find.byKey(_today)).data,
         contains('December $openingDay'),
       );
-      expect(
-        find.descendant(of: find.byKey(_active), matching: find.text(prayer)),
-        findsOneWidget,
+      final activePrayer = find.descendant(
+        of: find.byKey(_active),
+        matching: find.text(prayer),
       );
+      await tester.scrollUntilVisible(activePrayer, 100);
+      expect(activePrayer, findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     }
   });
@@ -361,5 +526,6 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('No activities planned for this day.'), findsNothing);
+    expect(find.byKey(const Key('planner-quick-add-maghrib')), findsNothing);
   });
 }

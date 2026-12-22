@@ -809,6 +809,18 @@ abstract class AppLocalizations {
   /// **'Other life area'**
   String get plannerTimelineOtherArea;
 
+  /// No description provided for @plannerQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add activity: {prayer}'**
+  String plannerQuickAdd(String prayer);
+
+  /// No description provided for @plannerQuickDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Set activity details'**
+  String get plannerQuickDetails;
+
   /// No description provided for @plannerEditActivity.
   ///
   /// In en, this message translates to:

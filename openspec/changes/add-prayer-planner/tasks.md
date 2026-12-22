@@ -14,7 +14,7 @@
 
 ## 4. Prayer-relative quick entry (#60, NodirbekXaydarov)
 
-- [ ] 4.1 Test that the selected prayer and unsaved fields survive opening the editor and cancellation leaves storage unchanged, then implement the flow.
+- [x] 4.1 Test that the selected prayer and unsaved fields survive opening the editor and cancellation leaves storage unchanged, then implement the flow.
 
 ## 5. Date navigation (#62, NodirbekXaydarov)
 

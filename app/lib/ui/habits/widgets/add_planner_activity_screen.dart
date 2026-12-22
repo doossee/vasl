@@ -16,15 +16,17 @@ class AddPlannerActivityScreen extends ConsumerWidget {
     super.key,
     this.activity,
     this.allowPrayer = false,
-  });
+    this.quickDraft,
+  }) : assert(activity == null || quickDraft == null);
 
   final PlannerActivity? activity;
   final bool allowPrayer;
+  final ({String title, PlannerPrayerStart start})? quickDraft;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final initialDate = activity?.draft.start.date;
+    final initialDate = activity?.draft.start.date ?? quickDraft?.start.date;
     final date = initialDate == null
         ? ref.watch(activityEntryDateProvider)
         : AsyncData(initialDate);
@@ -48,7 +50,9 @@ class AddPlannerActivityScreen extends ConsumerWidget {
                 _ActivityForm(
                   date: date,
                   activity: activity,
-                  allowPrayer: allowPrayer || activity != null,
+                  allowPrayer:
+                      allowPrayer || activity != null || quickDraft != null,
+                  quickDraft: quickDraft,
                 ),
               ],
               loading: () => [
@@ -83,11 +87,15 @@ class _ActivityForm extends ConsumerStatefulWidget {
     required this.date,
     required this.activity,
     required this.allowPrayer,
+    required this.quickDraft,
   });
 
   final DateTime date;
   final PlannerActivity? activity;
   final bool allowPrayer;
+  final ({String title, PlannerPrayerStart start})? quickDraft;
+
+  PlannerStart? get initialStart => activity?.draft.start ?? quickDraft?.start;
 
   @override
   ConsumerState<_ActivityForm> createState() => _ActivityFormState();
@@ -108,7 +116,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     super.initState();
     final draft = widget.activity?.draft;
     _area = draft?.categoryKey;
-    if (draft?.start case PlannerPrayerStart(:final prayer)) {
+    if (widget.initialStart case PlannerPrayerStart(:final prayer)) {
       _relative = true;
       _prayer = prayer;
     }
@@ -142,7 +150,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     final state = ref.watch(addPlannerActivityViewModelProvider);
     final editable = !state.isLoading;
     final draft = widget.activity?.draft;
-    final initialStart = draft?.start;
+    final initialStart = widget.initialStart;
     final initialArea = draft?.categoryKey;
     return Form(
       key: _form,
@@ -153,7 +161,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
           const SizedBox(height: VaslSpace.s16),
           TextFormField(
             key: const Key('activity-name'),
-            initialValue: draft?.title,
+            initialValue: draft?.title ?? widget.quickDraft?.title,
             decoration: InputDecoration(labelText: l10n.activityName),
             enabled: editable,
             textInputAction: TextInputAction.next,

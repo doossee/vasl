@@ -437,6 +437,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plannerTimelineOtherArea => 'Другая сфера жизни';
 
   @override
+  String plannerQuickAdd(String prayer) {
+    return 'Добавить занятие: $prayer';
+  }
+
+  @override
+  String get plannerQuickDetails => 'Настроить занятие';
+
+  @override
   String get plannerEditActivity => 'Изменить занятие';
 
   @override
