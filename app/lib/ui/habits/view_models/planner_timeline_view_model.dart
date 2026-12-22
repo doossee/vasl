@@ -56,22 +56,27 @@ class PlannerTimelineViewModel extends AsyncNotifier<PlannerTimelineSnapshot> {
     }
     final current = ref;
     final PrayerCity? city;
-    final DateTime? date;
-    final PlannerDay? day;
+    DateTime? date;
+    PlannerDay? day;
     try {
       city = await cityFuture;
       date = selected ?? await timeline.today();
       day = date == null ? null : await timeline.load(date);
+      // Even the first load or a return from browsing can cross Maghrib.
+      // Recompute Today once, then fall back to Retry if it is still stale.
+      if (current.mounted &&
+          selected == null &&
+          day != null &&
+          !_containsInstant(day, clock())) {
+        date = await timeline.today();
+        day = date == null ? null : await timeline.load(date);
+        if (day != null && !_containsInstant(day, clock())) {
+          date = null;
+          day = null;
+        }
+      }
     } finally {
       pendingExpiry?.cancel();
-    }
-    if (current.mounted &&
-        pendingExpiry != null &&
-        !clock().isBefore(closing!)) {
-      // The query can finish between clock ticks. Discard it before it can
-      // restore the previous date, and recompute Today from the service.
-      current.invalidateSelf(asReload: true);
-      return (date: null, day: null, city: city);
     }
     if (current.mounted) {
       _todayClosing = selected == null ? day?.intervals.lastOrNull?.end : null;

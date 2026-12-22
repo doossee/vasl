@@ -1,15 +1,46 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../config/dependencies.dart';
 import '../../../data/services/planner_timeline.dart';
+import '../../../domain/models/prayer_city.dart';
 import '../../../domain/models/prayer_civil_time.dart';
 import '../../../domain/models/prayer_timetable.dart';
 
+typedef BrowsedPlannerDay = ({PlannerDay day, PrayerCity city});
+
+// Load only on opening the editor. An adjustment can put a prayer on a
+// different civil date from the timetable used to resolve its saved anchor.
+final browsedActivityDatesProvider = FutureProvider.autoDispose
+    .family<BrowsedPlannerActivityDates, BrowsedPlannerDay>((ref, input) async {
+      final (:day, :city) = input;
+      final prayers = ref.watch(prayerRepositoryProvider);
+      final next = day.date.add(const Duration(days: 1));
+      final opening = await prayers.load(date: day.date);
+      final closing = await prayers.load(date: next);
+      if (opening == null ||
+          closing == null ||
+          opening.city.id != city.id ||
+          closing.city.id != city.id ||
+          opening.date != day.date ||
+          closing.date != next ||
+          opening.entries[PrayerTime.maghrib] != day.intervals.first.start ||
+          closing.entries[PrayerTime.maghrib] != day.intervals.last.end) {
+        throw StateError('Planner timetables no longer match the browsed day');
+      }
+      return BrowsedPlannerActivityDates._(day, city.timeZoneId, [
+        opening,
+        closing,
+      ]);
+    }, retry: (_, _) => null);
+
 /// Civil start/anchor dates that resolve inside a specific planner day.
 class BrowsedPlannerActivityDates {
-  BrowsedPlannerActivityDates(PlannerDay day, String timeZoneId)
+  BrowsedPlannerActivityDates._(PlannerDay day, String timeZoneId, this._tables)
     : _intervals = day.intervals,
       _zone = prayerTimeZone(timeZoneId);
 
+  final List<PrayerTimetable> _tables;
   final List<PlannerInterval> _intervals;
   final tz.Location _zone;
 
@@ -29,10 +60,15 @@ class BrowsedPlannerActivityDates {
   }
 
   List<DateTime> relative(PrayerTime prayer, Duration offset) => [
-    for (final interval in _intervals)
-      if (interval.prayer == prayer && _contains(interval.start.add(offset)))
-        _civilDate(interval.start),
+    for (final table in _tables)
+      if (table.entries[prayer] case final anchor?)
+        if (_isAnchor(prayer, anchor) && _contains(anchor.add(offset)))
+          table.date,
   ];
+
+  bool _isAnchor(PrayerTime prayer, DateTime instant) =>
+      (prayer == PrayerTime.maghrib && instant == _closing) ||
+      _intervals.any((row) => row.prayer == prayer && row.start == instant);
 
   bool _containsClockTime(DateTime date, int minute) {
     final time = tz.TZDateTime(

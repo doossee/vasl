@@ -19,19 +19,25 @@ class AddPlannerActivityScreen extends ConsumerWidget {
     this.activity,
     this.allowPrayer = false,
     this.initialDate,
-    this.browsedDates,
+    this.browsedDay,
   });
 
   final PlannerActivity? activity;
   final bool allowPrayer;
   final DateTime? initialDate;
-  final BrowsedPlannerActivityDates? browsedDates;
+  final BrowsedPlannerDay? browsedDay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final draftDate = activity?.draft.start.date ?? initialDate;
-    final date = draftDate == null
+    final browsed = activity == null ? browsedDay : null;
+    final anchors = browsed == null
+        ? null
+        : ref.watch(browsedActivityDatesProvider(browsed));
+    final date = browsed != null
+        ? anchors!.whenData((_) => browsed.day.date)
+        : draftDate == null
         ? ref.watch(activityEntryDateProvider)
         : AsyncData(draftDate);
     final saving = ref.watch(addPlannerActivityViewModelProvider).isLoading;
@@ -55,7 +61,7 @@ class AddPlannerActivityScreen extends ConsumerWidget {
                   date: date,
                   activity: activity,
                   allowPrayer: allowPrayer || activity != null,
-                  browsedDates: activity == null ? browsedDates : null,
+                  browsedDates: anchors?.value,
                 ),
               ],
               loading: () => [
@@ -72,7 +78,13 @@ class AddPlannerActivityScreen extends ConsumerWidget {
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton(
-                    onPressed: () => ref.invalidate(activityEntryDateProvider),
+                    onPressed: () {
+                      if (browsed == null) {
+                        ref.invalidate(activityEntryDateProvider);
+                      } else {
+                        ref.invalidate(browsedActivityDatesProvider(browsed));
+                      }
+                    },
                     child: Text(l10n.habitCalendarRetry),
                   ),
                 ),

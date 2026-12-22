@@ -32,6 +32,7 @@ Future<void> _open(
   DateTime Function() clock, {
   FakePlannerTimeline? timeline,
   int? missingMaghribDay,
+  bool adjustedIsha = false,
   String locale = 'en',
   String themeMode = 'light',
 }) async {
@@ -48,7 +49,9 @@ Future<void> _open(
       entries: {
         if (day != missingMaghribDay)
           PrayerTime.maghrib: instant(17, day == 9 ? 1 : 0),
-        PrayerTime.isha: instant(18, 20),
+        PrayerTime.isha: adjustedIsha
+            ? instant(23, 30).add(const Duration(minutes: 60))
+            : instant(18, 20),
         PrayerTime.fajr: instant(6, 10),
         PrayerTime.sunrise: instant(7, 30),
         PrayerTime.dhuhr: instant(12, 20),
@@ -60,6 +63,7 @@ Future<void> _open(
     ProviderScope(
       overrides: [
         prayerLocationRepositoryProvider.overrideWithValue(location),
+        prayerRepositoryProvider.overrideWithValue(prayers),
         plannerRepositoryProvider.overrideWithValue(activities),
         habitAnalyticsProvider.overrideWithValue(
           FakeHabitAnalytics(snapshots: {}),
@@ -379,13 +383,53 @@ void main() {
       in [
         ('Evening reading', 9, '17:15', null, 9, 'maghrib', '17:01'),
         ('Midnight reading', 9, '00:30', null, 10, 'isha', '18:20'),
-        ('Morning reading', 9, null, 'Fajr', 10, 'fajr', '06:10'),
+        (
+          'Morning reading',
+          9,
+          null,
+          (PrayerTime.fajr, 'Fajr', 15, '06:25'),
+          10,
+          'fajr',
+          '06:10',
+        ),
+        (
+          'Adjusted Isha reading',
+          8,
+          null,
+          (PrayerTime.isha, 'Isha', 15, '00:45'),
+          8,
+          'isha',
+          '00:30',
+        ),
+        (
+          'Before closing Maghrib',
+          8,
+          null,
+          (PrayerTime.maghrib, 'Maghrib', -15, '16:46'),
+          9,
+          'asr',
+          '15:10',
+        ),
+        (
+          'At opening Maghrib',
+          8,
+          null,
+          (PrayerTime.maghrib, 'Maghrib', 0, '17:00'),
+          8,
+          'maghrib',
+          '17:00',
+        ),
         ('Overlapping reading', 8, '17:00', null, 9, 'asr', '15:10'),
         ('Corrected gap reading', 9, '17:00', null, 9, 'maghrib', '17:01'),
       ]) {
     testWidgets('keeps $name in the browsed day', (tester) async {
       final activities = FakePlannerRepository();
-      await _open(tester, activities, () => DateTime.utc(2026, 12, 7, 12));
+      await _open(
+        tester,
+        activities,
+        () => DateTime.utc(2026, 12, 7, 12),
+        adjustedIsha: prayer?.$1 == PrayerTime.isha,
+      );
       final opening = DateTime.utc(2026, 12, openingDay);
       Future<void> press(Finder finder) async {
         await tester.ensureVisible(finder);
@@ -400,14 +444,14 @@ void main() {
       if (prayer != null) {
         await press(find.text('Relative to prayer'));
         await press(key('activity-prayer'));
-        await press(find.text(prayer).last);
+        await press(find.text(prayer.$2).last);
       }
       for (final (field, text) in [
         ('activity-name', name),
         if (time != null)
           ('activity-time', time)
         else
-          ('activity-offset', '15'),
+          ('activity-offset', prayer!.$3.toString()),
         ('activity-duration', '20'),
       ]) {
         await tester.ensureVisible(key(field));
@@ -452,6 +496,11 @@ void main() {
         );
       }
 
+      expect(
+        find.text('Choose a start within this planner day.'),
+        findsNothing,
+      );
+      expect(find.text('Choose the activity date'), findsNothing);
       final saved = (await activities.startingOnDates(
         DateTime.utc(2026, 12, 8),
         DateTime.utc(2026, 12, 11),
@@ -460,8 +509,8 @@ void main() {
       expect(start.date, DateTime.utc(2026, 12, anchorDay));
       if (prayer != null) {
         final relative = start as PlannerPrayerStart;
-        expect(relative.prayer, PrayerTime.fajr);
-        expect(relative.offset, const Duration(minutes: 15));
+        expect(relative.prayer, prayer.$1);
+        expect(relative.offset, Duration(minutes: prayer.$3));
       } else {
         final fixed = start as PlannerFixedStart;
         expect(fixed.minuteOfDay, switch (time) {
@@ -482,8 +531,14 @@ void main() {
       await tester.scrollUntilVisible(intervalRow, 150);
       expect(
         find.descendant(of: intervalRow, matching: find.text(intervalTime)),
-        findsOneWidget,
+        prayer?.$4 == intervalTime ? findsNWidgets(2) : findsOneWidget,
       );
+      if (prayer != null && prayer.$4 != intervalTime) {
+        expect(
+          find.descendant(of: intervalRow, matching: find.text(prayer.$4)),
+          findsOneWidget,
+        );
+      }
       expect(
         find.descendant(of: intervalRow, matching: find.text(name)),
         findsOneWidget,
@@ -711,6 +766,81 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('чоршанба, 2026 йил 9 декабрь'), findsOneWidget);
     semantics.dispose();
+  });
+
+  testWidgets('an inconsistent Today does not trigger an endless reload', (
+    tester,
+  ) async {
+    final old = DateTime.utc(2026, 12, 8);
+    final stale = FakePlannerTimeline(
+      todayDate: old,
+      days: {
+        old: (
+          date: old,
+          intervals: [
+            (
+              prayer: PrayerTime.maghrib,
+              start: DateTime.utc(2026, 12, 8, 12),
+              end: DateTime.utc(2026, 12, 9, 12, 1),
+            ),
+          ],
+          activeInterval: null,
+          activities: [],
+          unresolved: [],
+        ),
+      },
+    );
+    await _open(
+      tester,
+      FakePlannerRepository(),
+      () => DateTime.utc(2026, 12, 9, 12, 1),
+      timeline: stale,
+    );
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.byKey(_today), findsNothing);
+    expect(find.byKey(const Key('planner-interval-maghrib')), findsNothing);
+    expect(
+      find.text('Prayer times for this planner day are unavailable.'),
+      findsOneWidget,
+    );
+    expect(find.text('Retry'), findsOneWidget);
+  });
+
+  testWidgets('a delayed return to Today recomputes a crossed Maghrib', (
+    tester,
+  ) async {
+    final activities = _GatedPlannerRepository();
+    var now = DateTime.utc(2026, 12, 9, 12); // A minute before 17:01.
+    await _open(tester, activities, () => now);
+    await tester.tap(find.byKey(_browse));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(ValueKey(('planner-month-day', DateTime.utc(2026, 12, 7)))),
+    );
+    await tester.pumpAndSettle();
+    final browsedLoads = activities.loads;
+    final gate = activities.loadGate = Completer<void>();
+    await tester.tap(find.byKey(_returnToday));
+    await tester.pumpAndSettle();
+    expect(activities.loads, browsedLoads + 1);
+    expect(find.byKey(_today), findsNothing);
+    now = DateTime.utc(2026, 12, 9, 12, 1);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(_today)).data,
+      contains('December 9'),
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('planner-interval-maghrib')),
+        matching: find.byKey(_active),
+      ),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(seconds: 3));
+    expect(activities.loads, browsedLoads + 2);
   });
 
   testWidgets('retained Today rows expire during a pending refresh', (

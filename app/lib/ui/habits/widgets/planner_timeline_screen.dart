@@ -9,7 +9,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../../prayer/widgets/prayer_time_labels.dart';
-import '../view_models/browsed_planner_activity_dates.dart';
 import '../view_models/habit_analytics_date.dart';
 import '../view_models/planner_timeline_view_model.dart';
 import 'add_planner_activity_screen.dart';
@@ -195,11 +194,11 @@ List<Widget> _dayWidgets(
               builder: (_) => AddPlannerActivityScreen(
                 allowPrayer: true,
                 initialDate: browsedDate,
-                browsedDates:
+                browsedDay:
                     browsedDate != null &&
                         city != null &&
                         day.intervals.isNotEmpty
-                    ? BrowsedPlannerActivityDates(day, city.timeZoneId)
+                    ? (day: day, city: city)
                     : null,
               ),
             ),
