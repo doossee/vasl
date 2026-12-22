@@ -38,12 +38,13 @@ Future<void> _open(
   final location = FakePrayerLocationRepository(cities: [tashkent]);
   await location.selectCity(tashkent.id);
   final prayers = FakePrayerRepository((date, _) {
-    final day = (date ?? clock().add(const Duration(hours: 5))).day;
+    final civil = date ?? clock().add(const Duration(hours: 5));
+    final day = civil.day;
     DateTime instant(int hour, int minute) =>
-        DateTime.utc(2026, 12, day, hour - 5, minute);
+        DateTime.utc(civil.year, civil.month, day, hour - 5, minute);
     return PrayerTimetable(
       city: tashkent,
-      date: DateTime.utc(2026, 12, day),
+      date: DateTime.utc(civil.year, civil.month, day),
       entries: {
         if (day != missingMaghribDay)
           PrayerTime.maghrib: instant(17, day == 9 ? 1 : 0),
@@ -99,6 +100,7 @@ class _FailsOnce extends FakePlannerTimeline {
 
 class _GatedPlannerRepository extends FakePlannerRepository {
   Completer<void>? loadGate;
+  int loads = 0;
 
   @override
   Future<List<PlannerActivity>> startingOnDates(
@@ -106,6 +108,7 @@ class _GatedPlannerRepository extends FakePlannerRepository {
     DateTime untilExclusive, {
     ({DateTime start, DateTime end})? completedWithin,
   }) async {
+    loads++;
     await loadGate?.future;
     return super.startingOnDates(
       fromInclusive,
@@ -372,20 +375,191 @@ void main() {
     semantics.dispose();
   });
 
+  for (final (name, openingDay, time, prayer, anchorDay, interval, intervalTime)
+      in [
+        ('Evening reading', 9, '17:15', null, 9, 'maghrib', '17:01'),
+        ('Midnight reading', 9, '00:30', null, 10, 'isha', '18:20'),
+        ('Morning reading', 9, null, 'Fajr', 10, 'fajr', '06:10'),
+        ('Overlapping reading', 8, '17:00', null, 9, 'asr', '15:10'),
+        ('Corrected gap reading', 9, '17:00', null, 9, 'maghrib', '17:01'),
+      ]) {
+    testWidgets('keeps $name in the browsed day', (tester) async {
+      final activities = FakePlannerRepository();
+      await _open(tester, activities, () => DateTime.utc(2026, 12, 7, 12));
+      final opening = DateTime.utc(2026, 12, openingDay);
+      Future<void> press(Finder finder) async {
+        await tester.ensureVisible(finder);
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      Finder key(String value) => find.byKey(Key(value));
+      await press(find.byKey(_browse));
+      await press(find.byKey(ValueKey(('planner-month-day', opening))));
+      await press(key('planner-add-activity'));
+      if (prayer != null) {
+        await press(find.text('Relative to prayer'));
+        await press(key('activity-prayer'));
+        await press(find.text(prayer).last);
+      }
+      for (final (field, text) in [
+        ('activity-name', name),
+        if (time != null)
+          ('activity-time', time)
+        else
+          ('activity-offset', '15'),
+        ('activity-duration', '20'),
+      ]) {
+        await tester.ensureVisible(key(field));
+        await tester.enterText(key(field), text);
+        await tester.pumpAndSettle();
+      }
+      await press(key('activity-area'));
+      await press(find.text('Educational').last);
+      await press(key('activity-save'));
+      if (time == '17:00' && openingDay == 9) {
+        // 17:00 is before the December 9 opening and exactly at the excluded
+        // December 10 closing. Neither date can be silently substituted.
+        expect(
+          find.text('Choose a start within this planner day.'),
+          findsOneWidget,
+        );
+        expect(
+          await activities.startingOnDates(
+            DateTime.utc(2026, 12, 8),
+            DateTime.utc(2026, 12, 11),
+          ),
+          isEmpty,
+        );
+        await tester.ensureVisible(key('activity-time'));
+        await tester.enterText(key('activity-time'), '17:15');
+        await tester.pumpAndSettle();
+        await press(key('activity-save'));
+      } else if (time == '17:00') {
+        expect(find.text('Choose the activity date'), findsOneWidget);
+        expect(
+          await activities.startingOnDates(
+            DateTime.utc(2026, 12, 8),
+            DateTime.utc(2026, 12, 11),
+          ),
+          isEmpty,
+        );
+        await press(
+          find.descendant(
+            of: find.byType(SimpleDialog),
+            matching: find.text('Wednesday, December 9, 2026'),
+          ),
+        );
+      }
+
+      final saved = (await activities.startingOnDates(
+        DateTime.utc(2026, 12, 8),
+        DateTime.utc(2026, 12, 11),
+      )).single;
+      final start = saved.draft.start;
+      expect(start.date, DateTime.utc(2026, 12, anchorDay));
+      if (prayer != null) {
+        final relative = start as PlannerPrayerStart;
+        expect(relative.prayer, PrayerTime.fajr);
+        expect(relative.offset, const Duration(minutes: 15));
+      } else {
+        final fixed = start as PlannerFixedStart;
+        expect(fixed.minuteOfDay, switch (time) {
+          '17:15' => 17 * 60 + 15,
+          '00:30' => 30,
+          '17:00' => openingDay == 8 ? 17 * 60 : 17 * 60 + 15,
+          _ => fail('Unexpected clock fixture: $time'),
+        });
+      }
+      expect(find.byKey(_browse), findsOneWidget);
+      await tester.scrollUntilVisible(find.byKey(_today), -150);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<Text>(find.byKey(_today)).data,
+        contains('December $openingDay'),
+      );
+      final intervalRow = key('planner-interval-$interval');
+      await tester.scrollUntilVisible(intervalRow, 150);
+      expect(
+        find.descendant(of: intervalRow, matching: find.text(intervalTime)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: intervalRow, matching: find.text(name)),
+        findsOneWidget,
+      );
+    });
+  }
+
+  testWidgets('can browse a valid day and return when Today is unavailable', (
+    tester,
+  ) async {
+    // January 1 at 02:00 in Tashkent; no January 1 Maghrib.
+    var now = DateTime.utc(2026, 12, 31, 21);
+    await _open(
+      tester,
+      FakePlannerRepository(),
+      () => now,
+      missingMaghribDay: 1,
+    );
+    final maghrib = find.byKey(const Key('planner-interval-maghrib'));
+    final unavailable = find.text(
+      'Prayer times for this planner day are unavailable.',
+    );
+    expect(unavailable, findsOneWidget);
+    expect(find.byKey(_today), findsNothing);
+    expect(maghrib, findsNothing);
+    expect(find.byKey(_browse), findsOneWidget);
+    await tester.tap(find.byKey(_browse));
+    await tester.pumpAndSettle();
+    expect(find.text('January 2027'), findsOneWidget);
+    await tester.tap(
+      find.byKey(ValueKey(('planner-month-day', DateTime.utc(2027, 1, 2)))),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(_today)).data, contains('January 2'));
+    expect(
+      find.descendant(of: maghrib, matching: find.text('17:00')),
+      findsOneWidget,
+    );
+    expect(unavailable, findsNothing);
+    expect(find.byKey(_active), findsNothing);
+
+    await tester.tap(find.byKey(_returnToday));
+    await tester.pumpAndSettle();
+    expect(unavailable, findsOneWidget);
+    expect(find.byKey(_today), findsNothing);
+    expect(maghrib, findsNothing);
+    expect(find.byKey(_browse), findsOneWidget);
+
+    now = DateTime.utc(2027, 1, 2, 12); // January 2 at opening Maghrib.
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(unavailable, findsNothing);
+    expect(tester.widget<Text>(find.byKey(_today)).data, contains('January 2'));
+    expect(
+      find.descendant(of: maghrib, matching: find.byKey(_active)),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('keeps the browsed date across Maghrib until picker Today', (
     tester,
   ) async {
     var now = DateTime.utc(2026, 12, 8, 12);
-    await _open(tester, FakePlannerRepository(), () => now);
+    final activities = _GatedPlannerRepository();
+    await _open(tester, activities, () => now);
     await tester.tap(find.byKey(_browse));
     await tester.pumpAndSettle();
     await tester.tap(
       find.byKey(ValueKey(('planner-month-day', DateTime.utc(2026, 12, 7)))),
     );
     await tester.pumpAndSettle();
+    final pastLoads = activities.loads;
     now = DateTime.utc(2026, 12, 9, 12, 1);
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
+    expect(activities.loads, pastLoads);
     expect(
       tester.widget<Text>(find.byKey(_today)).data,
       contains('December 7'),
@@ -482,6 +656,116 @@ void main() {
       },
     );
   }
+
+  testWidgets('compact month days have 48 dp targets and 8 dp gaps', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await _open(
+      tester,
+      FakePlannerRepository(),
+      () => DateTime.utc(2026, 12, 8, 12),
+    );
+    await tester.tap(find.byKey(_browse));
+    await tester.pumpAndSettle();
+    Finder day(int day) => find.byKey(
+      ValueKey(('planner-month-day', DateTime.utc(2026, 12, day))),
+    );
+    final first = tester.getRect(day(1));
+    final second = tester.getRect(day(2));
+    expect(first.width, greaterThanOrEqualTo(48));
+    expect(first.height, greaterThanOrEqualTo(48));
+    expect(second.top - first.bottom, greaterThanOrEqualTo(8));
+    expect(find.text('Tuesday, December 1, 2026'), findsOneWidget);
+    await tester.scrollUntilVisible(day(31), 200);
+    await tester.tap(day(31));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(_today)).data,
+      contains('December 31'),
+    );
+  });
+
+  testWidgets('Uzbek Cyrillic month and weekday stay in Cyrillic', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _open(
+      tester,
+      FakePlannerRepository(),
+      () => DateTime.utc(2026, 12, 8, 12),
+      locale: 'uz_Cyrl',
+    );
+    await tester.tap(find.byKey(_browse));
+    await tester.pumpAndSettle();
+    expect(find.text('2026 йил декабрь'), findsOneWidget);
+    expect(find.text('Ч'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('чоршанба, 2026 йил 9 декабрь'),
+      findsOneWidget,
+    );
+    await tester.tap(find.bySemanticsLabel('чоршанба, 2026 йил 9 декабрь'));
+    await tester.pumpAndSettle();
+    expect(find.text('чоршанба, 2026 йил 9 декабрь'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('retained Today rows expire during a pending refresh', (
+    tester,
+  ) async {
+    final activities = _GatedPlannerRepository();
+    var now = DateTime.utc(2026, 12, 8, 13, 19);
+    await _open(tester, activities, () => now);
+    final maghrib = find.byKey(const Key('planner-interval-maghrib'));
+    final gate = activities.loadGate = Completer<void>();
+    now = DateTime.utc(2026, 12, 8, 13, 20);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    expect(maghrib, findsOneWidget);
+    now = DateTime.utc(2026, 12, 9, 12, 1);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    expect(maghrib, findsNothing);
+    expect(find.text('Loading the planner…'), findsOneWidget);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(_today)).data,
+      contains('December 9'),
+    );
+    expect(
+      find.descendant(of: maghrib, matching: find.text('17:01')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'a refresh completing at closing cannot briefly restore yesterday',
+    (tester) async {
+      final activities = _GatedPlannerRepository();
+      var now = DateTime.utc(2026, 12, 8, 13, 19);
+      await _open(tester, activities, () => now);
+      final gate = activities.loadGate = Completer<void>();
+      now = DateTime.utc(2026, 12, 8, 13, 20);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      expect(
+        tester.widget<Text>(find.byKey(_today)).data,
+        contains('December 8'),
+      );
+      now = DateTime.utc(2026, 12, 9, 12, 1);
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<Text>(find.byKey(_today)).data,
+        contains('December 9'),
+      );
+      expect(find.byKey(_active), findsOneWidget);
+    },
+  );
 
   testWidgets('same-date prayer refresh keeps rows and scroll position', (
     tester,

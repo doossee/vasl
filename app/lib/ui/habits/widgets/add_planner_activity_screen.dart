@@ -9,25 +9,31 @@ import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../../prayer/widgets/prayer_time_labels.dart';
 import '../view_models/add_planner_activity_view_model.dart';
+import '../view_models/browsed_planner_activity_dates.dart';
 import 'habit_life_area.dart';
+import 'planner_calendar_labels.dart';
 
 class AddPlannerActivityScreen extends ConsumerWidget {
   const AddPlannerActivityScreen({
     super.key,
     this.activity,
     this.allowPrayer = false,
+    this.initialDate,
+    this.browsedDates,
   });
 
   final PlannerActivity? activity;
   final bool allowPrayer;
+  final DateTime? initialDate;
+  final BrowsedPlannerActivityDates? browsedDates;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final initialDate = activity?.draft.start.date;
-    final date = initialDate == null
+    final draftDate = activity?.draft.start.date ?? initialDate;
+    final date = draftDate == null
         ? ref.watch(activityEntryDateProvider)
-        : AsyncData(initialDate);
+        : AsyncData(draftDate);
     final saving = ref.watch(addPlannerActivityViewModelProvider).isLoading;
     return PopScope(
       canPop: !saving,
@@ -49,6 +55,7 @@ class AddPlannerActivityScreen extends ConsumerWidget {
                   date: date,
                   activity: activity,
                   allowPrayer: allowPrayer || activity != null,
+                  browsedDates: activity == null ? browsedDates : null,
                 ),
               ],
               loading: () => [
@@ -83,11 +90,13 @@ class _ActivityForm extends ConsumerStatefulWidget {
     required this.date,
     required this.activity,
     required this.allowPrayer,
+    required this.browsedDates,
   });
 
   final DateTime date;
   final PlannerActivity? activity;
   final bool allowPrayer;
+  final BrowsedPlannerActivityDates? browsedDates;
 
   @override
   ConsumerState<_ActivityForm> createState() => _ActivityFormState();
@@ -100,8 +109,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
   Duration? _duration;
   String? _area;
   PrayerTime? _prayer;
-  Duration? _offset;
+  Duration? _offset = Duration.zero;
   bool _relative = false;
+  bool _outsideDay = false;
 
   @override
   void initState() {
@@ -114,11 +124,46 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     }
   }
 
+  List<DateTime> _candidateDates() {
+    final browsed = widget.browsedDates;
+    if (browsed == null) return [widget.date];
+    if (_relative) {
+      final prayer = _prayer;
+      final offset = _offset;
+      return prayer == null || offset == null
+          ? []
+          : browsed.relative(prayer, offset);
+    }
+    final minute = _start;
+    return minute == null ? [] : browsed.fixed(minute);
+  }
+
   Future<void> _save() async {
     final form = _form.currentState!;
     if (!form.validate()) return;
     form.save();
     FocusScope.of(context).unfocus();
+    final candidates = _candidateDates();
+    if (candidates.isEmpty) {
+      setState(() => _outsideDay = true);
+      return;
+    }
+    final date = candidates.length == 1
+        ? candidates.single
+        : await showDialog<DateTime>(
+            context: context,
+            builder: (context) => SimpleDialog(
+              title: Text(AppLocalizations.of(context).plannerChooseCivilDate),
+              children: [
+                for (final date in candidates)
+                  SimpleDialogOption(
+                    onPressed: () => Navigator.of(context).pop(date),
+                    child: Text(plannerFullDateLabel(context, date)),
+                  ),
+              ],
+            ),
+          );
+    if (!mounted || date == null) return;
     final saved = await ref
         .read(addPlannerActivityViewModelProvider.notifier)
         .save((
@@ -127,11 +172,11 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
           duration: _duration!,
           start: _relative
               ? PlannerPrayerStart(
-                  date: widget.date,
+                  date: date,
                   prayer: _prayer!,
                   offset: _offset!,
                 )
-              : PlannerFixedStart(date: widget.date, minuteOfDay: _start!),
+              : PlannerFixedStart(date: date, minuteOfDay: _start!),
         ), id: widget.activity?.id);
     if (mounted && saved) Navigator.of(context).pop(true);
   }
@@ -144,12 +189,18 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     final draft = widget.activity?.draft;
     final initialStart = draft?.start;
     final initialArea = draft?.categoryKey;
+    final browsed = widget.browsedDates;
+    final candidates = _candidateDates();
     return Form(
       key: _form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(DateFormat.yMd(l10n.localeName).format(widget.date)),
+          if (browsed == null)
+            Text(DateFormat.yMd(l10n.localeName).format(widget.date))
+          else
+            for (final date in candidates.isEmpty ? [widget.date] : candidates)
+              Text(plannerFullDateLabel(context, date)),
           const SizedBox(height: VaslSpace.s16),
           TextFormField(
             key: const Key('activity-name'),
@@ -195,13 +246,16 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
               itemHeight: null,
               items: [
                 for (final prayer in PrayerTime.values)
-                  if (prayer != PrayerTime.sunrise)
+                  if (prayer != PrayerTime.sunrise &&
+                      (browsed == null || browsed.prayers.contains(prayer)))
                     DropdownMenuItem(
                       value: prayer,
                       child: Text(prayerName(l10n, prayer)),
                     ),
               ],
-              onChanged: editable ? (value) => _prayer = value : null,
+              onChanged: editable
+                  ? (value) => setState(() => _prayer = value)
+                  : null,
               validator: (value) =>
                   value == null ? l10n.plannerPrayerRequired : null,
             ),
@@ -218,6 +272,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
                   ? l10n.plannerOffsetError
                   : null,
               onSaved: (value) => _offset = _signedMinutes(value),
+              onChanged: browsed == null
+                  ? null
+                  : (value) => setState(() => _offset = _signedMinutes(value)),
             ),
           ] else
             TextFormField(
@@ -232,6 +289,14 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
               validator: (value) =>
                   _minuteOfDay(value) == null ? l10n.activityTimeError : null,
               onSaved: (value) => _start = _minuteOfDay(value),
+              onChanged: browsed == null
+                  ? null
+                  : (value) => setState(() => _start = _minuteOfDay(value)),
+            ),
+          if (_outsideDay && candidates.isEmpty)
+            Semantics(
+              liveRegion: true,
+              child: Text(l10n.plannerStartOutsideDay),
             ),
           const SizedBox(height: VaslSpace.s16),
           TextFormField(

@@ -424,6 +424,61 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plannerNextMonth => 'Следующий месяц';
 
   @override
+  String plannerMonthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'январь',
+      'm2': 'февраль',
+      'm3': 'март',
+      'm4': 'апрель',
+      'm5': 'май',
+      'm6': 'июнь',
+      'm7': 'июль',
+      'm8': 'август',
+      'm9': 'сентябрь',
+      'm10': 'октябрь',
+      'm11': 'ноябрь',
+      'other': 'декабрь',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeekdayName(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      'd1': 'понедельник',
+      'd2': 'вторник',
+      'd3': 'среда',
+      'd4': 'четверг',
+      'd5': 'пятница',
+      'd6': 'суббота',
+      'other': 'воскресенье',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerMonthHeading(Object month, Object year) {
+    return '$month $year';
+  }
+
+  @override
+  String plannerFullDate(
+    Object day,
+    Object month,
+    Object weekday,
+    Object year,
+  ) {
+    return '$weekday, $day $month $year г.';
+  }
+
+  @override
+  String get plannerChooseCivilDate => 'Выберите дату занятия';
+
+  @override
+  String get plannerStartOutsideDay =>
+      'Выберите время начала в пределах этого дня плана.';
+
+  @override
   String get plannerTimelineLoading => 'Загрузка плана дня…';
 
   @override

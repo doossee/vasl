@@ -3,13 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
+import 'planner_calendar_labels.dart';
 
 typedef PlannerMonthChoice = ({DateTime? date});
 
 class PlannerMonthPicker extends StatefulWidget {
-  const PlannerMonthPicker({super.key, required this.selected});
+  const PlannerMonthPicker({
+    super.key,
+    required this.initialMonth,
+    required this.selected,
+  });
 
-  final DateTime selected;
+  final DateTime initialMonth;
+  final DateTime? selected;
 
   @override
   State<PlannerMonthPicker> createState() => _PlannerMonthPickerState();
@@ -17,8 +23,8 @@ class PlannerMonthPicker extends StatefulWidget {
 
 class _PlannerMonthPickerState extends State<PlannerMonthPicker> {
   late DateTime _month = DateTime.utc(
-    widget.selected.year,
-    widget.selected.month,
+    widget.initialMonth.year,
+    widget.initialMonth.month,
   );
 
   void _moveMonth(int delta) => setState(() {
@@ -44,65 +50,107 @@ class _PlannerMonthPickerState extends State<PlannerMonthPicker> {
         toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
       ),
       body: SafeArea(
-        child: ListView(
-          key: const Key('planner-month-grid'),
-          children: [
-            Row(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final grid =
+                constraints.maxWidth >=
+                daysPerWeek * VaslSize.target +
+                    (daysPerWeek - 1) * VaslSpace.s8;
+            return ListView(
+              key: const Key('planner-month-grid'),
+              padding: grid
+                  ? EdgeInsets.zero
+                  : const EdgeInsets.symmetric(
+                      horizontal: VaslSpace.screenEdge,
+                    ),
               children: [
-                IconButton(
-                  tooltip: l10n.plannerPreviousMonth,
-                  onPressed: () => _moveMonth(-1),
-                  icon: const Icon(Icons.chevron_left),
+                Row(
+                  children: [
+                    IconButton(
+                      tooltip: l10n.plannerPreviousMonth,
+                      onPressed: () => _moveMonth(-1),
+                      icon: const Icon(Icons.chevron_left),
+                    ),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        liveRegion: true,
+                        child: Text(
+                          plannerMonthLabel(context, _month),
+                          style: theme.titleMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: l10n.plannerNextMonth,
+                      onPressed: () => _moveMonth(1),
+                      icon: const Icon(Icons.chevron_right),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    liveRegion: true,
-                    child: Text(
-                      material.formatMonthYear(_month),
-                      style: theme.titleMedium,
-                      textAlign: TextAlign.center,
+                const SizedBox(height: VaslSpace.s8),
+                if (grid) ...[
+                  ExcludeSemantics(
+                    child: Row(
+                      children: [
+                        for (var col = 0; col < daysPerWeek; col++) ...[
+                          if (col > 0) const SizedBox(width: VaslSpace.s8),
+                          Expanded(
+                            child: Text(
+                              plannerNarrowWeekday(
+                                context,
+                                col + DateTime.monday,
+                              ),
+                              textAlign: TextAlign.center,
+                              style: theme.bodySmall?.copyWith(
+                                color: colors.muted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
-                ),
-                IconButton(
-                  tooltip: l10n.plannerNextMonth,
-                  onPressed: () => _moveMonth(1),
-                  icon: const Icon(Icons.chevron_right),
-                ),
+                  for (
+                    var row = 0;
+                    row * daysPerWeek < leading + dayCount;
+                    row++
+                  ) ...[
+                    const SizedBox(height: VaslSpace.s8),
+                    Row(
+                      children: [
+                        for (var col = 0; col < daysPerWeek; col++) ...[
+                          if (col > 0) const SizedBox(width: VaslSpace.s8),
+                          Expanded(
+                            child: _cell(
+                              context,
+                              row * daysPerWeek + col - leading + 1,
+                              dayCount,
+                              material,
+                              colors,
+                              compact: false,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                ] else
+                  for (var day = 1; day <= dayCount; day++) ...[
+                    if (day > 1) const SizedBox(height: VaslSpace.s8),
+                    _cell(
+                      context,
+                      day,
+                      dayCount,
+                      material,
+                      colors,
+                      compact: true,
+                    ),
+                  ],
               ],
-            ),
-            const SizedBox(height: VaslSpace.s8),
-            ExcludeSemantics(
-              child: Row(
-                children: [
-                  for (var col = 0; col < daysPerWeek; col++)
-                    Expanded(
-                      child: Text(
-                        material.narrowWeekdays[(col + DateTime.monday) %
-                            daysPerWeek],
-                        textAlign: TextAlign.center,
-                        style: theme.bodySmall?.copyWith(color: colors.muted),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            for (var row = 0; row * daysPerWeek < leading + dayCount; row++)
-              Row(
-                children: [
-                  for (var col = 0; col < daysPerWeek; col++)
-                    Expanded(
-                      child: _cell(
-                        row * daysPerWeek + col - leading + 1,
-                        dayCount,
-                        material,
-                        colors,
-                      ),
-                    ),
-                ],
-              ),
-          ],
+            );
+          },
         ),
       ),
       bottomNavigationBar: SafeArea(
@@ -121,27 +169,37 @@ class _PlannerMonthPickerState extends State<PlannerMonthPicker> {
   }
 
   Widget _cell(
+    BuildContext context,
     int day,
     int dayCount,
     MaterialLocalizations material,
-    VaslColors colors,
-  ) {
+    VaslColors colors, {
+    required bool compact,
+  }) {
     if (day < 1 || day > dayCount) return const SizedBox.shrink();
     final date = DateTime.utc(_month.year, _month.month, day);
     final selected = date == widget.selected;
+    final label = plannerFullDateLabel(context, date);
     return MergeSemantics(
       child: Semantics(
-        label: material.formatFullDate(date),
+        label: label,
         selected: selected,
         child: TextButton(
           key: ValueKey(('planner-month-day', date)),
           onPressed: () => _choose(date),
           style: TextButton.styleFrom(
             minimumSize: const Size(VaslSize.target, VaslSize.target),
-            padding: EdgeInsets.zero,
+            alignment: compact
+                ? AlignmentDirectional.centerStart
+                : Alignment.center,
+            padding: compact
+                ? const EdgeInsets.symmetric(horizontal: VaslSpace.s12)
+                : EdgeInsets.zero,
             side: selected ? BorderSide(color: colors.accent) : null,
           ),
-          child: ExcludeSemantics(child: Text(material.formatDecimal(day))),
+          child: ExcludeSemantics(
+            child: Text(compact ? label : material.formatDecimal(day)),
+          ),
         ),
       ),
     );

@@ -9,11 +9,13 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../../prayer/widgets/prayer_time_labels.dart';
+import '../view_models/browsed_planner_activity_dates.dart';
 import '../view_models/habit_analytics_date.dart';
 import '../view_models/planner_timeline_view_model.dart';
 import 'add_planner_activity_screen.dart';
 import 'habit_life_area.dart';
 import 'planner_activity_detail_screen.dart';
+import 'planner_calendar_labels.dart';
 import 'planner_month_picker.dart';
 
 class PlannerTimelineScreen extends ConsumerWidget {
@@ -42,29 +44,36 @@ class PlannerTimelineScreen extends ConsumerWidget {
         title: Text(l10n.plannerTimelineTitle, maxLines: 2),
         toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
         actions: [
-          if (date != null)
-            Tooltip(
-              message: l10n.plannerBrowseDates,
-              excludeFromSemantics: true,
-              child: Semantics(
-                label: l10n.plannerBrowseDates,
-                child: IconButton(
-                  key: const Key('planner-browse-dates'),
-                  icon: const Icon(Icons.calendar_month_outlined),
-                  onPressed: () async {
-                    final choice = await Navigator.of(context)
-                        .push<PlannerMonthChoice>(
-                          MaterialPageRoute(
-                            builder: (_) => PlannerMonthPicker(selected: date),
+          Tooltip(
+            message: l10n.plannerBrowseDates,
+            excludeFromSemantics: true,
+            child: Semantics(
+              label: l10n.plannerBrowseDates,
+              child: IconButton(
+                key: const Key('planner-browse-dates'),
+                icon: const Icon(Icons.calendar_month_outlined),
+                onPressed: () async {
+                  final initialMonth =
+                      date ??
+                      ref
+                          .read(plannerTimelineViewModelProvider.notifier)
+                          .fallbackPickerMonth();
+                  final choice = await Navigator.of(context)
+                      .push<PlannerMonthChoice>(
+                        MaterialPageRoute(
+                          builder: (_) => PlannerMonthPicker(
+                            initialMonth: initialMonth,
+                            selected: date,
                           ),
-                        );
-                    if (context.mounted && choice != null) {
-                      selectDate(choice.date);
-                    }
-                  },
-                ),
+                        ),
+                      );
+                  if (context.mounted && choice != null) {
+                    selectDate(choice.date);
+                  }
+                },
               ),
             ),
+          ),
         ],
       ),
       body: SafeArea(
@@ -73,7 +82,7 @@ class PlannerTimelineScreen extends ConsumerWidget {
           children: [
             if (date != null)
               Text(
-                MaterialLocalizations.of(context).formatFullDate(date),
+                plannerFullDateLabel(context, date),
                 key: const Key('planner-opening-date'),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
@@ -99,7 +108,13 @@ class PlannerTimelineScreen extends ConsumerWidget {
                         .retry,
                   ),
                 ],
-                final day => _dayWidgets(context, day, snapshot.city, ref),
+                final day => _dayWidgets(
+                  context,
+                  day,
+                  snapshot.city,
+                  ref,
+                  browsedDate: selected,
+                ),
               },
               skipLoadingOnRefresh: keepRows,
               loading: () => [
@@ -146,8 +161,9 @@ List<Widget> _dayWidgets(
   BuildContext context,
   PlannerDay day,
   PrayerCity? city,
-  WidgetRef ref,
-) {
+  WidgetRef ref, {
+  required DateTime? browsedDate,
+}) {
   final l10n = AppLocalizations.of(context);
   final material = MaterialLocalizations.of(context);
   final theme = Theme.of(context).textTheme;
@@ -176,7 +192,16 @@ List<Widget> _dayWidgets(
         onPressed: () async {
           final added = await Navigator.of(context).push<bool>(
             MaterialPageRoute(
-              builder: (_) => const AddPlannerActivityScreen(allowPrayer: true),
+              builder: (_) => AddPlannerActivityScreen(
+                allowPrayer: true,
+                initialDate: browsedDate,
+                browsedDates:
+                    browsedDate != null &&
+                        city != null &&
+                        day.intervals.isNotEmpty
+                    ? BrowsedPlannerActivityDates(day, city.timeZoneId)
+                    : null,
+              ),
             ),
           );
           if (context.mounted && added == true) {
