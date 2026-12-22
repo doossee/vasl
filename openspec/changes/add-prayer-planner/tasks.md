@@ -6,7 +6,7 @@
 
 ## 2. Timeline (#56, NodirbekXaydarov)
 
-- [ ] 2.1 Test that activities and the active interval follow the selected sunset-to-sunset day, then render them.
+- [x] 2.1 Test that activities and the active interval follow the selected sunset-to-sunset day, then render them.
 
 ## 3. One-off activity editor (#57, NodirbekXaydarov)
 

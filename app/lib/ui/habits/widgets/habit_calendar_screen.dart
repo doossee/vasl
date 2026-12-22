@@ -11,6 +11,7 @@ import '../../core/theme/vasl_tokens.dart';
 import '../view_models/habit_calendar_view_model.dart';
 import 'analytics_empty_example.dart';
 import 'habit_analysis_screen.dart';
+import 'planner_timeline_screen.dart';
 
 class HabitCalendarScreen extends ConsumerWidget {
   const HabitCalendarScreen({super.key});
@@ -24,6 +25,14 @@ class HabitCalendarScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.habitCalendarTitle),
         actions: [
+          IconButton(
+            key: const Key('open-planner-timeline'),
+            tooltip: l10n.plannerTimelineTitle,
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => const PlannerTimelineScreen()),
+            ),
+            icon: const Icon(Icons.event_note_outlined),
+          ),
           IconButton(
             key: const Key('open-habit-analysis'),
             tooltip: l10n.habitAnalysisTitle,

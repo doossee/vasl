@@ -378,6 +378,33 @@ class AppLocalizationsUz extends AppLocalizations {
   String get habitCalendarTitle => 'Odatlar';
 
   @override
+  String get plannerTimelineTitle => 'Kun rejasi';
+
+  @override
+  String get plannerTimelineLoading => 'Kun rejasi yuklanmoqda…';
+
+  @override
+  String get plannerTimelineError => 'Kun rejasini yuklab bo‘lmadi.';
+
+  @override
+  String get plannerTimelineUnavailable =>
+      'Bu reja kuni uchun namoz vaqtlari mavjud emas.';
+
+  @override
+  String get plannerTimelineEmpty =>
+      'Bu kunga hech qanday mashg‘ulot rejalashtirilmagan.';
+
+  @override
+  String get plannerTimelineCurrent => 'Joriy oraliq';
+
+  @override
+  String get plannerTimelineUnresolved =>
+      'Boshlanish vaqti belgilanmagan mashg‘ulotlar';
+
+  @override
+  String get plannerTimelineOtherArea => 'Hayotning boshqa sohasi';
+
+  @override
   String habitCalendarGridDays(int days) {
     return 'Oxirgi $days yakunlangan kun';
   }
@@ -935,6 +962,33 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get habitCalendarTitle => 'Одатлар';
+
+  @override
+  String get plannerTimelineTitle => 'Кун режаси';
+
+  @override
+  String get plannerTimelineLoading => 'Кун режаси юкланмоқда…';
+
+  @override
+  String get plannerTimelineError => 'Кун режасини юклаб бўлмади.';
+
+  @override
+  String get plannerTimelineUnavailable =>
+      'Бу режа куни учун намоз вақтлари мавжуд эмас.';
+
+  @override
+  String get plannerTimelineEmpty =>
+      'Бу кунга ҳеч қандай машғулот режалаштирилмаган.';
+
+  @override
+  String get plannerTimelineCurrent => 'Жорий оралиқ';
+
+  @override
+  String get plannerTimelineUnresolved =>
+      'Бошланиш вақти белгиланмаган машғулотлар';
+
+  @override
+  String get plannerTimelineOtherArea => 'Ҳаётнинг бошқа соҳаси';
 
   @override
   String habitCalendarGridDays(int days) {

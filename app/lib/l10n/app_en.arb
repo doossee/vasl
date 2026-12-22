@@ -326,6 +326,14 @@
     }
   },
   "habitCalendarTitle": "Habits",
+  "plannerTimelineTitle": "Day planner",
+  "plannerTimelineLoading": "Loading the planner…",
+  "plannerTimelineError": "Could not load the planner.",
+  "plannerTimelineUnavailable": "Prayer times for this planner day are unavailable.",
+  "plannerTimelineEmpty": "No activities planned for this day.",
+  "plannerTimelineCurrent": "Current interval",
+  "plannerTimelineUnresolved": "Activities without a start time",
+  "plannerTimelineOtherArea": "Other life area",
   "habitCalendarGridDays": "Last {days} closed days",
   "@habitCalendarGridDays": {
     "placeholders": {
