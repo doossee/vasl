@@ -14,6 +14,7 @@ import '../view_models/planner_timeline_view_model.dart';
 import 'add_planner_activity_screen.dart';
 import 'habit_life_area.dart';
 import 'planner_activity_detail_screen.dart';
+import 'planner_month_picker.dart';
 
 class PlannerTimelineScreen extends ConsumerWidget {
   const PlannerTimelineScreen({super.key});
@@ -22,46 +23,104 @@ class PlannerTimelineScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(plannerTimelineViewModelProvider);
+    final selected = ref.watch(plannerDateSelectionProvider);
+    final keepRows =
+        state.isRefreshing &&
+        ref
+            .read(plannerTimelineViewModelProvider.notifier)
+            .canKeepRows(state.value, selected);
+    final date =
+        selected ?? (keepRows ? state.value : state.asData?.value)?.date;
+
+    void selectDate(DateTime? date) {
+      ref.read(plannerDateSelectionProvider.notifier).select(date);
+      if (date == selected) ref.invalidate(plannerTimelineViewModelProvider);
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.plannerTimelineTitle, maxLines: 2),
         toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
+        actions: [
+          if (date != null)
+            Tooltip(
+              message: l10n.plannerBrowseDates,
+              excludeFromSemantics: true,
+              child: Semantics(
+                label: l10n.plannerBrowseDates,
+                child: IconButton(
+                  key: const Key('planner-browse-dates'),
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  onPressed: () async {
+                    final choice = await Navigator.of(context)
+                        .push<PlannerMonthChoice>(
+                          MaterialPageRoute(
+                            builder: (_) => PlannerMonthPicker(selected: date),
+                          ),
+                        );
+                    if (context.mounted && choice != null) {
+                      selectDate(choice.date);
+                    }
+                  },
+                ),
+              ),
+            ),
+        ],
       ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(VaslSpace.screenEdge),
-          children: state.when(
-            data: (snapshot) => snapshot == null
-                ? [
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(l10n.plannerTimelineUnavailable),
-                    ),
-                    _Retry(
-                      onPressed: ref
-                          .read(plannerTimelineViewModelProvider.notifier)
-                          .retry,
-                    ),
-                  ]
-                : _dayWidgets(context, snapshot.day, snapshot.city, ref),
-            loading: () => [
-              Semantics(
-                liveRegion: true,
-                child: Text(l10n.plannerTimelineLoading),
+          children: [
+            if (date != null)
+              Text(
+                MaterialLocalizations.of(context).formatFullDate(date),
+                key: const Key('planner-opening-date'),
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-            ],
-            error: (_, _) => [
-              Semantics(
-                liveRegion: true,
-                child: Text(l10n.plannerTimelineError),
+            if (selected != null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const Key('planner-return-today'),
+                  onPressed: () => selectDate(null),
+                  child: Text(l10n.prayerToday),
+                ),
               ),
-              _Retry(
-                onPressed: ref
-                    .read(plannerTimelineViewModelProvider.notifier)
-                    .retry,
-              ),
-            ],
-          ),
+            ...state.when(
+              data: (snapshot) => switch (snapshot.day) {
+                null => [
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(l10n.plannerTimelineUnavailable),
+                  ),
+                  _Retry(
+                    onPressed: ref
+                        .read(plannerTimelineViewModelProvider.notifier)
+                        .retry,
+                  ),
+                ],
+                final day => _dayWidgets(context, day, snapshot.city, ref),
+              },
+              skipLoadingOnRefresh: keepRows,
+              loading: () => [
+                Semantics(
+                  liveRegion: true,
+                  child: Text(l10n.plannerTimelineLoading),
+                ),
+              ],
+              error: (_, _) => [
+                Semantics(
+                  liveRegion: true,
+                  child: Text(l10n.plannerTimelineError),
+                ),
+                _Retry(
+                  onPressed: ref
+                      .read(plannerTimelineViewModelProvider.notifier)
+                      .retry,
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -105,11 +164,6 @@ List<Widget> _dayWidgets(
   }
 
   return [
-    Text(
-      material.formatFullDate(day.date),
-      key: const Key('planner-opening-date'),
-      style: theme.titleLarge,
-    ),
     if (day.activities.isEmpty && day.unresolved.isEmpty) ...[
       const SizedBox(height: VaslSpace.s8),
       Text(l10n.plannerTimelineEmpty),

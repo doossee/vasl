@@ -18,4 +18,4 @@
 
 ## 5. Date navigation (#62, NodirbekXaydarov)
 
-- [ ] 5.1 Test changing dates and returning to Today with synthetic Maghrib boundaries, then implement month navigation.
+- [x] 5.1 Test changing dates and returning to Today with synthetic Maghrib boundaries, then implement month navigation.

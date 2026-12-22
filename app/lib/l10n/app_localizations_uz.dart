@@ -381,6 +381,15 @@ class AppLocalizationsUz extends AppLocalizations {
   String get plannerTimelineTitle => 'Kun rejasi';
 
   @override
+  String get plannerBrowseDates => 'Reja sanasini tanlash';
+
+  @override
+  String get plannerPreviousMonth => 'Oldingi oy';
+
+  @override
+  String get plannerNextMonth => 'Keyingi oy';
+
+  @override
   String get plannerTimelineLoading => 'Kun rejasi yuklanmoqda…';
 
   @override
@@ -1027,6 +1036,15 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get plannerTimelineTitle => 'Кун режаси';
+
+  @override
+  String get plannerBrowseDates => 'Режа санасини танлаш';
+
+  @override
+  String get plannerPreviousMonth => 'Олдинги ой';
+
+  @override
+  String get plannerNextMonth => 'Кейинги ой';
 
   @override
   String get plannerTimelineLoading => 'Кун режаси юкланмоқда…';

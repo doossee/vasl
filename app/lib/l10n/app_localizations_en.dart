@@ -403,6 +403,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannerTimelineTitle => 'Day planner';
 
   @override
+  String get plannerBrowseDates => 'Browse planner dates';
+
+  @override
+  String get plannerPreviousMonth => 'Previous month';
+
+  @override
+  String get plannerNextMonth => 'Next month';
+
+  @override
   String get plannerTimelineLoading => 'Loading the planner…';
 
   @override

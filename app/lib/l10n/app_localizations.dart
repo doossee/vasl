@@ -767,6 +767,24 @@ abstract class AppLocalizations {
   /// **'Day planner'**
   String get plannerTimelineTitle;
 
+  /// No description provided for @plannerBrowseDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse planner dates'**
+  String get plannerBrowseDates;
+
+  /// No description provided for @plannerPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get plannerPreviousMonth;
+
+  /// No description provided for @plannerNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get plannerNextMonth;
+
   /// No description provided for @plannerTimelineLoading.
   ///
   /// In en, this message translates to:

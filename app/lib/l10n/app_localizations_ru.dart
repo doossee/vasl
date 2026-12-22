@@ -415,6 +415,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plannerTimelineTitle => 'План дня';
 
   @override
+  String get plannerBrowseDates => 'Выбрать дату плана';
+
+  @override
+  String get plannerPreviousMonth => 'Предыдущий месяц';
+
+  @override
+  String get plannerNextMonth => 'Следующий месяц';
+
+  @override
   String get plannerTimelineLoading => 'Загрузка плана дня…';
 
   @override
