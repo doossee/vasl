@@ -10,6 +10,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/habit_analysis_view_model.dart';
+import 'analytics_empty_example.dart';
+import 'habit_life_area.dart';
 
 class HabitAnalysisScreen extends ConsumerWidget {
   const HabitAnalysisScreen({super.key});
@@ -80,40 +82,13 @@ class HabitAnalysisScreen extends ConsumerWidget {
   }
 }
 
-enum _LifeArea {
-  physical,
-  social,
-  financial,
-  educational,
-  spiritual;
-
-  static _LifeArea? fromCategory(String key) => switch (key) {
-    'physical' || 'health' => physical,
-    'social' => social,
-    'financial' => financial,
-    'educational' || 'learning' => educational,
-    'spiritual' => spiritual,
-    _ => null,
-  };
-
-  String label(AppLocalizations l10n) => switch (this) {
-    physical => l10n.habitAnalysisPhysical,
-    social => l10n.habitAnalysisSocial,
-    financial => l10n.habitAnalysisFinancial,
-    educational => l10n.habitAnalysisEducational,
-    spiritual => l10n.habitAnalysisSpiritual,
-  };
-
-  double get angle => 2 * math.pi * index / values.length;
-}
-
 ({List<Duration> areas, Duration other}) _groupDurations(
   Map<String, Duration> durations,
 ) {
-  final areas = List.filled(_LifeArea.values.length, Duration.zero);
+  final areas = List.filled(HabitLifeArea.values.length, Duration.zero);
   var other = Duration.zero;
   for (final entry in durations.entries) {
-    final area = _LifeArea.fromCategory(entry.key);
+    final area = HabitLifeArea.fromCategory(entry.key);
     if (area == null) {
       other += entry.value;
     } else {
@@ -231,6 +206,11 @@ List<Widget> _activityDetails(
       const SizedBox(height: VaslSpace.s4),
       Text(l10n.habitAnalysisEmpty),
     ],
+    if (snapshot.current.completedCount == 0 &&
+        (previousTotals?.completedCount ?? 0) == 0) ...[
+      const SizedBox(height: VaslSpace.s8),
+      AnalyticsEmptyExample(example: l10n.habitAnalysisExample),
+    ],
     const SizedBox(height: VaslSpace.s12),
     ExcludeSemantics(
       child: SizedBox(
@@ -238,7 +218,7 @@ List<Widget> _activityDetails(
         height: VaslSpace.s64 * 3,
         child: CustomPaint(
           key: const Key('habit-analysis-chart'),
-          painter: _LifeAreaChart(
+          painter: HabitLifeAreaChart(
             colors,
             chartValues(current.areas),
             previous == null ? null : chartValues(previous.areas),
@@ -247,7 +227,7 @@ List<Widget> _activityDetails(
       ),
     ),
     const SizedBox(height: VaslSpace.s8),
-    for (final area in _LifeArea.values)
+    for (final area in HabitLifeArea.values)
       _DurationRow(
         label: area.label(l10n),
         values: rowValues(
@@ -290,7 +270,7 @@ class _DurationRow extends StatelessWidget {
 
   final String label;
   final List<String> values;
-  final _LifeArea? area;
+  final HabitLifeArea? area;
 
   @override
   Widget build(BuildContext context) {
@@ -362,8 +342,8 @@ class _DurationRow extends StatelessWidget {
   }
 }
 
-class _LifeAreaChart extends CustomPainter {
-  const _LifeAreaChart(this.colors, this.values, this.previous);
+class HabitLifeAreaChart extends CustomPainter {
+  const HabitLifeAreaChart(this.colors, this.values, this.previous);
 
   final VaslColors colors;
   final List<double> values;
@@ -373,13 +353,13 @@ class _LifeAreaChart extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final radius = size.shortestSide / 2 - VaslSpace.s12;
-    Offset point(_LifeArea area, double fraction) =>
+    Offset point(HabitLifeArea area, double fraction) =>
         center +
         Offset(math.sin(area.angle), -math.cos(area.angle)) *
             (radius * fraction);
-    Path polygon(double Function(_LifeArea) fraction) => Path()
+    Path polygon(double Function(HabitLifeArea) fraction) => Path()
       ..addPolygon([
-        for (final area in _LifeArea.values) point(area, fraction(area)),
+        for (final area in HabitLifeArea.values) point(area, fraction(area)),
       ], true);
 
     final axis = Paint()
@@ -393,7 +373,7 @@ class _LifeAreaChart extends CustomPainter {
       ..strokeWidth = VaslSize.hairline;
     canvas.drawPath(polygon((_) => 0.5), grid);
     canvas.drawPath(polygon((_) => 1), axis);
-    for (final area in _LifeArea.values) {
+    for (final area in HabitLifeArea.values) {
       canvas.drawLine(center, point(area, 1), axis);
     }
 
@@ -404,7 +384,7 @@ class _LifeAreaChart extends CustomPainter {
       Paint()..color = colors.accent.withValues(alpha: VaslTint.glow),
     );
     canvas.drawPath(data, axis..color = colors.accent);
-    for (final area in _LifeArea.values) {
+    for (final area in HabitLifeArea.values) {
       final value = values[area.index];
       if (value > 0) {
         canvas.drawCircle(point(area, value), VaslSpace.s4, accent);
@@ -415,7 +395,7 @@ class _LifeAreaChart extends CustomPainter {
     if (prior != null) {
       final outline = axis..color = colors.text;
       canvas.drawPath(polygon((area) => prior[area.index]), outline);
-      for (final area in _LifeArea.values) {
+      for (final area in HabitLifeArea.values) {
         final value = prior[area.index];
         if (value > 0) {
           canvas.drawRect(
@@ -432,7 +412,7 @@ class _LifeAreaChart extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LifeAreaChart oldDelegate) =>
+  bool shouldRepaint(HabitLifeAreaChart oldDelegate) =>
       oldDelegate.colors != colors ||
       !listEquals(oldDelegate.values, values) ||
       !listEquals(oldDelegate.previous, previous);

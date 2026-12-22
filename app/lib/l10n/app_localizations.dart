@@ -917,6 +917,102 @@ abstract class AppLocalizations {
   /// **'No completed activity in these five areas.'**
   String get habitAnalysisEmpty;
 
+  /// No description provided for @habitCalendarExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example only: A scheduled habit such as reading can show which days you completed it.'**
+  String get habitCalendarExample;
+
+  /// No description provided for @habitAnalysisExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example only: 14 minutes of reflection would count toward Spiritual time.'**
+  String get habitAnalysisExample;
+
+  /// No description provided for @activityAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add activity'**
+  String get activityAdd;
+
+  /// No description provided for @activityAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity added.'**
+  String get activityAdded;
+
+  /// No description provided for @activityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity name'**
+  String get activityName;
+
+  /// No description provided for @activityNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an activity name.'**
+  String get activityNameError;
+
+  /// No description provided for @activityTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time (HH:mm)'**
+  String get activityTime;
+
+  /// No description provided for @activityTimeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a time between 00:00 and 23:59.'**
+  String get activityTimeError;
+
+  /// No description provided for @activityDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes'**
+  String get activityDuration;
+
+  /// No description provided for @activityDurationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive whole number of minutes.'**
+  String get activityDurationError;
+
+  /// No description provided for @activityArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Life area'**
+  String get activityArea;
+
+  /// No description provided for @activityAreaError.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a life area.'**
+  String get activityAreaError;
+
+  /// No description provided for @activitySaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get activitySaving;
+
+  /// No description provided for @activitySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the activity. Try again.'**
+  String get activitySaveError;
+
+  /// No description provided for @activityLoadingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading date…'**
+  String get activityLoadingDate;
+
+  /// No description provided for @activityDateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the date.'**
+  String get activityDateError;
+
   /// No description provided for @habitAnalysisPhysical.
   ///
   /// In en, this message translates to:

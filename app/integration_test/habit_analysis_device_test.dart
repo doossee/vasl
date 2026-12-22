@@ -86,6 +86,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('open-habits')));
     await tester.pumpAndSettle();
+    final addActivity = find.byKey(const Key('analytics-add-activity'));
+    await tester.ensureVisible(addActivity);
+    expect(
+      find.bySemanticsLabel(RegExp('^Example only: A scheduled habit')),
+      findsOneWidget,
+    );
+    await screenshot('habit-calendar-example');
     await openAnalysis();
     expect(find.text('Nov 28, 2026 – Dec 4, 2026'), findsOneWidget);
     expect(
@@ -94,6 +101,42 @@ void main() {
     );
     expect(find.text('0 min'), findsNWidgets(5));
     await screenshot('habit-analysis-empty');
+
+    await tester.ensureVisible(addActivity);
+    await tester.tap(addActivity);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('activity-name')),
+      'Reflection',
+    );
+    await tester.enterText(find.byKey(const Key('activity-time')), '09:00');
+    await tester.enterText(find.byKey(const Key('activity-duration')), '14');
+    final area = find.byKey(const Key('activity-area'));
+    await tester.ensureVisible(area);
+    await tester.tap(area);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Spiritual').last);
+    await tester.pumpAndSettle();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    final save = find.byKey(const Key('activity-save'));
+    await tester.ensureVisible(save);
+    await screenshot('habit-add-activity');
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(find.text('Analysis'), findsOneWidget);
+    final saved = (await planner.startingOnDates(
+      DateTime.utc(2026, 12, 5),
+      DateTime.utc(2026, 12, 6),
+    )).single;
+    expect(saved.draft.title, 'Reflection');
+    expect(saved.draft.categoryKey, 'spiritual');
+    expect(saved.draft.duration, const Duration(minutes: 14));
+    expect((saved.draft.start as PlannerFixedStart).minuteOfDay, 540);
+    expect(saved.completedStart, isNull);
+    ScaffoldMessenger.of(tester.element(find.text('Analysis')))
+        .hideCurrentSnackBar();
+    await tester.pumpAndSettle();
 
     await tester.pageBack();
     await tester.pumpAndSettle();

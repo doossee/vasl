@@ -478,6 +478,59 @@ class AppLocalizationsUz extends AppLocalizations {
   String get habitAnalysisEmpty => 'Bu besh sohada bajarilgan ishlar yo‘q.';
 
   @override
+  String get habitCalendarExample =>
+      'Faqat misol: kitob o‘qishni rejalashtirsangiz, qaysi kunlari o‘qiganingiz bu yerda ko‘rinadi.';
+
+  @override
+  String get habitAnalysisExample =>
+      'Faqat misol: 14 daqiqa tafakkur ma’naviy sohaga qo‘shiladi.';
+
+  @override
+  String get activityAdd => 'Mashg‘ulot qo‘shish';
+
+  @override
+  String get activityAdded => 'Mashg‘ulot qo‘shildi.';
+
+  @override
+  String get activityName => 'Mashg‘ulot nomi';
+
+  @override
+  String get activityNameError => 'Mashg‘ulot nomini kiriting.';
+
+  @override
+  String get activityTime => 'Boshlanish vaqti (SS:dd)';
+
+  @override
+  String get activityTimeError =>
+      '00:00 dan 23:59 gacha bo‘lgan vaqtni kiriting.';
+
+  @override
+  String get activityDuration => 'Davomiyligi (daqiqa)';
+
+  @override
+  String get activityDurationError =>
+      'Daqiqalar sonini noldan katta butun son bilan kiriting.';
+
+  @override
+  String get activityArea => 'Hayot sohasi';
+
+  @override
+  String get activityAreaError => 'Hayot sohasini tanlang.';
+
+  @override
+  String get activitySaving => 'Saqlanmoqda…';
+
+  @override
+  String get activitySaveError =>
+      'Mashg‘ulotni saqlab bo‘lmadi. Qayta urinib ko‘ring.';
+
+  @override
+  String get activityLoadingDate => 'Sana yuklanmoqda…';
+
+  @override
+  String get activityDateError => 'Sanani yuklab bo‘lmadi.';
+
+  @override
   String get habitAnalysisPhysical => 'Jismoniy';
 
   @override
@@ -982,6 +1035,59 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get habitAnalysisEmpty => 'Бу беш соҳада бажарилган ишлар йўқ.';
+
+  @override
+  String get habitCalendarExample =>
+      'Фақат мисол: китоб ўқишни режалаштирсангиз, қайси кунлари ўқиганингиз бу ерда кўринади.';
+
+  @override
+  String get habitAnalysisExample =>
+      'Фақат мисол: 14 дақиқа тафаккур маънавий соҳага қўшилади.';
+
+  @override
+  String get activityAdd => 'Машғулот қўшиш';
+
+  @override
+  String get activityAdded => 'Машғулот қўшилди.';
+
+  @override
+  String get activityName => 'Машғулот номи';
+
+  @override
+  String get activityNameError => 'Машғулот номини киритинг.';
+
+  @override
+  String get activityTime => 'Бошланиш вақти (СС:дд)';
+
+  @override
+  String get activityTimeError =>
+      '00:00 дан 23:59 гача бўлган вақтни киритинг.';
+
+  @override
+  String get activityDuration => 'Давомийлиги (дақиқа)';
+
+  @override
+  String get activityDurationError =>
+      'Дақиқалар сонини нолдан катта бутун сон билан киритинг.';
+
+  @override
+  String get activityArea => 'Ҳаёт соҳаси';
+
+  @override
+  String get activityAreaError => 'Ҳаёт соҳасини танланг.';
+
+  @override
+  String get activitySaving => 'Сақланмоқда…';
+
+  @override
+  String get activitySaveError =>
+      'Машғулотни сақлаб бўлмади. Қайта уриниб кўринг.';
+
+  @override
+  String get activityLoadingDate => 'Сана юкланмоқда…';
+
+  @override
+  String get activityDateError => 'Санани юклаб бўлмади.';
 
   @override
   String get habitAnalysisPhysical => 'Жисмоний';
