@@ -3,25 +3,40 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/planner_activity.dart';
+import '../../../domain/models/prayer_timetable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
+import '../../prayer/widgets/prayer_time_labels.dart';
 import '../view_models/add_planner_activity_view_model.dart';
 import 'habit_life_area.dart';
 
 class AddPlannerActivityScreen extends ConsumerWidget {
-  const AddPlannerActivityScreen({super.key});
+  const AddPlannerActivityScreen({
+    super.key,
+    this.activity,
+    this.allowPrayer = false,
+  });
+
+  final PlannerActivity? activity;
+  final bool allowPrayer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final date = ref.watch(activityEntryDateProvider);
+    final initialDate = activity?.draft.start.date;
+    final date = initialDate == null
+        ? ref.watch(activityEntryDateProvider)
+        : AsyncData(initialDate);
     final saving = ref.watch(addPlannerActivityViewModelProvider).isLoading;
     return PopScope(
       canPop: !saving,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.activityAdd, maxLines: 2),
+          title: Text(
+            activity == null ? l10n.activityAdd : l10n.plannerEditActivity,
+            maxLines: 2,
+          ),
           toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
           automaticallyImplyLeading: !saving,
         ),
@@ -29,7 +44,13 @@ class AddPlannerActivityScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.all(VaslSpace.screenEdge),
             children: date.when(
-              data: (date) => [_ActivityForm(date: date)],
+              data: (date) => [
+                _ActivityForm(
+                  date: date,
+                  activity: activity,
+                  allowPrayer: allowPrayer || activity != null,
+                ),
+              ],
               loading: () => [
                 Semantics(
                   liveRegion: true,
@@ -58,9 +79,15 @@ class AddPlannerActivityScreen extends ConsumerWidget {
 }
 
 class _ActivityForm extends ConsumerStatefulWidget {
-  const _ActivityForm({required this.date});
+  const _ActivityForm({
+    required this.date,
+    required this.activity,
+    required this.allowPrayer,
+  });
 
   final DateTime date;
+  final PlannerActivity? activity;
+  final bool allowPrayer;
 
   @override
   ConsumerState<_ActivityForm> createState() => _ActivityFormState();
@@ -71,7 +98,21 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
   String _title = '';
   int? _start;
   Duration? _duration;
-  HabitLifeArea? _area;
+  String? _area;
+  PrayerTime? _prayer;
+  Duration? _offset;
+  bool _relative = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final draft = widget.activity?.draft;
+    _area = draft?.categoryKey;
+    if (draft?.start case PlannerPrayerStart(:final prayer)) {
+      _relative = true;
+      _prayer = prayer;
+    }
+  }
 
   Future<void> _save() async {
     final form = _form.currentState!;
@@ -82,10 +123,16 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
         .read(addPlannerActivityViewModelProvider.notifier)
         .save((
           title: _title,
-          categoryKey: _area!.name,
+          categoryKey: _area!,
           duration: _duration!,
-          start: PlannerFixedStart(date: widget.date, minuteOfDay: _start!),
-        ));
+          start: _relative
+              ? PlannerPrayerStart(
+                  date: widget.date,
+                  prayer: _prayer!,
+                  offset: _offset!,
+                )
+              : PlannerFixedStart(date: widget.date, minuteOfDay: _start!),
+        ), id: widget.activity?.id);
     if (mounted && saved) Navigator.of(context).pop(true);
   }
 
@@ -94,6 +141,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(addPlannerActivityViewModelProvider);
     final editable = !state.isLoading;
+    final draft = widget.activity?.draft;
+    final initialStart = draft?.start;
+    final initialArea = draft?.categoryKey;
     return Form(
       key: _form,
       child: Column(
@@ -103,6 +153,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
           const SizedBox(height: VaslSpace.s16),
           TextFormField(
             key: const Key('activity-name'),
+            initialValue: draft?.title,
             decoration: InputDecoration(labelText: l10n.activityName),
             enabled: editable,
             textInputAction: TextInputAction.next,
@@ -111,19 +162,81 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
             onSaved: (value) => _title = value!.trim(),
           ),
           const SizedBox(height: VaslSpace.s16),
-          TextFormField(
-            key: const Key('activity-time'),
-            decoration: InputDecoration(labelText: l10n.activityTime),
-            enabled: editable,
-            keyboardType: TextInputType.datetime,
-            textInputAction: TextInputAction.next,
-            validator: (value) =>
-                _minuteOfDay(value) == null ? l10n.activityTimeError : null,
-            onSaved: (value) => _start = _minuteOfDay(value),
-          ),
+          if (widget.allowPrayer) ...[
+            Wrap(
+              spacing: VaslSpace.s8,
+              children: [
+                ChoiceChip(
+                  label: Text(l10n.plannerFixedTime),
+                  selected: !_relative,
+                  onSelected: editable
+                      ? (_) => setState(() => _relative = false)
+                      : null,
+                ),
+                ChoiceChip(
+                  label: Text(l10n.plannerPrayerRelative),
+                  selected: _relative,
+                  onSelected: editable
+                      ? (_) => setState(() => _relative = true)
+                      : null,
+                ),
+              ],
+            ),
+            const SizedBox(height: VaslSpace.s16),
+          ],
+          if (_relative) ...[
+            DropdownButtonFormField<PrayerTime>(
+              key: const Key('activity-prayer'),
+              initialValue: _prayer,
+              decoration: InputDecoration(
+                labelText: l10n.plannerPrayerRelative,
+              ),
+              isExpanded: true,
+              itemHeight: null,
+              items: [
+                for (final prayer in PrayerTime.values)
+                  if (prayer != PrayerTime.sunrise)
+                    DropdownMenuItem(
+                      value: prayer,
+                      child: Text(prayerName(l10n, prayer)),
+                    ),
+              ],
+              onChanged: editable ? (value) => _prayer = value : null,
+              validator: (value) =>
+                  value == null ? l10n.plannerPrayerRequired : null,
+            ),
+            const SizedBox(height: VaslSpace.s16),
+            TextFormField(
+              key: const Key('activity-offset'),
+              initialValue: initialStart is PlannerPrayerStart
+                  ? '${initialStart.offset.inMinutes}'
+                  : '0',
+              decoration: InputDecoration(labelText: l10n.plannerPrayerOffset),
+              enabled: editable,
+              keyboardType: const TextInputType.numberWithOptions(signed: true),
+              validator: (value) => _signedMinutes(value) == null
+                  ? l10n.plannerOffsetError
+                  : null,
+              onSaved: (value) => _offset = _signedMinutes(value),
+            ),
+          ] else
+            TextFormField(
+              key: const Key('activity-time'),
+              initialValue: initialStart is PlannerFixedStart
+                  ? _clockText(initialStart.minuteOfDay)
+                  : null,
+              decoration: InputDecoration(labelText: l10n.activityTime),
+              enabled: editable,
+              keyboardType: TextInputType.datetime,
+              textInputAction: TextInputAction.next,
+              validator: (value) =>
+                  _minuteOfDay(value) == null ? l10n.activityTimeError : null,
+              onSaved: (value) => _start = _minuteOfDay(value),
+            ),
           const SizedBox(height: VaslSpace.s16),
           TextFormField(
             key: const Key('activity-duration'),
+            initialValue: draft == null ? null : '${draft.duration.inMinutes}',
             decoration: InputDecoration(labelText: l10n.activityDuration),
             enabled: editable,
             keyboardType: TextInputType.number,
@@ -133,14 +246,27 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
             onSaved: (value) => _duration = _positiveDuration(value),
           ),
           const SizedBox(height: VaslSpace.s16),
-          DropdownButtonFormField<HabitLifeArea>(
+          DropdownButtonFormField<String>(
             key: const Key('activity-area'),
+            initialValue: initialArea,
             decoration: InputDecoration(labelText: l10n.activityArea),
             isExpanded: true,
             itemHeight: null,
             items: [
               for (final area in HabitLifeArea.values)
-                DropdownMenuItem(value: area, child: Text(area.label(l10n))),
+                DropdownMenuItem(
+                  value: area.name,
+                  child: Text(area.label(l10n)),
+                ),
+              if (initialArea != null &&
+                  !HabitLifeArea.values.any((area) => area.name == initialArea))
+                DropdownMenuItem(
+                  value: initialArea,
+                  child: Text(
+                    HabitLifeArea.fromCategory(initialArea)?.label(l10n) ??
+                        l10n.plannerTimelineOtherArea,
+                  ),
+                ),
             ],
             onChanged: editable ? (value) => _area = value : null,
             validator: (value) => value == null ? l10n.activityAreaError : null,
@@ -171,6 +297,19 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
       ),
     );
   }
+}
+
+String _clockText(int minute) {
+  final hours = minute ~/ Duration.minutesPerHour;
+  final minutes = minute % Duration.minutesPerHour;
+  return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}';
+}
+
+Duration? _signedMinutes(String? value) {
+  final minutes = int.tryParse(value?.trim() ?? '', radix: 10);
+  if (minutes == null) return null;
+  final duration = Duration(minutes: minutes);
+  return duration.inMinutes == minutes ? duration : null;
 }
 
 final _timePattern = RegExp(r'^(\d{1,2}):(\d{2})$');

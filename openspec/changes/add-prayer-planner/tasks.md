@@ -10,7 +10,7 @@
 
 ## 3. One-off activity editor (#57, NodirbekXaydarov)
 
-- [ ] 3.1 Test add, edit, complete, reopen and remove with a provider override, then implement the editor flow.
+- [x] 3.1 Test add, edit, complete, reopen and remove with a provider override, then implement the editor flow.
 
 ## 4. Prayer-relative quick entry (#60, NodirbekXaydarov)
 

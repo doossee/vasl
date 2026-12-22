@@ -23,11 +23,16 @@ class AddPlannerActivityViewModel extends Notifier<AsyncValue<void>> {
   @override
   AsyncValue<void> build() => const AsyncData(null);
 
-  Future<bool> save(PlannerActivityDraft draft) async {
+  Future<bool> save(PlannerActivityDraft draft, {int? id}) async {
     if (state.isLoading) return false;
     state = const AsyncLoading();
     final result = await AsyncValue.guard<void>(() async {
-      await ref.read(plannerRepositoryProvider).create(draft);
+      final repository = ref.read(plannerRepositoryProvider);
+      if (id == null) {
+        await repository.create(draft);
+      } else {
+        await repository.update(id, draft);
+      }
     });
     if (!ref.mounted) return false;
     state = result;

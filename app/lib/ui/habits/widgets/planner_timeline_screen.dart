@@ -11,7 +11,9 @@ import '../../core/theme/vasl_tokens.dart';
 import '../../prayer/widgets/prayer_time_labels.dart';
 import '../view_models/habit_analytics_date.dart';
 import '../view_models/planner_timeline_view_model.dart';
+import 'add_planner_activity_screen.dart';
 import 'habit_life_area.dart';
+import 'planner_activity_detail_screen.dart';
 
 class PlannerTimelineScreen extends ConsumerWidget {
   const PlannerTimelineScreen({super.key});
@@ -41,7 +43,7 @@ class PlannerTimelineScreen extends ConsumerWidget {
                           .retry,
                     ),
                   ]
-                : _dayWidgets(context, snapshot.day, snapshot.city),
+                : _dayWidgets(context, snapshot.day, snapshot.city, ref),
             loading: () => [
               Semantics(
                 liveRegion: true,
@@ -85,6 +87,7 @@ List<Widget> _dayWidgets(
   BuildContext context,
   PlannerDay day,
   PrayerCity? city,
+  WidgetRef ref,
 ) {
   final l10n = AppLocalizations.of(context);
   final material = MaterialLocalizations.of(context);
@@ -93,6 +96,13 @@ List<Widget> _dayWidgets(
     TimeOfDay.fromDateTime(habitCivilTime(instant, city)),
     alwaysUse24HourFormat: true,
   );
+
+  Future<void> showDetail(int id) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => PlannerActivityDetailScreen(id: id)),
+    );
+    if (context.mounted) ref.invalidate(plannerTimelineViewModelProvider);
+  }
 
   return [
     Text(
@@ -104,6 +114,24 @@ List<Widget> _dayWidgets(
       const SizedBox(height: VaslSpace.s8),
       Text(l10n.plannerTimelineEmpty),
     ],
+    const SizedBox(height: VaslSpace.s8),
+    Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: OutlinedButton(
+        key: const Key('planner-add-activity'),
+        onPressed: () async {
+          final added = await Navigator.of(context).push<bool>(
+            MaterialPageRoute(
+              builder: (_) => const AddPlannerActivityScreen(allowPrayer: true),
+            ),
+          );
+          if (context.mounted && added == true) {
+            ref.invalidate(plannerTimelineViewModelProvider);
+          }
+        },
+        child: Text(l10n.activityAdd),
+      ),
+    ),
     for (final interval in day.intervals) ...[
       const SizedBox(height: VaslSpace.s16),
       Column(
@@ -136,7 +164,11 @@ List<Widget> _dayWidgets(
           ),
           for (final (:activity, :start) in day.activities)
             if (!start.isBefore(interval.start) && start.isBefore(interval.end))
-              _Activity(activity: activity, time: time(start)),
+              _Activity(
+                activity: activity,
+                time: time(start),
+                onTap: () => showDetail(activity.id),
+              ),
         ],
       ),
       const Divider(),
@@ -147,15 +179,17 @@ List<Widget> _dayWidgets(
         header: true,
         child: Text(l10n.plannerTimelineUnresolved, style: theme.titleMedium),
       ),
-      for (final activity in day.unresolved) _Activity(activity: activity),
+      for (final activity in day.unresolved)
+        _Activity(activity: activity, onTap: () => showDetail(activity.id)),
     ],
   ];
 }
 
 class _Activity extends StatelessWidget {
-  const _Activity({required this.activity, this.time});
+  const _Activity({required this.activity, required this.onTap, this.time});
 
   final PlannerActivity activity;
+  final VoidCallback onTap;
   final String? time;
 
   @override
@@ -169,8 +203,11 @@ class _Activity extends StatelessWidget {
         ?.copyWith(color: VaslColors.of(context).muted);
     return Padding(
       padding: const EdgeInsets.only(top: VaslSpace.s8),
-      child: Semantics(
-        container: true,
+      child: TextButton(
+        onPressed: onTap,
+        style: TextButton.styleFrom(
+          alignment: AlignmentDirectional.centerStart,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

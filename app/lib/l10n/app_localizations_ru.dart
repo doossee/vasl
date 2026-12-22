@@ -437,6 +437,68 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plannerTimelineOtherArea => 'Другая сфера жизни';
 
   @override
+  String get plannerEditActivity => 'Изменить занятие';
+
+  @override
+  String get plannerFixedTime => 'Точное время';
+
+  @override
+  String get plannerPrayerRelative => 'Относительно намаза';
+
+  @override
+  String get plannerPrayerRequired => 'Выберите намаз.';
+
+  @override
+  String get plannerPrayerOffset => 'Минуты от намаза (− до, + после)';
+
+  @override
+  String get plannerOffsetError => 'Введите целое число минут.';
+
+  @override
+  String plannerPrayerOffsetValue(String prayer, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$prayer: смещение $minutesString мин';
+  }
+
+  @override
+  String get plannerActivityDetails => 'Сведения о занятии';
+
+  @override
+  String get plannerActivityLoadError => 'Не удалось загрузить занятие.';
+
+  @override
+  String get plannerActivityMissing => 'Это занятие больше недоступно.';
+
+  @override
+  String get plannerActivityNoStart => 'Время начала недоступно';
+
+  @override
+  String get plannerActivityCompleted => 'Выполнено';
+
+  @override
+  String get plannerActivityPending => 'Не выполнено';
+
+  @override
+  String get plannerActivityActionError =>
+      'Не удалось изменить занятие. Попробуйте ещё раз.';
+
+  @override
+  String get plannerReopenActivity => 'Вернуть в план';
+
+  @override
+  String get plannerCompleteActivity => 'Отметить выполненным';
+
+  @override
+  String get plannerRemoveActivity => 'Удалить занятие';
+
+  @override
+  String get plannerRemoveConfirmation =>
+      'Занятие будет удалено из вашего плана.';
+
+  @override
   String habitCalendarGridDays(int days) {
     return 'Последние завершённые дни ($days)';
   }

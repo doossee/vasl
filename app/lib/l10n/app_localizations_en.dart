@@ -425,6 +425,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannerTimelineOtherArea => 'Other life area';
 
   @override
+  String get plannerEditActivity => 'Edit activity';
+
+  @override
+  String get plannerFixedTime => 'Fixed time';
+
+  @override
+  String get plannerPrayerRelative => 'Relative to prayer';
+
+  @override
+  String get plannerPrayerRequired => 'Choose a prayer.';
+
+  @override
+  String get plannerPrayerOffset => 'Minutes from prayer (− before, + after)';
+
+  @override
+  String get plannerOffsetError => 'Enter a whole number of minutes.';
+
+  @override
+  String plannerPrayerOffsetValue(String prayer, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$prayer: offset $minutesString min';
+  }
+
+  @override
+  String get plannerActivityDetails => 'Activity details';
+
+  @override
+  String get plannerActivityLoadError => 'Could not load the activity.';
+
+  @override
+  String get plannerActivityMissing => 'This activity is no longer available.';
+
+  @override
+  String get plannerActivityNoStart => 'Start time unavailable';
+
+  @override
+  String get plannerActivityCompleted => 'Completed';
+
+  @override
+  String get plannerActivityPending => 'Not completed';
+
+  @override
+  String get plannerActivityActionError =>
+      'Could not change the activity. Try again.';
+
+  @override
+  String get plannerReopenActivity => 'Reopen activity';
+
+  @override
+  String get plannerCompleteActivity => 'Mark complete';
+
+  @override
+  String get plannerRemoveActivity => 'Remove activity';
+
+  @override
+  String get plannerRemoveConfirmation =>
+      'This removes the activity from your planner.';
+
+  @override
   String habitCalendarGridDays(int days) {
     return 'Last $days closed days';
   }

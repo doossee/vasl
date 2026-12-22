@@ -119,6 +119,30 @@ void main() {
       );
     }
     await screenshot('56-planner-populated');
+
+    Future<void> press(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    Finder key(String value) => find.byKey(Key(value));
+    await press(reading);
+    expect(find.text('08:00'), findsOneWidget);
+    await screenshot('57-activity-details');
+    await press(key('planner-edit-activity'));
+    await screenshot('57-activity-editor');
+    await tester.ensureVisible(key('activity-duration'));
+    await tester.enterText(key('activity-duration'), '30');
+    await press(key('activity-save'));
+    expect(find.text('30 min'), findsOneWidget);
+    await press(key('planner-complete-activity'));
+    expect(find.text('Completed'), findsOneWidget);
+    await press(key('planner-reopen-activity'));
+    expect(find.text('Not completed'), findsOneWidget);
+    await press(key('planner-remove-activity'));
+    await press(key('planner-confirm-remove'));
+    expect(find.text('No activities planned for this day.'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

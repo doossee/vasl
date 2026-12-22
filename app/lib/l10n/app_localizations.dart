@@ -809,6 +809,114 @@ abstract class AppLocalizations {
   /// **'Other life area'**
   String get plannerTimelineOtherArea;
 
+  /// No description provided for @plannerEditActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit activity'**
+  String get plannerEditActivity;
+
+  /// No description provided for @plannerFixedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed time'**
+  String get plannerFixedTime;
+
+  /// No description provided for @plannerPrayerRelative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative to prayer'**
+  String get plannerPrayerRelative;
+
+  /// No description provided for @plannerPrayerRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a prayer.'**
+  String get plannerPrayerRequired;
+
+  /// No description provided for @plannerPrayerOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes from prayer (− before, + after)'**
+  String get plannerPrayerOffset;
+
+  /// No description provided for @plannerOffsetError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of minutes.'**
+  String get plannerOffsetError;
+
+  /// No description provided for @plannerPrayerOffsetValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer}: offset {minutes} min'**
+  String plannerPrayerOffsetValue(String prayer, int minutes);
+
+  /// No description provided for @plannerActivityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity details'**
+  String get plannerActivityDetails;
+
+  /// No description provided for @plannerActivityLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the activity.'**
+  String get plannerActivityLoadError;
+
+  /// No description provided for @plannerActivityMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity is no longer available.'**
+  String get plannerActivityMissing;
+
+  /// No description provided for @plannerActivityNoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time unavailable'**
+  String get plannerActivityNoStart;
+
+  /// No description provided for @plannerActivityCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get plannerActivityCompleted;
+
+  /// No description provided for @plannerActivityPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get plannerActivityPending;
+
+  /// No description provided for @plannerActivityActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the activity. Try again.'**
+  String get plannerActivityActionError;
+
+  /// No description provided for @plannerReopenActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen activity'**
+  String get plannerReopenActivity;
+
+  /// No description provided for @plannerCompleteActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark complete'**
+  String get plannerCompleteActivity;
+
+  /// No description provided for @plannerRemoveActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove activity'**
+  String get plannerRemoveActivity;
+
+  /// No description provided for @plannerRemoveConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the activity from your planner.'**
+  String get plannerRemoveConfirmation;
+
   /// No description provided for @habitCalendarGridDays.
   ///
   /// In en, this message translates to:
