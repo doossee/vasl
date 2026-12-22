@@ -1,0 +1,9 @@
+## Displays
+
+Extend the data branches in `app/lib/ui/habits/widgets/habit_calendar_screen.dart` and `app/lib/ui/habits/widgets/habit_analysis_screen.dart`. Show the example on Habits when no habit rows exist. Show the Analysis example when neither the current period nor an available prior period has any completed activities. Keep the existing summaries, chart, period selection and retry behavior. Use a stand-alone, explicitly labeled semantics node for the same example text that is visible, followed by an accessible Add activity button. Use the existing five area labels and category keys.
+
+## Activity entry
+
+`AnalyticsEmptyExample` in `app/lib/ui/habits/widgets/analytics_empty_example.dart` opens `AddPlannerActivityScreen` in `app/lib/ui/habits/widgets/add_planner_activity_screen.dart`. At entry, resolve the current civil date from the injected clock and confirmed prayer city, falling back to the device timezone as in the analytics date helper. Display the resulting date and retain it while the draft is open. Accept name, a 24-hour time, positive whole minutes, and one of the five life areas. The editor saves a fixed-time draft through `AddPlannerActivityViewModel.save(PlannerActivityDraft draft)` in `app/lib/ui/habits/view_models/add_planner_activity_view_model.dart`. Use the published `plannerRepositoryProvider`. Keep the form open with the fields intact on failure, and prevent duplicate submission while saving. Close and announce success on the originating screen. Cancel performs no write. The activity starts incomplete.
+
+The frontend owns the widgets, view model, localization and tests. Extend `app/test/ui/habits/widgets/habit_analysis_test.dart` with provider overrides, and use the SQLite-backed Android test in `app/integration_test/habit_analysis_device_test.dart`. Record verification in `docs/testing/empty-habit-analytics.md`.

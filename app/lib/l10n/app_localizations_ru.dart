@@ -521,6 +521,57 @@ class AppLocalizationsRu extends AppLocalizations {
       'В этих пяти сферах пока нет выполненных дел.';
 
   @override
+  String get habitCalendarExample =>
+      'Только пример: если запланировать чтение, здесь будет видно, в какие дни вы читали.';
+
+  @override
+  String get habitAnalysisExample =>
+      'Только пример: 14 минут размышлений отобразятся в разделе «Духовная сфера».';
+
+  @override
+  String get activityAdd => 'Добавить занятие';
+
+  @override
+  String get activityAdded => 'Занятие добавлено.';
+
+  @override
+  String get activityName => 'Название занятия';
+
+  @override
+  String get activityNameError => 'Введите название занятия.';
+
+  @override
+  String get activityTime => 'Время начала (чч:мм)';
+
+  @override
+  String get activityTimeError => 'Введите время от 00:00 до 23:59.';
+
+  @override
+  String get activityDuration => 'Длительность в минутах';
+
+  @override
+  String get activityDurationError => 'Введите целое число минут больше нуля.';
+
+  @override
+  String get activityArea => 'Сфера жизни';
+
+  @override
+  String get activityAreaError => 'Выберите сферу жизни.';
+
+  @override
+  String get activitySaving => 'Сохранение…';
+
+  @override
+  String get activitySaveError =>
+      'Не удалось сохранить занятие. Попробуйте ещё раз.';
+
+  @override
+  String get activityLoadingDate => 'Загрузка даты…';
+
+  @override
+  String get activityDateError => 'Не удалось загрузить дату.';
+
+  @override
   String get habitAnalysisPhysical => 'Физическая';
 
   @override

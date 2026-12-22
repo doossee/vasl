@@ -7,8 +7,10 @@ import 'package:vasl/app.dart';
 import 'package:vasl/config/dependencies.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/domain/models/habit_analytics.dart';
+import 'package:vasl/domain/models/planner_activity.dart';
 
 import '../../../../testing/fakes/fake_habit_analytics.dart';
+import '../../../../testing/fakes/fake_planner_repository.dart';
 import '../../../../testing/fakes/fake_prayer_location_repository.dart';
 import '../../../../testing/fakes/fake_settings_repository.dart';
 import '../../../../testing/fakes/fake_zikr_repository.dart';
@@ -22,6 +24,12 @@ const _empty = 'No completed activity in these five areas.';
 const _error = 'Could not load analysis.';
 final _entry = find.byKey(const Key('open-habit-analysis'));
 final _chart = find.byKey(const Key('habit-analysis-chart'));
+final _add = find.byKey(const Key('analytics-add-activity'));
+final _save = find.byKey(const Key('activity-save'));
+const _habitExample =
+    'Example only: A scheduled habit such as reading can show which days you completed it.';
+const _analysisExample =
+    'Example only: 14 minutes of reflection would count toward Spiritual time.';
 
 HabitAnalyticsSnapshot _snapshot(
   Map<String, Duration> durations, {
@@ -89,6 +97,19 @@ class _PendingMonth extends FakeHabitAnalytics {
       : super.load(lastClosedDate, period);
 }
 
+class _FailFirstSave extends FakePlannerRepository {
+  bool _fail = true;
+
+  @override
+  Future<PlannerActivity> create(PlannerActivityDraft draft) async {
+    if (_fail) {
+      _fail = false;
+      throw StateError('Temporary storage failure');
+    }
+    return super.create(draft);
+  }
+}
+
 Future<void> _pumpHabits(
   WidgetTester tester,
   FakeHabitAnalytics analytics, {
@@ -96,6 +117,7 @@ Future<void> _pumpHabits(
   String theme = 'light',
   bool confirmedCity = false,
   DateTime? now,
+  FakePlannerRepository? planner,
 }) async {
   final location = FakePrayerLocationRepository(cities: [tashkent]);
   if (confirmedCity) await location.selectCity(tashkent.id);
@@ -104,6 +126,8 @@ Future<void> _pumpHabits(
     ProviderScope(
       overrides: [
         habitAnalyticsProvider.overrideWithValue(analytics),
+        if (planner != null)
+          plannerRepositoryProvider.overrideWithValue(planner),
         clockProvider.overrideWithValue(
           () => confirmedCity
               ? DateTime.utc(2026, 12, 4, 20)
@@ -142,6 +166,144 @@ void _expectEnglishValues(List<String> values) {
 }
 
 void main() {
+  testWidgets('labels empty examples and saves an activity from Analysis', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final planner = _FailFirstSave();
+    await _pumpHabits(
+      tester,
+      FakeHabitAnalytics(snapshots: {_fixtureKey: _snapshot({})}),
+      confirmedCity: true,
+      planner: planner,
+    );
+
+    expect(find.text(_habitExample), findsOneWidget);
+    expect(find.bySemanticsLabel(_habitExample), findsOneWidget);
+    await tester.ensureVisible(_add);
+    await tester.tap(_add);
+    await tester.pumpAndSettle();
+    expect(find.text('Activity name'), findsOneWidget);
+    final cancel = find.text('Cancel');
+    await tester.ensureVisible(cancel);
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    expect(await planner.find(1), isNull);
+    expect(find.text('Habits'), findsOneWidget);
+
+    await _openAnalysis(tester);
+    expect(find.text(_analysisExample), findsOneWidget);
+    expect(find.bySemanticsLabel(_analysisExample), findsOneWidget);
+    expect(find.text('Total duration: 0 min'), findsOneWidget);
+    expect(find.text('Total duration: 14 min'), findsNothing);
+    await tester.ensureVisible(_add);
+    expect(find.bySemanticsLabel('Add activity'), findsOneWidget);
+    await tester.tap(_add);
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(_save);
+    await tester.tap(_save);
+    await tester.pumpAndSettle();
+    expect(find.text('Enter an activity name.'), findsOneWidget);
+    expect(await planner.find(1), isNull);
+
+    await tester.enterText(
+      find.byKey(const Key('activity-name')),
+      'Reflection',
+    );
+    await tester.enterText(find.byKey(const Key('activity-time')), '09:00');
+    await tester.enterText(find.byKey(const Key('activity-duration')), '14');
+    final area = find.byKey(const Key('activity-area'));
+    await tester.ensureVisible(area);
+    await tester.tap(area);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Spiritual').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(_save);
+    await tester.tap(_save);
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel('Could not save the activity. Try again.'),
+      findsOneWidget,
+    );
+    expect(await planner.find(1), isNull);
+
+    await tester.tap(_save);
+    await tester.pumpAndSettle();
+    expect(find.text('Analysis'), findsOneWidget);
+    expect(find.bySemanticsLabel('Activity added.'), findsOneWidget);
+    final activity = (await planner.find(1))!;
+    final start = activity.draft.start as PlannerFixedStart;
+    expect(activity.draft.title, 'Reflection');
+    expect(activity.draft.categoryKey, 'spiritual');
+    expect(activity.draft.duration, const Duration(minutes: 14));
+    expect(start.date, DateTime.utc(2026, 12, 5));
+    expect(start.minuteOfDay, 540);
+    expect(activity.completedStart, isNull);
+    expect(await planner.find(2), isNull);
+    semantics.dispose();
+  });
+
+  for (final (locale, theme, add, example) in [
+    ('en', 'light', 'Add activity', 'Example only'),
+    ('ru', 'dark', 'Добавить занятие', 'Только пример'),
+    ('uz', 'light', 'Mashg‘ulot qo‘shish', 'Faqat misol'),
+    ('uz_Cyrl', 'dark', 'Машғулот қўшиш', 'Фақат мисол'),
+  ]) {
+    testWidgets('$locale can open the empty Analysis action at 2× text', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 568);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await _pumpHabits(
+        tester,
+        FakeHabitAnalytics(snapshots: {_fixtureKey: _snapshot({})}),
+        locale: locale,
+        theme: theme,
+      );
+      await _openAnalysis(tester);
+      expect(find.textContaining(example), findsOneWidget);
+      await tester.ensureVisible(_add);
+      expect(find.bySemanticsLabel(add), findsOneWidget);
+      await tester.tap(_add);
+      await tester.pumpAndSettle();
+      expect(find.text(add), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('keeps a real comparison when only the previous week has data', (
+    tester,
+  ) async {
+    await _pumpHabits(
+      tester,
+      FakeHabitAnalytics(
+        snapshots: {
+          _fixtureKey: _snapshot(
+            {},
+            previous: _snapshot(
+              _firstWeek,
+              through: DateTime.utc(2026, 11, 27),
+            ).current,
+            changes: const {'spiritual': Duration(minutes: -14)},
+          ),
+        },
+      ),
+    );
+    await _openAnalysis(tester);
+    expect(find.text('Total duration: 0 min'), findsOneWidget);
+    expect(find.text('Total duration: 14 min'), findsOneWidget);
+    expect(find.text(_analysisExample), findsNothing);
+    expect(_add, findsNothing);
+  });
+
   testWidgets('shows five axes and readable values for the first closed week', (
     tester,
   ) async {
@@ -349,6 +511,7 @@ void main() {
     await _openAnalysis(tester);
     expect(find.bySemanticsLabel(_error), findsOneWidget);
     expect(_chart, findsNothing);
+    expect(_add, findsNothing);
 
     analytics.snapshots[_fixtureKey] = _snapshot(_firstWeek);
     await tester.tap(find.text('Retry'));
@@ -356,6 +519,7 @@ void main() {
 
     _expectEnglishValues(['0', '0', '0', '0', '14']);
     expect(find.text(_error), findsNothing);
+    expect(_add, findsNothing);
     semantics.dispose();
   });
 

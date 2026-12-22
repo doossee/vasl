@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/habit_calendar_view_model.dart';
+import 'analytics_empty_example.dart';
 import 'habit_analysis_screen.dart';
 
 class HabitCalendarScreen extends ConsumerWidget {
@@ -105,9 +106,11 @@ class _Calendar extends StatelessWidget {
         const SizedBox(height: VaslSpace.s16),
         _ConsistencySummary(snapshot: snapshot),
         const SizedBox(height: VaslSpace.s16),
-        if (snapshot.habits.isEmpty)
-          Semantics(liveRegion: true, child: Text(l10n.habitCalendarEmpty))
-        else
+        if (snapshot.habits.isEmpty) ...[
+          Semantics(liveRegion: true, child: Text(l10n.habitCalendarEmpty)),
+          const SizedBox(height: VaslSpace.s8),
+          AnalyticsEmptyExample(example: l10n.habitCalendarExample),
+        ] else
           ..._history(context),
       ],
     );

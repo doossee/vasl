@@ -500,6 +500,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitAnalysisEmpty => 'No completed activity in these five areas.';
 
   @override
+  String get habitCalendarExample =>
+      'Example only: A scheduled habit such as reading can show which days you completed it.';
+
+  @override
+  String get habitAnalysisExample =>
+      'Example only: 14 minutes of reflection would count toward Spiritual time.';
+
+  @override
+  String get activityAdd => 'Add activity';
+
+  @override
+  String get activityAdded => 'Activity added.';
+
+  @override
+  String get activityName => 'Activity name';
+
+  @override
+  String get activityNameError => 'Enter an activity name.';
+
+  @override
+  String get activityTime => 'Start time (HH:mm)';
+
+  @override
+  String get activityTimeError => 'Enter a time between 00:00 and 23:59.';
+
+  @override
+  String get activityDuration => 'Duration in minutes';
+
+  @override
+  String get activityDurationError =>
+      'Enter a positive whole number of minutes.';
+
+  @override
+  String get activityArea => 'Life area';
+
+  @override
+  String get activityAreaError => 'Choose a life area.';
+
+  @override
+  String get activitySaving => 'Saving…';
+
+  @override
+  String get activitySaveError => 'Could not save the activity. Try again.';
+
+  @override
+  String get activityLoadingDate => 'Loading date…';
+
+  @override
+  String get activityDateError => 'Could not load the date.';
+
+  @override
   String get habitAnalysisPhysical => 'Physical';
 
   @override
