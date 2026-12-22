@@ -400,6 +400,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitCalendarTitle => 'Habits';
 
   @override
+  String get plannerTimelineTitle => 'Day planner';
+
+  @override
+  String get plannerTimelineLoading => 'Loading the planner…';
+
+  @override
+  String get plannerTimelineError => 'Could not load the planner.';
+
+  @override
+  String get plannerTimelineUnavailable =>
+      'Prayer times for this planner day are unavailable.';
+
+  @override
+  String get plannerTimelineEmpty => 'No activities planned for this day.';
+
+  @override
+  String get plannerTimelineCurrent => 'Current interval';
+
+  @override
+  String get plannerTimelineUnresolved => 'Activities without a start time';
+
+  @override
+  String get plannerTimelineOtherArea => 'Other life area';
+
+  @override
   String habitCalendarGridDays(int days) {
     return 'Last $days closed days';
   }

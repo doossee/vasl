@@ -761,6 +761,54 @@ abstract class AppLocalizations {
   /// **'Habits'**
   String get habitCalendarTitle;
 
+  /// No description provided for @plannerTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day planner'**
+  String get plannerTimelineTitle;
+
+  /// No description provided for @plannerTimelineLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the planner…'**
+  String get plannerTimelineLoading;
+
+  /// No description provided for @plannerTimelineError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the planner.'**
+  String get plannerTimelineError;
+
+  /// No description provided for @plannerTimelineUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times for this planner day are unavailable.'**
+  String get plannerTimelineUnavailable;
+
+  /// No description provided for @plannerTimelineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities planned for this day.'**
+  String get plannerTimelineEmpty;
+
+  /// No description provided for @plannerTimelineCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current interval'**
+  String get plannerTimelineCurrent;
+
+  /// No description provided for @plannerTimelineUnresolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities without a start time'**
+  String get plannerTimelineUnresolved;
+
+  /// No description provided for @plannerTimelineOtherArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Other life area'**
+  String get plannerTimelineOtherArea;
+
   /// No description provided for @habitCalendarGridDays.
   ///
   /// In en, this message translates to:

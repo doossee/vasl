@@ -412,6 +412,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get habitCalendarTitle => 'Привычки';
 
   @override
+  String get plannerTimelineTitle => 'План дня';
+
+  @override
+  String get plannerTimelineLoading => 'Загрузка плана дня…';
+
+  @override
+  String get plannerTimelineError => 'Не удалось загрузить план дня.';
+
+  @override
+  String get plannerTimelineUnavailable =>
+      'Время намазов для этого дня недоступно.';
+
+  @override
+  String get plannerTimelineEmpty => 'На этот день ничего не запланировано.';
+
+  @override
+  String get plannerTimelineCurrent => 'Текущий период';
+
+  @override
+  String get plannerTimelineUnresolved => 'Занятия без времени начала';
+
+  @override
+  String get plannerTimelineOtherArea => 'Другая сфера жизни';
+
+  @override
   String habitCalendarGridDays(int days) {
     return 'Последние завершённые дни ($days)';
   }
