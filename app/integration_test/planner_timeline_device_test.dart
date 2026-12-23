@@ -122,6 +122,7 @@ void main() {
 
     Future<void> press(Finder finder) async {
       await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
       await tester.tap(finder);
       await tester.pumpAndSettle();
     }
@@ -142,7 +143,9 @@ void main() {
     expect(find.text('Not completed'), findsOneWidget);
     await press(key('planner-remove-activity'));
     await press(key('planner-confirm-remove'));
-    expect(find.text('No activities planned for this day.'), findsOneWidget);
+    final empty = find.text('No activities planned for this day.');
+    await tester.scrollUntilVisible(empty, -100);
+    expect(empty, findsOneWidget);
 
     await press(key('planner-browse-dates'));
     expect(key('planner-month-grid'), findsOneWidget);
@@ -166,6 +169,30 @@ void main() {
       find.descendant(of: maghrib, matching: find.text('17:00')),
       findsOneWidget,
     );
+
+    await press(key('planner-quick-add-maghrib'));
+    final quickTitle = key('planner-quick-title');
+    await tester.enterText(quickTitle, 'Reading');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    await screenshot('60-prayer-quick-entry-sheet');
+    await press(key('planner-quick-details'));
+    expect(find.text('Reading'), findsOneWidget);
+    expect(find.text('12/8/2026'), findsOneWidget);
+    expect(
+      tester
+          .widget<DropdownButtonFormField<PrayerTime>>(key('activity-prayer'))
+          .initialValue,
+      PrayerTime.maghrib,
+    );
+    await screenshot('60-prayer-quick-entry-editor');
+    await press(find.text('Cancel'));
+    await tester.scrollUntilVisible(empty, -100);
+    expect(empty, findsOneWidget);
+    final saved = await providers
+        .read(plannerRepositoryProvider)
+        .startingOnDates(DateTime.utc(2026, 12, 8), DateTime.utc(2026, 12, 10));
+    expect(saved, isEmpty);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

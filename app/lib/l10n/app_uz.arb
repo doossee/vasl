@@ -127,6 +127,8 @@
   "plannerTimelineCurrent": "Joriy oraliq",
   "plannerTimelineUnresolved": "Boshlanish vaqti belgilanmagan mashg‘ulotlar",
   "plannerTimelineOtherArea": "Hayotning boshqa sohasi",
+  "plannerQuickAdd": "Mashg‘ulot qo‘shish: {prayer}",
+  "plannerQuickDetails": "Mashg‘ulotni sozlash",
   "plannerEditActivity": "Mashg‘ulotni tahrirlash",
   "plannerFixedTime": "Aniq vaqt",
   "plannerPrayerRelative": "Namozga nisbatan",

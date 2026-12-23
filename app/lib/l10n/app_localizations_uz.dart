@@ -469,6 +469,14 @@ class AppLocalizationsUz extends AppLocalizations {
   String get plannerTimelineOtherArea => 'Hayotning boshqa sohasi';
 
   @override
+  String plannerQuickAdd(String prayer) {
+    return 'Mashg‘ulot qo‘shish: $prayer';
+  }
+
+  @override
+  String get plannerQuickDetails => 'Mashg‘ulotni sozlash';
+
+  @override
   String get plannerEditActivity => 'Mashg‘ulotni tahrirlash';
 
   @override
@@ -1179,6 +1187,14 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get plannerTimelineOtherArea => 'Ҳаётнинг бошқа соҳаси';
+
+  @override
+  String plannerQuickAdd(String prayer) {
+    return 'Машғулот қўшиш: $prayer';
+  }
+
+  @override
+  String get plannerQuickDetails => 'Машғулотни созлаш';
 
   @override
   String get plannerEditActivity => 'Машғулотни таҳрирлаш';

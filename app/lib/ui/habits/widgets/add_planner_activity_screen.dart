@@ -20,12 +20,14 @@ class AddPlannerActivityScreen extends ConsumerWidget {
     this.allowPrayer = false,
     this.initialDate,
     this.browsedDay,
-  });
+    this.quickDraft,
+  }) : assert(activity == null || quickDraft == null);
 
   final PlannerActivity? activity;
   final bool allowPrayer;
   final DateTime? initialDate;
   final BrowsedPlannerDay? browsedDay;
+  final ({String title, PrayerTime prayer})? quickDraft;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,8 +62,10 @@ class AddPlannerActivityScreen extends ConsumerWidget {
                 _ActivityForm(
                   date: date,
                   activity: activity,
-                  allowPrayer: allowPrayer || activity != null,
+                  allowPrayer:
+                      allowPrayer || activity != null || quickDraft != null,
                   browsedDates: anchors?.value,
+                  quickDraft: quickDraft,
                 ),
               ],
               loading: () => [
@@ -103,12 +107,14 @@ class _ActivityForm extends ConsumerStatefulWidget {
     required this.activity,
     required this.allowPrayer,
     required this.browsedDates,
+    required this.quickDraft,
   });
 
   final DateTime date;
   final PlannerActivity? activity;
   final bool allowPrayer;
   final BrowsedPlannerActivityDates? browsedDates;
+  final ({String title, PrayerTime prayer})? quickDraft;
 
   @override
   ConsumerState<_ActivityForm> createState() => _ActivityFormState();
@@ -130,10 +136,11 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     super.initState();
     final draft = widget.activity?.draft;
     _area = draft?.categoryKey;
-    if (draft?.start case PlannerPrayerStart(:final prayer)) {
-      _relative = true;
-      _prayer = prayer;
-    }
+    _prayer = switch (draft?.start) {
+      PlannerPrayerStart(:final prayer) => prayer,
+      _ => widget.quickDraft?.prayer,
+    };
+    _relative = _prayer != null;
   }
 
   List<DateTime> _candidateDates() {
@@ -208,15 +215,16 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (browsed == null)
-            Text(DateFormat.yMd(l10n.localeName).format(widget.date))
-          else
-            for (final date in candidates.isEmpty ? [widget.date] : candidates)
-              Text(plannerFullDateLabel(context, date)),
+          for (final date in candidates.isEmpty ? [widget.date] : candidates)
+            Text(
+              browsed == null || widget.quickDraft != null
+                  ? DateFormat.yMd(l10n.localeName).format(date)
+                  : plannerFullDateLabel(context, date),
+            ),
           const SizedBox(height: VaslSpace.s16),
           TextFormField(
             key: const Key('activity-name'),
-            initialValue: draft?.title,
+            initialValue: draft?.title ?? widget.quickDraft?.title,
             decoration: InputDecoration(labelText: l10n.activityName),
             enabled: editable,
             textInputAction: TextInputAction.next,

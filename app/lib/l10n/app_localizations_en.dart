@@ -489,6 +489,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannerTimelineOtherArea => 'Other life area';
 
   @override
+  String plannerQuickAdd(String prayer) {
+    return 'Add activity: $prayer';
+  }
+
+  @override
+  String get plannerQuickDetails => 'Set activity details';
+
+  @override
   String get plannerEditActivity => 'Edit activity';
 
   @override
