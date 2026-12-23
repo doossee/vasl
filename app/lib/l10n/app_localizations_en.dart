@@ -229,6 +229,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerReminderSettingsError => 'Could not open device settings.';
 
   @override
+  String get prayerWeekTitle => 'Seven-day overview';
+
+  @override
+  String get prayerWeekLoading => 'Loading the seven-day overview…';
+
+  @override
+  String get prayerWeekLoadError => 'Could not load the seven-day overview.';
+
+  @override
+  String prayerWeekDayDetail(
+    int completed,
+    int total,
+    int missed,
+    int unrecorded,
+    int future,
+  ) {
+    return '$completed of $total completed, $missed missed, $unrecorded not recorded, $future not yet due';
+  }
+
+  @override
   String get prayerJournalTitle => 'Prayer journal';
 
   @override

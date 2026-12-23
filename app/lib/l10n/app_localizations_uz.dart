@@ -239,6 +239,26 @@ class AppLocalizationsUz extends AppLocalizations {
       'Qurilma sozlamalarini ochib bo‘lmadi.';
 
   @override
+  String get prayerWeekTitle => 'Yetti kunlik ko‘rinish';
+
+  @override
+  String get prayerWeekLoading => 'Yetti kunlik ko‘rinish yuklanmoqda…';
+
+  @override
+  String get prayerWeekLoadError => 'Yetti kunlik ko‘rinishni yuklab bo‘lmadi.';
+
+  @override
+  String prayerWeekDayDetail(
+    int completed,
+    int total,
+    int missed,
+    int unrecorded,
+    int future,
+  ) {
+    return '$completed dan $total bajarildi, $missed o‘tkazib yuborilgan, $unrecorded belgilanmagan, $future hali kelmagan';
+  }
+
+  @override
   String get prayerJournalTitle => 'Namoz kundaligi';
 
   @override
@@ -1103,6 +1123,26 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get prayerReminderSettingsError =>
       'Қурилма созламаларини очиб бўлмади.';
+
+  @override
+  String get prayerWeekTitle => 'Етти кунлик кўриниш';
+
+  @override
+  String get prayerWeekLoading => 'Етти кунлик кўриниш юкланмоқда…';
+
+  @override
+  String get prayerWeekLoadError => 'Етти кунлик кўринишни юклаб бўлмади.';
+
+  @override
+  String prayerWeekDayDetail(
+    int completed,
+    int total,
+    int missed,
+    int unrecorded,
+    int future,
+  ) {
+    return '$completed дан $total бажарилди, $missed ўтказиб юборилган, $unrecorded белгиланмаган, $future ҳали келмаган';
+  }
 
   @override
   String get prayerJournalTitle => 'Намоз кундалиги';

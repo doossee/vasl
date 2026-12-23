@@ -235,6 +235,26 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось открыть настройки устройства.';
 
   @override
+  String get prayerWeekTitle => 'Обзор за семь дней';
+
+  @override
+  String get prayerWeekLoading => 'Загружаем обзор за семь дней…';
+
+  @override
+  String get prayerWeekLoadError => 'Не удалось загрузить обзор за семь дней.';
+
+  @override
+  String prayerWeekDayDetail(
+    int completed,
+    int total,
+    int missed,
+    int unrecorded,
+    int future,
+  ) {
+    return '$completed из $total выполнено, $missed пропущено, $unrecorded не отмечено, $future ещё не наступило';
+  }
+
+  @override
   String get prayerJournalTitle => 'Дневник намаза';
 
   @override
