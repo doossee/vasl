@@ -104,6 +104,37 @@ List<Widget> _dayWidgets(
     if (context.mounted) ref.invalidate(plannerTimelineViewModelProvider);
   }
 
+  Future<void> quickAdd(PlannerInterval interval) async {
+    final local = habitCivilTime(interval.start, city);
+    final start = PlannerPrayerStart(
+      date: DateTime.utc(local.year, local.month, local.day),
+      prayer: interval.prayer,
+      offset: Duration.zero,
+    );
+    var title = '';
+    final draftTitle = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => _QuickEntrySheet(
+        label: l10n.plannerQuickAdd(prayerName(l10n, interval.prayer)),
+        onTitleChanged: (value) => title = value,
+        onDetails: () => Navigator.of(context).pop(title),
+      ),
+    );
+    if (!context.mounted || draftTitle == null) return;
+    final added = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => AddPlannerActivityScreen(
+          quickDraft: (title: draftTitle, start: start),
+        ),
+      ),
+    );
+    if (context.mounted && added == true) {
+      ref.invalidate(plannerTimelineViewModelProvider);
+    }
+  }
+
   return [
     Text(
       material.formatFullDate(day.date),
@@ -162,6 +193,14 @@ List<Widget> _dayWidgets(
                 ),
             ],
           ),
+          const SizedBox(height: VaslSpace.s8),
+          TextButton(
+            key: ValueKey('planner-quick-add-${interval.prayer.name}'),
+            onPressed: () => quickAdd(interval),
+            child: Text(
+              l10n.plannerQuickAdd(prayerName(l10n, interval.prayer)),
+            ),
+          ),
           for (final (:activity, :start) in day.activities)
             if (!start.isBefore(interval.start) && start.isBefore(interval.end))
               _Activity(
@@ -183,6 +222,60 @@ List<Widget> _dayWidgets(
         _Activity(activity: activity, onTap: () => showDetail(activity.id)),
     ],
   ];
+}
+
+class _QuickEntrySheet extends StatelessWidget {
+  const _QuickEntrySheet({
+    required this.label,
+    required this.onTitleChanged,
+    required this.onDetails,
+  });
+
+  final String label;
+  final ValueChanged<String> onTitleChanged;
+  final VoidCallback onDetails;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(VaslSpace.screenEdge),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              const SizedBox(height: VaslSpace.s16),
+              TextField(
+                key: const Key('planner-quick-title'),
+                decoration: InputDecoration(labelText: l10n.activityName),
+                onChanged: onTitleChanged,
+              ),
+              const SizedBox(height: VaslSpace.s16),
+              FilledButton(
+                key: const Key('planner-quick-details'),
+                onPressed: onDetails,
+                child: Text(l10n.plannerQuickDetails),
+              ),
+              const SizedBox(height: VaslSpace.s8),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(l10n.cancel),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _Activity extends StatelessWidget {

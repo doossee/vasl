@@ -118,6 +118,8 @@
   "plannerTimelineCurrent": "Жорий оралиқ",
   "plannerTimelineUnresolved": "Бошланиш вақти белгиланмаган машғулотлар",
   "plannerTimelineOtherArea": "Ҳаётнинг бошқа соҳаси",
+  "plannerQuickAdd": "Машғулот қўшиш: {prayer}",
+  "plannerQuickDetails": "Машғулотни созлаш",
   "plannerEditActivity": "Машғулотни таҳрирлаш",
   "plannerFixedTime": "Аниқ вақт",
   "plannerPrayerRelative": "Намозга нисбатан",
