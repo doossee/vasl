@@ -76,6 +76,10 @@
     }
   },
   "prayerReminderSettingsError": "Қурилма созламаларини очиб бўлмади.",
+  "prayerWeekTitle": "Етти кунлик кўриниш",
+  "prayerWeekLoading": "Етти кунлик кўриниш юкланмоқда…",
+  "prayerWeekLoadError": "Етти кунлик кўринишни юклаб бўлмади.",
+  "prayerWeekDayDetail": "{completed} дан {total} бажарилди, {missed} ўтказиб юборилган, {unrecorded} белгиланмаган, {future} ҳали келмаган",
   "prayerJournalTitle": "Намоз кундалиги",
   "prayerJournalPreviousDay": "Олдинги кун",
   "prayerJournalNextDay": "Кейинги кун",

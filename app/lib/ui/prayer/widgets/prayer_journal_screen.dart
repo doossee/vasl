@@ -10,6 +10,7 @@ import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/prayer_journal_view_model.dart';
 import 'prayer_time_labels.dart';
+import 'prayer_week_overview.dart';
 
 class PrayerJournalScreen extends ConsumerWidget {
   const PrayerJournalScreen({super.key});
@@ -140,6 +141,8 @@ class _JournalDetails extends StatelessWidget {
           ],
           const SizedBox(height: VaslSpace.s8),
         ],
+        const SizedBox(height: VaslSpace.sectionGap),
+        PrayerWeekOverview(lastDay: data.day.day),
       ],
     );
   }

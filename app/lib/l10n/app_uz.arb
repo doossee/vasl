@@ -76,6 +76,10 @@
     }
   },
   "prayerReminderSettingsError": "Qurilma sozlamalarini ochib bo‘lmadi.",
+  "prayerWeekTitle": "Yetti kunlik ko‘rinish",
+  "prayerWeekLoading": "Yetti kunlik ko‘rinish yuklanmoqda…",
+  "prayerWeekLoadError": "Yetti kunlik ko‘rinishni yuklab bo‘lmadi.",
+  "prayerWeekDayDetail": "{completed} dan {total} bajarildi, {missed} o‘tkazib yuborilgan, {unrecorded} belgilanmagan, {future} hali kelmagan",
   "prayerJournalTitle": "Namoz kundaligi",
   "prayerJournalPreviousDay": "Oldingi kun",
   "prayerJournalNextDay": "Keyingi kun",

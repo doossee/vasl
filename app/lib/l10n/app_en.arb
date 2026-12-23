@@ -201,6 +201,30 @@
     }
   },
   "prayerReminderSettingsError": "Could not open device settings.",
+  "prayerWeekTitle": "Seven-day overview",
+  "prayerWeekLoading": "Loading the seven-day overview…",
+  "prayerWeekLoadError": "Could not load the seven-day overview.",
+  "prayerWeekDayDetail": "{completed} of {total} completed, {missed} missed, {unrecorded} not recorded, {future} not yet due",
+  "@prayerWeekDayDetail": {
+    "description": "Screen reader value of one day in the seven-day prayer overview.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      },
+      "unrecorded": {
+        "type": "int"
+      },
+      "future": {
+        "type": "int"
+      }
+    }
+  },
   "prayerJournalTitle": "Prayer journal",
   "prayerJournalPreviousDay": "Previous day",
   "prayerJournalNextDay": "Next day",

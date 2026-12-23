@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../config/dependencies.dart';
 import '../../../domain/models/prayer_journal.dart';
 import '../../../domain/models/prayer_timetable.dart';
+import 'prayer_week_view_model.dart';
 
 final prayerJournalProvider =
     AsyncNotifierProvider.autoDispose<
@@ -110,6 +111,7 @@ class PrayerJournalViewModel extends AsyncNotifier<PrayerJournalState> {
       );
       try {
         await repository.savePrayer(data.day.day, prayer, mark);
+        ref.invalidate(prayerWeekProvider);
         if (!lifecycle.mounted) return;
         final current = state.asData?.value;
         if (current == null) return;

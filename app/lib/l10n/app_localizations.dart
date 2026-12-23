@@ -509,6 +509,36 @@ abstract class AppLocalizations {
   /// **'Could not open device settings.'**
   String get prayerReminderSettingsError;
 
+  /// No description provided for @prayerWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven-day overview'**
+  String get prayerWeekTitle;
+
+  /// No description provided for @prayerWeekLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the seven-day overview…'**
+  String get prayerWeekLoading;
+
+  /// No description provided for @prayerWeekLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the seven-day overview.'**
+  String get prayerWeekLoadError;
+
+  /// Screen reader value of one day in the seven-day prayer overview.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} completed, {missed} missed, {unrecorded} not recorded, {future} not yet due'**
+  String prayerWeekDayDetail(
+    int completed,
+    int total,
+    int missed,
+    int unrecorded,
+    int future,
+  );
+
   /// No description provided for @prayerJournalTitle.
   ///
   /// In en, this message translates to:
