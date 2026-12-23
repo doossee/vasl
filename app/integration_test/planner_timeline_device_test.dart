@@ -164,6 +164,10 @@ void main() {
     expect(key('planner-active-interval'), findsNothing);
     await screenshot('62-planner-selected-day');
     await press(key('planner-return-today'));
+    // The timeline keeps its scroll offset, so the header above Today may
+    // not be built on a compact device until it is scrolled into view.
+    await tester.scrollUntilVisible(openingDate, -100);
+    await tester.pumpAndSettle();
     expect(tester.widget<Text>(openingDate).data, contains('December 8'));
     expect(
       find.descendant(of: maghrib, matching: find.text('17:00')),
