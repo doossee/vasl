@@ -235,6 +235,54 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось открыть настройки устройства.';
 
   @override
+  String get prayerJournalTitle => 'Дневник намаза';
+
+  @override
+  String get prayerJournalPreviousDay => 'Предыдущий день';
+
+  @override
+  String get prayerJournalNextDay => 'Следующий день';
+
+  @override
+  String get prayerJournalLoading => 'Загружаем дневник намаза…';
+
+  @override
+  String get prayerJournalLoadError => 'Не удалось загрузить дневник намаза.';
+
+  @override
+  String get prayerJournalMarkOnTime => 'Вовремя';
+
+  @override
+  String get prayerJournalMarkLate => 'С опозданием';
+
+  @override
+  String get prayerJournalMarkMissed => 'Пропущено';
+
+  @override
+  String get prayerJournalStatusUnrecorded => 'Не отмечено';
+
+  @override
+  String get prayerJournalStatusFuture => 'Ещё не наступило';
+
+  @override
+  String get prayerJournalStatusExempt => 'Освобождено';
+
+  @override
+  String get prayerJournalPaused =>
+      'Отслеживание намазов приостановлено на этот день.';
+
+  @override
+  String get prayerJournalSaving => 'Сохраняем статус намаза…';
+
+  @override
+  String get prayerJournalSaveError => 'Не удалось сохранить статус намаза.';
+
+  @override
+  String prayerJournalRetrySave(String prayer) {
+    return 'Повторить сохранение статуса для молитвы «$prayer»';
+  }
+
+  @override
   String get prayerCityTitle => 'Город для намаза';
 
   @override

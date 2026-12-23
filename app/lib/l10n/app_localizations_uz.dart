@@ -239,6 +239,53 @@ class AppLocalizationsUz extends AppLocalizations {
       'Qurilma sozlamalarini ochib bo‘lmadi.';
 
   @override
+  String get prayerJournalTitle => 'Namoz kundaligi';
+
+  @override
+  String get prayerJournalPreviousDay => 'Oldingi kun';
+
+  @override
+  String get prayerJournalNextDay => 'Keyingi kun';
+
+  @override
+  String get prayerJournalLoading => 'Namoz kundaligi yuklanmoqda…';
+
+  @override
+  String get prayerJournalLoadError => 'Namoz kundaligini yuklab bo‘lmadi.';
+
+  @override
+  String get prayerJournalMarkOnTime => 'O‘z vaqtida';
+
+  @override
+  String get prayerJournalMarkLate => 'Kechikib';
+
+  @override
+  String get prayerJournalMarkMissed => 'O‘tkazib yuborilgan';
+
+  @override
+  String get prayerJournalStatusUnrecorded => 'Belgilanmagan';
+
+  @override
+  String get prayerJournalStatusFuture => 'Hali kelmagan';
+
+  @override
+  String get prayerJournalStatusExempt => 'Hisobga olinmaydi';
+
+  @override
+  String get prayerJournalPaused => 'Namoz hisobi bu kun uchun to‘xtatilgan.';
+
+  @override
+  String get prayerJournalSaving => 'Namoz holati saqlanmoqda…';
+
+  @override
+  String get prayerJournalSaveError => 'Namoz holatini saqlab bo‘lmadi.';
+
+  @override
+  String prayerJournalRetrySave(String prayer) {
+    return '$prayer namozi holatini saqlashni qayta urinish';
+  }
+
+  @override
   String get prayerCityTitle => 'Namoz uchun shahar';
 
   @override
@@ -1056,6 +1103,53 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get prayerReminderSettingsError =>
       'Қурилма созламаларини очиб бўлмади.';
+
+  @override
+  String get prayerJournalTitle => 'Намоз кундалиги';
+
+  @override
+  String get prayerJournalPreviousDay => 'Олдинги кун';
+
+  @override
+  String get prayerJournalNextDay => 'Кейинги кун';
+
+  @override
+  String get prayerJournalLoading => 'Намоз кундалиги юкланмоқда…';
+
+  @override
+  String get prayerJournalLoadError => 'Намоз кундалигини юклаб бўлмади.';
+
+  @override
+  String get prayerJournalMarkOnTime => 'Ўз вақтида';
+
+  @override
+  String get prayerJournalMarkLate => 'Кечикиб';
+
+  @override
+  String get prayerJournalMarkMissed => 'Ўтказиб юборилган';
+
+  @override
+  String get prayerJournalStatusUnrecorded => 'Белгиланмаган';
+
+  @override
+  String get prayerJournalStatusFuture => 'Ҳали келмаган';
+
+  @override
+  String get prayerJournalStatusExempt => 'Ҳисобга олинмайди';
+
+  @override
+  String get prayerJournalPaused => 'Намоз ҳисоби бу кун учун тўхтатилган.';
+
+  @override
+  String get prayerJournalSaving => 'Намоз ҳолати сақланмоқда…';
+
+  @override
+  String get prayerJournalSaveError => 'Намоз ҳолатини сақлаб бўлмади.';
+
+  @override
+  String prayerJournalRetrySave(String prayer) {
+    return '$prayer намози ҳолатини сақлашни қайта уриниш';
+  }
 
   @override
   String get prayerCityTitle => 'Намоз учун шаҳар';

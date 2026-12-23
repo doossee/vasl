@@ -201,6 +201,29 @@
     }
   },
   "prayerReminderSettingsError": "Could not open device settings.",
+  "prayerJournalTitle": "Prayer journal",
+  "prayerJournalPreviousDay": "Previous day",
+  "prayerJournalNextDay": "Next day",
+  "prayerJournalLoading": "Loading prayer journal…",
+  "prayerJournalLoadError": "Could not load the prayer journal.",
+  "prayerJournalMarkOnTime": "On time",
+  "prayerJournalMarkLate": "Late",
+  "prayerJournalMarkMissed": "Missed",
+  "prayerJournalStatusUnrecorded": "Not recorded",
+  "prayerJournalStatusFuture": "Not yet due",
+  "prayerJournalStatusExempt": "Exempt",
+  "prayerJournalPaused": "Prayer tracking is paused for this day.",
+  "prayerJournalSaving": "Saving prayer status…",
+  "prayerJournalSaveError": "Could not save the prayer status.",
+  "prayerJournalRetrySave": "Retry saving the {prayer} status",
+  "@prayerJournalRetrySave": {
+    "description": "Accessible label for retrying a prayer status save for a specific prayer.",
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "prayerCityTitle": "Prayer city",
   "prayerCityChoose": "Choose a city",
   "prayerCitySearch": "Search cities",
