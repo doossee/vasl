@@ -62,13 +62,8 @@ class BrowsedPlannerActivityDates {
   List<DateTime> relative(PrayerTime prayer, Duration offset) => [
     for (final table in _tables)
       if (table.entries[prayer] case final anchor?)
-        if (_isAnchor(prayer, anchor) && _contains(anchor.add(offset)))
-          table.date,
+        if (_contains(anchor.add(offset))) table.date,
   ];
-
-  bool _isAnchor(PrayerTime prayer, DateTime instant) =>
-      (prayer == PrayerTime.maghrib && instant == _closing) ||
-      _intervals.any((row) => row.prayer == prayer && row.start == instant);
 
   bool _containsClockTime(DateTime date, int minute) {
     final time = tz.TZDateTime(

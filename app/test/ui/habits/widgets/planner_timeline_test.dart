@@ -194,19 +194,22 @@ void main() {
     expect(await activities.startingOnDates(date, nextDate), before);
   });
 
-  for (final (prayer, offset, anchor, interval, time) in [
-    (PrayerTime.isha, 15, 8, 'isha', '00:45'),
-    (PrayerTime.maghrib, -15, 9, 'asr', '16:46'),
+  for (final (prayer, offset, anchor, interval, time, adjustedIsha) in [
+    (PrayerTime.isha, 15, 8, 'isha', '00:45', true),
+    (PrayerTime.maghrib, -15, 9, 'asr', '16:46', true),
+    // December 8 Isha minus 90 minutes falls before the opening Maghrib;
+    // December 9 Isha minus 90 minutes falls before the closing Maghrib.
+    (PrayerTime.isha, -90, 9, 'asr', '16:50', false),
   ]) {
     testWidgets(
-      'browsed ${prayer.name} quick entry uses the timetable anchor',
+      'browsed ${prayer.name} quick entry at offset $offset uses the timetable anchor',
       (tester) async {
         final activities = FakePlannerRepository();
         await _open(
           tester,
           activities,
           () => DateTime.utc(2026, 12, 7, 12),
-          adjustedIsha: true,
+          adjustedIsha: adjustedIsha,
         );
         final opening = DateTime.utc(2026, 12, 8);
         Finder key(String name) => find.byKey(Key(name));
