@@ -138,6 +138,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerReminderIsha => 'Isha';
 
   @override
+  String get prayerReminderPreferences => 'Reminder modes';
+
+  @override
+  String get prayerReminderModeOff => 'Off';
+
+  @override
+  String get prayerReminderModeVibration => 'Vibration';
+
+  @override
+  String get prayerReminderModeShortAdhan => 'Short adhan';
+
+  @override
+  String get prayerReminderModeFullAdhan => 'Full adhan';
+
+  @override
+  String get prayerReminderModeUnconfirmed => 'Saved mode not confirmed';
+
+  @override
+  String get prayerReminderDelivery => 'Delivery status';
+
+  @override
+  String get prayerReminderNoTimetable => 'Prayer times are not available yet.';
+
+  @override
+  String get prayerReminderUnsupported =>
+      'Reminder delivery is not supported on this device.';
+
+  @override
+  String get prayerReminderDeliveryDisabled => 'Reminder delivery is disabled.';
+
+  @override
+  String get prayerReminderNotificationsAllowed => 'Notifications allowed';
+
+  @override
+  String get prayerReminderNotificationsDenied => 'Notifications not allowed';
+
+  @override
+  String get prayerReminderExactAlarmsAllowed => 'Exact alarms allowed';
+
+  @override
+  String get prayerReminderExactAlarmsDenied => 'Exact alarms not allowed';
+
+  @override
+  String get prayerReminderBatteryRestricted => 'Battery restrictions active';
+
+  @override
+  String get prayerReminderBatteryUnrestricted => 'No battery restrictions';
+
+  @override
+  String get prayerReminderOpenNotificationSettings =>
+      'Open notification settings';
+
+  @override
+  String get prayerReminderOpenExactAlarmSettings =>
+      'Open exact alarm settings';
+
+  @override
+  String get prayerReminderOpenBatterySettings => 'Open battery settings';
+
+  @override
+  String get prayerReminderCheckingDelivery => 'Checking reminder delivery…';
+
+  @override
+  String get prayerReminderLoadingPreferences =>
+      'Loading reminder preferences…';
+
+  @override
+  String get prayerReminderSaving => 'Saving reminder…';
+
+  @override
+  String get prayerReminderOpeningSettings => 'Opening device settings…';
+
+  @override
+  String get prayerReminderPreferencesError =>
+      'Could not load reminder preferences.';
+
+  @override
+  String get prayerReminderStatusError => 'Could not check reminder delivery.';
+
+  @override
+  String get prayerReminderSaveError => 'Could not save the reminder.';
+
+  @override
+  String prayerReminderRetrySave(String prayer) {
+    return 'Retry saving the $prayer reminder';
+  }
+
+  @override
+  String get prayerReminderSettingsError => 'Could not open device settings.';
+
+  @override
   String get prayerCityTitle => 'Prayer city';
 
   @override

@@ -139,6 +139,102 @@ class AppLocalizationsRu extends AppLocalizations {
   String get prayerReminderIsha => 'Иша';
 
   @override
+  String get prayerReminderPreferences => 'Режимы напоминаний';
+
+  @override
+  String get prayerReminderModeOff => 'Выкл.';
+
+  @override
+  String get prayerReminderModeVibration => 'Вибрация';
+
+  @override
+  String get prayerReminderModeShortAdhan => 'Короткий азан';
+
+  @override
+  String get prayerReminderModeFullAdhan => 'Полный азан';
+
+  @override
+  String get prayerReminderModeUnconfirmed =>
+      'Сохранённый режим не подтверждён';
+
+  @override
+  String get prayerReminderDelivery => 'Доставка напоминаний';
+
+  @override
+  String get prayerReminderNoTimetable => 'Время намазов пока недоступно.';
+
+  @override
+  String get prayerReminderUnsupported =>
+      'На этом устройстве доставка напоминаний не поддерживается.';
+
+  @override
+  String get prayerReminderDeliveryDisabled =>
+      'Доставка напоминаний отключена.';
+
+  @override
+  String get prayerReminderNotificationsAllowed => 'Уведомления разрешены';
+
+  @override
+  String get prayerReminderNotificationsDenied => 'Уведомления запрещены';
+
+  @override
+  String get prayerReminderExactAlarmsAllowed => 'Точные будильники разрешены';
+
+  @override
+  String get prayerReminderExactAlarmsDenied => 'Точные будильники запрещены';
+
+  @override
+  String get prayerReminderBatteryRestricted => 'Действуют ограничения батареи';
+
+  @override
+  String get prayerReminderBatteryUnrestricted => 'Ограничений батареи нет';
+
+  @override
+  String get prayerReminderOpenNotificationSettings =>
+      'Открыть настройки уведомлений';
+
+  @override
+  String get prayerReminderOpenExactAlarmSettings =>
+      'Открыть настройки точных будильников';
+
+  @override
+  String get prayerReminderOpenBatterySettings => 'Открыть настройки батареи';
+
+  @override
+  String get prayerReminderCheckingDelivery =>
+      'Проверяем доставку напоминаний…';
+
+  @override
+  String get prayerReminderLoadingPreferences =>
+      'Загружаем настройки напоминаний…';
+
+  @override
+  String get prayerReminderSaving => 'Сохраняем напоминание…';
+
+  @override
+  String get prayerReminderOpeningSettings => 'Открываем настройки устройства…';
+
+  @override
+  String get prayerReminderPreferencesError =>
+      'Не удалось загрузить настройки напоминаний.';
+
+  @override
+  String get prayerReminderStatusError =>
+      'Не удалось проверить доставку напоминаний.';
+
+  @override
+  String get prayerReminderSaveError => 'Не удалось сохранить напоминание.';
+
+  @override
+  String prayerReminderRetrySave(String prayer) {
+    return 'Повторить сохранение напоминания для молитвы «$prayer»';
+  }
+
+  @override
+  String get prayerReminderSettingsError =>
+      'Не удалось открыть настройки устройства.';
+
+  @override
   String get prayerCityTitle => 'Город для намаза';
 
   @override
