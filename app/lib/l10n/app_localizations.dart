@@ -341,6 +341,174 @@ abstract class AppLocalizations {
   /// **'Isha'**
   String get prayerReminderIsha;
 
+  /// No description provided for @prayerReminderPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder modes'**
+  String get prayerReminderPreferences;
+
+  /// No description provided for @prayerReminderModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get prayerReminderModeOff;
+
+  /// No description provided for @prayerReminderModeVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get prayerReminderModeVibration;
+
+  /// No description provided for @prayerReminderModeShortAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Short adhan'**
+  String get prayerReminderModeShortAdhan;
+
+  /// No description provided for @prayerReminderModeFullAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Full adhan'**
+  String get prayerReminderModeFullAdhan;
+
+  /// No description provided for @prayerReminderModeUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved mode not confirmed'**
+  String get prayerReminderModeUnconfirmed;
+
+  /// No description provided for @prayerReminderDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery status'**
+  String get prayerReminderDelivery;
+
+  /// No description provided for @prayerReminderNoTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times are not available yet.'**
+  String get prayerReminderNoTimetable;
+
+  /// No description provided for @prayerReminderUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder delivery is not supported on this device.'**
+  String get prayerReminderUnsupported;
+
+  /// No description provided for @prayerReminderDeliveryDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder delivery is disabled.'**
+  String get prayerReminderDeliveryDisabled;
+
+  /// No description provided for @prayerReminderNotificationsAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications allowed'**
+  String get prayerReminderNotificationsAllowed;
+
+  /// No description provided for @prayerReminderNotificationsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications not allowed'**
+  String get prayerReminderNotificationsDenied;
+
+  /// No description provided for @prayerReminderExactAlarmsAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms allowed'**
+  String get prayerReminderExactAlarmsAllowed;
+
+  /// No description provided for @prayerReminderExactAlarmsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms not allowed'**
+  String get prayerReminderExactAlarmsDenied;
+
+  /// No description provided for @prayerReminderBatteryRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery restrictions active'**
+  String get prayerReminderBatteryRestricted;
+
+  /// No description provided for @prayerReminderBatteryUnrestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'No battery restrictions'**
+  String get prayerReminderBatteryUnrestricted;
+
+  /// No description provided for @prayerReminderOpenNotificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open notification settings'**
+  String get prayerReminderOpenNotificationSettings;
+
+  /// No description provided for @prayerReminderOpenExactAlarmSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open exact alarm settings'**
+  String get prayerReminderOpenExactAlarmSettings;
+
+  /// No description provided for @prayerReminderOpenBatterySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open battery settings'**
+  String get prayerReminderOpenBatterySettings;
+
+  /// No description provided for @prayerReminderCheckingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking reminder delivery…'**
+  String get prayerReminderCheckingDelivery;
+
+  /// No description provided for @prayerReminderLoadingPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading reminder preferences…'**
+  String get prayerReminderLoadingPreferences;
+
+  /// No description provided for @prayerReminderSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving reminder…'**
+  String get prayerReminderSaving;
+
+  /// No description provided for @prayerReminderOpeningSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening device settings…'**
+  String get prayerReminderOpeningSettings;
+
+  /// No description provided for @prayerReminderPreferencesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load reminder preferences.'**
+  String get prayerReminderPreferencesError;
+
+  /// No description provided for @prayerReminderStatusError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check reminder delivery.'**
+  String get prayerReminderStatusError;
+
+  /// No description provided for @prayerReminderSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the reminder.'**
+  String get prayerReminderSaveError;
+
+  /// Accessible label for retrying a reminder save for a specific prayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry saving the {prayer} reminder'**
+  String prayerReminderRetrySave(String prayer);
+
+  /// No description provided for @prayerReminderSettingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open device settings.'**
+  String get prayerReminderSettingsError;
+
   /// No description provided for @prayerCityTitle.
   ///
   /// In en, this message translates to:

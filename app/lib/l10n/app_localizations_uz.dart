@@ -138,6 +138,107 @@ class AppLocalizationsUz extends AppLocalizations {
   String get prayerReminderIsha => 'Xufton';
 
   @override
+  String get prayerReminderPreferences => 'Eslatma rejimlari';
+
+  @override
+  String get prayerReminderModeOff => 'O‘chiq';
+
+  @override
+  String get prayerReminderModeVibration => 'Tebranish';
+
+  @override
+  String get prayerReminderModeShortAdhan => 'Qisqa azon';
+
+  @override
+  String get prayerReminderModeFullAdhan => 'To‘liq azon';
+
+  @override
+  String get prayerReminderModeUnconfirmed => 'Saqlangan rejim tasdiqlanmadi';
+
+  @override
+  String get prayerReminderDelivery => 'Eslatmalarni yetkazish holati';
+
+  @override
+  String get prayerReminderNoTimetable =>
+      'Namoz vaqtlari hozircha mavjud emas.';
+
+  @override
+  String get prayerReminderUnsupported =>
+      'Bu qurilmada eslatmalarni yetkazish imkoniyati yo‘q.';
+
+  @override
+  String get prayerReminderDeliveryDisabled =>
+      'Eslatmalarni yetkazish o‘chirilgan.';
+
+  @override
+  String get prayerReminderNotificationsAllowed =>
+      'Bildirishnomalarga ruxsat berilgan';
+
+  @override
+  String get prayerReminderNotificationsDenied =>
+      'Bildirishnomalarga ruxsat berilmagan';
+
+  @override
+  String get prayerReminderExactAlarmsAllowed =>
+      'Aniq signallarga ruxsat berilgan';
+
+  @override
+  String get prayerReminderExactAlarmsDenied =>
+      'Aniq signallarga ruxsat berilmagan';
+
+  @override
+  String get prayerReminderBatteryRestricted => 'Batareya cheklovlari faol';
+
+  @override
+  String get prayerReminderBatteryUnrestricted => 'Batareya cheklovlari yo‘q';
+
+  @override
+  String get prayerReminderOpenNotificationSettings =>
+      'Bildirishnoma sozlamalarini ochish';
+
+  @override
+  String get prayerReminderOpenExactAlarmSettings =>
+      'Aniq signal sozlamalarini ochish';
+
+  @override
+  String get prayerReminderOpenBatterySettings =>
+      'Batareya sozlamalarini ochish';
+
+  @override
+  String get prayerReminderCheckingDelivery =>
+      'Eslatmalarni yetkazish tekshirilmoqda…';
+
+  @override
+  String get prayerReminderLoadingPreferences =>
+      'Eslatma sozlamalari yuklanmoqda…';
+
+  @override
+  String get prayerReminderSaving => 'Eslatma saqlanmoqda…';
+
+  @override
+  String get prayerReminderOpeningSettings => 'Qurilma sozlamalari ochilmoqda…';
+
+  @override
+  String get prayerReminderPreferencesError =>
+      'Eslatma sozlamalarini yuklab bo‘lmadi.';
+
+  @override
+  String get prayerReminderStatusError =>
+      'Eslatmalarni yetkazishni tekshirib bo‘lmadi.';
+
+  @override
+  String get prayerReminderSaveError => 'Eslatmani saqlab bo‘lmadi.';
+
+  @override
+  String prayerReminderRetrySave(String prayer) {
+    return '$prayer namoz eslatmasini saqlashni qayta urinish';
+  }
+
+  @override
+  String get prayerReminderSettingsError =>
+      'Qurilma sozlamalarini ochib bo‘lmadi.';
+
+  @override
   String get prayerCityTitle => 'Namoz uchun shahar';
 
   @override
@@ -792,6 +893,105 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get prayerReminderIsha => 'Хуфтон';
+
+  @override
+  String get prayerReminderPreferences => 'Эслатма режимлари';
+
+  @override
+  String get prayerReminderModeOff => 'Ўчиқ';
+
+  @override
+  String get prayerReminderModeVibration => 'Тебраниш';
+
+  @override
+  String get prayerReminderModeShortAdhan => 'Қисқа азон';
+
+  @override
+  String get prayerReminderModeFullAdhan => 'Тўлиқ азон';
+
+  @override
+  String get prayerReminderModeUnconfirmed => 'Сақланган режим тасдиқланмади';
+
+  @override
+  String get prayerReminderDelivery => 'Эслатмаларни етказиш ҳолати';
+
+  @override
+  String get prayerReminderNoTimetable => 'Намоз вақтлари ҳозирча мавжуд эмас.';
+
+  @override
+  String get prayerReminderUnsupported =>
+      'Бу қурилмада эслатмаларни етказиш имконияти йўқ.';
+
+  @override
+  String get prayerReminderDeliveryDisabled =>
+      'Эслатмаларни етказиш ўчирилган.';
+
+  @override
+  String get prayerReminderNotificationsAllowed =>
+      'Билдиришномаларга рухсат берилган';
+
+  @override
+  String get prayerReminderNotificationsDenied =>
+      'Билдиришномаларга рухсат берилмаган';
+
+  @override
+  String get prayerReminderExactAlarmsAllowed =>
+      'Аниқ сигналларга рухсат берилган';
+
+  @override
+  String get prayerReminderExactAlarmsDenied =>
+      'Аниқ сигналларга рухсат берилмаган';
+
+  @override
+  String get prayerReminderBatteryRestricted => 'Батарея чекловлари фаол';
+
+  @override
+  String get prayerReminderBatteryUnrestricted => 'Батарея чекловлари йўқ';
+
+  @override
+  String get prayerReminderOpenNotificationSettings =>
+      'Билдиришнома созламаларини очиш';
+
+  @override
+  String get prayerReminderOpenExactAlarmSettings =>
+      'Аниқ сигнал созламаларини очиш';
+
+  @override
+  String get prayerReminderOpenBatterySettings => 'Батарея созламаларини очиш';
+
+  @override
+  String get prayerReminderCheckingDelivery =>
+      'Эслатмаларни етказиш текширилмоқда…';
+
+  @override
+  String get prayerReminderLoadingPreferences =>
+      'Эслатма созламалари юкланмоқда…';
+
+  @override
+  String get prayerReminderSaving => 'Эслатма сақланмоқда…';
+
+  @override
+  String get prayerReminderOpeningSettings => 'Қурилма созламалари очилмоқда…';
+
+  @override
+  String get prayerReminderPreferencesError =>
+      'Эслатма созламаларини юклаб бўлмади.';
+
+  @override
+  String get prayerReminderStatusError =>
+      'Эслатмаларни етказишни текшириб бўлмади.';
+
+  @override
+  String get prayerReminderSaveError => 'Эслатмани сақлаб бўлмади.';
+
+  @override
+  String prayerReminderRetrySave(String prayer) {
+    return '$prayer намози эслатмасини сақлашни қайта уриниш';
+  }
+
+  @override
+  String get prayerReminderSettingsError =>
+      'Қурилма созламаларини очиб бўлмади.';
 
   @override
   String get prayerCityTitle => 'Намоз учун шаҳар';

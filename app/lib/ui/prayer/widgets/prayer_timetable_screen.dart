@@ -14,6 +14,7 @@ import '../view_models/prayer_timetable_view_model.dart';
 import 'prayer_additional_times_section.dart';
 import 'prayer_calculation_settings_screen.dart';
 import 'prayer_city_picker_screen.dart';
+import 'prayer_reminders_screen.dart';
 import 'prayer_time_labels.dart';
 
 class PrayerTimetableScreen extends ConsumerStatefulWidget {
@@ -56,6 +57,21 @@ class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
         child: ListView(
           padding: const EdgeInsets.all(VaslSpace.screenEdge),
           children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton(
+                key: const Key('prayer-reminders'),
+                onPressed: () => unawaited(
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => const PrayerRemindersScreen(),
+                    ),
+                  ),
+                ),
+                child: Text(l10n.prayerRemindersTitle),
+              ),
+            ),
+            const SizedBox(height: VaslSpace.s12),
             state.when(
               skipLoadingOnRefresh: false,
               loading: () => const Center(child: CircularProgressIndicator()),
