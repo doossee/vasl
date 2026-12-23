@@ -381,6 +381,70 @@ class AppLocalizationsUz extends AppLocalizations {
   String get plannerTimelineTitle => 'Kun rejasi';
 
   @override
+  String get plannerBrowseDates => 'Reja sanasini tanlash';
+
+  @override
+  String get plannerPreviousMonth => 'Oldingi oy';
+
+  @override
+  String get plannerNextMonth => 'Keyingi oy';
+
+  @override
+  String plannerMonthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'yanvar',
+      'm2': 'fevral',
+      'm3': 'mart',
+      'm4': 'aprel',
+      'm5': 'may',
+      'm6': 'iyun',
+      'm7': 'iyul',
+      'm8': 'avgust',
+      'm9': 'sentabr',
+      'm10': 'oktabr',
+      'm11': 'noyabr',
+      'other': 'dekabr',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeekdayName(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      'd1': 'dushanba',
+      'd2': 'seshanba',
+      'd3': 'chorshanba',
+      'd4': 'payshanba',
+      'd5': 'juma',
+      'd6': 'shanba',
+      'other': 'yakshanba',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerMonthHeading(Object month, Object year) {
+    return '$year-yil $month';
+  }
+
+  @override
+  String plannerFullDate(
+    Object day,
+    Object month,
+    Object weekday,
+    Object year,
+  ) {
+    return '$weekday, $year-yil $day-$month';
+  }
+
+  @override
+  String get plannerChooseCivilDate => 'Mashg‘ulot sanasini tanlang';
+
+  @override
+  String get plannerStartOutsideDay =>
+      'Rejaning shu kuni ichida boshlanish vaqtini tanlang.';
+
+  @override
   String get plannerTimelineLoading => 'Kun rejasi yuklanmoqda…';
 
   @override
@@ -1035,6 +1099,70 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get plannerTimelineTitle => 'Кун режаси';
+
+  @override
+  String get plannerBrowseDates => 'Режа санасини танлаш';
+
+  @override
+  String get plannerPreviousMonth => 'Олдинги ой';
+
+  @override
+  String get plannerNextMonth => 'Кейинги ой';
+
+  @override
+  String plannerMonthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'январь',
+      'm2': 'февраль',
+      'm3': 'март',
+      'm4': 'апрель',
+      'm5': 'май',
+      'm6': 'июнь',
+      'm7': 'июль',
+      'm8': 'август',
+      'm9': 'сентябрь',
+      'm10': 'октябрь',
+      'm11': 'ноябрь',
+      'other': 'декабрь',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeekdayName(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      'd1': 'душанба',
+      'd2': 'сешанба',
+      'd3': 'чоршанба',
+      'd4': 'пайшанба',
+      'd5': 'жума',
+      'd6': 'шанба',
+      'other': 'якшанба',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerMonthHeading(Object month, Object year) {
+    return '$year йил $month';
+  }
+
+  @override
+  String plannerFullDate(
+    Object day,
+    Object month,
+    Object weekday,
+    Object year,
+  ) {
+    return '$weekday, $year йил $day $month';
+  }
+
+  @override
+  String get plannerChooseCivilDate => 'Машғулот санасини танланг';
+
+  @override
+  String get plannerStartOutsideDay =>
+      'Режанинг шу куни ичида бошланиш вақтини танланг.';
 
   @override
   String get plannerTimelineLoading => 'Кун режаси юкланмоқда…';

@@ -403,6 +403,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannerTimelineTitle => 'Day planner';
 
   @override
+  String get plannerBrowseDates => 'Browse planner dates';
+
+  @override
+  String get plannerPreviousMonth => 'Previous month';
+
+  @override
+  String get plannerNextMonth => 'Next month';
+
+  @override
+  String plannerMonthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'January',
+      'm2': 'February',
+      'm3': 'March',
+      'm4': 'April',
+      'm5': 'May',
+      'm6': 'June',
+      'm7': 'July',
+      'm8': 'August',
+      'm9': 'September',
+      'm10': 'October',
+      'm11': 'November',
+      'other': 'December',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerWeekdayName(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      'd1': 'Monday',
+      'd2': 'Tuesday',
+      'd3': 'Wednesday',
+      'd4': 'Thursday',
+      'd5': 'Friday',
+      'd6': 'Saturday',
+      'other': 'Sunday',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String plannerMonthHeading(Object month, Object year) {
+    return '$month $year';
+  }
+
+  @override
+  String plannerFullDate(
+    Object day,
+    Object month,
+    Object weekday,
+    Object year,
+  ) {
+    return '$weekday, $month $day, $year';
+  }
+
+  @override
+  String get plannerChooseCivilDate => 'Choose the activity date';
+
+  @override
+  String get plannerStartOutsideDay =>
+      'Choose a start within this planner day.';
+
+  @override
   String get plannerTimelineLoading => 'Loading the planner…';
 
   @override

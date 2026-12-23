@@ -147,6 +147,33 @@ void main() {
     await tester.scrollUntilVisible(empty, -100);
     expect(empty, findsOneWidget);
 
+    await press(key('planner-browse-dates'));
+    expect(key('planner-month-grid'), findsOneWidget);
+    expect(find.text('December 2026'), findsOneWidget);
+    await screenshot('62-planner-month-grid');
+    await press(
+      find.byKey(ValueKey(('planner-month-day', DateTime.utc(2026, 12, 9)))),
+    );
+    final openingDate = key('planner-opening-date');
+    expect(tester.widget<Text>(openingDate).data, contains('December 9'));
+    final maghrib = key('planner-interval-maghrib');
+    expect(
+      find.descendant(of: maghrib, matching: find.text('17:01')),
+      findsOneWidget,
+    );
+    expect(key('planner-active-interval'), findsNothing);
+    await screenshot('62-planner-selected-day');
+    await press(key('planner-return-today'));
+    // The timeline keeps its scroll offset, so the header above Today may
+    // not be built on a compact device until it is scrolled into view.
+    await tester.scrollUntilVisible(openingDate, -100);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(openingDate).data, contains('December 8'));
+    expect(
+      find.descendant(of: maghrib, matching: find.text('17:00')),
+      findsOneWidget,
+    );
+
     await press(key('planner-quick-add-maghrib'));
     final quickTitle = key('planner-quick-title');
     await tester.enterText(quickTitle, 'Reading');

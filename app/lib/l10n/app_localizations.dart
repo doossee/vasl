@@ -767,6 +767,60 @@ abstract class AppLocalizations {
   /// **'Day planner'**
   String get plannerTimelineTitle;
 
+  /// No description provided for @plannerBrowseDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse planner dates'**
+  String get plannerBrowseDates;
+
+  /// No description provided for @plannerPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get plannerPreviousMonth;
+
+  /// No description provided for @plannerNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get plannerNextMonth;
+
+  /// No description provided for @plannerMonthName.
+  ///
+  /// In en, this message translates to:
+  /// **'{month, select, m1{January} m2{February} m3{March} m4{April} m5{May} m6{June} m7{July} m8{August} m9{September} m10{October} m11{November} other{December}}'**
+  String plannerMonthName(String month);
+
+  /// No description provided for @plannerWeekdayName.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday, select, d1{Monday} d2{Tuesday} d3{Wednesday} d4{Thursday} d5{Friday} d6{Saturday} other{Sunday}}'**
+  String plannerWeekdayName(String weekday);
+
+  /// No description provided for @plannerMonthHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} {year}'**
+  String plannerMonthHeading(Object month, Object year);
+
+  /// No description provided for @plannerFullDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {month} {day}, {year}'**
+  String plannerFullDate(Object day, Object month, Object weekday, Object year);
+
+  /// No description provided for @plannerChooseCivilDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the activity date'**
+  String get plannerChooseCivilDate;
+
+  /// No description provided for @plannerStartOutsideDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a start within this planner day.'**
+  String get plannerStartOutsideDay;
+
   /// No description provided for @plannerTimelineLoading.
   ///
   /// In en, this message translates to:
