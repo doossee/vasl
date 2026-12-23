@@ -229,6 +229,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerReminderSettingsError => 'Could not open device settings.';
 
   @override
+  String get prayerJournalTitle => 'Prayer journal';
+
+  @override
+  String get prayerJournalPreviousDay => 'Previous day';
+
+  @override
+  String get prayerJournalNextDay => 'Next day';
+
+  @override
+  String get prayerJournalLoading => 'Loading prayer journal…';
+
+  @override
+  String get prayerJournalLoadError => 'Could not load the prayer journal.';
+
+  @override
+  String get prayerJournalMarkOnTime => 'On time';
+
+  @override
+  String get prayerJournalMarkLate => 'Late';
+
+  @override
+  String get prayerJournalMarkMissed => 'Missed';
+
+  @override
+  String get prayerJournalStatusUnrecorded => 'Not recorded';
+
+  @override
+  String get prayerJournalStatusFuture => 'Not yet due';
+
+  @override
+  String get prayerJournalStatusExempt => 'Exempt';
+
+  @override
+  String get prayerJournalPaused => 'Prayer tracking is paused for this day.';
+
+  @override
+  String get prayerJournalSaving => 'Saving prayer status…';
+
+  @override
+  String get prayerJournalSaveError => 'Could not save the prayer status.';
+
+  @override
+  String prayerJournalRetrySave(String prayer) {
+    return 'Retry saving the $prayer status';
+  }
+
+  @override
   String get prayerCityTitle => 'Prayer city';
 
   @override

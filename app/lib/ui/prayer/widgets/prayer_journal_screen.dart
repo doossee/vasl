@@ -1,0 +1,326 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../domain/models/prayer_journal.dart';
+import '../../../domain/models/prayer_timetable.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../core/theme/vasl_theme.dart';
+import '../../core/theme/vasl_tokens.dart';
+import '../view_models/prayer_journal_view_model.dart';
+import 'prayer_time_labels.dart';
+
+class PrayerJournalScreen extends ConsumerWidget {
+  const PrayerJournalScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final state = ref.watch(prayerJournalProvider);
+    final viewModel = ref.read(prayerJournalProvider.notifier);
+
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: VaslSpace.s8,
+        toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
+        title: Text(l10n.prayerJournalTitle, maxLines: 2),
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(VaslSpace.screenEdge),
+          children: [
+            state.when(
+              skipLoadingOnRefresh: false,
+              loading: () => _JournalMessage(l10n.prayerJournalLoading),
+              error: (_, _) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _JournalMessage(l10n.prayerJournalLoadError, error: true),
+                  _JournalAction(
+                    key: const Key('prayer-journal-retry-load'),
+                    label: l10n.prayerTimetableRetry,
+                    onPressed: viewModel.retryLoad,
+                  ),
+                ],
+              ),
+              data: (data) => _JournalDetails(
+                data: data,
+                onBrowse: viewModel.browseBy,
+                onToday: viewModel.showToday,
+                onSelect: viewModel.selectMark,
+                onRetrySave: viewModel.retrySave,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _JournalDetails extends StatelessWidget {
+  const _JournalDetails({
+    required this.data,
+    required this.onBrowse,
+    required this.onToday,
+    required this.onSelect,
+    required this.onRetrySave,
+  });
+
+  final PrayerJournalState data;
+  final ValueChanged<int> onBrowse;
+  final VoidCallback onToday;
+  final Future<void> Function(PrayerTime, PrayerMark) onSelect;
+  final Future<void> Function(PrayerTime) onRetrySave;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final dates = MaterialLocalizations.of(context);
+    final theme = Theme.of(context).textTheme;
+    final busy = data.saving != null;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            _DayButton(
+              key: const Key('prayer-journal-previous-day'),
+              label: l10n.prayerJournalPreviousDay,
+              icon: Icons.chevron_left,
+              onPressed: busy ? null : () => onBrowse(-1),
+            ),
+            Expanded(
+              child: Text(
+                dates.formatFullDate(data.day.day),
+                textAlign: TextAlign.center,
+                style: theme.titleMedium,
+              ),
+            ),
+            _DayButton(
+              key: const Key('prayer-journal-next-day'),
+              label: l10n.prayerJournalNextDay,
+              icon: Icons.chevron_right,
+              onPressed: busy || data.followingToday ? null : () => onBrowse(1),
+            ),
+          ],
+        ),
+        if (!data.followingToday)
+          Center(
+            child: TextButton(
+              key: const Key('prayer-journal-today'),
+              onPressed: busy ? null : onToday,
+              child: Text(l10n.prayerToday),
+            ),
+          ),
+        if (data.day.isExempt) ...[
+          const SizedBox(height: VaslSpace.s12),
+          _JournalMessage(l10n.prayerJournalPaused),
+        ],
+        const SizedBox(height: VaslSpace.sectionGap),
+        for (final prayer in obligatoryPrayers) ...[
+          _PrayerJournalRow(prayer: prayer, data: data, onSelect: onSelect),
+          if (data.saving == prayer) ...[
+            const SizedBox(height: VaslSpace.s8),
+            _JournalMessage(l10n.prayerJournalSaving),
+          ],
+          if (data.failed.containsKey(prayer)) ...[
+            const SizedBox(height: VaslSpace.s8),
+            _JournalMessage(l10n.prayerJournalSaveError, error: true),
+            _JournalAction(
+              key: const Key('prayer-journal-retry-save'),
+              label: l10n.prayerTimetableRetry,
+              semanticLabel: l10n.prayerJournalRetrySave(
+                prayerName(l10n, prayer),
+              ),
+              onPressed: busy ? null : () => unawaited(onRetrySave(prayer)),
+            ),
+          ],
+          const SizedBox(height: VaslSpace.s8),
+        ],
+      ],
+    );
+  }
+}
+
+class _PrayerJournalRow extends StatelessWidget {
+  const _PrayerJournalRow({
+    required this.prayer,
+    required this.data,
+    required this.onSelect,
+  });
+
+  final PrayerTime prayer;
+  final PrayerJournalState data;
+  final Future<void> Function(PrayerTime, PrayerMark) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context).textTheme;
+    final name = prayerName(l10n, prayer);
+    final status = data.day.prayers[prayer]!;
+    final statusLabel = _statusLabel(l10n, status);
+    final current = data.day.marks[prayer];
+    final editable = data.saving == null && prayerJournalMarkEditable(status);
+
+    Future<void> choose() async {
+      final selected = await showDialog<PrayerMark>(
+        context: context,
+        builder: (context) => SimpleDialog(
+          title: Text(name),
+          children: [
+            for (final option in PrayerMark.values)
+              Semantics(
+                selected: option == current,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: VaslSpace.s16,
+                  ),
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).pop(option),
+                    child: Wrap(
+                      spacing: VaslSpace.s8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(_markLabel(l10n, option)),
+                        if (option == current)
+                          const ExcludeSemantics(child: Icon(Icons.check)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+      if (selected != null && context.mounted) {
+        await onSelect(prayer, selected);
+      }
+    }
+
+    void edit() => unawaited(choose());
+
+    return Semantics(
+      key: Key('prayer-journal-${prayer.name}'),
+      container: true,
+      label: name,
+      value: statusLabel,
+      button: true,
+      enabled: editable,
+      onTap: editable ? edit : null,
+      excludeSemantics: true,
+      child: OutlinedButton(
+        onPressed: editable ? edit : null,
+        style: OutlinedButton.styleFrom(
+          alignment: AlignmentDirectional.centerStart,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: VaslSpace.s8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(name, style: theme.bodyLarge),
+              Text(statusLabel, style: theme.bodyMedium),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DayButton extends StatelessWidget {
+  const _DayButton({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    label: label,
+    button: true,
+    enabled: onPressed != null,
+    onTap: onPressed,
+    excludeSemantics: true,
+    child: Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      child: IconButton(onPressed: onPressed, icon: Icon(icon)),
+    ),
+  );
+}
+
+class _JournalMessage extends StatelessWidget {
+  const _JournalMessage(this.label, {this.error = false});
+
+  final String label;
+  final bool error;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Text(
+      label,
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+        color: error
+            ? VaslColors.of(context).error
+            : VaslColors.of(context).muted,
+      ),
+    ),
+  );
+}
+
+class _JournalAction extends StatelessWidget {
+  const _JournalAction({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.semanticLabel,
+  });
+
+  final String label;
+  final String? semanticLabel;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: VaslSpace.s8),
+    child: OutlinedButton(
+      onPressed: onPressed,
+      child: semanticLabel == null
+          ? Text(label)
+          : Semantics(
+              label: semanticLabel,
+              excludeSemantics: true,
+              child: Text(label),
+            ),
+    ),
+  );
+}
+
+String _markLabel(AppLocalizations l10n, PrayerMark mark) => switch (mark) {
+  PrayerMark.onTime => l10n.prayerJournalMarkOnTime,
+  PrayerMark.late => l10n.prayerJournalMarkLate,
+  PrayerMark.missed => l10n.prayerJournalMarkMissed,
+};
+
+String _statusLabel(AppLocalizations l10n, PrayerDayStatus status) =>
+    switch (status) {
+      PrayerDayStatus.onTime => l10n.prayerJournalMarkOnTime,
+      PrayerDayStatus.late => l10n.prayerJournalMarkLate,
+      PrayerDayStatus.missed => l10n.prayerJournalMarkMissed,
+      PrayerDayStatus.unrecorded => l10n.prayerJournalStatusUnrecorded,
+      PrayerDayStatus.future => l10n.prayerJournalStatusFuture,
+      PrayerDayStatus.exempt => l10n.prayerJournalStatusExempt,
+      PrayerDayStatus.unavailable => l10n.prayerTimetableUnavailable,
+    };

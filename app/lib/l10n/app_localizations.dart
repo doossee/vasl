@@ -509,6 +509,96 @@ abstract class AppLocalizations {
   /// **'Could not open device settings.'**
   String get prayerReminderSettingsError;
 
+  /// No description provided for @prayerJournalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer journal'**
+  String get prayerJournalTitle;
+
+  /// No description provided for @prayerJournalPreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get prayerJournalPreviousDay;
+
+  /// No description provided for @prayerJournalNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get prayerJournalNextDay;
+
+  /// No description provided for @prayerJournalLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading prayer journal…'**
+  String get prayerJournalLoading;
+
+  /// No description provided for @prayerJournalLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the prayer journal.'**
+  String get prayerJournalLoadError;
+
+  /// No description provided for @prayerJournalMarkOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get prayerJournalMarkOnTime;
+
+  /// No description provided for @prayerJournalMarkLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get prayerJournalMarkLate;
+
+  /// No description provided for @prayerJournalMarkMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get prayerJournalMarkMissed;
+
+  /// No description provided for @prayerJournalStatusUnrecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get prayerJournalStatusUnrecorded;
+
+  /// No description provided for @prayerJournalStatusFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet due'**
+  String get prayerJournalStatusFuture;
+
+  /// No description provided for @prayerJournalStatusExempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Exempt'**
+  String get prayerJournalStatusExempt;
+
+  /// No description provided for @prayerJournalPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer tracking is paused for this day.'**
+  String get prayerJournalPaused;
+
+  /// No description provided for @prayerJournalSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving prayer status…'**
+  String get prayerJournalSaving;
+
+  /// No description provided for @prayerJournalSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the prayer status.'**
+  String get prayerJournalSaveError;
+
+  /// Accessible label for retrying a prayer status save for a specific prayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry saving the {prayer} status'**
+  String prayerJournalRetrySave(String prayer);
+
   /// No description provided for @prayerCityTitle.
   ///
   /// In en, this message translates to:
