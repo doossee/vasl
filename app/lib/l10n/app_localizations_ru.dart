@@ -235,6 +235,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось открыть настройки устройства.';
 
   @override
+  String get prayerTrendsTitle => 'Динамика намазов';
+
+  @override
+  String get prayerTrendsExemptNote => 'Освобождённые дни не учитываются.';
+
+  @override
+  String get prayerTrendNoTrackedDays => 'Нет отслеживаемых дней';
+
+  @override
+  String get prayerTrendFastingBalance => 'Баланс поста';
+
+  @override
   String get prayerWeekTitle => 'Обзор за семь дней';
 
   @override

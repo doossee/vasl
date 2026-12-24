@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../config/dependencies.dart';
 import '../../../data/repositories/prayer_journal_repository.dart';
 import '../../../domain/models/prayer_journal.dart';
+import 'prayer_week_view_model.dart';
 
 final fastingLedgerProvider =
     AsyncNotifierProvider.autoDispose<
@@ -85,6 +86,7 @@ class FastingLedgerViewModel extends AsyncNotifier<FastingLedgerState> {
       );
       try {
         await operation(repository);
+        ref.invalidate(prayerWeekProvider);
         if (!lifecycle.mounted) return;
         final ledger = await repository.loadFastingLedger();
         if (!lifecycle.mounted) return;

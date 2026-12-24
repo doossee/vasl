@@ -201,6 +201,10 @@
     }
   },
   "prayerReminderSettingsError": "Could not open device settings.",
+  "prayerTrendsTitle": "Prayer trends",
+  "prayerTrendsExemptNote": "Exempt days are not counted.",
+  "prayerTrendNoTrackedDays": "No tracked days",
+  "prayerTrendFastingBalance": "Fasting balance",
   "prayerWeekTitle": "Seven-day overview",
   "prayerWeekStreak": "Day streak: {days}",
   "@prayerWeekStreak": {
