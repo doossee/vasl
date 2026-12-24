@@ -222,10 +222,14 @@ class _PrayerReminderRow extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context).textTheme;
     final name = prayerName(l10n, prayer);
-    final mode = choices.preferences[prayer]?.mode;
+    final preference = choices.preferences[prayer];
+    final mode = preference?.mode;
     final label = mode == null
         ? l10n.prayerReminderModeUnconfirmed
         : _modeLabel(l10n, mode);
+    final timingLabel = preference == null
+        ? l10n.prayerReminderModeUnconfirmed
+        : _leadTimeLabel(l10n, preference.leadTime);
     final pending = choices.saving == prayer;
     final canEdit = choices.saving == null && mode != null;
 
@@ -268,6 +272,45 @@ class _PrayerReminderRow extends ConsumerWidget {
 
     void edit() => unawaited(choose());
 
+    Future<void> chooseTiming() async {
+      final selected = await showDialog<Duration>(
+        context: context,
+        builder: (context) => SimpleDialog(
+          title: Text(name),
+          children: [
+            for (final option in reminderLeadTimeOptions)
+              Semantics(
+                selected: preference?.leadTime == option,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: VaslSpace.s16,
+                  ),
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).pop(option),
+                    child: Wrap(
+                      spacing: VaslSpace.s8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(_leadTimeLabel(l10n, option)),
+                        if (preference?.leadTime == option)
+                          const ExcludeSemantics(child: Icon(Icons.check)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+      if (selected != null && context.mounted) {
+        await ref
+            .read(prayerReminderChoicesProvider.notifier)
+            .selectLeadTime(prayer, selected);
+      }
+    }
+
+    void editTiming() => unawaited(chooseTiming());
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -295,6 +338,24 @@ class _PrayerReminderRow extends ConsumerWidget {
                 ],
               ),
             ),
+          ),
+        ),
+        const SizedBox(height: VaslSpace.s4),
+        Semantics(
+          key: Key('prayer-reminder-timing-${prayer.name}'),
+          container: true,
+          label: l10n.prayerReminderTimingFor(name),
+          value: timingLabel,
+          button: true,
+          enabled: canEdit,
+          onTap: canEdit ? editTiming : null,
+          excludeSemantics: true,
+          child: OutlinedButton(
+            onPressed: canEdit ? editTiming : null,
+            style: OutlinedButton.styleFrom(
+              alignment: AlignmentDirectional.centerStart,
+            ),
+            child: Text(l10n.prayerReminderTiming(timingLabel)),
           ),
         ),
         if (pending) _ReminderMessage(l10n.prayerReminderSaving),
@@ -367,6 +428,13 @@ class _ReminderAction extends StatelessWidget {
             ),
     ),
   );
+}
+
+String _leadTimeLabel(AppLocalizations l10n, Duration leadTime) {
+  final minutes = leadTime.inMinutes;
+  return minutes == 0
+      ? l10n.prayerReminderTimingOnTime
+      : l10n.prayerReminderTimingMinutesBefore(minutes);
 }
 
 String _modeLabel(AppLocalizations l10n, PrayerReminderMode mode) =>

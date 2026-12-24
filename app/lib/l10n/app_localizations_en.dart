@@ -120,6 +120,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zikrDone => 'Zikr complete';
 
   @override
+  String prayerReminderTiming(String timing) {
+    return 'Timing: $timing';
+  }
+
+  @override
+  String prayerReminderTimingFor(String prayer) {
+    return '$prayer reminder timing';
+  }
+
+  @override
+  String get prayerReminderTimingOnTime => 'On time';
+
+  @override
+  String prayerReminderTimingMinutesBefore(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes before',
+      one: '1 minute before',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get prayerRemindersTitle => 'Prayer reminders';
 
   @override

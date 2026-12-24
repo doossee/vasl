@@ -120,6 +120,24 @@ class AppLocalizationsUz extends AppLocalizations {
   String get zikrDone => 'Zikr yakunlandi';
 
   @override
+  String prayerReminderTiming(String timing) {
+    return 'Vaqti: $timing';
+  }
+
+  @override
+  String prayerReminderTimingFor(String prayer) {
+    return '$prayer: eslatma vaqti';
+  }
+
+  @override
+  String get prayerReminderTimingOnTime => 'O‘z vaqtida';
+
+  @override
+  String prayerReminderTimingMinutesBefore(int minutes) {
+    return '$minutes daqiqa oldin';
+  }
+
+  @override
   String get prayerRemindersTitle => 'Namoz eslatmalari';
 
   @override
@@ -1107,6 +1125,24 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get zikrDone => 'Зикр якунланди';
+
+  @override
+  String prayerReminderTiming(String timing) {
+    return 'Вақти: $timing';
+  }
+
+  @override
+  String prayerReminderTimingFor(String prayer) {
+    return '$prayer: эслатма вақти';
+  }
+
+  @override
+  String get prayerReminderTimingOnTime => 'Ўз вақтида';
+
+  @override
+  String prayerReminderTimingMinutesBefore(int minutes) {
+    return '$minutes дақиқа олдин';
+  }
 
   @override
   String get prayerRemindersTitle => 'Намоз эслатмалари';
