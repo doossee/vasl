@@ -264,6 +264,66 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get fastingTitle => 'Ro‘za kundaligi';
+
+  @override
+  String fastingBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kun qazo ro‘za bor',
+      one: '1 kun qazo ro‘za bor',
+      zero: 'Qazo ro‘zalar yo‘q',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fastingEmpty => 'O‘tkazib yuborilgan ro‘zalar yozilmagan.';
+
+  @override
+  String get fastingAddMissed => 'O‘tkazib yuborilgan ro‘zani qo‘shish';
+
+  @override
+  String fastingMissedDate(String date) {
+    return 'O‘tkazib yuborilgan sana: $date';
+  }
+
+  @override
+  String fastingMakeUpDate(String date) {
+    return 'Qazo sanasi: $date';
+  }
+
+  @override
+  String get fastingReason => 'Sabab (majburiy emas)';
+
+  @override
+  String fastingMadeUpOn(String date) {
+    return '$date da qazo qilingan';
+  }
+
+  @override
+  String get fastingOutstanding => 'Hali qazo qilinmagan';
+
+  @override
+  String get fastingRecordMakeUp => 'Qazosini belgilash';
+
+  @override
+  String get fastingUndoMakeUp => 'Qazosini bekor qilish';
+
+  @override
+  String get fastingLoading => 'Ro‘za kundaligi yuklanmoqda.';
+
+  @override
+  String get fastingLoadError => 'Ro‘za kundaligini yuklab bo‘lmadi.';
+
+  @override
+  String get fastingSaving => 'Ro‘za yozuvi saqlanmoqda.';
+
+  @override
+  String get fastingSaveError => 'Ro‘za yozuvini saqlab bo‘lmadi.';
+
+  @override
   String get prayerJournalPause => 'Hisobni to‘xtatish';
 
   @override
@@ -1176,6 +1236,66 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   ) {
     return '$completed дан $total бажарилди, $missed ўтказиб юборилган, $unrecorded белгиланмаган, $future ҳали келмаган';
   }
+
+  @override
+  String get fastingTitle => 'Рўза кундалиги';
+
+  @override
+  String fastingBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кун қазо рўза бор',
+      one: '1 кун қазо рўза бор',
+      zero: 'Қазо рўзалар йўқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fastingEmpty => 'Ўтказиб юборилган рўзалар ёзилмаган.';
+
+  @override
+  String get fastingAddMissed => 'Ўтказиб юборилган рўзани қўшиш';
+
+  @override
+  String fastingMissedDate(String date) {
+    return 'Ўтказиб юборилган сана: $date';
+  }
+
+  @override
+  String fastingMakeUpDate(String date) {
+    return 'Қазо санаси: $date';
+  }
+
+  @override
+  String get fastingReason => 'Сабаб (мажбурий эмас)';
+
+  @override
+  String fastingMadeUpOn(String date) {
+    return '$date да қазо қилинган';
+  }
+
+  @override
+  String get fastingOutstanding => 'Ҳали қазо қилинмаган';
+
+  @override
+  String get fastingRecordMakeUp => 'Қазосини белгилаш';
+
+  @override
+  String get fastingUndoMakeUp => 'Қазосини бекор қилиш';
+
+  @override
+  String get fastingLoading => 'Рўза кундалиги юкланмоқда.';
+
+  @override
+  String get fastingLoadError => 'Рўза кундалигини юклаб бўлмади.';
+
+  @override
+  String get fastingSaving => 'Рўза ёзуви сақланмоқда.';
+
+  @override
+  String get fastingSaveError => 'Рўза ёзувини сақлаб бўлмади.';
 
   @override
   String get prayerJournalPause => 'Ҳисобни тўхтатиш';

@@ -545,6 +545,96 @@ abstract class AppLocalizations {
     int future,
   );
 
+  /// No description provided for @fastingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting ledger'**
+  String get fastingTitle;
+
+  /// Outstanding missed fasts in the fasting ledger.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No fasts to make up} one{1 fast to make up} other{{count} fasts to make up}}'**
+  String fastingBalance(int count);
+
+  /// No description provided for @fastingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No missed fasts recorded.'**
+  String get fastingEmpty;
+
+  /// No description provided for @fastingAddMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add missed fast'**
+  String get fastingAddMissed;
+
+  /// Selected missed-fast date in the add dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed date: {date}'**
+  String fastingMissedDate(String date);
+
+  /// Selected make-up date in the make-up dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Make-up date: {date}'**
+  String fastingMakeUpDate(String date);
+
+  /// No description provided for @fastingReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get fastingReason;
+
+  /// A completed make-up entry in the fasting ledger.
+  ///
+  /// In en, this message translates to:
+  /// **'Made up on {date}'**
+  String fastingMadeUpOn(String date);
+
+  /// No description provided for @fastingOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Not made up yet'**
+  String get fastingOutstanding;
+
+  /// No description provided for @fastingRecordMakeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Record make-up'**
+  String get fastingRecordMakeUp;
+
+  /// No description provided for @fastingUndoMakeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo make-up'**
+  String get fastingUndoMakeUp;
+
+  /// No description provided for @fastingLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the fasting ledger.'**
+  String get fastingLoading;
+
+  /// No description provided for @fastingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the fasting ledger.'**
+  String get fastingLoadError;
+
+  /// No description provided for @fastingSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the fasting record.'**
+  String get fastingSaving;
+
+  /// No description provided for @fastingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the fasting record.'**
+  String get fastingSaveError;
+
   /// No description provided for @prayerJournalPause.
   ///
   /// In en, this message translates to:
