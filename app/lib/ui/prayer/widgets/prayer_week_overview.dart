@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/prayer_journal.dart';
+import '../../../domain/models/prayer_timetable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/prayer_week_view_model.dart';
+import 'prayer_time_labels.dart';
 
 class PrayerWeekOverview extends ConsumerWidget {
   const PrayerWeekOverview({super.key, required this.lastDay});
@@ -48,22 +50,48 @@ class PrayerWeekOverview extends ConsumerWidget {
                 key: const Key('prayer-week-streak'),
                 container: true,
                 label: l10n.prayerWeekStreak(
-                  l10n.habitConsistencyStreakDays(data.streak),
+                  l10n.habitConsistencyStreakDays(data.week.streak),
                 ),
                 excludeSemantics: true,
                 child: Text(
                   l10n.prayerWeekStreak(
-                    l10n.habitConsistencyStreakDays(data.streak),
+                    l10n.habitConsistencyStreakDays(data.week.streak),
                   ),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ),
               const SizedBox(height: VaslSpace.s8),
-              for (var index = 0; index < data.days.length; index++)
+              for (var index = 0; index < data.week.days.length; index++)
                 _WeekDayRow(
                   key: Key('prayer-week-day-$index'),
-                  day: data.days[index],
+                  day: data.week.days[index],
                 ),
+              const SizedBox(height: VaslSpace.s24),
+              Text(
+                l10n.prayerTrendsTitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: VaslSpace.s4),
+              _WeekMessage(l10n.prayerTrendsExemptNote),
+              const SizedBox(height: VaslSpace.s8),
+              for (final prayer in obligatoryPrayers)
+                _PrayerTrendRow(
+                  prayer: prayer,
+                  trend: data.week.trends[prayer]!,
+                ),
+              const SizedBox(height: VaslSpace.s24),
+              Text(
+                l10n.prayerTrendFastingBalance,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: VaslSpace.s4),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  l10n.fastingBalance(data.fasting.outstanding),
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+              ),
             ],
           ),
         ),
@@ -146,6 +174,45 @@ class _WeekDayRow extends StatelessWidget {
                 ],
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PrayerTrendRow extends StatelessWidget {
+  const _PrayerTrendRow({required this.prayer, required this.trend});
+
+  final PrayerTime prayer;
+  final PrayerTrend trend;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final name = prayerName(l10n, prayer);
+    final value = trend.tracked == 0
+        ? l10n.prayerTrendNoTrackedDays
+        : l10n.countOfTarget(trend.completed, trend.tracked);
+    return Semantics(
+      key: Key('prayer-trend-${prayer.name}'),
+      container: true,
+      label: name,
+      value: value,
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: VaslSpace.s4),
+        child: Row(
+          children: [
+            Expanded(child: Text(name, style: text.bodyLarge)),
+            Flexible(
+              child: Text(
+                value,
+                textAlign: TextAlign.end,
+                style: text.bodyMedium,
+              ),
+            ),
           ],
         ),
       ),

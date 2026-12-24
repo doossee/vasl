@@ -509,6 +509,30 @@ abstract class AppLocalizations {
   /// **'Could not open device settings.'**
   String get prayerReminderSettingsError;
 
+  /// No description provided for @prayerTrendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer trends'**
+  String get prayerTrendsTitle;
+
+  /// No description provided for @prayerTrendsExemptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Exempt days are not counted.'**
+  String get prayerTrendsExemptNote;
+
+  /// No description provided for @prayerTrendNoTrackedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracked days'**
+  String get prayerTrendNoTrackedDays;
+
+  /// No description provided for @prayerTrendFastingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting balance'**
+  String get prayerTrendFastingBalance;
+
   /// No description provided for @prayerWeekTitle.
   ///
   /// In en, this message translates to:

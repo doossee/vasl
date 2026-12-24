@@ -76,6 +76,10 @@
     }
   },
   "prayerReminderSettingsError": "Qurilma sozlamalarini ochib bo‘lmadi.",
+  "prayerTrendsTitle": "Namozlar tendensiyasi",
+  "prayerTrendsExemptNote": "Hisobdan chiqarilgan kunlar sanalmaydi.",
+  "prayerTrendNoTrackedDays": "Kuzatilgan kunlar yo‘q",
+  "prayerTrendFastingBalance": "Qazo ro‘zalar balansi",
   "prayerWeekTitle": "Yetti kunlik ko‘rinish",
   "prayerWeekStreak": "Kunlar ketma-ketligi: {days}",
   "prayerWeekLoading": "Yetti kunlik ko‘rinish yuklanmoqda…",

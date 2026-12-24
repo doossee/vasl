@@ -76,6 +76,10 @@
     }
   },
   "prayerReminderSettingsError": "Қурилма созламаларини очиб бўлмади.",
+  "prayerTrendsTitle": "Намозлар тенденцияси",
+  "prayerTrendsExemptNote": "Ҳисобдан чиқарилган кунлар саналмайди.",
+  "prayerTrendNoTrackedDays": "Кузатилган кунлар йўқ",
+  "prayerTrendFastingBalance": "Қазо рўзалар баланси",
   "prayerWeekTitle": "Етти кунлик кўриниш",
   "prayerWeekStreak": "Кунлар кетма-кетлиги: {days}",
   "prayerWeekLoading": "Етти кунлик кўриниш юкланмоқда…",

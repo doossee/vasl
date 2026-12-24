@@ -239,6 +239,19 @@ class AppLocalizationsUz extends AppLocalizations {
       'Qurilma sozlamalarini ochib bo‘lmadi.';
 
   @override
+  String get prayerTrendsTitle => 'Namozlar tendensiyasi';
+
+  @override
+  String get prayerTrendsExemptNote =>
+      'Hisobdan chiqarilgan kunlar sanalmaydi.';
+
+  @override
+  String get prayerTrendNoTrackedDays => 'Kuzatilgan kunlar yo‘q';
+
+  @override
+  String get prayerTrendFastingBalance => 'Qazo ro‘zalar balansi';
+
+  @override
   String get prayerWeekTitle => 'Yetti kunlik ko‘rinish';
 
   @override
@@ -1211,6 +1224,18 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get prayerReminderSettingsError =>
       'Қурилма созламаларини очиб бўлмади.';
+
+  @override
+  String get prayerTrendsTitle => 'Намозлар тенденцияси';
+
+  @override
+  String get prayerTrendsExemptNote => 'Ҳисобдан чиқарилган кунлар саналмайди.';
+
+  @override
+  String get prayerTrendNoTrackedDays => 'Кузатилган кунлар йўқ';
+
+  @override
+  String get prayerTrendFastingBalance => 'Қазо рўзалар баланси';
 
   @override
   String get prayerWeekTitle => 'Етти кунлик кўриниш';

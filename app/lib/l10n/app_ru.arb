@@ -76,6 +76,10 @@
     }
   },
   "prayerReminderSettingsError": "Не удалось открыть настройки устройства.",
+  "prayerTrendsTitle": "Динамика намазов",
+  "prayerTrendsExemptNote": "Освобождённые дни не учитываются.",
+  "prayerTrendNoTrackedDays": "Нет отслеживаемых дней",
+  "prayerTrendFastingBalance": "Баланс поста",
   "prayerWeekTitle": "Обзор за семь дней",
   "prayerWeekStreak": "Серия дней: {days}",
   "prayerWeekLoading": "Загружаем обзор за семь дней…",

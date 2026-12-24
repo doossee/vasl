@@ -229,6 +229,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerReminderSettingsError => 'Could not open device settings.';
 
   @override
+  String get prayerTrendsTitle => 'Prayer trends';
+
+  @override
+  String get prayerTrendsExemptNote => 'Exempt days are not counted.';
+
+  @override
+  String get prayerTrendNoTrackedDays => 'No tracked days';
+
+  @override
+  String get prayerTrendFastingBalance => 'Fasting balance';
+
+  @override
   String get prayerWeekTitle => 'Seven-day overview';
 
   @override
