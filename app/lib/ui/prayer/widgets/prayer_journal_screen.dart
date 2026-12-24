@@ -51,6 +51,9 @@ class PrayerJournalScreen extends ConsumerWidget {
                 onToday: viewModel.showToday,
                 onSelect: viewModel.selectMark,
                 onRetrySave: viewModel.retrySave,
+                onPause: viewModel.pauseTracking,
+                onRetryPause: viewModel.retryPause,
+                onResume: viewModel.resumeTracking,
               ),
             ),
           ],
@@ -67,6 +70,9 @@ class _JournalDetails extends StatelessWidget {
     required this.onToday,
     required this.onSelect,
     required this.onRetrySave,
+    required this.onPause,
+    required this.onRetryPause,
+    required this.onResume,
   });
 
   final PrayerJournalState data;
@@ -74,13 +80,42 @@ class _JournalDetails extends StatelessWidget {
   final VoidCallback onToday;
   final Future<void> Function(PrayerTime, PrayerMark) onSelect;
   final Future<void> Function(PrayerTime) onRetrySave;
+  final Future<void> Function() onPause;
+  final Future<void> Function() onRetryPause;
+  final Future<void> Function(DateTime) onResume;
+
+  Future<void> _openResume(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final today = data.today;
+    final tomorrow = DateTime.utc(today.year, today.month, today.day + 1);
+    final chosen = await showDialog<DateTime>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(l10n.prayerJournalResume),
+        children: [
+          for (final (label, day) in [
+            (l10n.prayerJournalResumeToday, today),
+            (l10n.prayerJournalResumeTomorrow, tomorrow),
+          ])
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: VaslSpace.s16),
+              child: TextButton(
+                onPressed: () => Navigator.of(context).pop(day),
+                child: Text(label),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (chosen != null && context.mounted) await onResume(chosen);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final dates = MaterialLocalizations.of(context);
     final theme = Theme.of(context).textTheme;
-    final busy = data.saving != null;
+    final busy = data.busy;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -116,6 +151,40 @@ class _JournalDetails extends StatelessWidget {
               child: Text(l10n.prayerToday),
             ),
           ),
+        const SizedBox(height: VaslSpace.s12),
+        if (data.pausedThisDay) ...[
+          _JournalMessage(
+            l10n.prayerJournalPausedSince(
+              dates.formatFullDate(data.pausedSince!),
+            ),
+          ),
+          _JournalAction(
+            key: const Key('prayer-journal-resume'),
+            label: l10n.prayerJournalResume,
+            onPressed: busy ? null : () => _openResume(context),
+          ),
+        ] else
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              key: const Key('prayer-journal-pause'),
+              onPressed: busy ? null : () => onPause(),
+              child: Text(l10n.prayerJournalPause),
+            ),
+          ),
+        if (data.savingPause) ...[
+          const SizedBox(height: VaslSpace.s8),
+          _JournalMessage(l10n.prayerJournalPauseSaving),
+        ],
+        if (data.pauseFailed) ...[
+          const SizedBox(height: VaslSpace.s8),
+          _JournalMessage(l10n.prayerJournalPauseError, error: true),
+          _JournalAction(
+            key: const Key('prayer-journal-pause-retry'),
+            label: l10n.prayerTimetableRetry,
+            onPressed: busy ? null : () => onRetryPause(),
+          ),
+        ],
         if (data.day.isExempt) ...[
           const SizedBox(height: VaslSpace.s12),
           _JournalMessage(l10n.prayerJournalPaused),
@@ -167,7 +236,7 @@ class _PrayerJournalRow extends StatelessWidget {
     final status = data.day.prayers[prayer]!;
     final statusLabel = _statusLabel(l10n, status);
     final current = data.day.marks[prayer];
-    final editable = data.saving == null && prayerJournalMarkEditable(status);
+    final editable = !data.busy && prayerJournalMarkEditable(status);
 
     Future<void> choose() async {
       final selected = await showDialog<PrayerMark>(

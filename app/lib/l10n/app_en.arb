@@ -234,6 +234,21 @@
       }
     }
   },
+  "prayerJournalPause": "Pause tracking",
+  "prayerJournalPausedSince": "Paused since {date}",
+  "@prayerJournalPausedSince": {
+    "description": "Banner shown in the prayer journal while tracking is paused.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerJournalResume": "Resume tracking",
+  "prayerJournalResumeToday": "Resume from today",
+  "prayerJournalResumeTomorrow": "Resume from tomorrow",
+  "prayerJournalPauseSaving": "Saving the pause.",
+  "prayerJournalPauseError": "Could not save the pause.",
   "prayerJournalTitle": "Prayer journal",
   "prayerJournalPreviousDay": "Previous day",
   "prayerJournalNextDay": "Next day",

@@ -254,6 +254,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get prayerJournalPause => 'Pause tracking';
+
+  @override
+  String prayerJournalPausedSince(String date) {
+    return 'Paused since $date';
+  }
+
+  @override
+  String get prayerJournalResume => 'Resume tracking';
+
+  @override
+  String get prayerJournalResumeToday => 'Resume from today';
+
+  @override
+  String get prayerJournalResumeTomorrow => 'Resume from tomorrow';
+
+  @override
+  String get prayerJournalPauseSaving => 'Saving the pause.';
+
+  @override
+  String get prayerJournalPauseError => 'Could not save the pause.';
+
+  @override
   String get prayerJournalTitle => 'Prayer journal';
 
   @override
