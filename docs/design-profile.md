@@ -81,7 +81,7 @@ References, for their principles and not their looks (found: app design §6): Pi
 ## Decisions already taken
 
 - 2026-11-23: dark base "like the ring"; the light theme has the same layout (found: app design §6). Reason: the app should feel like the ring. Cost: two themes to design and test.
-- 2026-11-23: prayers are marked on time / late / missed, with a day streak and a week view (found: app design §7). Reason: a gentle habit tracker. Cost: the number shown after a missed prayer is still open (see Open issues). A past day with a missed or unrecorded prayer breaks the streak; exempt days leave it unchanged (`add-prayer-journal` spec, approved in #107).
+- 2026-11-23: prayers are marked on time / late / missed, with a day streak and a week view (found: app design §7). Reason: a gentle habit tracker. Cost: a missed prayer resets the number to zero (approved rule: a past day with a missed or unrecorded prayer breaks the streak; exempt days leave it unchanged; `add-prayer-journal` spec, approved in #107). The overview shows the number beside the daily dots so the dots explain a zero.
 - 2026-11-28: Material widgets come from `material_ui` (found: `design.md` Decision 14). Reason: `package:flutter/material.dart` is deprecated since Flutter 3.50.
 - 2026-11-29: the system typeface for interface text (told). Reason: familiar to older people, no extra download. Cost: Android and iPhone look slightly different.
 - 2026-11-29: Material's `outline` is `muted` and `outlineVariant` is `hairline` (found: `design.md`). Reason: borders of fields and buttons need 3 : 1 (WCAG 1.4.11); `hairline` gives 1.4 : 1.
@@ -123,7 +123,7 @@ The product's decisions win (the skill's own rule); each line is the difference,
 ## Open issues
 
 - "Week" in History: a calendar week from Monday (specs `zikr-history`) or the last 7 days (mockups). With a calendar week, future days show a dash, not 0.
-- The prayer day streak: what the person sees after a missed prayer. If the streak drops to zero, it may push people to mark "on time" for the number; options are week dots without a number, or a count that never resets. Working default (#47, add-prayer-journal): the seven-day overview shows daily dots and counts without a streak number; the founder confirms before a number is shown.
+- None about the prayer day streak (#47, decided: the seven-day overview shows the day streak from the journal contract as "Day streak: N days" next to the daily dots; a past day with a missed or unrecorded prayer breaks it, exempt days leave it unchanged, and the current incomplete day does not break it).
 - The brand glow colour: turquoise (app accent) or amber (3D model, earlier logo concepts). `docs/brand.md` says the backlight colour is chosen in the app; whether the app accent follows that choice is unknown, and a free colour cannot keep the contrast above.
 - Tab labels: "Настройки" needs about 71 dp at 14 sp; with five tabs a 320 dp phone gives 64 dp each, so it does not fit even in Russian, and at font scale 2.0 it does not fit with three tabs (review 2026-12-01). Decide whether labels wrap to two lines or stop growing past a scale, and choose short Uzbek labels with a native speaker.
 - "ring not connected" on Home in a version without a ring reads like a fault (review 2026-12-01); hide it until the ring layer exists, or later make it a way into the ring screen.

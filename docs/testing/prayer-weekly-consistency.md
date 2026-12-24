@@ -11,7 +11,9 @@ With a confirmed prayer city, open **Prayer → Prayer journal** from the Prayer
 | Refresh | Record Fajr today as **On time**; today's row changes to **1 of 5** without leaving the screen. |
 | Recovery | If the overview fails to load, **Could not load the seven-day overview.** appears with **Retry**; the prayer rows stay usable. |
 
-The overview shows no streak number in this version. See [design profile](../design-profile.md), open issues.
+| Day streak | Above the days, **Day streak: N days** shows the journal contract's streak. A past day counts only when all five prayers are on time or late; a missed or unrecorded prayer on a past day resets it to zero; exempt days are skipped; today does not break it until the day ends. Change today's Fajr to **Missed** and the streak becomes **0 days**. |
+
+The streak display was decided in [#47](https://github.com/doossee/vasl/issues/47); see [design profile](../design-profile.md).
 
 ## Automated verification
 
@@ -28,15 +30,15 @@ The driver saves `47-prayer-week.png` under `app/build/prayer-journal-screenshot
 
 ## Test-first record
 
-Before implementation, all five overview tests failed (`+0 -5: Some tests failed.`), because the journal had no overview.
+Before implementation, all five overview tests failed (`+0 -5: Some tests failed.`), because the journal had no overview. The streak test failed before the streak line was added (`+2 -4`).
 
 ## Verification record
 
 ```text
 Formatter: Formatted 253 files (0 changed)
 Analyzer: No issues found!
-Focused Flutter suite: +5: All tests passed!
-Full Flutter suite: +571: All tests passed!
+Focused Flutter suite: +6: All tests passed!
+Full Flutter suite: +572: All tests passed!
 Strict OpenSpec: Totals: 20 passed, 0 failed (20 items)
 ```
 

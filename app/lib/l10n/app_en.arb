@@ -202,6 +202,15 @@
   },
   "prayerReminderSettingsError": "Could not open device settings.",
   "prayerWeekTitle": "Seven-day overview",
+  "prayerWeekStreak": "Day streak: {days}",
+  "@prayerWeekStreak": {
+    "description": "Screen reader label of the day streak in the seven-day prayer overview.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "prayerWeekLoading": "Loading the seven-day overview…",
   "prayerWeekLoadError": "Could not load the seven-day overview.",
   "prayerWeekDayDetail": "{completed} of {total} completed, {missed} missed, {unrecorded} not recorded, {future} not yet due",
