@@ -121,6 +121,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get zikrDone => 'Зикр завершён';
 
   @override
+  String prayerReminderTiming(String timing) {
+    return 'Время: $timing';
+  }
+
+  @override
+  String prayerReminderTimingFor(String prayer) {
+    return '$prayer: время напоминания';
+  }
+
+  @override
+  String get prayerReminderTimingOnTime => 'Вовремя';
+
+  @override
+  String prayerReminderTimingMinutesBefore(int minutes) {
+    return 'за $minutes мин';
+  }
+
+  @override
   String get prayerRemindersTitle => 'Напоминания о намазе';
 
   @override

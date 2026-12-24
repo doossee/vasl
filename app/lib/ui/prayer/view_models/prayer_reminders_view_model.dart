@@ -12,6 +12,14 @@ const reminderPrayers = [
   PrayerTime.isha,
 ];
 
+const reminderLeadTimeOptions = [
+  Duration.zero,
+  Duration(minutes: 5),
+  Duration(minutes: 10),
+  Duration(minutes: 15),
+  Duration(minutes: 30),
+];
+
 final prayerReminderChoicesProvider =
     AsyncNotifierProvider.autoDispose<
       PrayerReminderChoicesViewModel,
@@ -38,7 +46,7 @@ final prayerReminderSettingsProvider =
 typedef PrayerReminderChoices = ({
   Map<PrayerTime, PrayerReminderPreference> preferences,
   PrayerTime? saving,
-  Map<PrayerTime, PrayerReminderMode> failed,
+  Map<PrayerTime, PrayerReminderPreference> failed,
 });
 
 class PrayerReminderChoicesViewModel
@@ -54,22 +62,41 @@ class PrayerReminderChoicesViewModel
     return (
       preferences: Map.fromEntries(entries),
       saving: null,
-      failed: const <PrayerTime, PrayerReminderMode>{},
+      failed: const <PrayerTime, PrayerReminderPreference>{},
     );
   }
 
   Future<void> selectMode(PrayerTime prayer, PrayerReminderMode mode) async {
     final choices = state.asData?.value;
-    if (choices == null || choices.preferences[prayer]?.mode == mode) return;
-    await _save(prayer, mode);
+    if (choices == null) return;
+    final current = choices.preferences[prayer];
+    if (current == null || current.mode == mode) return;
+    await _save(
+      prayer,
+      PrayerReminderPreference(mode: mode, leadTime: current.leadTime),
+    );
+  }
+
+  Future<void> selectLeadTime(PrayerTime prayer, Duration leadTime) async {
+    final choices = state.asData?.value;
+    if (choices == null) return;
+    final current = choices.preferences[prayer];
+    if (current == null || current.leadTime == leadTime) return;
+    await _save(
+      prayer,
+      PrayerReminderPreference(mode: current.mode, leadTime: leadTime),
+    );
   }
 
   Future<void> retrySave(PrayerTime prayer) async {
-    final mode = state.asData?.value.failed[prayer];
-    if (mode != null) await _save(prayer, mode);
+    final preference = state.asData?.value.failed[prayer];
+    if (preference != null) await _save(prayer, preference);
   }
 
-  Future<void> _save(PrayerTime prayer, PrayerReminderMode mode) async {
+  Future<void> _save(
+    PrayerTime prayer,
+    PrayerReminderPreference preference,
+  ) async {
     final choices = state.asData?.value;
     if (choices == null || choices.saving != null) return;
     final lifecycle = ref;
@@ -86,17 +113,10 @@ class PrayerReminderChoicesViewModel
 
       final preferences = {...choices.preferences};
       try {
-        final current =
-            preferences[prayer] ?? await service.loadPreference(prayer);
-        if (!lifecycle.mounted) return;
-        final preference = PrayerReminderPreference(
-          mode: mode,
-          leadTime: current.leadTime,
-        );
         await service.savePreference(prayer, preference);
         preferences[prayer] = preference;
       } catch (_) {
-        failed[prayer] = mode;
+        failed[prayer] = preference;
         // The write can succeed before delivery reconciliation fails. Only
         // show a confirmed mode again after reading it from the service.
         if (!lifecycle.mounted) return;

@@ -305,6 +305,30 @@ abstract class AppLocalizations {
   /// **'Zikr complete'**
   String get zikrDone;
 
+  /// Timing control for one prayer reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing: {timing}'**
+  String prayerReminderTiming(String timing);
+
+  /// Accessible label for the timing control of one prayer reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} reminder timing'**
+  String prayerReminderTimingFor(String prayer);
+
+  /// No description provided for @prayerReminderTimingOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get prayerReminderTimingOnTime;
+
+  /// Reminder lead time before a prayer.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{1 minute before} other{{minutes} minutes before}}'**
+  String prayerReminderTimingMinutesBefore(int minutes);
+
   /// No description provided for @prayerRemindersTitle.
   ///
   /// In en, this message translates to:

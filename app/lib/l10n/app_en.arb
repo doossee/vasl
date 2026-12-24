@@ -159,6 +159,34 @@
   "@zikrDone": {
     "description": "Shown on the count screen when the sequence is complete."
   },
+  "prayerReminderTiming": "Timing: {timing}",
+  "@prayerReminderTiming": {
+    "description": "Timing control for one prayer reminder.",
+    "placeholders": {
+      "timing": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerReminderTimingFor": "{prayer} reminder timing",
+  "@prayerReminderTimingFor": {
+    "description": "Accessible label for the timing control of one prayer reminder.",
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerReminderTimingOnTime": "On time",
+  "prayerReminderTimingMinutesBefore": "{minutes, plural, one{1 minute before} other{{minutes} minutes before}}",
+  "@prayerReminderTimingMinutesBefore": {
+    "description": "Reminder lead time before a prayer.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "prayerRemindersTitle": "Prayer reminders",
   "prayerReminderFajr": "Fajr",
   "prayerReminderDhuhr": "Dhuhr",
