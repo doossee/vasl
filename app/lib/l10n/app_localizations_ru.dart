@@ -238,6 +238,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get prayerWeekTitle => 'Обзор за семь дней';
 
   @override
+  String prayerWeekStreak(String days) {
+    return 'Серия дней: $days';
+  }
+
+  @override
   String get prayerWeekLoading => 'Загружаем обзор за семь дней…';
 
   @override

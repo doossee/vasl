@@ -515,6 +515,12 @@ abstract class AppLocalizations {
   /// **'Seven-day overview'**
   String get prayerWeekTitle;
 
+  /// Screen reader label of the day streak in the seven-day prayer overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Day streak: {days}'**
+  String prayerWeekStreak(String days);
+
   /// No description provided for @prayerWeekLoading.
   ///
   /// In en, this message translates to:

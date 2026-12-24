@@ -242,6 +242,11 @@ class AppLocalizationsUz extends AppLocalizations {
   String get prayerWeekTitle => 'Yetti kunlik ko‘rinish';
 
   @override
+  String prayerWeekStreak(String days) {
+    return 'Kunlar ketma-ketligi: $days';
+  }
+
+  @override
   String get prayerWeekLoading => 'Yetti kunlik ko‘rinish yuklanmoqda…';
 
   @override
@@ -1126,6 +1131,11 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get prayerWeekTitle => 'Етти кунлик кўриниш';
+
+  @override
+  String prayerWeekStreak(String days) {
+    return 'Кунлар кетма-кетлиги: $days';
+  }
 
   @override
   String get prayerWeekLoading => 'Етти кунлик кўриниш юкланмоқда…';

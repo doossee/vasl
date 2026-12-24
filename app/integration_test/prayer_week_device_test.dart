@@ -125,6 +125,7 @@ void main() {
     expect(find.text('Exempt'), findsNWidgets(2));
     expect(find.text('3 of 5'), findsOneWidget);
     expect(find.text('1 of 5'), findsOneWidget);
+    expect(find.text('Day streak: 1 day'), findsOneWidget);
     await screenshot('47-prayer-week');
     await tester.pumpWidget(const SizedBox.shrink());
   });

@@ -42,7 +42,23 @@ class PrayerWeekOverview extends ConsumerWidget {
             ],
           ),
           data: (data) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Semantics(
+                key: const Key('prayer-week-streak'),
+                container: true,
+                label: l10n.prayerWeekStreak(
+                  l10n.habitConsistencyStreakDays(data.streak),
+                ),
+                excludeSemantics: true,
+                child: Text(
+                  l10n.prayerWeekStreak(
+                    l10n.habitConsistencyStreakDays(data.streak),
+                  ),
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+              ),
+              const SizedBox(height: VaslSpace.s8),
               for (var index = 0; index < data.days.length; index++)
                 _WeekDayRow(
                   key: Key('prayer-week-day-$index'),

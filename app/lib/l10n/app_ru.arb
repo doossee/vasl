@@ -77,6 +77,7 @@
   },
   "prayerReminderSettingsError": "Не удалось открыть настройки устройства.",
   "prayerWeekTitle": "Обзор за семь дней",
+  "prayerWeekStreak": "Серия дней: {days}",
   "prayerWeekLoading": "Загружаем обзор за семь дней…",
   "prayerWeekLoadError": "Не удалось загрузить обзор за семь дней.",
   "prayerWeekDayDetail": "{completed} из {total} выполнено, {missed} пропущено, {unrecorded} не отмечено, {future} ещё не наступило",

@@ -77,6 +77,7 @@
   },
   "prayerReminderSettingsError": "Қурилма созламаларини очиб бўлмади.",
   "prayerWeekTitle": "Етти кунлик кўриниш",
+  "prayerWeekStreak": "Кунлар кетма-кетлиги: {days}",
   "prayerWeekLoading": "Етти кунлик кўриниш юкланмоқда…",
   "prayerWeekLoadError": "Етти кунлик кўринишни юклаб бўлмади.",
   "prayerWeekDayDetail": "{completed} дан {total} бажарилди, {missed} ўтказиб юборилган, {unrecorded} белгиланмаган, {future} ҳали келмаган",

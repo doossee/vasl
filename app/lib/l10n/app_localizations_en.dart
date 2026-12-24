@@ -232,6 +232,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerWeekTitle => 'Seven-day overview';
 
   @override
+  String prayerWeekStreak(String days) {
+    return 'Day streak: $days';
+  }
+
+  @override
   String get prayerWeekLoading => 'Loading the seven-day overview…';
 
   @override

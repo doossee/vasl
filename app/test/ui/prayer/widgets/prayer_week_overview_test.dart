@@ -149,6 +149,7 @@ void main() {
         expect(_dayText(3, 'Exempt'), findsOneWidget);
         expect(_dayText(5, '3 of 5'), findsOneWidget);
         expect(_dayText(6, '1 of 5'), findsOneWidget);
+        expect(find.text('Day streak: 0 days'), findsOneWidget);
 
         final sunday = tester.getSemantics(_day(5)).getSemanticsData();
         expect(sunday.label, 'Sunday, December 6, 2026');
@@ -177,6 +178,7 @@ void main() {
       await _openJournal(tester, journal, clock, timetable);
 
       expect(_dayText(6, 'Not yet due'), findsOneWidget);
+      expect(find.text('Day streak: 0 days'), findsOneWidget);
       final today = tester.getSemantics(_day(6)).getSemanticsData();
       expect(today.label, 'Monday, December 7, 2026');
       expect(
@@ -186,6 +188,27 @@ void main() {
     } finally {
       semantics.dispose();
     }
+  });
+
+  testWidgets('the day streak counts completed days and skips exempt days', (
+    tester,
+  ) async {
+    final clock = FakeClock(_afterIsha);
+    final timetable = _Timetable();
+    final journal = _Journal(clock: clock.call, timetable: timetable);
+    await _seedPastWeek(journal);
+    for (final prayer in obligatoryPrayers) {
+      await journal.savePrayer(_today, prayer, PrayerMark.onTime);
+    }
+    await _openJournal(tester, journal, clock, timetable);
+
+    expect(find.text('Day streak: 1 day'), findsOneWidget);
+
+    await _press(tester, find.byKey(const Key('prayer-journal-fajr')));
+    await _press(tester, find.text('Missed'));
+
+    expect(find.text('Day streak: 0 days'), findsOneWidget);
+    expect((await journal.loadWeek(_today)).streak, 0);
   });
 
   testWidgets('a recorded prayer updates the overview for that day', (
@@ -242,11 +265,11 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-    for (final (locale, title) in [
-      ('en', 'Seven-day overview'),
-      ('ru', 'Обзор за семь дней'),
-      ('uz', 'Yetti kunlik ko‘rinish'),
-      ('uz_Cyrl', 'Етти кунлик кўриниш'),
+    for (final (locale, title, streak) in [
+      ('en', 'Seven-day overview', 'Day streak: 0 days'),
+      ('ru', 'Обзор за семь дней', 'Серия дней: 0 дней'),
+      ('uz', 'Yetti kunlik ko‘rinish', 'Kunlar ketma-ketligi: 0 kun'),
+      ('uz_Cyrl', 'Етти кунлик кўриниш', 'Кунлар кетма-кетлиги: 0 кун'),
     ]) {
       for (final theme in ['light', 'dark']) {
         final clock = FakeClock(_afterIsha);
@@ -263,6 +286,7 @@ void main() {
         );
 
         expect(find.text(title), findsOneWidget, reason: '$locale $theme');
+        expect(find.text(streak), findsOneWidget, reason: '$locale $theme');
         expect(_day(6), findsOneWidget, reason: '$locale $theme');
         expect(tester.takeException(), isNull, reason: '$locale $theme');
         await tester.pumpWidget(const SizedBox.shrink());
