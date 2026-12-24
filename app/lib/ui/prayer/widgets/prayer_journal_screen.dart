@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/prayer_journal_view_model.dart';
+import 'prayer_fasting_screen.dart';
 import 'prayer_time_labels.dart';
 import 'prayer_week_overview.dart';
 
@@ -212,6 +213,19 @@ class _JournalDetails extends StatelessWidget {
         ],
         const SizedBox(height: VaslSpace.sectionGap),
         PrayerWeekOverview(lastDay: data.day.day),
+        const SizedBox(height: VaslSpace.sectionGap),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(
+            key: const Key('prayer-fasting'),
+            onPressed: () => unawaited(
+              Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => const PrayerFastingScreen()),
+              ),
+            ),
+            child: Text(l10n.fastingTitle),
+          ),
+        ),
       ],
     );
   }

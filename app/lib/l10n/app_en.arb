@@ -234,6 +234,53 @@
       }
     }
   },
+  "fastingTitle": "Fasting ledger",
+  "fastingBalance": "{count, plural, =0{No fasts to make up} one{1 fast to make up} other{{count} fasts to make up}}",
+  "@fastingBalance": {
+    "description": "Outstanding missed fasts in the fasting ledger.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fastingEmpty": "No missed fasts recorded.",
+  "fastingAddMissed": "Add missed fast",
+  "fastingMissedDate": "Missed date: {date}",
+  "@fastingMissedDate": {
+    "description": "Selected missed-fast date in the add dialog.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingMakeUpDate": "Make-up date: {date}",
+  "@fastingMakeUpDate": {
+    "description": "Selected make-up date in the make-up dialog.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingReason": "Reason (optional)",
+  "fastingMadeUpOn": "Made up on {date}",
+  "@fastingMadeUpOn": {
+    "description": "A completed make-up entry in the fasting ledger.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fastingOutstanding": "Not made up yet",
+  "fastingRecordMakeUp": "Record make-up",
+  "fastingUndoMakeUp": "Undo make-up",
+  "fastingLoading": "Loading the fasting ledger.",
+  "fastingLoadError": "Could not load the fasting ledger.",
+  "fastingSaving": "Saving the fasting record.",
+  "fastingSaveError": "Could not save the fasting record.",
   "prayerJournalPause": "Pause tracking",
   "prayerJournalPausedSince": "Paused since {date}",
   "@prayerJournalPausedSince": {

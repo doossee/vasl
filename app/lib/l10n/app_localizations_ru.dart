@@ -260,6 +260,68 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get fastingTitle => 'Дневник поста';
+
+  @override
+  String fastingBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count поста нужно восполнить',
+      many: '$count постов нужно восполнить',
+      few: '$count поста нужно восполнить',
+      one: '1 пост нужно восполнить',
+      zero: 'Нет пропущенных постов',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fastingEmpty => 'Пропущенные посты не записаны.';
+
+  @override
+  String get fastingAddMissed => 'Добавить пропущенный пост';
+
+  @override
+  String fastingMissedDate(String date) {
+    return 'Дата пропуска: $date';
+  }
+
+  @override
+  String fastingMakeUpDate(String date) {
+    return 'Дата восполнения: $date';
+  }
+
+  @override
+  String get fastingReason => 'Причина (необязательно)';
+
+  @override
+  String fastingMadeUpOn(String date) {
+    return 'Восполнен $date';
+  }
+
+  @override
+  String get fastingOutstanding => 'Ещё не восполнен';
+
+  @override
+  String get fastingRecordMakeUp => 'Отметить восполнение';
+
+  @override
+  String get fastingUndoMakeUp => 'Отменить восполнение';
+
+  @override
+  String get fastingLoading => 'Загружаем дневник поста.';
+
+  @override
+  String get fastingLoadError => 'Не удалось загрузить дневник поста.';
+
+  @override
+  String get fastingSaving => 'Сохраняем запись о посте.';
+
+  @override
+  String get fastingSaveError => 'Не удалось сохранить запись о посте.';
+
+  @override
   String get prayerJournalPause => 'Приостановить учёт';
 
   @override

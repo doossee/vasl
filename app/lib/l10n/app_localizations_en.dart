@@ -254,6 +254,66 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get fastingTitle => 'Fasting ledger';
+
+  @override
+  String fastingBalance(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fasts to make up',
+      one: '1 fast to make up',
+      zero: 'No fasts to make up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fastingEmpty => 'No missed fasts recorded.';
+
+  @override
+  String get fastingAddMissed => 'Add missed fast';
+
+  @override
+  String fastingMissedDate(String date) {
+    return 'Missed date: $date';
+  }
+
+  @override
+  String fastingMakeUpDate(String date) {
+    return 'Make-up date: $date';
+  }
+
+  @override
+  String get fastingReason => 'Reason (optional)';
+
+  @override
+  String fastingMadeUpOn(String date) {
+    return 'Made up on $date';
+  }
+
+  @override
+  String get fastingOutstanding => 'Not made up yet';
+
+  @override
+  String get fastingRecordMakeUp => 'Record make-up';
+
+  @override
+  String get fastingUndoMakeUp => 'Undo make-up';
+
+  @override
+  String get fastingLoading => 'Loading the fasting ledger.';
+
+  @override
+  String get fastingLoadError => 'Could not load the fasting ledger.';
+
+  @override
+  String get fastingSaving => 'Saving the fasting record.';
+
+  @override
+  String get fastingSaveError => 'Could not save the fasting record.';
+
+  @override
   String get prayerJournalPause => 'Pause tracking';
 
   @override
