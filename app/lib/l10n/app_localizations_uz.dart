@@ -264,6 +264,29 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get prayerJournalPause => 'Hisobni to‘xtatish';
+
+  @override
+  String prayerJournalPausedSince(String date) {
+    return '$date dan to‘xtatilgan';
+  }
+
+  @override
+  String get prayerJournalResume => 'Hisobni davom ettirish';
+
+  @override
+  String get prayerJournalResumeToday => 'Bugundan davom ettirish';
+
+  @override
+  String get prayerJournalResumeTomorrow => 'Ertadan davom ettirish';
+
+  @override
+  String get prayerJournalPauseSaving => 'To‘xtatish saqlanmoqda.';
+
+  @override
+  String get prayerJournalPauseError => 'To‘xtatishni saqlab bo‘lmadi.';
+
+  @override
   String get prayerJournalTitle => 'Namoz kundaligi';
 
   @override
@@ -1153,6 +1176,29 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   ) {
     return '$completed дан $total бажарилди, $missed ўтказиб юборилган, $unrecorded белгиланмаган, $future ҳали келмаган';
   }
+
+  @override
+  String get prayerJournalPause => 'Ҳисобни тўхтатиш';
+
+  @override
+  String prayerJournalPausedSince(String date) {
+    return '$date дан тўхтатилган';
+  }
+
+  @override
+  String get prayerJournalResume => 'Ҳисобни давом эттириш';
+
+  @override
+  String get prayerJournalResumeToday => 'Бугундан давом эттириш';
+
+  @override
+  String get prayerJournalResumeTomorrow => 'Эртадан давом эттириш';
+
+  @override
+  String get prayerJournalPauseSaving => 'Тўхтатиш сақланмоқда.';
+
+  @override
+  String get prayerJournalPauseError => 'Тўхтатишни сақлаб бўлмади.';
 
   @override
   String get prayerJournalTitle => 'Намоз кундалиги';

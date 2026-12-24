@@ -260,6 +260,29 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get prayerJournalPause => 'Приостановить учёт';
+
+  @override
+  String prayerJournalPausedSince(String date) {
+    return 'Приостановлено с $date';
+  }
+
+  @override
+  String get prayerJournalResume => 'Возобновить учёт';
+
+  @override
+  String get prayerJournalResumeToday => 'Возобновить с сегодня';
+
+  @override
+  String get prayerJournalResumeTomorrow => 'Возобновить с завтра';
+
+  @override
+  String get prayerJournalPauseSaving => 'Сохраняем приостановку.';
+
+  @override
+  String get prayerJournalPauseError => 'Не удалось сохранить приостановку.';
+
+  @override
   String get prayerJournalTitle => 'Дневник намаза';
 
   @override

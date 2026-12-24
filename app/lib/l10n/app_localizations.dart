@@ -545,6 +545,48 @@ abstract class AppLocalizations {
     int future,
   );
 
+  /// No description provided for @prayerJournalPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause tracking'**
+  String get prayerJournalPause;
+
+  /// Banner shown in the prayer journal while tracking is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused since {date}'**
+  String prayerJournalPausedSince(String date);
+
+  /// No description provided for @prayerJournalResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume tracking'**
+  String get prayerJournalResume;
+
+  /// No description provided for @prayerJournalResumeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume from today'**
+  String get prayerJournalResumeToday;
+
+  /// No description provided for @prayerJournalResumeTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume from tomorrow'**
+  String get prayerJournalResumeTomorrow;
+
+  /// No description provided for @prayerJournalPauseSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the pause.'**
+  String get prayerJournalPauseSaving;
+
+  /// No description provided for @prayerJournalPauseError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the pause.'**
+  String get prayerJournalPauseError;
+
   /// No description provided for @prayerJournalTitle.
   ///
   /// In en, this message translates to:
