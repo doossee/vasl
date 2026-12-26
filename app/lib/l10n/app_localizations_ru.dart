@@ -1223,4 +1223,71 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabQibla => 'Кибла';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String qiblaCity(String city) {
+    return 'Кибла для $city';
+  }
+
+  @override
+  String get qiblaLoading => 'Определяем направление киблы…';
+
+  @override
+  String get qiblaLoadError => 'Не удалось загрузить направление киблы.';
+
+  @override
+  String get qiblaBearingLabel => 'Азимут киблы';
+
+  @override
+  String qiblaDegrees(String degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String get qiblaCompassLabel => 'Компас киблы';
+
+  @override
+  String get qiblaAligned => 'Вы обращены к кибле.';
+
+  @override
+  String qiblaTurnClockwise(String degrees) {
+    return 'Поверните на $degrees° по часовой стрелке';
+  }
+
+  @override
+  String qiblaTurnCounterclockwise(String degrees) {
+    return 'Поверните на $degrees° против часовой стрелки';
+  }
+
+  @override
+  String get qiblaCalibrationHint =>
+      'Откалибруйте компас: опишите телефоном восьмёрку.';
+
+  @override
+  String get qiblaHeadingUnavailable =>
+      'Компас недоступен. Числовой азимут по-прежнему показывает направление киблы.';
+
+  @override
+  String get qiblaLocationUnavailable =>
+      'Выберите город, чтобы рассчитать направление киблы.';
+
+  @override
+  String get qiblaInfoTitle => 'Подсказки по кибле';
+
+  @override
+  String get qiblaTipFlat => 'Держите телефон плашмя, экраном вверх.';
+
+  @override
+  String get qiblaTipLocation =>
+      'Обновите подтверждённый город, если вы в пути.';
+
+  @override
+  String get qiblaTipInterference =>
+      'Отойдите от металла и электроники, чтобы избежать магнитных помех.';
 }

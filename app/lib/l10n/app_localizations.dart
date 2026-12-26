@@ -2008,6 +2008,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes, plural, one{1 minute each} other{{minutes} minutes each}}'**
   String plannerPreviewDuration(int minutes);
+
+  /// Label of the Qibla tab and title of the Qibla screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla'**
+  String get tabQibla;
+
+  /// Closes an informational dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// Confirmed city used for the qibla bearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla for {city}'**
+  String qiblaCity(String city);
+
+  /// Loading state of the offline qibla screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the qibla direction…'**
+  String get qiblaLoading;
+
+  /// Error shown when the qibla guidance cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the qibla direction.'**
+  String get qiblaLoadError;
+
+  /// Label of the numeric qibla bearing in degrees from true north.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla bearing'**
+  String get qiblaBearingLabel;
+
+  /// An angle in degrees with the degree symbol.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}°'**
+  String qiblaDegrees(String degrees);
+
+  /// Screen-reader label of the qibla compass.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla compass'**
+  String get qiblaCompassLabel;
+
+  /// Guidance shown when the phone is within 5 degrees of the qibla.
+  ///
+  /// In en, this message translates to:
+  /// **'You are facing the qibla.'**
+  String get qiblaAligned;
+
+  /// Guidance to turn the phone clockwise toward the qibla.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° clockwise'**
+  String qiblaTurnClockwise(String degrees);
+
+  /// Guidance to turn the phone counterclockwise toward the qibla.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° counterclockwise'**
+  String qiblaTurnCounterclockwise(String degrees);
+
+  /// Guidance shown when the OS marks the compass reading unreliable.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibrate the compass: move the phone in a figure-eight motion.'**
+  String get qiblaCalibrationHint;
+
+  /// Guidance shown when the device has no usable compass heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass unavailable. The numeric bearing still shows the qibla direction.'**
+  String get qiblaHeadingUnavailable;
+
+  /// Guidance shown when there is no confirmed city for the qibla bearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city to calculate the qibla direction.'**
+  String get qiblaLocationUnavailable;
+
+  /// Title of the qibla troubleshooting dialog and its info button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla tips'**
+  String get qiblaInfoTitle;
+
+  /// Qibla tip about holding the phone flat.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone flat, screen up.'**
+  String get qiblaTipFlat;
+
+  /// Qibla tip about the confirmed city while travelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh the confirmed city if you are travelling.'**
+  String get qiblaTipLocation;
+
+  /// Qibla tip about magnetic interference.
+  ///
+  /// In en, this message translates to:
+  /// **'Move away from metal and electronics to avoid magnetic interference.'**
+  String get qiblaTipInterference;
 }
 
 class _AppLocalizationsDelegate

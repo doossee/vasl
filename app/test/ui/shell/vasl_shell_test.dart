@@ -31,7 +31,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('shows the four available tabs', (tester) async {
+  testWidgets('shows the five available tabs', (tester) async {
     await _pumpApp(tester);
 
     final labels = tester
@@ -43,7 +43,7 @@ void main() {
         )
         .map((text) => text.data);
 
-    expect(labels, ['Home', 'Zikr', 'Prayer', 'Settings']);
+    expect(labels, ['Home', 'Zikr', 'Prayer', 'Qibla', 'Settings']);
   });
 
   testWidgets('tabs are at least 48 high and the selected one is announced', (
@@ -54,7 +54,7 @@ void main() {
     await tester.tap(find.byKey(const Key('tab-1')));
     await tester.pumpAndSettle();
 
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 5; i++) {
       final tab = find.byKey(Key('tab-$i'));
       expect(tester.getSize(tab).height, greaterThanOrEqualTo(48));
       expect(
@@ -73,7 +73,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ZikrTab), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('tab-3')));
+    await tester.tap(find.byKey(const Key('tab-4')));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
   });

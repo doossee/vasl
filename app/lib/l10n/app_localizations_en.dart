@@ -1191,4 +1191,71 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabQibla => 'Qibla';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String qiblaCity(String city) {
+    return 'Qibla for $city';
+  }
+
+  @override
+  String get qiblaLoading => 'Finding the qibla direction…';
+
+  @override
+  String get qiblaLoadError => 'Could not load the qibla direction.';
+
+  @override
+  String get qiblaBearingLabel => 'Qibla bearing';
+
+  @override
+  String qiblaDegrees(String degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String get qiblaCompassLabel => 'Qibla compass';
+
+  @override
+  String get qiblaAligned => 'You are facing the qibla.';
+
+  @override
+  String qiblaTurnClockwise(String degrees) {
+    return 'Turn $degrees° clockwise';
+  }
+
+  @override
+  String qiblaTurnCounterclockwise(String degrees) {
+    return 'Turn $degrees° counterclockwise';
+  }
+
+  @override
+  String get qiblaCalibrationHint =>
+      'Calibrate the compass: move the phone in a figure-eight motion.';
+
+  @override
+  String get qiblaHeadingUnavailable =>
+      'Compass unavailable. The numeric bearing still shows the qibla direction.';
+
+  @override
+  String get qiblaLocationUnavailable =>
+      'Choose a city to calculate the qibla direction.';
+
+  @override
+  String get qiblaInfoTitle => 'Qibla tips';
+
+  @override
+  String get qiblaTipFlat => 'Hold the phone flat, screen up.';
+
+  @override
+  String get qiblaTipLocation =>
+      'Refresh the confirmed city if you are travelling.';
+
+  @override
+  String get qiblaTipInterference =>
+      'Move away from metal and electronics to avoid magnetic interference.';
 }
