@@ -22,6 +22,9 @@ class VaslTab {
   final PrayerWidgetDestination? destination;
 }
 
+int vaslTabIndex(PrayerWidgetDestination destination) =>
+    vaslTabs.indexWhere((tab) => tab.destination == destination);
+
 final List<VaslTab> vaslTabs = [
   VaslTab(
     icon: Icons.home_outlined,

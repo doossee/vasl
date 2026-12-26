@@ -1377,4 +1377,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readingProgressSaveFailed => 'Не удалось сохранить прогресс.';
+
+  @override
+  String get homeNextPrayerLoading => 'Загрузка времени намаза…';
 }

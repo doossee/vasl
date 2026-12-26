@@ -9,6 +9,7 @@ import '../../domain/models/prayer_widget_snapshot.dart';
 import '../../l10n/app_localizations.dart';
 import '../prayer/view_models/prayer_location_view_model.dart';
 import '../prayer/widgets/prayer_city_suggestion_dialog.dart';
+import 'shell_tab_controller.dart';
 import 'tabs.dart';
 import 'vasl_tab_bar.dart';
 
@@ -20,7 +21,6 @@ class VaslShell extends ConsumerStatefulWidget {
 }
 
 class _VaslShellState extends ConsumerState<VaslShell> {
-  int _index = 0;
   late final AppLifecycleListener _lifecycle;
   StreamSubscription<PrayerWidgetDestination>? _widgetLaunches;
 
@@ -57,10 +57,10 @@ class _VaslShellState extends ConsumerState<VaslShell> {
 
   void _openDestination(PrayerWidgetDestination destination) {
     if (!mounted) return;
-    final index = vaslTabs.indexWhere((tab) => tab.destination == destination);
+    final index = vaslTabIndex(destination);
     if (index < 0) return;
     Navigator.of(context).popUntil((route) => route.isFirst);
-    setState(() => _index = index);
+    ref.read(selectedShellTabProvider.notifier).select(index);
   }
 
   Future<void> _showSuggestion(PrayerCity city) async {
@@ -84,15 +84,17 @@ class _VaslShellState extends ConsumerState<VaslShell> {
         if (city != null) unawaited(_showSuggestion(city));
       },
     );
+    final selectedIndex = ref.watch(selectedShellTabProvider);
     return Scaffold(
-      body: vaslTabs[_index].builder(context),
+      body: vaslTabs[selectedIndex].builder(context),
       bottomNavigationBar: VaslTabBar(
         items: [
           for (final tab in vaslTabs)
             (icon: Icon(tab.icon), label: tab.label(l10n)),
         ],
-        selectedIndex: _index,
-        onSelected: (index) => setState(() => _index = index),
+        selectedIndex: selectedIndex,
+        onSelected: (index) =>
+            ref.read(selectedShellTabProvider.notifier).select(index),
       ),
     );
   }

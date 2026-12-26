@@ -367,5 +367,6 @@
   "readingCorrectSave": "Sahifani saqlash",
   "readingCorrectionInvalid": "0 dan {total} gacha sahifa kiriting",
   "readingProgressLoadError": "Kitobni yuklab bo‘lmadi.",
-  "readingProgressSaveFailed": "O‘qish jarayonini saqlab bo‘lmadi."
+  "readingProgressSaveFailed": "O‘qish jarayonini saqlab bo‘lmadi.",
+  "homeNextPrayerLoading": "Namoz vaqtlari yuklanmoqda…"
 }

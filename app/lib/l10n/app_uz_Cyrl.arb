@@ -367,5 +367,6 @@
   "readingCorrectSave": "Саҳифани сақлаш",
   "readingCorrectionInvalid": "0 дан {total} гача саҳифа киритинг",
   "readingProgressLoadError": "Китобни юклаб бўлмади.",
-  "readingProgressSaveFailed": "Ўқиш жараёнини сақлаб бўлмади."
+  "readingProgressSaveFailed": "Ўқиш жараёнини сақлаб бўлмади.",
+  "homeNextPrayerLoading": "Намоз вақтлари юкланмоқда…"
 }

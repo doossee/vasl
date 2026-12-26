@@ -2266,6 +2266,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save your progress.'**
   String get readingProgressSaveFailed;
+
+  /// No description provided for @homeNextPrayerLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading prayer times…'**
+  String get homeNextPrayerLoading;
 }
 
 class _AppLocalizationsDelegate
