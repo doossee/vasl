@@ -2,13 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../data/services/planner_recurrence_day.dart';
 import '../../../data/services/planner_timeline.dart';
 import '../../../domain/models/planner_activity.dart';
+import '../../../domain/models/planner_recurrence.dart';
 import '../../../domain/models/prayer_city.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../../prayer/widgets/prayer_time_labels.dart';
+import '../view_models/add_planner_activity_view_model.dart';
 import '../view_models/habit_analytics_date.dart';
 import '../view_models/planner_timeline_view_model.dart';
 import 'add_planner_activity_screen.dart';
@@ -113,6 +116,7 @@ class PlannerTimelineScreen extends ConsumerWidget {
                   snapshot.city,
                   ref,
                   browsedDate: selected,
+                  recurring: snapshot.recurring,
                 ),
               },
               skipLoadingOnRefresh: keepRows,
@@ -162,6 +166,7 @@ List<Widget> _dayWidgets(
   PrayerCity? city,
   WidgetRef ref, {
   required DateTime? browsedDate,
+  PlannerRecurringDay? recurring,
 }) {
   final l10n = AppLocalizations.of(context);
   final material = MaterialLocalizations.of(context);
@@ -177,6 +182,65 @@ List<Widget> _dayWidgets(
     );
     if (context.mounted) ref.invalidate(plannerTimelineViewModelProvider);
   }
+
+  Future<void> editRecurring(PlannerOccurrence occurrence) async {
+    final scope = await showDialog<PlannerRecurringEditScope>(
+      context: context,
+      builder: (dialog) {
+        final dialogL10n = AppLocalizations.of(dialog);
+        return AlertDialog(
+          scrollable: true,
+          title: Text(dialogL10n.plannerEditRecurringTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(dialogL10n.plannerEditRecurringExplain),
+              const SizedBox(height: VaslSpace.s8),
+              TextButton(
+                key: const Key('planner-edit-occurrence-only'),
+                onPressed: () =>
+                    Navigator.of(dialog)
+                        .pop(PlannerRecurringEditScope.occurrence),
+                child: Text(dialogL10n.plannerEditOccurrenceOnly),
+              ),
+              TextButton(
+                key: const Key('planner-edit-occurrence-future'),
+                onPressed: () =>
+                    Navigator.of(dialog).pop(PlannerRecurringEditScope.future),
+                child: Text(dialogL10n.plannerEditOccurrenceAndFuture),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialog).pop(),
+              child: Text(dialogL10n.cancel),
+            ),
+          ],
+        );
+      },
+    );
+    if (scope == null || !context.mounted) return;
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) =>
+            AddPlannerActivityScreen(occurrence: occurrence, editScope: scope),
+      ),
+    );
+    if (context.mounted && saved == true) {
+      ref.invalidate(plannerTimelineViewModelProvider);
+    }
+  }
+
+  final recurringTimed = recurring?.timed ?? const <PlannerTimedOccurrence>[];
+  final recurringUnresolved =
+      recurring?.unresolved ?? const <PlannerOccurrence>[];
+  final hasActivities =
+      day.activities.isNotEmpty ||
+      day.unresolved.isNotEmpty ||
+      recurringTimed.isNotEmpty ||
+      recurringUnresolved.isNotEmpty;
 
   final editorDay = city != null && day.intervals.isNotEmpty
       ? (day: day, city: city)
@@ -210,7 +274,7 @@ List<Widget> _dayWidgets(
   }
 
   return [
-    if (day.activities.isEmpty && day.unresolved.isEmpty) ...[
+    if (!hasActivities) ...[
       const SizedBox(height: VaslSpace.s8),
       Text(l10n.plannerTimelineEmpty),
     ],
@@ -274,27 +338,88 @@ List<Widget> _dayWidgets(
               l10n.plannerQuickAdd(prayerName(l10n, interval.prayer)),
             ),
           ),
-          for (final (:activity, :start) in day.activities)
-            if (!start.isBefore(interval.start) && start.isBefore(interval.end))
-              _Activity(
-                activity: activity,
-                time: time(start),
-                onTap: () => showDetail(activity.id),
-              ),
+          for (final row in _intervalRows(
+            day,
+            recurringTimed,
+            interval,
+            showDetail,
+            editRecurring,
+          ))
+            _Activity(
+              key: ValueKey('planner-row-${row.key}'),
+              draft: row.draft,
+              time: time(row.start),
+              onTap: row.onTap,
+            ),
         ],
       ),
       const Divider(),
     ],
-    if (day.unresolved.isNotEmpty) ...[
+    if (day.unresolved.isNotEmpty || recurringUnresolved.isNotEmpty) ...[
       const SizedBox(height: VaslSpace.s16),
       Semantics(
         header: true,
         child: Text(l10n.plannerTimelineUnresolved, style: theme.titleMedium),
       ),
       for (final activity in day.unresolved)
-        _Activity(activity: activity, onTap: () => showDetail(activity.id)),
+        _Activity(
+          key: ValueKey('planner-row-activity-${activity.id}'),
+          draft: activity.draft,
+          onTap: () => showDetail(activity.id),
+        ),
+      for (final occurrence in recurringUnresolved)
+        _Activity(
+          key: ValueKey('planner-row-${_occurrenceKey(occurrence)}'),
+          draft: occurrence.draft,
+          onTap: () => editRecurring(occurrence),
+        ),
     ],
   ];
+}
+
+typedef _PlannerRow = ({
+  DateTime start,
+  String key,
+  PlannerActivityDraft draft,
+  VoidCallback onTap,
+});
+
+String _occurrenceKey(PlannerOccurrence occurrence) =>
+    'occurrence-${occurrence.key.seriesId}-'
+    '${occurrence.key.date.millisecondsSinceEpoch}';
+
+List<_PlannerRow> _intervalRows(
+  PlannerDay day,
+  List<PlannerTimedOccurrence> recurringTimed,
+  PlannerInterval interval,
+  void Function(int) showDetail,
+  void Function(PlannerOccurrence) editRecurring,
+) {
+  bool contains(DateTime start) =>
+      !start.isBefore(interval.start) && start.isBefore(interval.end);
+  final rows =
+      <_PlannerRow>[
+        for (final (:activity, :start) in day.activities)
+          if (contains(start))
+            (
+              start: start,
+              key: 'activity-${activity.id}',
+              draft: activity.draft,
+              onTap: () => showDetail(activity.id),
+            ),
+        for (final (:occurrence, :start) in recurringTimed)
+          if (contains(start))
+            (
+              start: start,
+              key: _occurrenceKey(occurrence),
+              draft: occurrence.draft,
+              onTap: () => editRecurring(occurrence),
+            ),
+      ]..sort((first, second) {
+        final byStart = first.start.compareTo(second.start);
+        return byStart != 0 ? byStart : first.key.compareTo(second.key);
+      });
+  return rows;
 }
 
 class _QuickEntrySheet extends StatelessWidget {
@@ -352,16 +477,20 @@ class _QuickEntrySheet extends StatelessWidget {
 }
 
 class _Activity extends StatelessWidget {
-  const _Activity({required this.activity, required this.onTap, this.time});
+  const _Activity({
+    super.key,
+    required this.draft,
+    required this.onTap,
+    this.time,
+  });
 
-  final PlannerActivity activity;
+  final PlannerActivityDraft draft;
   final VoidCallback onTap;
   final String? time;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final draft = activity.draft;
     final area = HabitLifeArea.fromCategory(draft.categoryKey);
     final minutes = NumberFormat.decimalPattern(l10n.localeName)
         .format(draft.duration.inMinutes);

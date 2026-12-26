@@ -301,5 +301,17 @@
   "fajrAlarmNoneForOffset": "Бу вақт учун кейинги будильник йўқ.",
   "fajrAlarmUnsupported": "Бу қурилмада будильник қўллаб-қувватланмайди.",
   "fajrAlarmNotificationsBlocked": "Билдиришномаларга рухсат берилмаган, шунинг учун будильникни режалаштириб бўлмайди.",
-  "fajrAlarmExactAlarmsBlocked": "Аниқ сигналларга рухсат берилмаган, шунинг учун будильникни режалаштириб бўлмайди."
+  "fajrAlarmExactAlarmsBlocked": "Аниқ сигналларга рухсат берилмаган, шунинг учун будильникни режалаштириб бўлмайди.",
+  "plannerRepeat": "Такрорлаш",
+  "plannerRepeatOnce": "Такрорланмайди",
+  "plannerRepeatDaily": "Ҳар куни",
+  "plannerRepeatWeekdays": "Иш кунлари (ду–жу)",
+  "plannerRepeatWeekly": "Ҳар ҳафта",
+  "plannerRepeatWeeklyOn": "Ҳар ҳафта: {weekday}",
+  "plannerRepeatLoading": "Такрор юкланмоқда…",
+  "plannerRepeatLoadError": "Такрор қоидасини юклаб бўлмади.",
+  "plannerEditRecurringTitle": "Такрорланувчи машғулотни таҳрирлаш",
+  "plannerEditRecurringExplain": "Нимани ўзгартиришни танланг. Аввалги такрорлар аввалгидек қолади.",
+  "plannerEditOccurrenceOnly": "Фақат шу такрор",
+  "plannerEditOccurrenceAndFuture": "Шу ва кейинги такрорлар"
 }

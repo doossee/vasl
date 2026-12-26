@@ -83,4 +83,16 @@ class LocalPlannerRecurrenceRepository implements PlannerRecurrenceRepository {
     validatePlannerDraft(draft.activity);
     await store.change(id, (series) => series.editFrom(draft));
   }
+
+  @override
+  Future<PlannerRepeat?> repeatFor(PlannerOccurrenceKey key) async {
+    requireRecurrenceDate(key.date);
+    final schedule = (await store.read())[key.seriesId];
+    if (schedule == null) return null;
+    final segment = schedule.segments
+        .where((segment) => !segment.activity.start.date.isAfter(key.date))
+        .lastOrNull;
+    if (segment == null || !repeatsOn(segment, key.date)) return null;
+    return segment.repeat;
+  }
 }

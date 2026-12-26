@@ -793,5 +793,58 @@
   "fajrAlarmExactAlarmsBlocked": "Exact alarms are not allowed, so the wake-up alarm cannot be scheduled.",
   "@fajrAlarmExactAlarmsBlocked": {
     "description": "Shown when Android exact alarm access blocks the wake-up alarm."
+  },
+  "plannerRepeat": "Repeat",
+  "@plannerRepeat": {
+    "description": "Heading of the recurrence control in the activity editor."
+  },
+  "plannerRepeatOnce": "Does not repeat",
+  "@plannerRepeatOnce": {
+    "description": "Recurrence option for a one-off activity."
+  },
+  "plannerRepeatDaily": "Daily",
+  "@plannerRepeatDaily": {
+    "description": "Recurrence option that repeats every day."
+  },
+  "plannerRepeatWeekdays": "Weekdays (Mon–Fri)",
+  "@plannerRepeatWeekdays": {
+    "description": "Recurrence option that repeats Monday through Friday."
+  },
+  "plannerRepeatWeekly": "Weekly",
+  "@plannerRepeatWeekly": {
+    "description": "Recurrence option when the anchor weekday is not resolved yet."
+  },
+  "plannerRepeatWeeklyOn": "Weekly on {weekday}",
+  "@plannerRepeatWeeklyOn": {
+    "description": "Recurrence option that repeats on the selected weekday.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerRepeatLoading": "Loading repeat…",
+  "@plannerRepeatLoading": {
+    "description": "Shown while loading the repeat rule for a recurring edit."
+  },
+  "plannerRepeatLoadError": "Could not load the repeat rule.",
+  "@plannerRepeatLoadError": {
+    "description": "Shown when the repeat rule for a recurring edit cannot be loaded."
+  },
+  "plannerEditRecurringTitle": "Edit recurring activity",
+  "@plannerEditRecurringTitle": {
+    "description": "Title of the dialog that explains edit scope for a recurring activity."
+  },
+  "plannerEditRecurringExplain": "Choose what to change. Earlier occurrences stay as they were.",
+  "@plannerEditRecurringExplain": {
+    "description": "Explanation shown before choosing the scope of a recurring edit."
+  },
+  "plannerEditOccurrenceOnly": "This occurrence only",
+  "@plannerEditOccurrenceOnly": {
+    "description": "Edit scope option that changes only the selected occurrence."
+  },
+  "plannerEditOccurrenceAndFuture": "This and future occurrences",
+  "@plannerEditOccurrenceAndFuture": {
+    "description": "Edit scope option that changes the selected occurrence and later ones."
   }
 }

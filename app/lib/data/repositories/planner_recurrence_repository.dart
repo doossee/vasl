@@ -17,4 +17,8 @@ abstract interface class PlannerRecurrenceRepository {
     PlannerActivityDraft draft,
   );
   Future<void> editFrom(int id, PlannerSeriesDraft draft);
+
+  /// Returns the repeat rule of the segment effective on [key]'s date, or null
+  /// when the series or occurrence does not exist.
+  Future<PlannerRepeat?> repeatFor(PlannerOccurrenceKey key);
 }

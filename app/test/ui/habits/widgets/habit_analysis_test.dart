@@ -186,6 +186,7 @@ void main() {
     expect(find.text('Activity name'), findsOneWidget);
     final cancel = find.text('Cancel');
     await tester.ensureVisible(cancel);
+    await tester.pumpAndSettle();
     await tester.tap(cancel);
     await tester.pumpAndSettle();
     expect(await planner.find(1), isNull);
@@ -202,6 +203,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(_save);
+    await tester.pumpAndSettle();
     await tester.tap(_save);
     await tester.pumpAndSettle();
     expect(find.text('Enter an activity name.'), findsOneWidget);
@@ -215,11 +217,13 @@ void main() {
     await tester.enterText(find.byKey(const Key('activity-duration')), '14');
     final area = find.byKey(const Key('activity-area'));
     await tester.ensureVisible(area);
+    await tester.pumpAndSettle();
     await tester.tap(area);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Spiritual').last);
     await tester.pumpAndSettle();
     await tester.ensureVisible(_save);
+    await tester.pumpAndSettle();
     await tester.tap(_save);
     await tester.pumpAndSettle();
     expect(
@@ -228,6 +232,8 @@ void main() {
     );
     expect(await planner.find(1), isNull);
 
+    await tester.ensureVisible(_save);
+    await tester.pumpAndSettle();
     await tester.tap(_save);
     await tester.pumpAndSettle();
     expect(find.text('Analysis'), findsOneWidget);

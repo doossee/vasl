@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../config/dependencies.dart';
+import '../../../data/services/planner_recurrence_day.dart';
 import '../../../data/services/planner_timeline.dart';
 import '../../../domain/models/prayer_city.dart';
 import '../../prayer/view_models/prayer_location_view_model.dart';
@@ -11,6 +12,7 @@ import 'habit_analytics_date.dart';
 typedef PlannerTimelineSnapshot = ({
   DateTime? date,
   PlannerDay? day,
+  PlannerRecurringDay? recurring,
   PrayerCity? city,
 });
 
@@ -40,6 +42,7 @@ class PlannerTimelineViewModel extends AsyncNotifier<PlannerTimelineSnapshot> {
   Future<PlannerTimelineSnapshot> build() async {
     final selected = ref.watch(plannerDateSelectionProvider);
     final timeline = ref.watch(plannerTimelineProvider);
+    final recurrenceDay = ref.watch(plannerRecurrenceDayProvider);
     final clock = ref.watch(clockProvider);
     final cityFuture = ref.watch(prayerCityProvider.future);
     final closing = selected == null ? _todayClosing : null;
@@ -81,6 +84,9 @@ class PlannerTimelineViewModel extends AsyncNotifier<PlannerTimelineSnapshot> {
     if (current.mounted) {
       _todayClosing = selected == null ? day?.intervals.lastOrNull?.end : null;
     }
+    final recurring = current.mounted && date != null && day != null
+        ? await recurrenceDay.load(date)
+        : null;
     if (current.mounted && day != null && day.intervals.isNotEmpty) {
       final loaded = day;
       final interval = loaded.activeInterval;
@@ -94,7 +100,7 @@ class PlannerTimelineViewModel extends AsyncNotifier<PlannerTimelineSnapshot> {
       });
       ref.onDispose(timer.cancel);
     }
-    return (date: date, day: day, city: city);
+    return (date: date, day: day, recurring: recurring, city: city);
   }
 
   DateTime fallbackPickerMonth() {

@@ -1126,4 +1126,43 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get fajrAlarmExactAlarmsBlocked =>
       'Точные будильники не разрешены, поэтому будильник нельзя запланировать.';
+
+  @override
+  String get plannerRepeat => 'Повтор';
+
+  @override
+  String get plannerRepeatOnce => 'Не повторять';
+
+  @override
+  String get plannerRepeatDaily => 'Ежедневно';
+
+  @override
+  String get plannerRepeatWeekdays => 'По будням (пн–пт)';
+
+  @override
+  String get plannerRepeatWeekly => 'Еженедельно';
+
+  @override
+  String plannerRepeatWeeklyOn(String weekday) {
+    return 'Еженедельно: $weekday';
+  }
+
+  @override
+  String get plannerRepeatLoading => 'Загрузка повтора…';
+
+  @override
+  String get plannerRepeatLoadError => 'Не удалось загрузить правило повтора.';
+
+  @override
+  String get plannerEditRecurringTitle => 'Изменить повторяющееся занятие';
+
+  @override
+  String get plannerEditRecurringExplain =>
+      'Выберите, что изменить. Прошлые повторы останутся прежними.';
+
+  @override
+  String get plannerEditOccurrenceOnly => 'Только это повторение';
+
+  @override
+  String get plannerEditOccurrenceAndFuture => 'Это и следующие повторения';
 }

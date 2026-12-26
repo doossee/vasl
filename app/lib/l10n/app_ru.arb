@@ -301,5 +301,17 @@
   "fajrAlarmNoneForOffset": "Нет ближайшего будильника для этой задержки.",
   "fajrAlarmUnsupported": "Будильник не поддерживается на этом устройстве.",
   "fajrAlarmNotificationsBlocked": "Уведомления не разрешены, поэтому будильник нельзя запланировать.",
-  "fajrAlarmExactAlarmsBlocked": "Точные будильники не разрешены, поэтому будильник нельзя запланировать."
+  "fajrAlarmExactAlarmsBlocked": "Точные будильники не разрешены, поэтому будильник нельзя запланировать.",
+  "plannerRepeat": "Повтор",
+  "plannerRepeatOnce": "Не повторять",
+  "plannerRepeatDaily": "Ежедневно",
+  "plannerRepeatWeekdays": "По будням (пн–пт)",
+  "plannerRepeatWeekly": "Еженедельно",
+  "plannerRepeatWeeklyOn": "Еженедельно: {weekday}",
+  "plannerRepeatLoading": "Загрузка повтора…",
+  "plannerRepeatLoadError": "Не удалось загрузить правило повтора.",
+  "plannerEditRecurringTitle": "Изменить повторяющееся занятие",
+  "plannerEditRecurringExplain": "Выберите, что изменить. Прошлые повторы останутся прежними.",
+  "plannerEditOccurrenceOnly": "Только это повторение",
+  "plannerEditOccurrenceAndFuture": "Это и следующие повторения"
 }
