@@ -1170,6 +1170,74 @@ class AppLocalizationsUz extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabQibla => 'Qibla';
+
+  @override
+  String get close => 'Yopish';
+
+  @override
+  String qiblaCity(String city) {
+    return '$city uchun qibla';
+  }
+
+  @override
+  String get qiblaLoading => 'Qibla yo‘nalishi aniqlanmoqda…';
+
+  @override
+  String get qiblaLoadError => 'Qibla yo‘nalishini yuklab bo‘lmadi.';
+
+  @override
+  String get qiblaBearingLabel => 'Qibla azimuti';
+
+  @override
+  String qiblaDegrees(String degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String get qiblaCompassLabel => 'Qibla kompasi';
+
+  @override
+  String get qiblaAligned => 'Siz qiblaga qarab turibsiz.';
+
+  @override
+  String qiblaTurnClockwise(String degrees) {
+    return 'Soat yo‘nalishi bo‘yicha $degrees° buring';
+  }
+
+  @override
+  String qiblaTurnCounterclockwise(String degrees) {
+    return 'Soat yo‘nalishiga teskari $degrees° buring';
+  }
+
+  @override
+  String get qiblaCalibrationHint =>
+      'Kompasni kalibrlang: telefonni sakkiz shaklida harakatlantiring.';
+
+  @override
+  String get qiblaHeadingUnavailable =>
+      'Kompas mavjud emas. Raqamli azimut baribir qibla yo‘nalishini ko‘rsatadi.';
+
+  @override
+  String get qiblaLocationUnavailable =>
+      'Qibla yo‘nalishini hisoblash uchun shaharni tanlang.';
+
+  @override
+  String get qiblaInfoTitle => 'Qibla bo‘yicha maslahatlar';
+
+  @override
+  String get qiblaTipFlat =>
+      'Telefonni yassi, ekrani yuqoriga qaratib ushlang.';
+
+  @override
+  String get qiblaTipLocation =>
+      'Sayohatda bo‘lsangiz, tasdiqlangan shaharni yangilang.';
+
+  @override
+  String get qiblaTipInterference =>
+      'Magnit shovqinidan saqlanish uchun metall va elektronikadan uzoqlashing.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2333,4 +2401,71 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabQibla => 'Қибла';
+
+  @override
+  String get close => 'Ёпиш';
+
+  @override
+  String qiblaCity(String city) {
+    return '$city учун қибла';
+  }
+
+  @override
+  String get qiblaLoading => 'Қибла йўналиши аниқланмоқда…';
+
+  @override
+  String get qiblaLoadError => 'Қибла йўналишини юклаб бўлмади.';
+
+  @override
+  String get qiblaBearingLabel => 'Қибла азимути';
+
+  @override
+  String qiblaDegrees(String degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String get qiblaCompassLabel => 'Қибла компаси';
+
+  @override
+  String get qiblaAligned => 'Сиз қиблага қараб турибсиз.';
+
+  @override
+  String qiblaTurnClockwise(String degrees) {
+    return 'Соат йўналиши бўйича $degrees° буринг';
+  }
+
+  @override
+  String qiblaTurnCounterclockwise(String degrees) {
+    return 'Соат йўналишига тескари $degrees° буринг';
+  }
+
+  @override
+  String get qiblaCalibrationHint =>
+      'Компасни калибрланг: телефонни саккиз шаклида ҳаракатлантиринг.';
+
+  @override
+  String get qiblaHeadingUnavailable =>
+      'Компас мавжуд эмас. Рақамли азимут барибир қибла йўналишини кўрсатади.';
+
+  @override
+  String get qiblaLocationUnavailable =>
+      'Қибла йўналишини ҳисоблаш учун шаҳарни танланг.';
+
+  @override
+  String get qiblaInfoTitle => 'Қибла бўйича маслаҳатлар';
+
+  @override
+  String get qiblaTipFlat => 'Телефонни ясси, экрани юқорига қаратиб ушланг.';
+
+  @override
+  String get qiblaTipLocation =>
+      'Саёҳатда бўлсангиз, тасдиқланган шаҳарни янгиланг.';
+
+  @override
+  String get qiblaTipInterference =>
+      'Магнит шовқинидан сақланиш учун металл ва электроникадан узоқлашинг.';
 }

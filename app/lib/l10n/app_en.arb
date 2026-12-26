@@ -905,5 +905,97 @@
         "type": "int"
       }
     }
+  },
+  "tabQibla": "Qibla",
+  "@tabQibla": {
+    "description": "Label of the Qibla tab and title of the Qibla screen."
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Closes an informational dialog."
+  },
+  "qiblaCity": "Qibla for {city}",
+  "@qiblaCity": {
+    "description": "Confirmed city used for the qibla bearing.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaLoading": "Finding the qibla direction…",
+  "@qiblaLoading": {
+    "description": "Loading state of the offline qibla screen."
+  },
+  "qiblaLoadError": "Could not load the qibla direction.",
+  "@qiblaLoadError": {
+    "description": "Error shown when the qibla guidance cannot be loaded."
+  },
+  "qiblaBearingLabel": "Qibla bearing",
+  "@qiblaBearingLabel": {
+    "description": "Label of the numeric qibla bearing in degrees from true north."
+  },
+  "qiblaDegrees": "{degrees}°",
+  "@qiblaDegrees": {
+    "description": "An angle in degrees with the degree symbol.",
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCompassLabel": "Qibla compass",
+  "@qiblaCompassLabel": {
+    "description": "Screen-reader label of the qibla compass."
+  },
+  "qiblaAligned": "You are facing the qibla.",
+  "@qiblaAligned": {
+    "description": "Guidance shown when the phone is within 5 degrees of the qibla."
+  },
+  "qiblaTurnClockwise": "Turn {degrees}° clockwise",
+  "@qiblaTurnClockwise": {
+    "description": "Guidance to turn the phone clockwise toward the qibla.",
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaTurnCounterclockwise": "Turn {degrees}° counterclockwise",
+  "@qiblaTurnCounterclockwise": {
+    "description": "Guidance to turn the phone counterclockwise toward the qibla.",
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCalibrationHint": "Calibrate the compass: move the phone in a figure-eight motion.",
+  "@qiblaCalibrationHint": {
+    "description": "Guidance shown when the OS marks the compass reading unreliable."
+  },
+  "qiblaHeadingUnavailable": "Compass unavailable. The numeric bearing still shows the qibla direction.",
+  "@qiblaHeadingUnavailable": {
+    "description": "Guidance shown when the device has no usable compass heading."
+  },
+  "qiblaLocationUnavailable": "Choose a city to calculate the qibla direction.",
+  "@qiblaLocationUnavailable": {
+    "description": "Guidance shown when there is no confirmed city for the qibla bearing."
+  },
+  "qiblaInfoTitle": "Qibla tips",
+  "@qiblaInfoTitle": {
+    "description": "Title of the qibla troubleshooting dialog and its info button tooltip."
+  },
+  "qiblaTipFlat": "Hold the phone flat, screen up.",
+  "@qiblaTipFlat": {
+    "description": "Qibla tip about holding the phone flat."
+  },
+  "qiblaTipLocation": "Refresh the confirmed city if you are travelling.",
+  "@qiblaTipLocation": {
+    "description": "Qibla tip about the confirmed city while travelling."
+  },
+  "qiblaTipInterference": "Move away from metal and electronics to avoid magnetic interference.",
+  "@qiblaTipInterference": {
+    "description": "Qibla tip about magnetic interference."
   }
 }

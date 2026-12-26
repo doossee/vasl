@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../home/widgets/home_screen.dart';
 import '../prayer/widgets/prayer_timetable_screen.dart';
+import '../qibla/widgets/qibla_screen.dart';
 import '../settings/widgets/settings_screen.dart';
 import '../zikr/widgets/zikr_tab.dart';
 
@@ -33,6 +34,11 @@ final List<VaslTab> vaslTabs = [
     icon: Icons.schedule_outlined,
     label: (l10n) => l10n.tabPrayer,
     builder: (_) => const PrayerTimetableScreen(),
+  ),
+  VaslTab(
+    icon: Icons.explore_outlined,
+    label: (l10n) => l10n.tabQibla,
+    builder: (_) => const QiblaScreen(),
   ),
   VaslTab(
     icon: Icons.settings_outlined,
