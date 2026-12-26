@@ -159,6 +159,26 @@ void main() {
     expect(tester.widget<VaslTabBar>(find.byType(VaslTabBar)).selectedIndex, 1);
   });
 
+  testWidgets('Home next prayer opens today after browsing another date', (
+    tester,
+  ) async {
+    await _pump(tester, clock: () => DateTime.utc(2026, 12, 7, 12));
+    await tester.tap(find.byKey(const Key('tab-2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('prayer-next-date')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('prayer-countdown')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('tab-0')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('home-next-prayer')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('home-next-prayer')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('prayer-countdown')), findsOneWidget);
+  });
+
   testWidgets('Home next prayer shows no city and opens Prayer', (
     tester,
   ) async {

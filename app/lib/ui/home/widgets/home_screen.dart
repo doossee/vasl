@@ -175,9 +175,12 @@ class _NextPrayerCard extends ConsumerWidget {
       _ => null,
     };
     final summary = message ?? '${l10n.prayerNext}: $prayerNameText $timeText';
-    void openPrayer() => ref
-        .read(selectedShellTabProvider.notifier)
-        .select(vaslTabIndex(PrayerWidgetDestination.timetable));
+    void openPrayer() {
+      ref.read(prayerTimetableProvider.notifier).showToday();
+      ref
+          .read(selectedShellTabProvider.notifier)
+          .select(vaslTabIndex(PrayerWidgetDestination.timetable));
+    }
 
     return VaslCard(
       child: Padding(
