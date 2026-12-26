@@ -56,6 +56,18 @@ class _FlakyPrayerRepository extends FakePrayerRepository {
   }
 }
 
+class _FlakyLocationRepository extends FakePrayerLocationRepository {
+  _FlakyLocationRepository() : super(cities: [tashkent]);
+
+  bool fail = false;
+
+  @override
+  Future<PrayerCity?> loadSelectedCity() async {
+    if (fail) throw StateError('city lookup failed');
+    return super.loadSelectedCity();
+  }
+}
+
 class _GatedLocationRepository extends FakePrayerLocationRepository {
   _GatedLocationRepository() : super(cities: [tashkent]);
 
@@ -173,6 +185,25 @@ void main() {
 
     expect(find.text('Could not load the prayer timetable.'), findsOneWidget);
     prayers.fail = false;
+    await tester.tap(find.byKey(const Key('home-next-prayer-retry')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Isha'), findsOneWidget);
+    expect(find.text('18:12'), findsOneWidget);
+  });
+
+  testWidgets('Home next prayer retries a failed city lookup', (tester) async {
+    final location = _FlakyLocationRepository();
+    await location.selectCity(tashkent.id);
+    location.fail = true;
+    await _pump(
+      tester,
+      clock: () => DateTime.utc(2026, 12, 7, 12),
+      location: location,
+    );
+
+    expect(find.text('Could not load the prayer timetable.'), findsOneWidget);
+    location.fail = false;
     await tester.tap(find.byKey(const Key('home-next-prayer-retry')));
     await tester.pumpAndSettle();
 

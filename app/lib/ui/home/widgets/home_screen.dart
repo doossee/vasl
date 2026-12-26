@@ -249,7 +249,8 @@ class _NextPrayerCard extends ConsumerWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: OutlinedButton(
                   key: const Key('home-next-prayer-retry'),
-                  onPressed: () => ref.invalidate(prayerTimetableProvider),
+                  onPressed: () =>
+                      ref.read(prayerTimetableProvider.notifier).refresh(),
                   child: Text(l10n.prayerTimetableRetry),
                 ),
               ),

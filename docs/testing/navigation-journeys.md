@@ -23,7 +23,7 @@ flutter test test/ui/shell/vasl_shell_test.dart
 flutter test
 ```
 
-The navigation journey suite has 15 cases covering Home current/loading/empty/error-retry states, Prayer-tab navigation, Zikr access, tracker correction, planner activity details, semantics and all locales/themes at large text.
+The navigation journey suite has 16 cases covering Home current/loading/empty/error-retry states (including a cached city lookup failure), Prayer-tab navigation, Zikr access, tracker correction, planner activity details, semantics and all locales/themes at large text.
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ The navigation journey suite was added with the shell tab controller and Home ca
 ```text
 Formatter: Formatted 290 files (0 changed) in 3.23 seconds.
 Analyzer: No issues found! (ran in 8.7s)
-Focused navigation, home and shell suites: +35: All tests passed!
-Full Flutter suite: +727: All tests passed!
+Focused navigation, home and shell suites: +36: All tests passed!
+Full Flutter suite: +728: All tests passed!
 Strict OpenSpec: Totals: 24 passed, 0 failed (24 items)
 ```
