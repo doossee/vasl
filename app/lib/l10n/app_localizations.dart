@@ -1895,11 +1895,29 @@ abstract class AppLocalizations {
   /// **'Weekdays (Mon–Fri)'**
   String get plannerRepeatWeekdays;
 
+  /// Recurrence option when the anchor weekday is not resolved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get plannerRepeatWeekly;
+
   /// Recurrence option that repeats on the selected weekday.
   ///
   /// In en, this message translates to:
   /// **'Weekly on {weekday}'**
   String plannerRepeatWeeklyOn(String weekday);
+
+  /// Shown while loading the repeat rule for a recurring edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading repeat…'**
+  String get plannerRepeatLoading;
+
+  /// Shown when the repeat rule for a recurring edit cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the repeat rule.'**
+  String get plannerRepeatLoadError;
 
   /// Title of the dialog that explains edit scope for a recurring activity.
   ///

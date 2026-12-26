@@ -1092,9 +1092,18 @@ class AppLocalizationsUz extends AppLocalizations {
   String get plannerRepeatWeekdays => 'Ish kunlari (du–ju)';
 
   @override
+  String get plannerRepeatWeekly => 'Har hafta';
+
+  @override
   String plannerRepeatWeeklyOn(String weekday) {
     return 'Har hafta: $weekday';
   }
+
+  @override
+  String get plannerRepeatLoading => 'Takror yuklanmoqda…';
+
+  @override
+  String get plannerRepeatLoadError => 'Takror qoidasini yuklab bo‘lmadi.';
 
   @override
   String get plannerEditRecurringTitle =>
@@ -2195,9 +2204,18 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String get plannerRepeatWeekdays => 'Иш кунлари (ду–жу)';
 
   @override
+  String get plannerRepeatWeekly => 'Ҳар ҳафта';
+
+  @override
   String plannerRepeatWeeklyOn(String weekday) {
     return 'Ҳар ҳафта: $weekday';
   }
+
+  @override
+  String get plannerRepeatLoading => 'Такрор юкланмоқда…';
+
+  @override
+  String get plannerRepeatLoadError => 'Такрор қоидасини юклаб бўлмади.';
 
   @override
   String get plannerEditRecurringTitle => 'Такрорланувчи машғулотни таҳрирлаш';

@@ -810,6 +810,10 @@
   "@plannerRepeatWeekdays": {
     "description": "Recurrence option that repeats Monday through Friday."
   },
+  "plannerRepeatWeekly": "Weekly",
+  "@plannerRepeatWeekly": {
+    "description": "Recurrence option when the anchor weekday is not resolved yet."
+  },
   "plannerRepeatWeeklyOn": "Weekly on {weekday}",
   "@plannerRepeatWeeklyOn": {
     "description": "Recurrence option that repeats on the selected weekday.",
@@ -818,6 +822,14 @@
         "type": "String"
       }
     }
+  },
+  "plannerRepeatLoading": "Loading repeat…",
+  "@plannerRepeatLoading": {
+    "description": "Shown while loading the repeat rule for a recurring edit."
+  },
+  "plannerRepeatLoadError": "Could not load the repeat rule.",
+  "@plannerRepeatLoadError": {
+    "description": "Shown when the repeat rule for a recurring edit cannot be loaded."
   },
   "plannerEditRecurringTitle": "Edit recurring activity",
   "@plannerEditRecurringTitle": {

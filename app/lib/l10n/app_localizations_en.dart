@@ -1112,9 +1112,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannerRepeatWeekdays => 'Weekdays (Mon–Fri)';
 
   @override
+  String get plannerRepeatWeekly => 'Weekly';
+
+  @override
   String plannerRepeatWeeklyOn(String weekday) {
     return 'Weekly on $weekday';
   }
+
+  @override
+  String get plannerRepeatLoading => 'Loading repeat…';
+
+  @override
+  String get plannerRepeatLoadError => 'Could not load the repeat rule.';
 
   @override
   String get plannerEditRecurringTitle => 'Edit recurring activity';

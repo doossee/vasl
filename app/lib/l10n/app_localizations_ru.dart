@@ -1140,9 +1140,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plannerRepeatWeekdays => 'По будням (пн–пт)';
 
   @override
+  String get plannerRepeatWeekly => 'Еженедельно';
+
+  @override
   String plannerRepeatWeeklyOn(String weekday) {
     return 'Еженедельно: $weekday';
   }
+
+  @override
+  String get plannerRepeatLoading => 'Загрузка повтора…';
+
+  @override
+  String get plannerRepeatLoadError => 'Не удалось загрузить правило повтора.';
 
   @override
   String get plannerEditRecurringTitle => 'Изменить повторяющееся занятие';

@@ -174,4 +174,24 @@ void plannerRecurrenceContract(
       expect((items.single.draft.start as PlannerFixedStart).minuteOfDay, 540);
     },
   );
+
+  test('repeatFor returns the rule of the effective segment', () async {
+    final id = await repository.create(
+      schedule(december(7), PlannerRepeat.weekly),
+    );
+    await repository.editFrom(id, schedule(december(14), PlannerRepeat.daily));
+
+    expect(
+      (await repository.repeatFor((seriesId: id, date: december(7))))?.kind,
+      PlannerRepeatKind.weekly,
+    );
+    expect(
+      (await repository.repeatFor((seriesId: id, date: december(14))))?.kind,
+      PlannerRepeatKind.daily,
+    );
+    expect(
+      await repository.repeatFor((seriesId: 999, date: december(7))),
+      isNull,
+    );
+  });
 }

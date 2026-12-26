@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../config/dependencies.dart';
 import '../../../data/services/planner_recurrence_day.dart';
 import '../../../data/services/planner_timeline.dart';
 import '../../../domain/models/planner_activity.dart';
@@ -14,7 +13,6 @@ import '../../core/theme/vasl_tokens.dart';
 import '../../prayer/widgets/prayer_time_labels.dart';
 import '../view_models/add_planner_activity_view_model.dart';
 import '../view_models/habit_analytics_date.dart';
-import '../view_models/planner_occurrence_repeat.dart';
 import '../view_models/planner_timeline_view_model.dart';
 import 'add_planner_activity_screen.dart';
 import 'habit_life_area.dart';
@@ -224,21 +222,10 @@ List<Widget> _dayWidgets(
       },
     );
     if (scope == null || !context.mounted) return;
-    final repeat = scope == PlannerRecurringEditScope.future
-        ? await inferPlannerRepeat(
-            ref.read(plannerRecurrenceRepositoryProvider),
-            occurrence.key.seriesId,
-            occurrence.key.date,
-          )
-        : null;
-    if (!context.mounted) return;
     final saved = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => AddPlannerActivityScreen(
-          occurrence: occurrence,
-          editScope: scope,
-          initialRepeat: repeat,
-        ),
+        builder: (_) =>
+            AddPlannerActivityScreen(occurrence: occurrence, editScope: scope),
       ),
     );
     if (context.mounted && saved == true) {

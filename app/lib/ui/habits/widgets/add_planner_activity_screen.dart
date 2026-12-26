@@ -11,6 +11,7 @@ import '../../core/theme/vasl_tokens.dart';
 import '../../prayer/widgets/prayer_time_labels.dart';
 import '../view_models/add_planner_activity_view_model.dart';
 import '../view_models/browsed_planner_activity_dates.dart';
+import '../view_models/planner_occurrence_repeat.dart';
 import 'habit_life_area.dart';
 import 'planner_calendar_labels.dart';
 
@@ -20,7 +21,6 @@ class AddPlannerActivityScreen extends ConsumerWidget {
     this.activity,
     this.occurrence,
     this.editScope,
-    this.initialRepeat,
     this.allowPrayer = false,
     this.initialDate,
     this.browsedDay,
@@ -33,7 +33,6 @@ class AddPlannerActivityScreen extends ConsumerWidget {
   final PlannerActivity? activity;
   final PlannerOccurrence? occurrence;
   final PlannerRecurringEditScope? editScope;
-  final PlannerRepeat? initialRepeat;
   final bool allowPrayer;
   final DateTime? initialDate;
   final BrowsedPlannerDay? browsedDay;
@@ -56,6 +55,77 @@ class AddPlannerActivityScreen extends ConsumerWidget {
         ? ref.watch(activityEntryDateProvider)
         : AsyncData(draftDate);
     final saving = ref.watch(addPlannerActivityViewModelProvider).isLoading;
+    final occurrenceKey =
+        occurrence != null && editScope == PlannerRecurringEditScope.future
+        ? occurrence!.key
+        : null;
+    final repeat = occurrenceKey == null
+        ? null
+        : ref.watch(plannerOccurrenceRepeatProvider(occurrenceKey));
+    List<Widget> dateChildren(PlannerRepeat? initialRepeat) => date.when(
+      data: (date) => [
+        _ActivityForm(
+          date: date,
+          activity: activity,
+          occurrence: occurrence,
+          editScope: editScope,
+          initialRepeat: initialRepeat,
+          allowPrayer:
+              allowPrayer ||
+              activity != null ||
+              occurrence != null ||
+              quickDraft != null,
+          browsedDates: anchors?.value,
+          quickDraft: quickDraft,
+        ),
+      ],
+      loading: () => [
+        Semantics(liveRegion: true, child: Text(l10n.activityLoadingDate)),
+      ],
+      error: (_, _) => [
+        Semantics(liveRegion: true, child: Text(l10n.activityDateError)),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            onPressed: () {
+              if (browsed == null) {
+                ref.invalidate(activityEntryDateProvider);
+              } else {
+                ref.invalidate(browsedActivityDatesProvider(browsed));
+              }
+            },
+            child: Text(l10n.habitCalendarRetry),
+          ),
+        ),
+      ],
+    );
+    final children = repeat == null
+        ? dateChildren(null)
+        : repeat.when(
+            data: dateChildren,
+            loading: () => [
+              Semantics(
+                liveRegion: true,
+                child: Text(l10n.plannerRepeatLoading),
+              ),
+            ],
+            error: (_, _) => [
+              Semantics(
+                liveRegion: true,
+                child: Text(l10n.plannerRepeatLoadError),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const Key('planner-repeat-retry'),
+                  onPressed: () => ref.invalidate(
+                    plannerOccurrenceRepeatProvider(occurrenceKey!),
+                  ),
+                  child: Text(l10n.habitCalendarRetry),
+                ),
+              ),
+            ],
+          );
     return PopScope(
       canPop: !saving,
       child: Scaffold(
@@ -72,49 +142,7 @@ class AddPlannerActivityScreen extends ConsumerWidget {
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(VaslSpace.screenEdge),
-            children: date.when(
-              data: (date) => [
-                _ActivityForm(
-                  date: date,
-                  activity: activity,
-                  occurrence: occurrence,
-                  editScope: editScope,
-                  initialRepeat: initialRepeat,
-                  allowPrayer:
-                      allowPrayer ||
-                      activity != null ||
-                      occurrence != null ||
-                      quickDraft != null,
-                  browsedDates: anchors?.value,
-                  quickDraft: quickDraft,
-                ),
-              ],
-              loading: () => [
-                Semantics(
-                  liveRegion: true,
-                  child: Text(l10n.activityLoadingDate),
-                ),
-              ],
-              error: (_, _) => [
-                Semantics(
-                  liveRegion: true,
-                  child: Text(l10n.activityDateError),
-                ),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton(
-                    onPressed: () {
-                      if (browsed == null) {
-                        ref.invalidate(activityEntryDateProvider);
-                      } else {
-                        ref.invalidate(browsedActivityDatesProvider(browsed));
-                      }
-                    },
-                    child: Text(l10n.habitCalendarRetry),
-                  ),
-                ),
-              ],
-            ),
+            children: children,
           ),
         ),
       ),
@@ -269,9 +297,12 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
         (widget.activity == null && widget.occurrence == null) ||
         (widget.occurrence != null &&
             widget.editScope == PlannerRecurringEditScope.future);
-    final weeklyLabel = l10n.plannerRepeatWeeklyOn(
-      l10n.plannerWeekdayName('d${widget.date.weekday}'),
-    );
+    final weeklyAnchor = candidates.length == 1 ? candidates.single : null;
+    final weeklyLabel = weeklyAnchor == null
+        ? l10n.plannerRepeatWeekly
+        : l10n.plannerRepeatWeeklyOn(
+            l10n.plannerWeekdayName('d${weeklyAnchor.weekday}'),
+          );
     return Form(
       key: _form,
       child: Column(

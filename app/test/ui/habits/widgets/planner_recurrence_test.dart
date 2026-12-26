@@ -55,6 +55,7 @@ class _FailOnceRecurrenceRepository implements PlannerRecurrenceRepository {
 
   final PlannerRecurrenceRepository _delegate;
   bool failed = false;
+  bool failRepeat = false;
 
   @override
   Future<int> create(PlannerSeriesDraft draft) async {
@@ -63,6 +64,12 @@ class _FailOnceRecurrenceRepository implements PlannerRecurrenceRepository {
       throw StateError('Temporary recurrence failure');
     }
     return _delegate.create(draft);
+  }
+
+  @override
+  Future<PlannerRepeat?> repeatFor(PlannerOccurrenceKey key) async {
+    if (failRepeat) throw StateError('Temporary repeat failure');
+    return _delegate.repeatFor(key);
   }
 
   @override
@@ -342,6 +349,109 @@ void main() {
       ),
       [540, 600, 600, 600],
     );
+  });
+
+  testWidgets('future edit uses the repeat rule of the effective segment', (
+    tester,
+  ) async {
+    final fixture = _Fixture(DateTime.utc(2026, 12, 7, 10));
+    final local = LocalPlannerRecurrenceRepository(fixture.store);
+    final base = _dailyReading();
+    final id = await local.create((
+      activity: base.activity,
+      repeat: PlannerRepeat.weekly,
+    ));
+    await local.editFrom(id, (
+      activity: (
+        title: base.activity.title,
+        categoryKey: base.activity.categoryKey,
+        duration: base.activity.duration,
+        start: PlannerFixedStart(
+          date: DateTime.utc(2026, 12, 14),
+          minuteOfDay: 9 * 60,
+        ),
+      ),
+      repeat: PlannerRepeat.daily,
+    ));
+    await fixture.open(tester);
+
+    await _press(tester, find.text('Reading'));
+    await _press(
+      tester,
+      find.byKey(const Key('planner-edit-occurrence-future')),
+    );
+    expect(
+      tester
+          .widget<ChoiceChip>(find.byKey(const Key('activity-repeat-daily')))
+          .selected,
+      isFalse,
+    );
+    expect(
+      tester
+          .widget<ChoiceChip>(find.byKey(const Key('activity-repeat-weekly')))
+          .selected,
+      isTrue,
+    );
+    await _fill(tester, 'activity-name', 'Evening reading');
+    await _press(tester, find.byKey(const Key('activity-save')));
+
+    final occurrences = await local.occurrences(
+      DateTime.utc(2026, 12, 7),
+      DateTime.utc(2026, 12, 15),
+    );
+    expect(occurrences.map((item) => item.key.date.day), [7, 14]);
+    expect(
+      occurrences.every((item) => item.draft.title == 'Evening reading'),
+      isTrue,
+    );
+  });
+
+  testWidgets('a repeat-rule load failure is retryable in the editor', (
+    tester,
+  ) async {
+    final fixture = _Fixture(DateTime.utc(2026, 12, 8, 10));
+    final failing = _FailOnceRecurrenceRepository(
+      LocalPlannerRecurrenceRepository(fixture.store),
+    )..failRepeat = true;
+    fixture.overrideRepository = failing;
+    await LocalPlannerRecurrenceRepository(fixture.store)
+        .create(_dailyReading());
+    await fixture.open(tester);
+
+    await _press(tester, find.text('Reading'));
+    await _press(
+      tester,
+      find.byKey(const Key('planner-edit-occurrence-future')),
+    );
+    expect(find.text('Could not load the repeat rule.'), findsOneWidget);
+    expect(find.byKey(const Key('activity-repeat-daily')), findsNothing);
+
+    failing.failRepeat = false;
+    await _press(tester, find.byKey(const Key('planner-repeat-retry')));
+    expect(find.text('Could not load the repeat rule.'), findsNothing);
+    expect(
+      tester
+          .widget<ChoiceChip>(find.byKey(const Key('activity-repeat-daily')))
+          .selected,
+      isTrue,
+    );
+  });
+
+  testWidgets('weekly label uses the resolved activity date', (tester) async {
+    final fixture = _Fixture(DateTime.utc(2026, 12, 8, 10));
+    await fixture.open(tester);
+
+    await _press(tester, find.byKey(const Key('planner-browse-dates')));
+    await _press(
+      tester,
+      find.byKey(ValueKey(('planner-month-day', DateTime.utc(2026, 12, 7)))),
+    );
+    await _press(tester, find.byKey(const Key('planner-add-activity')));
+    await _fill(tester, 'activity-name', 'Reading');
+    await _fill(tester, 'activity-time', '09:00');
+
+    expect(find.text('Weekly on Tuesday'), findsOneWidget);
+    expect(find.text('Weekly on Monday'), findsNothing);
   });
 
   testWidgets('a recurrence day load failure is retryable', (tester) async {
