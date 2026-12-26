@@ -1942,6 +1942,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This and future occurrences'**
   String get plannerEditOccurrenceAndFuture;
+
+  /// Recurrence option that repeats on the anchor day each month.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get plannerRepeatMonthly;
+
+  /// Recurrence option that repeats on selected weekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom weekdays'**
+  String get plannerRepeatCustom;
+
+  /// Validation message when custom recurrence has no weekday selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one weekday.'**
+  String get plannerCustomDaysError;
+
+  /// Heading of the recurrence preview in the activity editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule preview'**
+  String get plannerPreviewTitle;
+
+  /// Loading state of the recurrence preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading preview…'**
+  String get plannerPreviewLoading;
+
+  /// Error state of the recurrence preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the preview.'**
+  String get plannerPreviewError;
+
+  /// Placeholder until the activity has enough valid fields for preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the activity to see its preview.'**
+  String get plannerPreviewIncomplete;
+
+  /// Shown when two civil dates are possible before the save dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the activity date when saving to see the preview.'**
+  String get plannerPreviewChooseDate;
+
+  /// Next occurrence date in the recurrence preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Next occurrence: {date}'**
+  String plannerPreviewNext(String date);
+
+  /// Occurrence count in the current civil month.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No occurrences this month} one{1 occurrence this month} other{{count} occurrences this month}}'**
+  String plannerPreviewCount(int count);
+
+  /// Duration of each occurrence in the recurrence preview.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{1 minute each} other{{minutes} minutes each}}'**
+  String plannerPreviewDuration(int minutes);
 }
 
 class _AppLocalizationsDelegate

@@ -56,6 +56,7 @@ class _FailOnceRecurrenceRepository implements PlannerRecurrenceRepository {
   final PlannerRecurrenceRepository _delegate;
   bool failed = false;
   bool failRepeat = false;
+  bool failPreview = false;
 
   @override
   Future<int> create(PlannerSeriesDraft draft) async {
@@ -77,7 +78,10 @@ class _FailOnceRecurrenceRepository implements PlannerRecurrenceRepository {
     PlannerSeriesDraft draft,
     DateTime from,
     DateTime month,
-  ) => _delegate.preview(draft, from, month);
+  ) async {
+    if (failPreview) throw StateError('Temporary preview failure');
+    return _delegate.preview(draft, from, month);
+  }
 
   @override
   Future<List<PlannerOccurrence>> occurrences(
@@ -557,6 +561,170 @@ void main() {
     );
   });
 
+  testWidgets('creates a monthly habit with a schedule preview', (
+    tester,
+  ) async {
+    final fixture = _Fixture(DateTime.utc(2026, 12, 31, 13));
+    await fixture.open(tester);
+
+    await _press(tester, find.byKey(const Key('planner-add-activity')));
+    await _fill(tester, 'activity-name', 'Reading');
+    await _fill(tester, 'activity-time', '09:00');
+    await _fill(tester, 'activity-duration', '20');
+    await _press(tester, find.byKey(const Key('activity-area')));
+    await _press(tester, find.text('Educational').last);
+    await _press(tester, find.byKey(const Key('activity-repeat-monthly')));
+
+    await tester.ensureVisible(find.text('Schedule preview'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Next occurrence: Thursday, December 31, 2026'),
+      findsOneWidget,
+    );
+    expect(find.text('1 occurrence this month'), findsOneWidget);
+    expect(find.text('20 minutes each'), findsOneWidget);
+
+    await _press(tester, find.byKey(const Key('activity-save')));
+    final occurrences = await fixture.repository.occurrences(
+      DateTime.utc(2026, 12, 31),
+      DateTime.utc(2027, 2, 1),
+    );
+    expect(occurrences.map((item) => item.key.date), [
+      DateTime.utc(2026, 12, 31),
+      DateTime.utc(2027, 1, 31),
+    ]);
+  });
+
+  testWidgets('requires and previews custom weekdays', (tester) async {
+    final semantics = tester.ensureSemantics();
+    try {
+      final fixture = _Fixture(DateTime.utc(2026, 12, 7, 13));
+      await fixture.open(tester);
+
+      await _press(tester, find.byKey(const Key('planner-add-activity')));
+      await _fill(tester, 'activity-name', 'Reading');
+      await _fill(tester, 'activity-time', '09:00');
+      await _fill(tester, 'activity-duration', '20');
+      await _press(tester, find.byKey(const Key('activity-area')));
+      await _press(tester, find.text('Educational').last);
+      await _press(tester, find.byKey(const Key('activity-repeat-custom')));
+      await _press(tester, find.byKey(const Key('activity-save')));
+      expect(find.text('Choose at least one weekday.'), findsOneWidget);
+      expect(
+        await fixture.repository.occurrences(
+          DateTime.utc(2026, 12, 7),
+          DateTime.utc(2026, 12, 14),
+        ),
+        isEmpty,
+      );
+
+      await _press(tester, find.byKey(const Key('activity-weekday-2')));
+      await _press(tester, find.byKey(const Key('activity-weekday-4')));
+      expect(
+        tester
+            .widget<FilterChip>(find.byKey(const Key('activity-weekday-2')))
+            .selected,
+        isTrue,
+      );
+      expect(
+        tester
+            .getSemantics(find.byKey(const Key('activity-weekday-2')))
+            .flagsCollection
+            .isSelected
+            .toBoolOrNull(),
+        isTrue,
+      );
+      expect(find.text('Choose at least one weekday.'), findsNothing);
+
+      await tester.ensureVisible(find.text('Schedule preview'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Next occurrence: Tuesday, December 8, 2026'),
+        findsOneWidget,
+      );
+      expect(find.text('8 occurrences this month'), findsOneWidget);
+      expect(find.text('20 minutes each'), findsOneWidget);
+
+      await _press(tester, find.byKey(const Key('activity-save')));
+      final occurrences = await fixture.repository.occurrences(
+        DateTime.utc(2026, 12, 7),
+        DateTime.utc(2026, 12, 14),
+      );
+      expect(occurrences.map((item) => item.key.date.day), [8, 10]);
+    } finally {
+      semantics.dispose();
+    }
+  });
+
+  testWidgets('monthly preview skips short months with zero this month', (
+    tester,
+  ) async {
+    final fixture = _Fixture(DateTime.utc(2027, 2, 1, 10));
+    await LocalPlannerRecurrenceRepository(fixture.store).create((
+      activity: (
+        title: 'Reading',
+        categoryKey: 'learning',
+        duration: const Duration(minutes: 20),
+        start: PlannerFixedStart(
+          date: DateTime.utc(2027, 1, 31),
+          minuteOfDay: 18 * 60,
+        ),
+      ),
+      repeat: PlannerRepeat.monthly,
+    ));
+    await fixture.open(tester);
+
+    await _press(tester, find.text('Reading'));
+    await _press(
+      tester,
+      find.byKey(const Key('planner-edit-occurrence-future')),
+    );
+    expect(
+      tester
+          .widget<ChoiceChip>(find.byKey(const Key('activity-repeat-monthly')))
+          .selected,
+      isTrue,
+    );
+    await tester.ensureVisible(find.text('Schedule preview'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Next occurrence: Wednesday, March 31, 2027'),
+      findsOneWidget,
+    );
+    expect(find.text('No occurrences this month'), findsOneWidget);
+    expect(find.text('20 minutes each'), findsOneWidget);
+  });
+
+  testWidgets('preview waits for a complete draft and retries failure', (
+    tester,
+  ) async {
+    final fixture = _Fixture(DateTime.utc(2026, 12, 7, 13));
+    final failing = _FailOnceRecurrenceRepository(
+      LocalPlannerRecurrenceRepository(fixture.store),
+    )..failPreview = true;
+    fixture.overrideRepository = failing;
+    await fixture.open(tester);
+
+    await _press(tester, find.byKey(const Key('planner-add-activity')));
+    await _press(tester, find.byKey(const Key('activity-repeat-daily')));
+    expect(
+      find.text('Complete the activity to see its preview.'),
+      findsOneWidget,
+    );
+
+    await _fill(tester, 'activity-name', 'Reading');
+    await _fill(tester, 'activity-time', '09:00');
+    await _fill(tester, 'activity-duration', '20');
+    await _press(tester, find.byKey(const Key('activity-area')));
+    await _press(tester, find.text('Educational').last);
+    expect(find.text('Could not load the preview.'), findsOneWidget);
+
+    failing.failPreview = false;
+    await _press(tester, find.byKey(const Key('planner-preview-retry')));
+    expect(find.text('Could not load the preview.'), findsNothing);
+    expect(find.text('20 minutes each'), findsOneWidget);
+  });
+
   for (final (locale, repeatLabel, dailyLabel) in const [
     ('en', 'Repeat', 'Daily'),
     ('ru', 'Повтор', 'Ежедневно'),
@@ -594,6 +762,47 @@ void main() {
         await tester.ensureVisible(find.text(dailyLabel));
         await tester.pumpAndSettle();
         expect(find.text(dailyLabel), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpAndSettle();
+      });
+    }
+  }
+
+  for (final (locale, monthly, custom, previewTitle) in const [
+    ('en', 'Monthly', 'Custom weekdays', 'Schedule preview'),
+    ('ru', 'Ежемесячно', 'Дни недели', 'Предпросмотр расписания'),
+    ('uz', 'Har oy', 'Tanlangan hafta kunlari', 'Jadval ko‘rinishi'),
+    ('uz_Cyrl', 'Ҳар ой', 'Танланган ҳафта кунлари', 'Жадвал кўриниши'),
+  ]) {
+    for (final theme in ['light', 'dark']) {
+      testWidgets('$locale $theme monthly and custom preview fit 320 x 568', (
+        tester,
+      ) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(320, 568);
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+        final fixture = _Fixture(DateTime.utc(2026, 12, 7, 13));
+        await fixture.open(tester, locale: locale, theme: theme);
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('planner-add-activity')),
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await _press(tester, find.byKey(const Key('planner-add-activity')));
+        await _press(tester, find.byKey(const Key('activity-repeat-monthly')));
+
+        await tester.ensureVisible(find.text(monthly));
+        await tester.pumpAndSettle();
+        expect(find.text(monthly), findsOneWidget);
+        expect(find.text(custom), findsOneWidget);
+        await tester.ensureVisible(find.text(previewTitle));
+        await tester.pumpAndSettle();
+        expect(find.text(previewTitle), findsOneWidget);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpAndSettle();

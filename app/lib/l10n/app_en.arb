@@ -846,5 +846,64 @@
   "plannerEditOccurrenceAndFuture": "This and future occurrences",
   "@plannerEditOccurrenceAndFuture": {
     "description": "Edit scope option that changes the selected occurrence and later ones."
+  },
+  "plannerRepeatMonthly": "Monthly",
+  "@plannerRepeatMonthly": {
+    "description": "Recurrence option that repeats on the anchor day each month."
+  },
+  "plannerRepeatCustom": "Custom weekdays",
+  "@plannerRepeatCustom": {
+    "description": "Recurrence option that repeats on selected weekdays."
+  },
+  "plannerCustomDaysError": "Choose at least one weekday.",
+  "@plannerCustomDaysError": {
+    "description": "Validation message when custom recurrence has no weekday selected."
+  },
+  "plannerPreviewTitle": "Schedule preview",
+  "@plannerPreviewTitle": {
+    "description": "Heading of the recurrence preview in the activity editor."
+  },
+  "plannerPreviewLoading": "Loading preview…",
+  "@plannerPreviewLoading": {
+    "description": "Loading state of the recurrence preview."
+  },
+  "plannerPreviewError": "Could not load the preview.",
+  "@plannerPreviewError": {
+    "description": "Error state of the recurrence preview."
+  },
+  "plannerPreviewIncomplete": "Complete the activity to see its preview.",
+  "@plannerPreviewIncomplete": {
+    "description": "Placeholder until the activity has enough valid fields for preview."
+  },
+  "plannerPreviewChooseDate": "Choose the activity date when saving to see the preview.",
+  "@plannerPreviewChooseDate": {
+    "description": "Shown when two civil dates are possible before the save dialog."
+  },
+  "plannerPreviewNext": "Next occurrence: {date}",
+  "@plannerPreviewNext": {
+    "description": "Next occurrence date in the recurrence preview.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerPreviewCount": "{count, plural, =0{No occurrences this month} one{1 occurrence this month} other{{count} occurrences this month}}",
+  "@plannerPreviewCount": {
+    "description": "Occurrence count in the current civil month.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerPreviewDuration": "{minutes, plural, one{1 minute each} other{{minutes} minutes each}}",
+  "@plannerPreviewDuration": {
+    "description": "Duration of each occurrence in the recurrence preview.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }
