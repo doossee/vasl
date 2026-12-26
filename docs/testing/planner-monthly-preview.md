@@ -23,15 +23,15 @@ The driver writes `61-monthly-preview.png` and `61-custom-preview.png` under `ap
 
 ## Test-first record
 
-Before implementation, all 4 new monthly/custom preview widget tests failed because the editor had no monthly/custom controls or preview section; after implementation all 32 recurrence widget tests pass, including the 8 localized small-screen tests.
+Before implementation, all 4 new monthly/custom preview widget tests failed because the editor had no monthly/custom controls or preview section; the Russian plural regression test also failed before the fix. After implementation all 33 recurrence widget tests pass, including the 8 localized small-screen tests and the Russian 21/31 plural check.
 
 ## Verification record
 
 ```text
 Formatter: Formatted 270 files (0 changed)
 Analyzer: No issues found!
-Focused recurrence suite: +32: All tests passed!
-Full Flutter suite: +657: All tests passed!
+Focused recurrence suite: +33: All tests passed!
+Full Flutter suite: +658: All tests passed!
 Android emulator integration test: +2: All tests passed!
 Strict OpenSpec: Totals: 20 passed, 0 failed (20 items)
 ```

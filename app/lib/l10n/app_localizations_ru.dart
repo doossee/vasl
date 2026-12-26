@@ -1205,7 +1205,7 @@ class AppLocalizationsRu extends AppLocalizations {
       other: '$count повторения в этом месяце',
       many: '$count повторений в этом месяце',
       few: '$count повторения в этом месяце',
-      one: '1 повторение в этом месяце',
+      one: '$count повторение в этом месяце',
       zero: 'В этом месяце нет повторений',
     );
     return '$_temp0';
@@ -1219,7 +1219,7 @@ class AppLocalizationsRu extends AppLocalizations {
       other: '$minutes минуты каждое',
       many: '$minutes минут каждое',
       few: '$minutes минуты каждое',
-      one: '1 минута каждое',
+      one: '$minutes минута каждое',
     );
     return '$_temp0';
   }

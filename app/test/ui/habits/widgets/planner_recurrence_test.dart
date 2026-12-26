@@ -809,4 +809,24 @@ void main() {
       });
     }
   }
+
+  testWidgets('Russian plural forms keep 31 occurrences and 21 minutes', (
+    tester,
+  ) async {
+    final fixture = _Fixture(DateTime.utc(2026, 12, 1, 13));
+    await fixture.open(tester, locale: 'ru');
+
+    await _press(tester, find.byKey(const Key('planner-add-activity')));
+    await _fill(tester, 'activity-name', 'Reading');
+    await _fill(tester, 'activity-time', '09:00');
+    await _fill(tester, 'activity-duration', '21');
+    await _press(tester, find.byKey(const Key('activity-area')));
+    await _press(tester, find.text('Образовательная').last);
+    await _press(tester, find.byKey(const Key('activity-repeat-daily')));
+
+    await tester.ensureVisible(find.text('Предпросмотр расписания'));
+    await tester.pumpAndSettle();
+    expect(find.text('31 повторение в этом месяце'), findsOneWidget);
+    expect(find.text('21 минута каждое'), findsOneWidget);
+  });
 }

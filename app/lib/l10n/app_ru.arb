@@ -323,6 +323,6 @@
   "plannerPreviewIncomplete": "Заполните занятие, чтобы увидеть предпросмотр.",
   "plannerPreviewChooseDate": "Выберите дату занятия при сохранении, чтобы увидеть предпросмотр.",
   "plannerPreviewNext": "Следующее повторение: {date}",
-  "plannerPreviewCount": "{count, plural, =0{В этом месяце нет повторений} one{1 повторение в этом месяце} few{{count} повторения в этом месяце} many{{count} повторений в этом месяце} other{{count} повторения в этом месяце}}",
-  "plannerPreviewDuration": "{minutes, plural, one{1 минута каждое} few{{minutes} минуты каждое} many{{minutes} минут каждое} other{{minutes} минуты каждое}}"
+  "plannerPreviewCount": "{count, plural, =0{В этом месяце нет повторений} one{{count} повторение в этом месяце} few{{count} повторения в этом месяце} many{{count} повторений в этом месяце} other{{count} повторения в этом месяце}}",
+  "plannerPreviewDuration": "{minutes, plural, one{{minutes} минута каждое} few{{minutes} минуты каждое} many{{minutes} минут каждое} other{{minutes} минуты каждое}}"
 }
