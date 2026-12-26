@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/widget_city"
+        style="@style/VaslWidgetCity" />
+
+    <TextView
+        android:id="@+id/widget_next_heading"
+        style="@style/VaslWidgetLabel"
+        android:text="@string/widget_next_prayer_heading" />
+
+    <TextView
+        android:id="@+id/widget_next_prayer"
+        style="@style/VaslWidgetPrayer" />
+
+    <TextView
+        android:id="@+id/widget_next_time"
+        style="@style/VaslWidgetTime" />
+
+    <TextView
+        android:id="@+id/widget_status"
+        style="@style/VaslWidgetStatus"
+        android:visibility="gone" />
+</LinearLayout>

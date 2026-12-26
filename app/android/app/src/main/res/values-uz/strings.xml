@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_prayer_label">Keyingi namoz</string>
+    <string name="widget_prayer_list_label">Bugungi namozlar</string>
+    <string name="widget_next_prayer_heading">Keyingi namoz</string>
+    <string name="widget_prayer_fajr">Bomdod</string>
+    <string name="widget_prayer_sunrise">Quyosh chiqishi</string>
+    <string name="widget_prayer_dhuhr">Peshin</string>
+    <string name="widget_prayer_asr">Asr</string>
+    <string name="widget_prayer_maghrib">Shom</string>
+    <string name="widget_prayer_isha">Xufton</string>
+    <string name="widget_stale">Eskirgan. Yangilash uchun Vasl ilovasini oching.</string>
+    <string name="widget_unavailable">Namoz vaqtlari mavjud emas. Shaharni tanlash uchun Vasl ilovasini oching.</string>
+    <string name="widget_no_upcoming">Bugun boshqa namoz yo‘q.</string>
+    <string name="widget_next_description">Keyingi namoz: %1$s, %2$s, %3$s. Namoz jadvalini ochish.</string>
+    <string name="widget_list_description">%1$s shahri uchun namoz vaqtlari. Keyingi namoz: %2$s, %3$s. Namoz jadvalini ochish.</string>
+    <string name="widget_stale_description">%1$s shahri uchun namoz vaqtlari eskirgan. Namoz jadvalini ochish.</string>
+    <string name="widget_unavailable_description">Namoz vaqtlari mavjud emas. Namoz jadvalini ochish.</string>
+    <string name="widget_no_upcoming_description">%1$s shahrida bugun boshqa namoz yo‘q. Namoz jadvalini ochish.</string>
+    <string name="widget_list_no_upcoming_description">%1$s shahri uchun namoz vaqtlari. Bugun boshqa namoz yo‘q. Namoz jadvalini ochish.</string>
+</resources>

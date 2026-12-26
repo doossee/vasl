@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_prayer_label">Следующий намаз</string>
+    <string name="widget_prayer_list_label">Намазы на сегодня</string>
+    <string name="widget_next_prayer_heading">Следующий намаз</string>
+    <string name="widget_prayer_fajr">Фаджр</string>
+    <string name="widget_prayer_sunrise">Восход солнца</string>
+    <string name="widget_prayer_dhuhr">Зухр</string>
+    <string name="widget_prayer_asr">Аср</string>
+    <string name="widget_prayer_maghrib">Магриб</string>
+    <string name="widget_prayer_isha">Иша</string>
+    <string name="widget_stale">Устарело. Откройте Vasl, чтобы обновить.</string>
+    <string name="widget_unavailable">Расписание намазов недоступно. Откройте Vasl, чтобы выбрать город.</string>
+    <string name="widget_no_upcoming">Сегодня намазов больше нет.</string>
+    <string name="widget_next_description">Следующий намаз: %1$s, %2$s, %3$s. Открыть расписание намазов.</string>
+    <string name="widget_list_description">Расписание намазов для %1$s. Следующий намаз: %2$s, %3$s. Открыть расписание намазов.</string>
+    <string name="widget_stale_description">Расписание намазов для %1$s устарело. Открыть расписание намазов.</string>
+    <string name="widget_unavailable_description">Расписание намазов недоступно. Открыть расписание намазов.</string>
+    <string name="widget_no_upcoming_description">Сегодня в %1$s намазов больше нет. Открыть расписание намазов.</string>
+    <string name="widget_list_no_upcoming_description">Расписание намазов для %1$s. Сегодня намазов больше нет. Открыть расписание намазов.</string>
+</resources>

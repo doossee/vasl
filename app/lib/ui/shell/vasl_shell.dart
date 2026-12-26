@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/dependencies.dart';
 import '../../domain/models/prayer_city.dart';
+import '../../domain/models/prayer_widget_snapshot.dart';
 import '../../l10n/app_localizations.dart';
 import '../prayer/view_models/prayer_location_view_model.dart';
 import '../prayer/widgets/prayer_city_suggestion_dialog.dart';
@@ -20,11 +22,19 @@ class VaslShell extends ConsumerStatefulWidget {
 class _VaslShellState extends ConsumerState<VaslShell> {
   int _index = 0;
   late final AppLifecycleListener _lifecycle;
+  StreamSubscription<PrayerWidgetDestination>? _widgetLaunches;
 
   @override
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onResume: _checkLocation);
+    final launches = ref.read(prayerWidgetLaunchesProvider);
+    _widgetLaunches = launches.watch().listen(_openDestination);
+    unawaited(
+      launches.takeInitial().then((destination) {
+        if (destination != null && mounted) _openDestination(destination);
+      }),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final lifecycle = WidgetsBinding.instance.lifecycleState;
       if (mounted &&
@@ -36,12 +46,20 @@ class _VaslShellState extends ConsumerState<VaslShell> {
 
   @override
   void dispose() {
+    unawaited(_widgetLaunches?.cancel());
     _lifecycle.dispose();
     super.dispose();
   }
 
   void _checkLocation() {
     unawaited(ref.read(prayerLocationViewModelProvider.notifier).check());
+  }
+
+  void _openDestination(PrayerWidgetDestination destination) {
+    if (!mounted) return;
+    final index = vaslTabs.indexWhere((tab) => tab.destination == destination);
+    if (index < 0) return;
+    setState(() => _index = index);
   }
 
   Future<void> _showSuggestion(PrayerCity city) async {

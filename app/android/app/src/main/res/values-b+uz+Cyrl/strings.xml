@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_prayer_label">Кейинги намоз</string>
+    <string name="widget_prayer_list_label">Бугунги намозлар</string>
+    <string name="widget_next_prayer_heading">Кейинги намоз</string>
+    <string name="widget_prayer_fajr">Бомдод</string>
+    <string name="widget_prayer_sunrise">Қуёш чиқиши</string>
+    <string name="widget_prayer_dhuhr">Пешин</string>
+    <string name="widget_prayer_asr">Аср</string>
+    <string name="widget_prayer_maghrib">Шом</string>
+    <string name="widget_prayer_isha">Хуфтон</string>
+    <string name="widget_stale">Эскирган. Янгилаш учун Vasl иловасини очинг.</string>
+    <string name="widget_unavailable">Намоз вақтлари мавжуд эмас. Шаҳарни танлаш учун Vasl иловасини очинг.</string>
+    <string name="widget_no_upcoming">Бугун бошқа намоз йўқ.</string>
+    <string name="widget_next_description">Кейинги намоз: %1$s, %2$s, %3$s. Намоз жадвалини очиш.</string>
+    <string name="widget_list_description">%1$s шаҳри учун намоз вақтлари. Кейинги намоз: %2$s, %3$s. Намоз жадвалини очиш.</string>
+    <string name="widget_stale_description">%1$s шаҳри учун намоз вақтлари эскирган. Намоз жадвалини очиш.</string>
+    <string name="widget_unavailable_description">Намоз вақтлари мавжуд эмас. Намоз жадвалини очиш.</string>
+    <string name="widget_no_upcoming_description">%1$s шаҳрида бугун бошқа намоз йўқ. Намоз жадвалини очиш.</string>
+    <string name="widget_list_no_upcoming_description">%1$s шаҳри учун намоз вақтлари. Бугун бошқа намоз йўқ. Намоз жадвалини очиш.</string>
+</resources>
