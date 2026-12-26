@@ -1762,6 +1762,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{area}, {duration}'**
   String habitAnalysisValueLabel(String area, String duration);
+
+  /// Title of the Fajr wake-up alarm screen and its Prayer entry button.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr alarm'**
+  String get fajrAlarmTitle;
+
+  /// Switch that enables or disables the Fajr wake-up alarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up alarm'**
+  String get fajrAlarmEnable;
+
+  /// Loading state of the Fajr wake-up alarm screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the wake-up alarm…'**
+  String get fajrAlarmLoading;
+
+  /// Error shown when the Fajr wake-up alarm state cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the wake-up alarm.'**
+  String get fajrAlarmLoadError;
+
+  /// Shown while saving the Fajr wake-up alarm preference.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving wake-up alarm…'**
+  String get fajrAlarmSaving;
+
+  /// Error shown when saving the Fajr wake-up alarm fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the wake-up alarm.'**
+  String get fajrAlarmSaveError;
+
+  /// Shown when neither saving nor reading back the Fajr alarm state succeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved alarm not confirmed. Reload to continue.'**
+  String get fajrAlarmUnconfirmed;
+
+  /// Accessible label for reloading the Fajr wake-up alarm state.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload the wake-up alarm'**
+  String get fajrAlarmReload;
+
+  /// Accessible label for retrying the Fajr wake-up alarm save.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry saving the wake-up alarm'**
+  String get fajrAlarmRetrySave;
+
+  /// Heading of the upcoming Fajr wake-up alarm preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Next alarm'**
+  String get fajrAlarmNext;
+
+  /// Label of the wake-up alarm offset control.
+  ///
+  /// In en, this message translates to:
+  /// **'Time after Fajr'**
+  String get fajrAlarmOffset;
+
+  /// Offset value when the alarm rings at Fajr.
+  ///
+  /// In en, this message translates to:
+  /// **'At Fajr'**
+  String get fajrAlarmOffsetAtFajr;
+
+  /// Wake-up alarm offset after Fajr.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{1 minute after Fajr} other{{minutes} minutes after Fajr}}'**
+  String fajrAlarmOffsetMinutes(int minutes);
+
+  /// Largest wake-up alarm offset allowed by today's Fajr window.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =0{Today\'s window: Fajr only.} one{Today\'s window: up to 1 minute after Fajr.} other{Today\'s window: up to {minutes} minutes after Fajr.}}'**
+  String fajrAlarmTodayWindow(int minutes);
+
+  /// Shown when no upcoming date fits the saved wake-up offset.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming alarm for this offset.'**
+  String get fajrAlarmNoneForOffset;
+
+  /// Shown when the platform cannot schedule the wake-up alarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up alarm is not supported on this device.'**
+  String get fajrAlarmUnsupported;
+
+  /// Shown when notification permission blocks the wake-up alarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are not allowed, so the wake-up alarm cannot be scheduled.'**
+  String get fajrAlarmNotificationsBlocked;
+
+  /// Shown when Android exact alarm access blocks the wake-up alarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms are not allowed, so the wake-up alarm cannot be scheduled.'**
+  String get fajrAlarmExactAlarmsBlocked;
 }
 
 class _AppLocalizationsDelegate

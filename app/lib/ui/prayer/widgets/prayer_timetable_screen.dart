@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
 import '../../core/theme/vasl_tokens.dart';
 import '../view_models/prayer_timetable_view_model.dart';
+import 'fajr_alarm_screen.dart';
 import 'prayer_additional_times_section.dart';
 import 'prayer_calculation_settings_screen.dart';
 import 'prayer_city_picker_screen.dart';
@@ -53,6 +54,18 @@ class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
       appBar: AppBar(
         titleSpacing: VaslSpace.screenEdge,
         title: Text(l10n.tabPrayer),
+        actions: [
+          IconButton(
+            key: const Key('fajr-alarm'),
+            tooltip: l10n.fajrAlarmTitle,
+            onPressed: () => unawaited(
+              Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => const FajrAlarmScreen()),
+              ),
+            ),
+            icon: const Icon(Icons.alarm),
+          ),
+        ],
       ),
       body: SafeArea(
         child: ListView(

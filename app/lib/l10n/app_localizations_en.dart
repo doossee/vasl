@@ -1023,4 +1023,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String habitAnalysisValueLabel(String area, String duration) {
     return '$area, $duration';
   }
+
+  @override
+  String get fajrAlarmTitle => 'Fajr alarm';
+
+  @override
+  String get fajrAlarmEnable => 'Wake-up alarm';
+
+  @override
+  String get fajrAlarmLoading => 'Loading the wake-up alarm…';
+
+  @override
+  String get fajrAlarmLoadError => 'Could not load the wake-up alarm.';
+
+  @override
+  String get fajrAlarmSaving => 'Saving wake-up alarm…';
+
+  @override
+  String get fajrAlarmSaveError => 'Could not save the wake-up alarm.';
+
+  @override
+  String get fajrAlarmUnconfirmed =>
+      'Saved alarm not confirmed. Reload to continue.';
+
+  @override
+  String get fajrAlarmReload => 'Reload the wake-up alarm';
+
+  @override
+  String get fajrAlarmRetrySave => 'Retry saving the wake-up alarm';
+
+  @override
+  String get fajrAlarmNext => 'Next alarm';
+
+  @override
+  String get fajrAlarmOffset => 'Time after Fajr';
+
+  @override
+  String get fajrAlarmOffsetAtFajr => 'At Fajr';
+
+  @override
+  String fajrAlarmOffsetMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes after Fajr',
+      one: '1 minute after Fajr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fajrAlarmTodayWindow(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Today\'s window: up to $minutes minutes after Fajr.',
+      one: 'Today\'s window: up to 1 minute after Fajr.',
+      zero: 'Today\'s window: Fajr only.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fajrAlarmNoneForOffset => 'No upcoming alarm for this offset.';
+
+  @override
+  String get fajrAlarmUnsupported =>
+      'Wake-up alarm is not supported on this device.';
+
+  @override
+  String get fajrAlarmNotificationsBlocked =>
+      'Notifications are not allowed, so the wake-up alarm cannot be scheduled.';
+
+  @override
+  String get fajrAlarmExactAlarmsBlocked =>
+      'Exact alarms are not allowed, so the wake-up alarm cannot be scheduled.';
 }
