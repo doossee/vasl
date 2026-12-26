@@ -77,6 +77,7 @@ class _FajrAlarmScreenState extends ConsumerState<FajrAlarmScreen> {
                 onEnabled: viewModel.setEnabled,
                 onOffset: viewModel.setOffset,
                 onRetrySave: viewModel.retrySave,
+                onReload: viewModel.reload,
                 onOpenSettings: viewModel.openSettings,
               ),
             ),
@@ -94,6 +95,7 @@ class _AlarmDetails extends StatelessWidget {
     required this.onEnabled,
     required this.onOffset,
     required this.onRetrySave,
+    required this.onReload,
     required this.onOpenSettings,
   });
 
@@ -102,6 +104,7 @@ class _AlarmDetails extends StatelessWidget {
   final Future<void> Function(bool) onEnabled;
   final Future<void> Function(int) onOffset;
   final Future<void> Function() onRetrySave;
+  final Future<void> Function() onReload;
   final Future<void> Function(PrayerReminderRecovery) onOpenSettings;
 
   @override
@@ -110,7 +113,7 @@ class _AlarmDetails extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     final alarm = view.alarm;
     final enabled = alarm.preference.enabled;
-    final busy = view.saving;
+    final busy = view.saving || view.unconfirmed;
     final maximum = alarm.maximumOffsetMinutes;
     final effectiveMaximum = maximum == null
         ? null
@@ -136,7 +139,15 @@ class _AlarmDetails extends StatelessWidget {
             onChanged: busy ? null : (value) => unawaited(onEnabled(value)),
           ),
         ),
-        if (view.saving)
+        if (view.unconfirmed) ...[
+          _AlarmMessage(l10n.fajrAlarmUnconfirmed, error: true),
+          _AlarmAction(
+            key: const Key('fajr-alarm-reload'),
+            label: l10n.prayerTimetableRetry,
+            semanticLabel: l10n.fajrAlarmReload,
+            onPressed: () => unawaited(onReload()),
+          ),
+        ] else if (view.saving)
           _AlarmMessage(l10n.fajrAlarmSaving)
         else if (view.failedSave != null) ...[
           _AlarmMessage(l10n.fajrAlarmSaveError, error: true),

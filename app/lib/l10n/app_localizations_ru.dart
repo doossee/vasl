@@ -1066,6 +1066,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fajrAlarmSaveError => 'Не удалось сохранить будильник.';
 
   @override
+  String get fajrAlarmUnconfirmed =>
+      'Сохранённый будильник не подтверждён. Перезагрузите, чтобы продолжить.';
+
+  @override
+  String get fajrAlarmReload => 'Перезагрузить будильник';
+
+  @override
   String get fajrAlarmRetrySave => 'Повторить сохранение будильника';
 
   @override
@@ -1085,7 +1092,7 @@ class AppLocalizationsRu extends AppLocalizations {
       other: '$minutes минуты после Фаджра',
       many: '$minutes минут после Фаджра',
       few: '$minutes минуты после Фаджра',
-      one: '1 минуту после Фаджра',
+      one: '$minutes минуту после Фаджра',
     );
     return '$_temp0';
   }
@@ -1098,7 +1105,7 @@ class AppLocalizationsRu extends AppLocalizations {
       other: 'Сегодня можно до $minutes минуты после Фаджра.',
       many: 'Сегодня можно до $minutes минут после Фаджра.',
       few: 'Сегодня можно до $minutes минут после Фаджра.',
-      one: 'Сегодня можно до 1 минуты после Фаджра.',
+      one: 'Сегодня можно до $minutes минуты после Фаджра.',
       zero: 'Сегодня можно только в момент Фаджра.',
     );
     return '$_temp0';

@@ -1030,6 +1030,13 @@ class AppLocalizationsUz extends AppLocalizations {
   String get fajrAlarmSaveError => 'Budilnikni saqlab bo‘lmadi.';
 
   @override
+  String get fajrAlarmUnconfirmed =>
+      'Saqlangan budilnik tasdiqlanmadi. Davom etish uchun qayta yuklang.';
+
+  @override
+  String get fajrAlarmReload => 'Budilnikni qayta yuklash';
+
+  @override
   String get fajrAlarmRetrySave => 'Budilnikni saqlashni qayta urinish';
 
   @override
@@ -2093,6 +2100,13 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get fajrAlarmSaveError => 'Будильникни сақлаб бўлмади.';
+
+  @override
+  String get fajrAlarmUnconfirmed =>
+      'Сақланган будильник тасдиқланмади. Давом этиш учун қайта юкланг.';
+
+  @override
+  String get fajrAlarmReload => 'Будильникни қайта юклаш';
 
   @override
   String get fajrAlarmRetrySave => 'Будильникни сақлашни қайта уриниш';

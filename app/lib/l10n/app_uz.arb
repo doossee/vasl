@@ -290,6 +290,8 @@
   "fajrAlarmLoadError": "Budilnikni yuklab bo‘lmadi.",
   "fajrAlarmSaving": "Budilnik saqlanmoqda…",
   "fajrAlarmSaveError": "Budilnikni saqlab bo‘lmadi.",
+  "fajrAlarmUnconfirmed": "Saqlangan budilnik tasdiqlanmadi. Davom etish uchun qayta yuklang.",
+  "fajrAlarmReload": "Budilnikni qayta yuklash",
   "fajrAlarmRetrySave": "Budilnikni saqlashni qayta urinish",
   "fajrAlarmNext": "Keyingi budilnik",
   "fajrAlarmOffset": "Bomdoddan keyingi vaqt",

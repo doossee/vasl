@@ -52,15 +52,15 @@ The screenshot driver writes the preview, next-day and permission-blocked PNGs u
 
 ## Test-first record
 
-Before implementation, all 20 widget tests failed because the Prayer screen had no Fajr alarm entry. After implementation all 23 pass, including the resumed lifecycle, loading, post-persistence retry and localization/small-screen cases.
+Before implementation, all 20 initial widget tests failed because the Prayer screen had no Fajr alarm entry. After implementation all 27 pass, including the resumed lifecycle, loading, post-persistence retry, unreadable-state reload, trigger/midnight refresh, Russian plural forms and localization/small-screen cases.
 
 ## Verification record
 
 ```text
 Formatter: Formatted 264 files (0 changed)
 Analyzer: No issues found!
-Focused Flutter suite: +23: All tests passed!
+Focused Flutter suite: +27: All tests passed!
 Android device/emulator integration test: +2: All tests passed!
-Full Flutter suite: +619: All tests passed!
+Full Flutter suite: +623: All tests passed!
 Strict OpenSpec: Totals: 20 passed, 0 failed (20 items)
 ```

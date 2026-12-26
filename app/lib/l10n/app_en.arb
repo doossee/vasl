@@ -736,6 +736,14 @@
   "@fajrAlarmSaveError": {
     "description": "Error shown when saving the Fajr wake-up alarm fails."
   },
+  "fajrAlarmUnconfirmed": "Saved alarm not confirmed. Reload to continue.",
+  "@fajrAlarmUnconfirmed": {
+    "description": "Shown when neither saving nor reading back the Fajr alarm state succeeded."
+  },
+  "fajrAlarmReload": "Reload the wake-up alarm",
+  "@fajrAlarmReload": {
+    "description": "Accessible label for reloading the Fajr wake-up alarm state."
+  },
   "fajrAlarmRetrySave": "Retry saving the wake-up alarm",
   "@fajrAlarmRetrySave": {
     "description": "Accessible label for retrying the Fajr wake-up alarm save."

@@ -13,6 +13,7 @@ import 'package:vasl/domain/models/prayer_timetable.dart';
 import 'package:vasl/ui/prayer/view_models/prayer_location_view_model.dart';
 import 'package:vasl/ui/settings/view_models/settings_view_model.dart';
 
+import '../../../../testing/fakes/fake_clock.dart';
 import '../../../../testing/fakes/fake_fajr_alarm.dart';
 import '../../../../testing/fakes/fake_prayer_location_repository.dart';
 import '../../../../testing/fakes/fake_prayer_repository.dart';
@@ -45,8 +46,15 @@ class _FajrAlarm extends FakeFajrAlarm {
   Completer<void>? holdReconcile;
   bool failBeforeSave = false;
   bool failAfterSave = false;
+  bool failRead = false;
   bool failReconcile = false;
   bool failOpenSettings = false;
+
+  @override
+  Future<FajrAlarmState> read() async {
+    if (failRead) throw StateError('Preference read failed');
+    return super.read();
+  }
 
   @override
   Future<FajrAlarmState> reconcile() async {
@@ -538,6 +546,110 @@ void main() {
     expect(_isEnabled(tester), isFalse);
     expect(alarm.pending, isNull);
     expect(find.text('Could not save the wake-up alarm.'), findsNothing);
+  });
+
+  testWidgets('an unreadable post-save state blocks edits until reload', (
+    tester,
+  ) async {
+    final alarm = _FajrAlarm(clock: () => _now, windows: _defaultWindows);
+    await _openAlarm(tester, alarm);
+
+    alarm
+      ..failAfterSave = true
+      ..failRead = true;
+    await _toggle(tester);
+    expect(alarm.saves, hasLength(1));
+    expect(_isEnabled(tester), isFalse);
+    expect(_switchTile(tester).onChanged, isNull);
+    expect(tester.widget<Slider>(_slider).onChanged, isNull);
+    expect(
+      find.text('Saved alarm not confirmed. Reload to continue.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('fajr-alarm-retry-save')), findsNothing);
+
+    await _press(tester, find.byKey(const Key('fajr-alarm-reload')));
+    expect(
+      find.text('Saved alarm not confirmed. Reload to continue.'),
+      findsOneWidget,
+    );
+    expect(_switchTile(tester).onChanged, isNull);
+
+    alarm.failRead = false;
+    await _press(tester, find.byKey(const Key('fajr-alarm-reload')));
+    expect(
+      find.text('Saved alarm not confirmed. Reload to continue.'),
+      findsNothing,
+    );
+    expect(_isEnabled(tester), isTrue);
+    expect(_switchTile(tester).onChanged, isNotNull);
+    expect(tester.widget<Slider>(_slider).onChanged, isNotNull);
+    expect(alarm.pending, DateTime.utc(2026, 12, 7, 1, 40));
+  });
+
+  testWidgets('refreshes the preview when its trigger elapses', (tester) async {
+    final clock = FakeClock(_now);
+    final alarm = _FajrAlarm(clock: clock.call, windows: _defaultWindows);
+    await _openAlarm(tester, alarm);
+    await _toggle(tester);
+    expect(find.text('06:40'), findsOneWidget);
+
+    clock.advance(const Duration(minutes: 40));
+    await tester.pump(const Duration(minutes: 40));
+    await tester.pumpAndSettle();
+
+    expect(alarm.pending, DateTime.utc(2026, 12, 8, 1, 45));
+    expect(find.text('06:45'), findsOneWidget);
+    expect(find.text('Tuesday, December 8, 2026'), findsOneWidget);
+    expect(find.text('06:40'), findsNothing);
+  });
+
+  testWidgets('refreshes today maximum at the confirmed city midnight', (
+    tester,
+  ) async {
+    final clock = FakeClock(DateTime.utc(2026, 12, 7, 18, 59));
+    List<FajrAlarmWindow> windows() =>
+        clock.now.isBefore(DateTime.utc(2026, 12, 7, 19))
+        ? _defaultWindows()
+        : [_defaultWindows()[1]];
+    final alarm = _FajrAlarm(clock: clock.call, windows: windows);
+    await _openAlarm(tester, alarm);
+    expect(find.text('06:45'), findsOneWidget);
+    expect(
+      find.text("Today's window: up to 29 minutes after Fajr."),
+      findsOneWidget,
+    );
+
+    clock.advance(const Duration(minutes: 1));
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text("Today's window: up to 34 minutes after Fajr."),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Russian plural forms keep 21 and 31 minute counts', (
+    tester,
+  ) async {
+    final alarm = _FajrAlarm(
+      clock: () => _now,
+      windows: () => [
+        (
+          fajr: DateTime.utc(2026, 12, 7, 1, 30),
+          sunrise: DateTime.utc(2026, 12, 7, 2, 2),
+        ),
+      ],
+    );
+    await alarm.save(const FajrAlarmPreference(offsetMinutes: 21));
+    await _openAlarm(tester, alarm, locale: 'ru');
+
+    expect(find.text('21 минуту после Фаджра'), findsOneWidget);
+    expect(
+      find.text('Сегодня можно до 31 минуты после Фаджра.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a reconciliation failure after persistence shows stored state '

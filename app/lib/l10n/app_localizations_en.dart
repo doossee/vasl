@@ -1043,6 +1043,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fajrAlarmSaveError => 'Could not save the wake-up alarm.';
 
   @override
+  String get fajrAlarmUnconfirmed =>
+      'Saved alarm not confirmed. Reload to continue.';
+
+  @override
+  String get fajrAlarmReload => 'Reload the wake-up alarm';
+
+  @override
   String get fajrAlarmRetrySave => 'Retry saving the wake-up alarm';
 
   @override

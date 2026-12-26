@@ -290,6 +290,8 @@
   "fajrAlarmLoadError": "Будильникни юклаб бўлмади.",
   "fajrAlarmSaving": "Будильник сақланмоқда…",
   "fajrAlarmSaveError": "Будильникни сақлаб бўлмади.",
+  "fajrAlarmUnconfirmed": "Сақланган будильник тасдиқланмади. Давом этиш учун қайта юкланг.",
+  "fajrAlarmReload": "Будильникни қайта юклаш",
   "fajrAlarmRetrySave": "Будильникни сақлашни қайта уриниш",
   "fajrAlarmNext": "Кейинги будильник",
   "fajrAlarmOffset": "Бомдоддан кейинги вақт",

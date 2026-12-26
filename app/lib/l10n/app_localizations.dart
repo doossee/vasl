@@ -1799,6 +1799,18 @@ abstract class AppLocalizations {
   /// **'Could not save the wake-up alarm.'**
   String get fajrAlarmSaveError;
 
+  /// Shown when neither saving nor reading back the Fajr alarm state succeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved alarm not confirmed. Reload to continue.'**
+  String get fajrAlarmUnconfirmed;
+
+  /// Accessible label for reloading the Fajr wake-up alarm state.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload the wake-up alarm'**
+  String get fajrAlarmReload;
+
   /// Accessible label for retrying the Fajr wake-up alarm save.
   ///
   /// In en, this message translates to:
