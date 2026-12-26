@@ -23,7 +23,7 @@ flutter test test/ui/reading/widgets/reading_journal_test.dart
 flutter test
 ```
 
-The focused widget suite has 16 cases covering the flows above, including every locale and theme at 320 x 568 dp with text scale 2.0, using `FakeReadingRepository` provider overrides.
+The focused widget suite has 17 cases covering the flows above, including every locale and theme at 320 x 568 dp with text scale 2.0, using `FakeReadingRepository` provider overrides.
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ Before implementation, all 16 new widget tests failed because Home had no Readin
 ```text
 Formatter: Formatted 285 files (0 changed) in 3.10 seconds.
 Analyzer: No issues found! (ran in 10.8s)
-Focused reading journal suite: +16: All tests passed!
-Full Flutter suite: +695: All tests passed!
+Focused reading journal suite: +17: All tests passed!
+Full Flutter suite: +696: All tests passed!
 Strict OpenSpec: Totals: 22 passed, 0 failed (22 items)
 ```

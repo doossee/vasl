@@ -16,8 +16,10 @@ class ReadingJournalViewModel extends AsyncNotifier<List<ReadingBook>> {
 
   Future<void> addBook(ReadingBookDraft draft) async {
     final repository = ref.read(readingRepositoryProvider);
-    await repository.create(draft);
-    final books = await repository.listBooks();
+    final created = await repository.create(draft);
+    final current = state.asData?.value ?? const <ReadingBook>[];
+    final books = [...current.where((book) => book.id != created.id), created]
+      ..sort((a, b) => a.id.compareTo(b.id));
     if (ref.mounted) state = AsyncData(List.unmodifiable(books));
   }
 }

@@ -20,6 +20,22 @@ class _FailingSaveRepository extends FakeReadingRepository {
   }
 }
 
+class _FailRefreshAfterCreateRepository extends FakeReadingRepository {
+  int created = 0;
+
+  @override
+  Future<ReadingBook> create(ReadingBookDraft draft) async {
+    created++;
+    return super.create(draft);
+  }
+
+  @override
+  Future<List<ReadingBook>> listBooks() async {
+    if (created > 0) throw StateError('refresh failed');
+    return super.listBooks();
+  }
+}
+
 class _FailOnceRepository extends FakeReadingRepository {
   int loads = 0;
 
@@ -211,6 +227,24 @@ void main() {
     expect(selected('fiction'), isTrue);
     expect(selected('general'), isFalse);
     semantics.dispose();
+  });
+
+  testWidgets('keeps a saved book when a later refresh would fail', (
+    tester,
+  ) async {
+    final repository = _FailRefreshAfterCreateRepository();
+    await _pumpJournal(tester, repository: repository);
+    await _openJournal(tester);
+    await _openForm(tester);
+    await tester.enterText(find.byKey(const Key('book-title')), 'Example');
+    await tester.enterText(find.byKey(const Key('book-pages')), '100');
+
+    await _save(tester);
+
+    expect(find.text('Could not save the book.'), findsNothing);
+    expect(find.text('Example'), findsOneWidget);
+    expect(find.text('Pages: 100'), findsOneWidget);
+    expect(repository.created, 1);
   });
 
   testWidgets('keeps the form when saving fails', (tester) async {
