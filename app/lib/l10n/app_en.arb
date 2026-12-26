@@ -1020,5 +1020,64 @@
     }
   },
   "readingLoadError": "Could not load the reading journal.",
-  "readingSaveFailed": "Could not save the book."
+  "readingSaveFailed": "Could not save the book.",
+  "readingPageOfTotal": "Page {current} of {total}",
+  "@readingPageOfTotal": {
+    "description": "Current page and total pages of a book.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readingProgressPercent": "{percent}%",
+  "@readingProgressPercent": {
+    "description": "Reading completion percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "readingProgressSpoken": "Page {current} of {total}, {percent}% complete.",
+  "@readingProgressSpoken": {
+    "description": "Screen-reader summary of reading progress.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "readingCompleted": "Completed",
+  "readingAdvancePages": "+{pages}",
+  "@readingAdvancePages": {
+    "description": "A reading shortcut that advances by a number of pages.",
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "readingCorrectPage": "Current page",
+  "readingCorrectSave": "Save page",
+  "readingCorrectionInvalid": "Enter a page from 0 to {total}",
+  "@readingCorrectionInvalid": {
+    "description": "Validation message for a manual page correction outside the book.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readingProgressLoadError": "Could not load the book.",
+  "readingProgressSaveFailed": "Could not save your progress."
 }

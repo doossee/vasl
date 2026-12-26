@@ -22,4 +22,14 @@ class ReadingJournalViewModel extends AsyncNotifier<List<ReadingBook>> {
       ..sort((a, b) => a.id.compareTo(b.id));
     if (ref.mounted) state = AsyncData(List.unmodifiable(books));
   }
+
+  void replaceBook(ReadingBook updated) {
+    final current = state.asData?.value;
+    if (current == null) return;
+    state = AsyncData(
+      List.unmodifiable([
+        for (final book in current) book.id == updated.id ? updated : book,
+      ]),
+    );
+  }
 }

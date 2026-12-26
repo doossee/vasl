@@ -357,5 +357,15 @@
   "readingPagesInvalid": "Мусбат саҳифалар сонини киритинг",
   "readingPagesValue": "Саҳифалар: {pages}",
   "readingLoadError": "Ўқиш кундалигини юклаб бўлмади.",
-  "readingSaveFailed": "Китобни сақлаб бўлмади."
+  "readingSaveFailed": "Китобни сақлаб бўлмади.",
+  "readingPageOfTotal": "{total} саҳифадан {current}-саҳифа",
+  "readingProgressPercent": "{percent}%",
+  "readingProgressSpoken": "{total} саҳифадан {current}-саҳифа, {percent}% ўқилган.",
+  "readingCompleted": "Ўқиб бўлинди",
+  "readingAdvancePages": "+{pages}",
+  "readingCorrectPage": "Жорий саҳифа",
+  "readingCorrectSave": "Саҳифани сақлаш",
+  "readingCorrectionInvalid": "0 дан {total} гача саҳифа киритинг",
+  "readingProgressLoadError": "Китобни юклаб бўлмади.",
+  "readingProgressSaveFailed": "Ўқиш жараёнини сақлаб бўлмади."
 }

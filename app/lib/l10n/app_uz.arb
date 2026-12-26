@@ -357,5 +357,15 @@
   "readingPagesInvalid": "Musbat sahifalar sonini kiriting",
   "readingPagesValue": "Sahifalar: {pages}",
   "readingLoadError": "O‘qish kundaligini yuklab bo‘lmadi.",
-  "readingSaveFailed": "Kitobni saqlab bo‘lmadi."
+  "readingSaveFailed": "Kitobni saqlab bo‘lmadi.",
+  "readingPageOfTotal": "{total} sahifadan {current}-sahifa",
+  "readingProgressPercent": "{percent}%",
+  "readingProgressSpoken": "{total} sahifadan {current}-sahifa, {percent}% o‘qilgan.",
+  "readingCompleted": "O‘qib bo‘lindi",
+  "readingAdvancePages": "+{pages}",
+  "readingCorrectPage": "Joriy sahifa",
+  "readingCorrectSave": "Sahifani saqlash",
+  "readingCorrectionInvalid": "0 dan {total} gacha sahifa kiriting",
+  "readingProgressLoadError": "Kitobni yuklab bo‘lmadi.",
+  "readingProgressSaveFailed": "O‘qish jarayonini saqlab bo‘lmadi."
 }

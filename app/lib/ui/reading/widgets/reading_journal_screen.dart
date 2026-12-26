@@ -10,6 +10,7 @@ import '../../core/theme/vasl_tokens.dart';
 import '../../core/widgets/vasl_backdrop.dart';
 import '../view_models/reading_journal_view_model.dart';
 import 'add_book_screen.dart';
+import 'book_progress_screen.dart';
 import 'reading_book_labels.dart';
 
 class ReadingJournalScreen extends ConsumerWidget {
@@ -149,6 +150,7 @@ class _BookList extends StatelessWidget {
                   vertical: VaslSpace.s8,
                 ),
                 leading: const Icon(Icons.menu_book_outlined),
+                trailing: const Icon(Icons.chevron_right),
                 title: Text(book.draft.title, style: theme.titleMedium),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,7 +163,23 @@ class _BookList extends StatelessWidget {
                       l10n.readingPagesValue(book.draft.totalPages),
                       style: theme.bodyMedium?.copyWith(color: colors.muted),
                     ),
+                    Text(
+                      book.isComplete
+                          ? l10n.readingCompleted
+                          : l10n.readingPageOfTotal(
+                              book.currentPage,
+                              book.draft.totalPages,
+                            ),
+                      style: theme.bodyMedium?.copyWith(color: colors.muted),
+                    ),
                   ],
+                ),
+                onTap: () => unawaited(
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => BookProgressScreen(bookId: book.id),
+                    ),
+                  ),
                 ),
               );
             },
