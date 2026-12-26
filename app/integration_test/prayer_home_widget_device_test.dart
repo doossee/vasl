@@ -90,9 +90,51 @@ void main() {
         'Prayer times unavailable. Open Vasl to choose a city.',
       ]);
 
+      final listFit = await _testChannel.invokeMapMethod<String, Object?>(
+        'measure',
+        {
+          'kind': 'list',
+          'locale': 'en',
+          'now': noon.millisecondsSinceEpoch,
+          'width': 250,
+          'height': 180,
+        },
+      );
+      expect(listFit!['clipped'], isFalse);
+
       await _testChannel.invokeMethod<void>('resetUpdateRequests');
       await snapshots.publish(_json(current));
       expect(await _testChannel.invokeMethod<int>('updateRequests'), 1);
+
+      final realNow = DateTime.now().toUtc();
+      final expiry = realNow.add(const Duration(seconds: 2));
+      await _testChannel.invokeMethod<void>('resetUpdateRequests');
+      await snapshots.publish(
+        _json(
+          _payload(
+            isha: realNow.add(const Duration(hours: 2)).toIso8601String(),
+            nextAt: realNow.add(const Duration(hours: 1)).toIso8601String(),
+            validUntil: expiry.toIso8601String(),
+          ),
+        ),
+      );
+      expect(await _testChannel.invokeMethod<int>('updateRequests'), 1);
+      expect(
+        await _testChannel.invokeMethod<int>('scheduledExpiry'),
+        expiry.millisecondsSinceEpoch,
+      );
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(seconds: 3)),
+      );
+      await _testChannel.invokeMethod<void>('simulateExpiry');
+      expect(
+        await _testChannel.invokeMethod<int>('updateRequests'),
+        greaterThanOrEqualTo(2),
+      );
+      final expired = await describe('list', 'en', DateTime.now().toUtc());
+      expect(expired['state'], 'stale');
+      expect(await _testChannel.invokeMethod<int>('scheduledExpiry'), isNull);
+      await snapshots.publish(_json(current));
 
       final next = await describe('next', 'en', noon);
       expect(next['state'], 'current');
@@ -102,6 +144,17 @@ void main() {
         'Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable.',
       );
       expect(next['clickable'], isTrue);
+      final compact = await _testChannel.invokeMapMethod<String, Object?>(
+        'measure',
+        {
+          'kind': 'next',
+          'locale': 'en',
+          'now': noon.millisecondsSinceEpoch,
+          'width': 180,
+          'height': 70,
+        },
+      );
+      expect(compact!['clipped'], isFalse);
 
       final list = await describe('list', 'en', noon);
       expect(list['state'], 'current');

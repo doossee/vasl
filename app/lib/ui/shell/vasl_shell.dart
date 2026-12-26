@@ -59,6 +59,7 @@ class _VaslShellState extends ConsumerState<VaslShell> {
     if (!mounted) return;
     final index = vaslTabs.indexWhere((tab) => tab.destination == destination);
     if (index < 0) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
     setState(() => _index = index);
   }
 

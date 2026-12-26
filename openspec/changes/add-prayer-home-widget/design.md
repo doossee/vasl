@@ -18,4 +18,4 @@ Strings live in Android resources for `en`, `ru`, `uz` and `uz-Cyrl`, including 
 
 ## Updates and verification
 
-`PrayerWidgetSnapshotStore` calls `PrayerWidgetUpdater.updateAll` after a successful publish, and `PrayerWidgetNextProvider` and `PrayerWidgetListProvider` handle the snapshot broadcast and periodic update. `docs/testing/prayer-home-widget.md` records the emulator check, screenshots and the state/accessibility matrix. A debug test channel exposes the presenter output and rendered RemoteViews texts to the device integration test; it is registered only in debug builds.
+`PrayerWidgetSnapshotStore` calls `PrayerWidgetUpdater.updateAll` after a successful publish. The updater schedules a native alarm at `validUntil` so widgets redraw into the stale state while the app is inactive, and `PrayerWidgetNextProvider` and `PrayerWidgetListProvider` handle the snapshot broadcast and periodic update. `docs/testing/prayer-home-widget.md` records the emulator check, screenshots and the state/accessibility matrix. A debug test channel exposes the presenter output and rendered RemoteViews texts to the device integration test; it is registered only in debug builds.

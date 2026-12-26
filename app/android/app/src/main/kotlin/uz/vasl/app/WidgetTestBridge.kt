@@ -14,6 +14,16 @@ internal class WidgetTestBridge(private val activity: Activity) {
                     val now = requireNotNull(call.argument<Number>("now")).toLong()
                     result.success(PrayerWidgetViews.describe(activity, kind, locale, now))
                 }
+                "measure" -> {
+                    val kind = requireNotNull(call.argument<String>("kind"))
+                    val locale = requireNotNull(call.argument<String>("locale"))
+                    val now = requireNotNull(call.argument<Number>("now")).toLong()
+                    val width = requireNotNull(call.argument<Number>("width")).toInt()
+                    val height = requireNotNull(call.argument<Number>("height")).toInt()
+                    result.success(
+                        PrayerWidgetViews.measure(activity, kind, locale, now, width, height),
+                    )
+                }
                 "tapDestination" -> result.success(
                     WidgetNavigation.destination(WidgetNavigation.intent(activity)),
                 )
@@ -22,6 +32,14 @@ internal class WidgetTestBridge(private val activity: Activity) {
                     result.success(null)
                 }
                 "updateRequests" -> result.success(PrayerWidgetUpdater.requestCount)
+                "scheduledExpiry" -> result.success(PrayerWidgetUpdater.scheduledExpiry)
+                "simulateExpiry" -> {
+                    PrayerWidgetExpiryReceiver().onReceive(
+                        activity,
+                        android.content.Intent(PrayerWidgetUpdater.ACTION_EXPIRY),
+                    )
+                    result.success(null)
+                }
                 "resetUpdateRequests" -> {
                     PrayerWidgetUpdater.resetForTesting()
                     result.success(null)

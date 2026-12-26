@@ -83,6 +83,8 @@ internal object PrayerWidgetPresenter {
         )
     }
 
+    fun expiresAt(payload: String?): Long? = parse(payload)?.validUntil
+
     private fun unavailable(context: Context): PrayerWidgetContent =
         PrayerWidgetContent(
             state = PrayerWidgetState.UNAVAILABLE,

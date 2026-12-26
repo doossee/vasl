@@ -8,24 +8,48 @@
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingLeft="16dp"
+    android:paddingTop="8dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="8dp">
 
-    <TextView
-        android:id="@+id/widget_city"
-        style="@style/VaslWidgetCity" />
+    <LinearLayout
+        android:id="@+id/widget_next_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/widget_next_heading"
-        style="@style/VaslWidgetLabel"
-        android:text="@string/widget_next_prayer_heading" />
+        <TextView
+            android:id="@+id/widget_city"
+            style="@style/VaslWidgetCity"
+            android:layout_width="0dp"
+            android:layout_weight="1" />
 
-    <TextView
-        android:id="@+id/widget_next_prayer"
-        style="@style/VaslWidgetPrayer" />
+        <TextView
+            android:id="@+id/widget_next_heading"
+            style="@style/VaslWidgetLabel"
+            android:text="@string/widget_next_prayer_heading" />
+    </LinearLayout>
 
-    <TextView
-        android:id="@+id/widget_next_time"
-        style="@style/VaslWidgetTime" />
+    <LinearLayout
+        android:id="@+id/widget_next_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_next_prayer"
+            style="@style/VaslWidgetPrayer"
+            android:layout_width="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/widget_next_time"
+            style="@style/VaslWidgetTime" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/widget_status"

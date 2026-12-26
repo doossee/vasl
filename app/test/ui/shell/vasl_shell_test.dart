@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +8,7 @@ import 'package:vasl/config/dependencies.dart';
 import 'package:vasl/domain/models/prayer_widget_snapshot.dart';
 import 'package:vasl/ui/prayer/widgets/prayer_timetable_screen.dart';
 import 'package:vasl/ui/settings/widgets/settings_screen.dart';
+import 'package:vasl/ui/shell/vasl_shell.dart';
 import 'package:vasl/ui/shell/vasl_tab_bar.dart';
 import 'package:vasl/ui/zikr/widgets/zikr_row.dart';
 import 'package:vasl/ui/zikr/widgets/zikr_tab.dart';
@@ -128,6 +131,28 @@ void main() {
     addTearDown(launches.dispose);
     await _pumpApp(tester, launches: launches);
 
+    expect(find.byType(PrayerTimetableScreen), findsOneWidget);
+    expect(tester.widget<VaslTabBar>(find.byType(VaslTabBar)).selectedIndex, 2);
+  });
+
+  testWidgets('a widget tap closes a pushed screen before opening Prayer', (
+    tester,
+  ) async {
+    final launches = FakePrayerWidgetLaunches();
+    addTearDown(launches.dispose);
+    await _pumpApp(tester, launches: launches);
+    unawaited(
+      Navigator.of(tester.element(find.byType(VaslShell))).push<void>(
+        MaterialPageRoute(builder: (_) => const Scaffold(body: Text('pushed'))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('pushed'), findsOneWidget);
+
+    launches.emit(PrayerWidgetDestination.timetable);
+    await tester.pumpAndSettle();
+
+    expect(find.text('pushed'), findsNothing);
     expect(find.byType(PrayerTimetableScreen), findsOneWidget);
     expect(tester.widget<VaslTabBar>(find.byType(VaslTabBar)).selectedIndex, 2);
   });

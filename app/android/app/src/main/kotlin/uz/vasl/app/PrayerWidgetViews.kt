@@ -122,6 +122,55 @@ internal object PrayerWidgetViews {
         )
     }
 
+    fun measure(
+        context: Context,
+        kind: String,
+        localeTag: String,
+        nowMillis: Long,
+        widthDp: Int,
+        heightDp: Int,
+    ): Map<String, Any?> {
+        val widgetKind = when (kind) {
+            "next" -> PrayerWidgetKind.NEXT
+            "list" -> PrayerWidgetKind.LIST
+            else -> throw IllegalArgumentException("Unknown widget kind: $kind")
+        }
+        val localized = localizedContext(context, localeTag)
+        val payload = PrayerWidgetSnapshotStore.readPayload(context)
+        val views = build(localized, widgetKind, payload, nowMillis)
+        val root = views.apply(localized, FrameLayout(localized))
+        val density = localized.resources.displayMetrics.density
+        val widthPx = (widthDp * density).toInt()
+        val heightPx = (heightDp * density).toInt()
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(widthPx, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(heightPx, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, widthPx, heightPx)
+        var minTop = heightPx
+        var maxBottom = 0
+        fun walk(view: View, parentTop: Int) {
+            if (view.visibility != View.VISIBLE) return
+            val top = parentTop + view.top
+            val bottom = parentTop + view.bottom
+            if (view !is ViewGroup) {
+                if (top < minTop) minTop = top
+                if (bottom > maxBottom) maxBottom = bottom
+            }
+            if (view is ViewGroup) {
+                for (index in 0 until view.childCount) {
+                    walk(view.getChildAt(index), top)
+                }
+            }
+        }
+        walk(root, 0)
+        return mapOf(
+            "clipped" to (minTop < 0 || maxBottom > heightPx + 1),
+            "minTopDp" to minTop / density,
+            "maxBottomDp" to maxBottom / density,
+        )
+    }
+
     private fun localizedContext(context: Context, localeTag: String): Context {
         val config = Configuration(context.resources.configuration)
         config.setLocale(Locale.forLanguageTag(localeTag.replace('_', '-')))

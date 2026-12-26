@@ -31,6 +31,7 @@
             </intent-filter>
         </activity>
         <receiver android:name=".PrayerReminderReceiver" android:exported="false" />
+        <receiver android:name=".PrayerWidgetExpiryReceiver" android:exported="false" />
         <receiver
             android:name=".PrayerWidgetNextProvider"
             android:exported="true"
