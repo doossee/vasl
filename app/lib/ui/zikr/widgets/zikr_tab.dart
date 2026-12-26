@@ -37,7 +37,10 @@ class _ZikrTabState extends ConsumerState<ZikrTab> {
         leading: IconButton(
           key: const Key('zikr-list'),
           tooltip: AppLocalizations.of(context).tabZikr,
-          icon: const Icon(Icons.arrow_back_outlined),
+          icon: Icon(
+            Icons.arrow_back_outlined,
+            semanticLabel: AppLocalizations.of(context).tabZikr,
+          ),
           onPressed: () => setState(() => _picking = true),
         ),
       ),

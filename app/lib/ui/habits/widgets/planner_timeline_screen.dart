@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -331,12 +333,10 @@ List<Widget> _dayWidgets(
             ],
           ),
           const SizedBox(height: VaslSpace.s8),
-          TextButton(
-            key: ValueKey('planner-quick-add-${interval.prayer.name}'),
+          _QuickAddButton(
+            buttonKey: ValueKey('planner-quick-add-${interval.prayer.name}'),
+            label: l10n.plannerQuickAdd(prayerName(l10n, interval.prayer)),
             onPressed: () => quickAdd(interval),
-            child: Text(
-              l10n.plannerQuickAdd(prayerName(l10n, interval.prayer)),
-            ),
           ),
           for (final row in _intervalRows(
             day,
@@ -375,6 +375,45 @@ List<Widget> _dayWidgets(
         ),
     ],
   ];
+}
+
+class _QuickAddButton extends StatefulWidget {
+  const _QuickAddButton({
+    required this.buttonKey,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final Key buttonKey;
+  final String label;
+  final Future<void> Function() onPressed;
+
+  @override
+  State<_QuickAddButton> createState() => _QuickAddButtonState();
+}
+
+class _QuickAddButtonState extends State<_QuickAddButton> {
+  final _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _run() async {
+    _focus.requestFocus();
+    await widget.onPressed();
+    if (mounted) _focus.requestFocus();
+  }
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    key: widget.buttonKey,
+    focusNode: _focus,
+    onPressed: () => unawaited(_run()),
+    child: Text(widget.label),
+  );
 }
 
 typedef _PlannerRow = ({

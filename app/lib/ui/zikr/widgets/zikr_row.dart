@@ -84,6 +84,7 @@ class ZikrRow extends StatelessWidget {
                   Icons.delete_outlined,
                   size: VaslSize.iconInline,
                   color: colors.muted,
+                  semanticLabel: l10n.delete,
                 ),
                 onPressed: onDelete,
               ),

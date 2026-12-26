@@ -88,7 +88,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen> {
             key: const Key('qibla-info'),
             tooltip: l10n.qiblaInfoTitle,
             onPressed: () => unawaited(_showInfo()),
-            icon: const Icon(Icons.info_outline),
+            icon: Icon(Icons.info_outline, semanticLabel: l10n.qiblaInfoTitle),
           ),
           const SizedBox(width: VaslSpace.s12),
         ],
