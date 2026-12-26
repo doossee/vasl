@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/models/prayer_widget_snapshot.dart';
 import '../../l10n/app_localizations.dart';
 import '../home/widgets/home_screen.dart';
 import '../prayer/widgets/prayer_timetable_screen.dart';
@@ -12,11 +13,13 @@ class VaslTab {
     required this.icon,
     required this.label,
     required this.builder,
+    this.destination,
   });
 
   final IconData icon;
   final String Function(AppLocalizations) label;
   final WidgetBuilder builder;
+  final PrayerWidgetDestination? destination;
 }
 
 final List<VaslTab> vaslTabs = [
@@ -34,6 +37,7 @@ final List<VaslTab> vaslTabs = [
     icon: Icons.schedule_outlined,
     label: (l10n) => l10n.tabPrayer,
     builder: (_) => const PrayerTimetableScreen(),
+    destination: PrayerWidgetDestination.timetable,
   ),
   VaslTab(
     icon: Icons.explore_outlined,

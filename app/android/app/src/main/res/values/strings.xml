@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_prayer_label">Next prayer</string>
+    <string name="widget_prayer_list_label">Today\'s prayers</string>
+    <string name="widget_next_prayer_heading">Next prayer</string>
+    <string name="widget_prayer_fajr">Fajr</string>
+    <string name="widget_prayer_sunrise">Sunrise</string>
+    <string name="widget_prayer_dhuhr">Dhuhr</string>
+    <string name="widget_prayer_asr">Asr</string>
+    <string name="widget_prayer_maghrib">Maghrib</string>
+    <string name="widget_prayer_isha">Isha</string>
+    <string name="widget_stale">Out of date. Open Vasl to refresh.</string>
+    <string name="widget_unavailable">Prayer times unavailable. Open Vasl to choose a city.</string>
+    <string name="widget_no_upcoming">No upcoming prayer today.</string>
+    <string name="widget_next_description">Next prayer: %1$s at %2$s in %3$s. Open prayer timetable.</string>
+    <string name="widget_list_description">Prayer times for %1$s. Next prayer %2$s at %3$s. Open prayer timetable.</string>
+    <string name="widget_stale_description">Prayer times are out of date for %1$s. Open prayer timetable.</string>
+    <string name="widget_unavailable_description">Prayer times unavailable. Open prayer timetable.</string>
+    <string name="widget_no_upcoming_description">No upcoming prayer today in %1$s. Open prayer timetable.</string>
+    <string name="widget_list_no_upcoming_description">Prayer times for %1$s. No upcoming prayer today. Open prayer timetable.</string>
+</resources>

@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ApplicationInfo
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -16,6 +17,9 @@ class MainActivity : FlutterActivity() {
     private lateinit var journalProtectionChannel: MethodChannel
     private lateinit var reminderChannel: MethodChannel
     private lateinit var widgetSnapshotChannel: MethodChannel
+    private lateinit var widgetLaunchChannel: MethodChannel
+    private var widgetTestChannel: MethodChannel? = null
+    private var pendingWidgetDestination: String? = null
 
     private val clockChanges = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -40,6 +44,29 @@ class MainActivity : FlutterActivity() {
             "uz.vasl.app/prayer_widget_snapshot",
         )
         widgetSnapshotChannel.setMethodCallHandler(widgetStore::handle)
+        pendingWidgetDestination = WidgetNavigation.destination(intent)
+        widgetLaunchChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "uz.vasl.app/prayer_widget_launch",
+        )
+        widgetLaunchChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "takeInitial" -> {
+                    val destination = pendingWidgetDestination
+                    pendingWidgetDestination = null
+                    if (destination != null) WidgetNavigation.clear(intent)
+                    result.success(destination)
+                }
+                else -> result.notImplemented()
+            }
+        }
+        if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            val bridge = WidgetTestBridge(this)
+            widgetTestChannel = MethodChannel(
+                flutterEngine.dartExecutor.binaryMessenger,
+                "uz.vasl.app/prayer_widget_test",
+            ).also { it.setMethodCallHandler(bridge::handle) }
+        }
         val alarms = PrayerReminderAlarms(this)
         reminderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "uz.vasl.app/prayer_reminders")
         PrayerReminderReceiver.onFajrAlarmDelivered = {
@@ -98,7 +125,22 @@ class MainActivity : FlutterActivity() {
         journalProtectionChannel.setMethodCallHandler(null)
         reminderChannel.setMethodCallHandler(null)
         widgetSnapshotChannel.setMethodCallHandler(null)
+        widgetLaunchChannel.setMethodCallHandler(null)
+        widgetTestChannel?.setMethodCallHandler(null)
+        widgetTestChannel = null
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val destination = WidgetNavigation.destination(intent) ?: return
+        WidgetNavigation.clear(intent)
+        if (::widgetLaunchChannel.isInitialized) {
+            widgetLaunchChannel.invokeMethod("open", destination)
+        } else {
+            pendingWidgetDestination = destination
+        }
     }
 
     override fun onResume() {

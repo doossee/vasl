@@ -44,6 +44,8 @@ import 'package:vasl/data/services/planner_recurrence_day_local.dart';
 import 'package:vasl/data/services/planner_timeline.dart';
 import 'package:vasl/data/services/planner_timeline_local.dart';
 import 'package:vasl/data/services/prayer_journal_protection.dart';
+import 'package:vasl/data/services/widgets/prayer_widget_launch.dart';
+import 'package:vasl/data/services/widgets/prayer_widget_launch_channel.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshot_channel.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshots.dart';
 import 'package:vasl/data/services/widgets/prayer_widget_snapshots_local.dart';
@@ -200,6 +202,14 @@ final localFajrAlarmProvider = Provider<LocalFajrAlarm>((ref) {
   );
   ref.onDispose(alarm.pause);
   return alarm;
+});
+
+final prayerWidgetLaunchesProvider = Provider<PrayerWidgetLaunches>((ref) {
+  final launches = PrayerWidgetLaunchChannel(
+    supported: !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
+  );
+  ref.onDispose(launches.dispose);
+  return launches;
 });
 
 final prayerWidgetSnapshotsProvider = Provider<PrayerWidgetSnapshots>(

@@ -31,6 +31,35 @@
             </intent-filter>
         </activity>
         <receiver android:name=".PrayerReminderReceiver" android:exported="false" />
+        <receiver android:name=".PrayerWidgetExpiryReceiver" android:exported="false" />
+        <receiver
+            android:name=".PrayerWidgetNextProvider"
+            android:exported="true"
+            android:label="@string/widget_next_prayer_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="uz.vasl.app.PRAYER_WIDGET_SNAPSHOT_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/prayer_widget_next_info" />
+        </receiver>
+        <receiver
+            android:name=".PrayerWidgetListProvider"
+            android:exported="true"
+            android:label="@string/widget_prayer_list_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="uz.vasl.app.PRAYER_WIDGET_SNAPSHOT_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/prayer_widget_list_info" />
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
