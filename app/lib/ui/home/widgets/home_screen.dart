@@ -45,7 +45,10 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
             tooltip: l10n.readingJournalTitle,
-            icon: const Icon(Icons.menu_book_outlined),
+            icon: Icon(
+              Icons.menu_book_outlined,
+              semanticLabel: l10n.readingJournalTitle,
+            ),
           ),
           IconButton(
             key: const Key('open-habits'),
@@ -57,12 +60,15 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
             tooltip: l10n.habitCalendarTitle,
-            icon: const Icon(Icons.calendar_today_outlined),
+            icon: Icon(
+              Icons.calendar_today_outlined,
+              semanticLabel: l10n.habitCalendarTitle,
+            ),
           ),
           IconButton(
             key: const Key('open-history'),
             tooltip: l10n.history,
-            icon: const Icon(Icons.bar_chart_outlined),
+            icon: Icon(Icons.bar_chart_outlined, semanticLabel: l10n.history),
             onPressed: () => unawaited(
               Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const HistoryScreen()),

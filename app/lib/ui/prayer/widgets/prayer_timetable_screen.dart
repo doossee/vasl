@@ -29,6 +29,9 @@ class PrayerTimetableScreen extends ConsumerStatefulWidget {
 
 class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
   late final AppLifecycleListener _lifecycle;
+  final _alarmFocus = FocusNode();
+  final _remindersFocus = FocusNode();
+  final _journalFocus = FocusNode();
 
   @override
   void initState() {
@@ -41,6 +44,9 @@ class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    _alarmFocus.dispose();
+    _remindersFocus.dispose();
+    _journalFocus.dispose();
     super.dispose();
   }
 
@@ -57,13 +63,14 @@ class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
         actions: [
           IconButton(
             key: const Key('fajr-alarm'),
+            focusNode: _alarmFocus,
             tooltip: l10n.fajrAlarmTitle,
             onPressed: () => unawaited(
               Navigator.of(context).push<void>(
                 MaterialPageRoute(builder: (_) => const FajrAlarmScreen()),
               ),
             ),
-            icon: const Icon(Icons.alarm),
+            icon: Icon(Icons.alarm, semanticLabel: l10n.fajrAlarmTitle),
           ),
         ],
       ),
@@ -78,6 +85,7 @@ class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
               children: [
                 OutlinedButton(
                   key: const Key('prayer-reminders'),
+                  focusNode: _remindersFocus,
                   onPressed: () => unawaited(
                     Navigator.of(context).push<void>(
                       MaterialPageRoute(
@@ -89,6 +97,7 @@ class _PrayerTimetableScreenState extends ConsumerState<PrayerTimetableScreen> {
                 ),
                 OutlinedButton(
                   key: const Key('prayer-journal'),
+                  focusNode: _journalFocus,
                   onPressed: () => unawaited(
                     Navigator.of(context).push<void>(
                       MaterialPageRoute(
@@ -203,6 +212,7 @@ class _TimetableDetails extends StatelessWidget {
         Row(
           children: [
             _DateButton(
+              key: const Key('prayer-previous-date'),
               label: l10n.prayerPreviousDate,
               onPressed: data.savingSettings ? null : () => onBrowse(-1),
               icon: Icons.chevron_left,

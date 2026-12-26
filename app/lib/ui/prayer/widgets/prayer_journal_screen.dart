@@ -192,7 +192,12 @@ class _JournalDetails extends StatelessWidget {
         ],
         const SizedBox(height: VaslSpace.sectionGap),
         for (final prayer in obligatoryPrayers) ...[
-          _PrayerJournalRow(prayer: prayer, data: data, onSelect: onSelect),
+          _PrayerJournalRow(
+            key: ValueKey(prayer),
+            prayer: prayer,
+            data: data,
+            onSelect: onSelect,
+          ),
           if (data.saving == prayer) ...[
             const SizedBox(height: VaslSpace.s8),
             _JournalMessage(l10n.prayerJournalSaving),
@@ -231,8 +236,9 @@ class _JournalDetails extends StatelessWidget {
   }
 }
 
-class _PrayerJournalRow extends StatelessWidget {
+class _PrayerJournalRow extends StatefulWidget {
   const _PrayerJournalRow({
+    super.key,
     required this.prayer,
     required this.data,
     required this.onSelect,
@@ -243,51 +249,74 @@ class _PrayerJournalRow extends StatelessWidget {
   final Future<void> Function(PrayerTime, PrayerMark) onSelect;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context).textTheme;
-    final name = prayerName(l10n, prayer);
-    final status = data.day.prayers[prayer]!;
-    final statusLabel = _statusLabel(l10n, status);
-    final current = data.day.marks[prayer];
-    final editable = !data.busy && prayerJournalMarkEditable(status);
+  State<_PrayerJournalRow> createState() => _PrayerJournalRowState();
+}
 
-    Future<void> choose() async {
-      final selected = await showDialog<PrayerMark>(
-        context: context,
-        builder: (context) => SimpleDialog(
-          title: Text(name),
-          children: [
-            for (final option in PrayerMark.values)
-              Semantics(
-                selected: option == current,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: VaslSpace.s16,
-                  ),
-                  child: TextButton(
-                    onPressed: () => Navigator.of(context).pop(option),
-                    child: Wrap(
-                      spacing: VaslSpace.s8,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(_markLabel(l10n, option)),
-                        if (option == current)
-                          const ExcludeSemantics(child: Icon(Icons.check)),
-                      ],
-                    ),
+class _PrayerJournalRowState extends State<_PrayerJournalRow> {
+  final _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _choose() async {
+    final l10n = AppLocalizations.of(context);
+    final prayer = widget.prayer;
+    final name = prayerName(l10n, prayer);
+    final current = widget.data.day.marks[prayer];
+    final selected = await showDialog<PrayerMark>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(name),
+        children: [
+          for (final option in PrayerMark.values)
+            Semantics(
+              selected: option == current,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: VaslSpace.s16),
+                child: TextButton(
+                  onPressed: () => Navigator.of(context).pop(option),
+                  child: Wrap(
+                    spacing: VaslSpace.s8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(_markLabel(l10n, option)),
+                      if (option == current)
+                        const ExcludeSemantics(child: Icon(Icons.check)),
+                    ],
                   ),
                 ),
               ),
-          ],
-        ),
-      );
-      if (selected != null && context.mounted) {
-        await onSelect(prayer, selected);
-      }
+            ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (selected == null) {
+      _focus.requestFocus();
+      return;
     }
+    await widget.onSelect(prayer, selected);
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _focus.requestFocus();
+    });
+  }
 
-    void edit() => unawaited(choose());
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context).textTheme;
+    final prayer = widget.prayer;
+    final data = widget.data;
+    final name = prayerName(l10n, prayer);
+    final status = data.day.prayers[prayer]!;
+    final statusLabel = _statusLabel(l10n, status);
+    final editable = !data.busy && prayerJournalMarkEditable(status);
+
+    void edit() => unawaited(_choose());
 
     return Semantics(
       key: Key('prayer-journal-${prayer.name}'),
@@ -299,6 +328,7 @@ class _PrayerJournalRow extends StatelessWidget {
       onTap: editable ? edit : null,
       excludeSemantics: true,
       child: OutlinedButton(
+        focusNode: _focus,
         onPressed: editable ? edit : null,
         style: OutlinedButton.styleFrom(
           alignment: AlignmentDirectional.centerStart,

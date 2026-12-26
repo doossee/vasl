@@ -31,7 +31,10 @@ class HabitCalendarScreen extends ConsumerWidget {
             onPressed: () => Navigator.of(context).push<void>(
               MaterialPageRoute(builder: (_) => const PlannerTimelineScreen()),
             ),
-            icon: const Icon(Icons.event_note_outlined),
+            icon: Icon(
+              Icons.event_note_outlined,
+              semanticLabel: l10n.plannerTimelineTitle,
+            ),
           ),
           IconButton(
             key: const Key('open-habit-analysis'),
@@ -39,7 +42,10 @@ class HabitCalendarScreen extends ConsumerWidget {
             onPressed: () => Navigator.of(context).push<void>(
               MaterialPageRoute(builder: (_) => const HabitAnalysisScreen()),
             ),
-            icon: const Icon(Icons.insights_outlined),
+            icon: Icon(
+              Icons.insights_outlined,
+              semanticLabel: l10n.habitAnalysisTitle,
+            ),
           ),
         ],
       ),

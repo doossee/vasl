@@ -69,7 +69,10 @@ class _PlannerMonthPickerState extends State<PlannerMonthPicker> {
                     IconButton(
                       tooltip: l10n.plannerPreviousMonth,
                       onPressed: () => _moveMonth(-1),
-                      icon: const Icon(Icons.chevron_left),
+                      icon: Icon(
+                        Icons.chevron_left,
+                        semanticLabel: l10n.plannerPreviousMonth,
+                      ),
                     ),
                     Expanded(
                       child: Semantics(
@@ -85,7 +88,10 @@ class _PlannerMonthPickerState extends State<PlannerMonthPicker> {
                     IconButton(
                       tooltip: l10n.plannerNextMonth,
                       onPressed: () => _moveMonth(1),
-                      icon: const Icon(Icons.chevron_right),
+                      icon: Icon(
+                        Icons.chevron_right,
+                        semanticLabel: l10n.plannerNextMonth,
+                      ),
                     ),
                   ],
                 ),
