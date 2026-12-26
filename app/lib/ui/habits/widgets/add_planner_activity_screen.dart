@@ -185,7 +185,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
   Duration? _offset = Duration.zero;
   bool _relative = false;
   bool _outsideDay = false;
-  PlannerRepeatKind? _repeatKind;
+  PlannerRepeat? _repeat;
 
   @override
   void initState() {
@@ -197,11 +197,11 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
       _ => widget.quickDraft?.prayer,
     };
     _relative = _prayer != null;
-    _repeatKind =
+    _repeat =
         widget.occurrence != null &&
             widget.editScope != PlannerRecurringEditScope.future
         ? null
-        : widget.initialRepeat?.kind;
+        : widget.initialRepeat;
   }
 
   List<DateTime> _candidateDates() {
@@ -254,7 +254,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     );
     final viewModel = ref.read(addPlannerActivityViewModelProvider.notifier);
     final occurrence = widget.occurrence;
-    final repeat = _repeat();
+    final repeat = _repeat;
     final bool saved;
     if (occurrence != null) {
       final scope = widget.editScope;
@@ -273,15 +273,6 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     }
     if (mounted && saved) Navigator.of(context).pop(true);
   }
-
-  PlannerRepeat? _repeat() => switch (_repeatKind) {
-    null => null,
-    PlannerRepeatKind.daily => PlannerRepeat.daily,
-    PlannerRepeatKind.weekdays => PlannerRepeat.weekdays,
-    PlannerRepeatKind.weekly => PlannerRepeat.weekly,
-    PlannerRepeatKind.monthly => PlannerRepeat.monthly,
-    PlannerRepeatKind.custom => null,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -464,39 +455,33 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
                   ChoiceChip(
                     key: const Key('activity-repeat-once'),
                     label: Text(l10n.plannerRepeatOnce),
-                    selected: _repeatKind == null,
+                    selected: _repeat == null,
                     onSelected: editable
-                        ? (_) => setState(() => _repeatKind = null)
+                        ? (_) => setState(() => _repeat = null)
                         : null,
                   ),
                 ChoiceChip(
                   key: const Key('activity-repeat-daily'),
                   label: Text(l10n.plannerRepeatDaily),
-                  selected: _repeatKind == PlannerRepeatKind.daily,
+                  selected: _repeat?.kind == PlannerRepeatKind.daily,
                   onSelected: editable
-                      ? (_) => setState(
-                          () => _repeatKind = PlannerRepeatKind.daily,
-                        )
+                      ? (_) => setState(() => _repeat = PlannerRepeat.daily)
                       : null,
                 ),
                 ChoiceChip(
                   key: const Key('activity-repeat-weekdays'),
                   label: Text(l10n.plannerRepeatWeekdays),
-                  selected: _repeatKind == PlannerRepeatKind.weekdays,
+                  selected: _repeat?.kind == PlannerRepeatKind.weekdays,
                   onSelected: editable
-                      ? (_) => setState(
-                          () => _repeatKind = PlannerRepeatKind.weekdays,
-                        )
+                      ? (_) => setState(() => _repeat = PlannerRepeat.weekdays)
                       : null,
                 ),
                 ChoiceChip(
                   key: const Key('activity-repeat-weekly'),
                   label: Text(weeklyLabel),
-                  selected: _repeatKind == PlannerRepeatKind.weekly,
+                  selected: _repeat?.kind == PlannerRepeatKind.weekly,
                   onSelected: editable
-                      ? (_) => setState(
-                          () => _repeatKind = PlannerRepeatKind.weekly,
-                        )
+                      ? (_) => setState(() => _repeat = PlannerRepeat.weekly)
                       : null,
                 ),
               ],

@@ -406,6 +406,41 @@ void main() {
     );
   });
 
+  testWidgets('future edit preserves a custom weekday repeat rule', (
+    tester,
+  ) async {
+    final fixture = _Fixture(DateTime.utc(2026, 12, 8, 10));
+    final local = LocalPlannerRecurrenceRepository(fixture.store);
+    await local.create((
+      activity: (
+        title: 'Reading',
+        categoryKey: 'learning',
+        duration: const Duration(minutes: 20),
+        start: PlannerFixedStart(
+          date: DateTime.utc(2026, 12, 8),
+          minuteOfDay: 9 * 60,
+        ),
+      ),
+      repeat: PlannerRepeat.custom({DateTime.tuesday, DateTime.thursday}),
+    ));
+    await fixture.open(tester);
+
+    await _press(tester, find.text('Reading'));
+    await _press(
+      tester,
+      find.byKey(const Key('planner-edit-occurrence-future')),
+    );
+    await _fill(tester, 'activity-name', 'Study');
+    await _press(tester, find.byKey(const Key('activity-save')));
+
+    final occurrences = await local.occurrences(
+      DateTime.utc(2026, 12, 8),
+      DateTime.utc(2026, 12, 16),
+    );
+    expect(occurrences.map((item) => item.key.date.day), [8, 10, 15]);
+    expect(occurrences.every((item) => item.draft.title == 'Study'), isTrue);
+  });
+
   testWidgets('a repeat-rule load failure is retryable in the editor', (
     tester,
   ) async {
