@@ -1258,4 +1258,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get qiblaTipInterference =>
       'Move away from metal and electronics to avoid magnetic interference.';
+
+  @override
+  String get readingJournalTitle => 'Reading journal';
+
+  @override
+  String get readingEmptyTitle => 'Start a reading journal';
+
+  @override
+  String get readingEmptyBody => 'Add a book to keep track of your reading.';
+
+  @override
+  String get readingAddBook => 'Add book';
+
+  @override
+  String get readingBookTitle => 'Book title';
+
+  @override
+  String get readingTotalPages => 'Total pages';
+
+  @override
+  String get readingCategory => 'Category';
+
+  @override
+  String get readingCategoryIslamic => 'Islamic';
+
+  @override
+  String get readingCategoryGeneral => 'General';
+
+  @override
+  String get readingCategoryFiction => 'Fiction';
+
+  @override
+  String get readingTitleRequired => 'Enter a book title';
+
+  @override
+  String get readingPagesInvalid => 'Enter a positive number of pages';
+
+  @override
+  String readingPagesValue(int pages) {
+    return 'Pages: $pages';
+  }
+
+  @override
+  String get readingLoadError => 'Could not load the reading journal.';
+
+  @override
+  String get readingSaveFailed => 'Could not save the book.';
 }

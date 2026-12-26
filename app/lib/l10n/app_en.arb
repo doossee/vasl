@@ -997,5 +997,28 @@
   "qiblaTipInterference": "Move away from metal and electronics to avoid magnetic interference.",
   "@qiblaTipInterference": {
     "description": "Qibla tip about magnetic interference."
-  }
+  },
+  "readingJournalTitle": "Reading journal",
+  "readingEmptyTitle": "Start a reading journal",
+  "readingEmptyBody": "Add a book to keep track of your reading.",
+  "readingAddBook": "Add book",
+  "readingBookTitle": "Book title",
+  "readingTotalPages": "Total pages",
+  "readingCategory": "Category",
+  "readingCategoryIslamic": "Islamic",
+  "readingCategoryGeneral": "General",
+  "readingCategoryFiction": "Fiction",
+  "readingTitleRequired": "Enter a book title",
+  "readingPagesInvalid": "Enter a positive number of pages",
+  "readingPagesValue": "Pages: {pages}",
+  "@readingPagesValue": {
+    "description": "Total pages shown under a book in the reading journal.",
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "readingLoadError": "Could not load the reading journal.",
+  "readingSaveFailed": "Could not save the book."
 }

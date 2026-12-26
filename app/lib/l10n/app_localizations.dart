@@ -2116,6 +2116,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move away from metal and electronics to avoid magnetic interference.'**
   String get qiblaTipInterference;
+
+  /// No description provided for @readingJournalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading journal'**
+  String get readingJournalTitle;
+
+  /// No description provided for @readingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a reading journal'**
+  String get readingEmptyTitle;
+
+  /// No description provided for @readingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a book to keep track of your reading.'**
+  String get readingEmptyBody;
+
+  /// No description provided for @readingAddBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Add book'**
+  String get readingAddBook;
+
+  /// No description provided for @readingBookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book title'**
+  String get readingBookTitle;
+
+  /// No description provided for @readingTotalPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Total pages'**
+  String get readingTotalPages;
+
+  /// No description provided for @readingCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get readingCategory;
+
+  /// No description provided for @readingCategoryIslamic.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic'**
+  String get readingCategoryIslamic;
+
+  /// No description provided for @readingCategoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get readingCategoryGeneral;
+
+  /// No description provided for @readingCategoryFiction.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiction'**
+  String get readingCategoryFiction;
+
+  /// No description provided for @readingTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a book title'**
+  String get readingTitleRequired;
+
+  /// No description provided for @readingPagesInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive number of pages'**
+  String get readingPagesInvalid;
+
+  /// Total pages shown under a book in the reading journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages: {pages}'**
+  String readingPagesValue(int pages);
+
+  /// No description provided for @readingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the reading journal.'**
+  String get readingLoadError;
+
+  /// No description provided for @readingSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the book.'**
+  String get readingSaveFailed;
 }
 
 class _AppLocalizationsDelegate

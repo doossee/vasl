@@ -1290,4 +1290,51 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get qiblaTipInterference =>
       'Отойдите от металла и электроники, чтобы избежать магнитных помех.';
+
+  @override
+  String get readingJournalTitle => 'Дневник чтения';
+
+  @override
+  String get readingEmptyTitle => 'Начните дневник чтения';
+
+  @override
+  String get readingEmptyBody => 'Добавьте книгу, чтобы следить за чтением.';
+
+  @override
+  String get readingAddBook => 'Добавить книгу';
+
+  @override
+  String get readingBookTitle => 'Название книги';
+
+  @override
+  String get readingTotalPages => 'Всего страниц';
+
+  @override
+  String get readingCategory => 'Категория';
+
+  @override
+  String get readingCategoryIslamic => 'Исламская';
+
+  @override
+  String get readingCategoryGeneral => 'Общая';
+
+  @override
+  String get readingCategoryFiction => 'Художественная';
+
+  @override
+  String get readingTitleRequired => 'Введите название книги';
+
+  @override
+  String get readingPagesInvalid => 'Введите положительное число страниц';
+
+  @override
+  String readingPagesValue(int pages) {
+    return 'Страниц: $pages';
+  }
+
+  @override
+  String get readingLoadError => 'Не удалось загрузить дневник чтения.';
+
+  @override
+  String get readingSaveFailed => 'Не удалось сохранить книгу.';
 }

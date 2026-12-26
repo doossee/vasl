@@ -342,5 +342,20 @@
   "qiblaInfoTitle": "Қибла бўйича маслаҳатлар",
   "qiblaTipFlat": "Телефонни ясси, экрани юқорига қаратиб ушланг.",
   "qiblaTipLocation": "Саёҳатда бўлсангиз, тасдиқланган шаҳарни янгиланг.",
-  "qiblaTipInterference": "Магнит шовқинидан сақланиш учун металл ва электроникадан узоқлашинг."
+  "qiblaTipInterference": "Магнит шовқинидан сақланиш учун металл ва электроникадан узоқлашинг.",
+  "readingJournalTitle": "Ўқиш кундалиги",
+  "readingEmptyTitle": "Ўқиш кундалигини бошланг",
+  "readingEmptyBody": "Ўқишингизни кузатиш учун китоб қўшинг.",
+  "readingAddBook": "Китоб қўшиш",
+  "readingBookTitle": "Китоб номи",
+  "readingTotalPages": "Жами саҳифалар",
+  "readingCategory": "Туркум",
+  "readingCategoryIslamic": "Исломий",
+  "readingCategoryGeneral": "Умумий",
+  "readingCategoryFiction": "Бадиий",
+  "readingTitleRequired": "Китоб номини киритинг",
+  "readingPagesInvalid": "Мусбат саҳифалар сонини киритинг",
+  "readingPagesValue": "Саҳифалар: {pages}",
+  "readingLoadError": "Ўқиш кундалигини юклаб бўлмади.",
+  "readingSaveFailed": "Китобни сақлаб бўлмади."
 }
