@@ -1079,5 +1079,6 @@
     }
   },
   "readingProgressLoadError": "Could not load the book.",
-  "readingProgressSaveFailed": "Could not save your progress."
+  "readingProgressSaveFailed": "Could not save your progress.",
+  "homeNextPrayerLoading": "Loading prayer times…"
 }

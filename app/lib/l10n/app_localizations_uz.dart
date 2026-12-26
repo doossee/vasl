@@ -1325,6 +1325,9 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get readingProgressSaveFailed => 'O‘qish jarayonini saqlab bo‘lmadi.';
+
+  @override
+  String get homeNextPrayerLoading => 'Namoz vaqtlari yuklanmoqda…';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2642,4 +2645,7 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get readingProgressSaveFailed => 'Ўқиш жараёнини сақлаб бўлмади.';
+
+  @override
+  String get homeNextPrayerLoading => 'Намоз вақтлари юкланмоқда…';
 }

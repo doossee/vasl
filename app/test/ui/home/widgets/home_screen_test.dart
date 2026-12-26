@@ -10,6 +10,8 @@ import 'package:vasl/ui/history/widgets/history_screen.dart';
 
 import '../../../../testing/fakes/fake_clock.dart';
 import '../../../../testing/fakes/fake_haptics.dart';
+import '../../../../testing/fakes/fake_prayer_location_repository.dart';
+import '../../../../testing/fakes/fake_prayer_repository.dart';
 import '../../../../testing/fakes/fake_settings_repository.dart';
 import '../../../../testing/fakes/fake_zikr_repository.dart';
 
@@ -32,6 +34,12 @@ Future<FakeZikrRepository> _pumpApp(
         ),
         zikrRepositoryProvider.overrideWithValue(repository),
         hapticsProvider.overrideWithValue(FakeHaptics()),
+        prayerLocationRepositoryProvider.overrideWithValue(
+          FakePrayerLocationRepository(cities: []),
+        ),
+        prayerRepositoryProvider.overrideWithValue(
+          FakePrayerRepository((_, _) => null),
+        ),
         clockProvider.overrideWithValue(clock.call),
       ],
       child: const VaslApp(),

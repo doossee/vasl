@@ -367,5 +367,6 @@
   "readingCorrectSave": "Сохранить страницу",
   "readingCorrectionInvalid": "Введите страницу от 0 до {total}",
   "readingProgressLoadError": "Не удалось загрузить книгу.",
-  "readingProgressSaveFailed": "Не удалось сохранить прогресс."
+  "readingProgressSaveFailed": "Не удалось сохранить прогресс.",
+  "homeNextPrayerLoading": "Загрузка времени намаза…"
 }

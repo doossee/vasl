@@ -1345,4 +1345,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingProgressSaveFailed => 'Could not save your progress.';
+
+  @override
+  String get homeNextPrayerLoading => 'Loading prayer times…';
 }
