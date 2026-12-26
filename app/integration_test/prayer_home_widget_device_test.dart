@@ -162,9 +162,9 @@ void main() {
         list['contentDescription'],
         'Prayer times for Tashkent. Next prayer Isha at 18:12. Open prayer timetable.',
       );
-      expect((await measure('list', 'en', noon, 250, 250))['clipped'], isFalse);
+      expect((await measure('list', 'en', noon, 250, 180))['clipped'], isFalse);
       expect(
-        (await measure('list', 'en', noon, 360, 458, fontScale: 2))['clipped'],
+        (await measure('list', 'en', noon, 360, 344, fontScale: 2))['clipped'],
         isFalse,
       );
 
@@ -216,7 +216,7 @@ void main() {
         '18:12',
       ]);
       expect(
-        (await measure('list', 'en', expiry, 250, 250))['clipped'],
+        (await measure('list', 'en', expiry, 250, 180))['clipped'],
         isFalse,
       );
       expect(
@@ -225,7 +225,7 @@ void main() {
           'en',
           expiry,
           360,
-          458,
+          344,
           fontScale: 2,
         ))['clipped'],
         isFalse,

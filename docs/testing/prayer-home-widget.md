@@ -11,7 +11,7 @@ The app publishes the confirmed city's timetable and next prayer to `vasl_prayer
 5. Change the calculation method or city in the app, or let the app refresh after Isha. The widgets redraw with the new city, time or next Fajr from the replacement snapshot. Publishing the snapshot also schedules a native expiry update at `validUntil`, so the widget turns stale even while the app is inactive.
 6. Tap either widget. The app opens on the **Prayer** tab, both from a cold launch and from another tab in the running app.
 7. Screen readers announce the root content description, for example **Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable.** and **Prayer times for Tashkent. Next prayer Isha at 18:12. Open prayer timetable.** Stale and unavailable descriptions keep the timetable action.
-8. Switch the system language to each of `en`, `ru`, `uz` and `uz_Cyrl`: labels, prayer names, guidance and descriptions are localized. Both light and dark system themes use the Vasl palette. The next-prayer widget fits one cell at 180 x 70 dp, and the list widget advertises a 250 dp minimum height (four cells) and is measured for current and stale states at 1x and 2x font scale.
+8. Switch the system language to each of `en`, `ru`, `uz` and `uz_Cyrl`: labels, prayer names, guidance and descriptions are localized. Both light and dark system themes use the Vasl palette. The next-prayer widget fits one cell at 180 x 70 dp and at 2x font scale in a 267 x 104 dp cell. The list widget uses a compact two-column grid, advertises a 180 dp (three-cell) minimum height and is measured for current and stale states at 250 x 180 dp and at 2x font scale in a 360 x 344 dp launcher cell.
 
 ## Automated verification
 
