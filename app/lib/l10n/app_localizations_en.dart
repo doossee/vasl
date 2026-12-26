@@ -1137,4 +1137,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plannerEditOccurrenceAndFuture => 'This and future occurrences';
+
+  @override
+  String get plannerRepeatMonthly => 'Monthly';
+
+  @override
+  String get plannerRepeatCustom => 'Custom weekdays';
+
+  @override
+  String get plannerCustomDaysError => 'Choose at least one weekday.';
+
+  @override
+  String get plannerPreviewTitle => 'Schedule preview';
+
+  @override
+  String get plannerPreviewLoading => 'Loading preview…';
+
+  @override
+  String get plannerPreviewError => 'Could not load the preview.';
+
+  @override
+  String get plannerPreviewIncomplete =>
+      'Complete the activity to see its preview.';
+
+  @override
+  String get plannerPreviewChooseDate =>
+      'Choose the activity date when saving to see the preview.';
+
+  @override
+  String plannerPreviewNext(String date) {
+    return 'Next occurrence: $date';
+  }
+
+  @override
+  String plannerPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count occurrences this month',
+      one: '1 occurrence this month',
+      zero: 'No occurrences this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerPreviewDuration(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes each',
+      one: '1 minute each',
+    );
+    return '$_temp0';
+  }
 }

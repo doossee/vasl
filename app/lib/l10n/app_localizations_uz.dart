@@ -1118,6 +1118,58 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get plannerEditOccurrenceAndFuture => 'Shu va keyingi takrorlar';
+
+  @override
+  String get plannerRepeatMonthly => 'Har oy';
+
+  @override
+  String get plannerRepeatCustom => 'Tanlangan hafta kunlari';
+
+  @override
+  String get plannerCustomDaysError => 'Kamida bitta hafta kunini tanlang.';
+
+  @override
+  String get plannerPreviewTitle => 'Jadval ko‘rinishi';
+
+  @override
+  String get plannerPreviewLoading => 'Ko‘rinish yuklanmoqda…';
+
+  @override
+  String get plannerPreviewError => 'Ko‘rinishni yuklab bo‘lmadi.';
+
+  @override
+  String get plannerPreviewIncomplete =>
+      'Ko‘rinishni ko‘rish uchun mashg‘ulotni to‘ldiring.';
+
+  @override
+  String get plannerPreviewChooseDate =>
+      'Ko‘rinishni ko‘rish uchun saqlashda mashg‘ulot sanasini tanlang.';
+
+  @override
+  String plannerPreviewNext(String date) {
+    return 'Keyingi takror: $date';
+  }
+
+  @override
+  String plannerPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bu oyda $count ta takror',
+      zero: 'Bu oyda takror yo‘q',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerPreviewDuration(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Har biri $minutes daqiqa',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2229,4 +2281,56 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get plannerEditOccurrenceAndFuture => 'Шу ва кейинги такрорлар';
+
+  @override
+  String get plannerRepeatMonthly => 'Ҳар ой';
+
+  @override
+  String get plannerRepeatCustom => 'Танланган ҳафта кунлари';
+
+  @override
+  String get plannerCustomDaysError => 'Камида битта ҳафта кунини танланг.';
+
+  @override
+  String get plannerPreviewTitle => 'Жадвал кўриниши';
+
+  @override
+  String get plannerPreviewLoading => 'Кўриниш юкланмоқда…';
+
+  @override
+  String get plannerPreviewError => 'Кўринишни юклаб бўлмади.';
+
+  @override
+  String get plannerPreviewIncomplete =>
+      'Кўринишни кўриш учун машғулотни тўлдиринг.';
+
+  @override
+  String get plannerPreviewChooseDate =>
+      'Кўринишни кўриш учун сақлашда машғулот санасини танланг.';
+
+  @override
+  String plannerPreviewNext(String date) {
+    return 'Кейинги такрор: $date';
+  }
+
+  @override
+  String plannerPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Бу ойда $count та такрор',
+      zero: 'Бу ойда такрор йўқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerPreviewDuration(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Ҳар бири $minutes дақиқа',
+    );
+    return '$_temp0';
+  }
 }

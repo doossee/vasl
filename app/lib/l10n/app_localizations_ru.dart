@@ -1165,4 +1165,62 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get plannerEditOccurrenceAndFuture => 'Это и следующие повторения';
+
+  @override
+  String get plannerRepeatMonthly => 'Ежемесячно';
+
+  @override
+  String get plannerRepeatCustom => 'Дни недели';
+
+  @override
+  String get plannerCustomDaysError => 'Выберите хотя бы один день недели.';
+
+  @override
+  String get plannerPreviewTitle => 'Предпросмотр расписания';
+
+  @override
+  String get plannerPreviewLoading => 'Загрузка предпросмотра…';
+
+  @override
+  String get plannerPreviewError => 'Не удалось загрузить предпросмотр.';
+
+  @override
+  String get plannerPreviewIncomplete =>
+      'Заполните занятие, чтобы увидеть предпросмотр.';
+
+  @override
+  String get plannerPreviewChooseDate =>
+      'Выберите дату занятия при сохранении, чтобы увидеть предпросмотр.';
+
+  @override
+  String plannerPreviewNext(String date) {
+    return 'Следующее повторение: $date';
+  }
+
+  @override
+  String plannerPreviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count повторения в этом месяце',
+      many: '$count повторений в этом месяце',
+      few: '$count повторения в этом месяце',
+      one: '$count повторение в этом месяце',
+      zero: 'В этом месяце нет повторений',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plannerPreviewDuration(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes минуты каждое',
+      many: '$minutes минут каждое',
+      few: '$minutes минуты каждое',
+      one: '$minutes минута каждое',
+    );
+    return '$_temp0';
+  }
 }

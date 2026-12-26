@@ -12,6 +12,7 @@ import '../../prayer/widgets/prayer_time_labels.dart';
 import '../view_models/add_planner_activity_view_model.dart';
 import '../view_models/browsed_planner_activity_dates.dart';
 import '../view_models/planner_occurrence_repeat.dart';
+import '../view_models/planner_recurrence_preview.dart';
 import 'habit_life_area.dart';
 import 'planner_calendar_labels.dart';
 
@@ -185,23 +186,73 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
   Duration? _offset = Duration.zero;
   bool _relative = false;
   bool _outsideDay = false;
-  PlannerRepeat? _repeat;
+  PlannerRepeatKind? _repeatKind;
+  final Set<int> _customWeekdays = {};
+  bool _customDaysError = false;
 
   @override
   void initState() {
     super.initState();
     final draft = widget.activity?.draft ?? widget.occurrence?.draft;
+    _title = draft?.title ?? widget.quickDraft?.title ?? '';
     _area = draft?.categoryKey;
+    _duration = draft?.duration;
+    _start = switch (draft?.start) {
+      PlannerFixedStart(:final minuteOfDay) => minuteOfDay,
+      _ => null,
+    };
+    _offset = switch (draft?.start) {
+      PlannerPrayerStart(:final offset) => offset,
+      _ => Duration.zero,
+    };
     _prayer = switch (draft?.start) {
       PlannerPrayerStart(:final prayer) => prayer,
       _ => widget.quickDraft?.prayer,
     };
     _relative = _prayer != null;
-    _repeat =
+    final repeat =
         widget.occurrence != null &&
             widget.editScope != PlannerRecurringEditScope.future
         ? null
         : widget.initialRepeat;
+    _repeatKind = repeat?.kind;
+    if (repeat?.kind == PlannerRepeatKind.custom) {
+      _customWeekdays.addAll(repeat!.weekdaysSelected);
+    }
+  }
+
+  PlannerRepeat? get _selectedRepeat => switch (_repeatKind) {
+    null => null,
+    PlannerRepeatKind.daily => PlannerRepeat.daily,
+    PlannerRepeatKind.weekdays => PlannerRepeat.weekdays,
+    PlannerRepeatKind.weekly => PlannerRepeat.weekly,
+    PlannerRepeatKind.monthly => PlannerRepeat.monthly,
+    PlannerRepeatKind.custom =>
+      _customWeekdays.isEmpty ? null : PlannerRepeat.custom(_customWeekdays),
+  };
+
+  PlannerActivityDraft? _previewDraft(DateTime date) {
+    final title = _title.trim();
+    final area = _area;
+    final duration = _duration;
+    if (title.isEmpty ||
+        area == null ||
+        duration == null ||
+        duration <= Duration.zero) {
+      return null;
+    }
+    final PlannerStart start;
+    if (_relative) {
+      final prayer = _prayer;
+      final offset = _offset;
+      if (prayer == null || offset == null) return null;
+      start = PlannerPrayerStart(date: date, prayer: prayer, offset: offset);
+    } else {
+      final minute = _start;
+      if (minute == null) return null;
+      start = PlannerFixedStart(date: date, minuteOfDay: minute);
+    }
+    return (title: title, categoryKey: area, duration: duration, start: start);
   }
 
   List<DateTime> _candidateDates() {
@@ -221,6 +272,11 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
   Future<void> _save() async {
     final form = _form.currentState!;
     if (!form.validate()) return;
+    if (_repeatKind == PlannerRepeatKind.custom && _customWeekdays.isEmpty) {
+      setState(() => _customDaysError = true);
+      return;
+    }
+    if (_customDaysError) setState(() => _customDaysError = false);
     form.save();
     FocusScope.of(context).unfocus();
     final candidates = _candidateDates();
@@ -254,7 +310,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     );
     final viewModel = ref.read(addPlannerActivityViewModelProvider.notifier);
     final occurrence = widget.occurrence;
-    final repeat = _repeat;
+    final repeat = _selectedRepeat;
     final bool saved;
     if (occurrence != null) {
       final scope = widget.editScope;
@@ -294,6 +350,19 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
         : l10n.plannerRepeatWeeklyOn(
             l10n.plannerWeekdayName('d${weeklyAnchor.weekday}'),
           );
+    final repeat = _selectedRepeat;
+    final DateTime? previewDate;
+    if (widget.browsedDates != null) {
+      previewDate = candidates.length == 1 ? candidates.single : null;
+    } else {
+      previewDate = widget.date;
+    }
+    final previewDraft = previewDate == null
+        ? null
+        : _previewDraft(previewDate);
+    final previewChooseDate =
+        widget.browsedDates != null && candidates.length > 1;
+    final showPreview = showRepeat && _repeatKind != null;
     return Form(
       key: _form,
       child: Column(
@@ -315,6 +384,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
             validator: (value) =>
                 (value ?? '').trim().isEmpty ? l10n.activityNameError : null,
             onSaved: (value) => _title = value!.trim(),
+            onChanged: editable
+                ? (value) => setState(() => _title = value.trim())
+                : null,
           ),
           const SizedBox(height: VaslSpace.s16),
           if (widget.allowPrayer) ...[
@@ -376,9 +448,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
                   ? l10n.plannerOffsetError
                   : null,
               onSaved: (value) => _offset = _signedMinutes(value),
-              onChanged: browsed == null
-                  ? null
-                  : (value) => setState(() => _offset = _signedMinutes(value)),
+              onChanged: editable
+                  ? (value) => setState(() => _offset = _signedMinutes(value))
+                  : null,
             ),
           ] else
             TextFormField(
@@ -393,9 +465,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
               validator: (value) =>
                   _minuteOfDay(value) == null ? l10n.activityTimeError : null,
               onSaved: (value) => _start = _minuteOfDay(value),
-              onChanged: browsed == null
-                  ? null
-                  : (value) => setState(() => _start = _minuteOfDay(value)),
+              onChanged: editable
+                  ? (value) => setState(() => _start = _minuteOfDay(value))
+                  : null,
             ),
           if (_outsideDay && candidates.isEmpty)
             Semantics(
@@ -413,6 +485,10 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
                 ? l10n.activityDurationError
                 : null,
             onSaved: (value) => _duration = _positiveDuration(value),
+            onChanged: editable
+                ? (value) =>
+                      setState(() => _duration = _positiveDuration(value))
+                : null,
           ),
           const SizedBox(height: VaslSpace.s16),
           DropdownButtonFormField<String>(
@@ -437,7 +513,11 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
                   ),
                 ),
             ],
-            onChanged: editable ? (value) => _area = value : null,
+            onChanged: editable
+                ? (value) {
+                    if (value != null) setState(() => _area = value);
+                  }
+                : null,
             validator: (value) => value == null ? l10n.activityAreaError : null,
           ),
           if (showRepeat) ...[
@@ -455,37 +535,106 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
                   ChoiceChip(
                     key: const Key('activity-repeat-once'),
                     label: Text(l10n.plannerRepeatOnce),
-                    selected: _repeat == null,
+                    selected: _repeatKind == null,
                     onSelected: editable
-                        ? (_) => setState(() => _repeat = null)
+                        ? (_) => setState(() => _repeatKind = null)
                         : null,
                   ),
                 ChoiceChip(
                   key: const Key('activity-repeat-daily'),
                   label: Text(l10n.plannerRepeatDaily),
-                  selected: _repeat?.kind == PlannerRepeatKind.daily,
+                  selected: _repeatKind == PlannerRepeatKind.daily,
                   onSelected: editable
-                      ? (_) => setState(() => _repeat = PlannerRepeat.daily)
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.daily,
+                        )
                       : null,
                 ),
                 ChoiceChip(
                   key: const Key('activity-repeat-weekdays'),
                   label: Text(l10n.plannerRepeatWeekdays),
-                  selected: _repeat?.kind == PlannerRepeatKind.weekdays,
+                  selected: _repeatKind == PlannerRepeatKind.weekdays,
                   onSelected: editable
-                      ? (_) => setState(() => _repeat = PlannerRepeat.weekdays)
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.weekdays,
+                        )
                       : null,
                 ),
                 ChoiceChip(
                   key: const Key('activity-repeat-weekly'),
                   label: Text(weeklyLabel),
-                  selected: _repeat?.kind == PlannerRepeatKind.weekly,
+                  selected: _repeatKind == PlannerRepeatKind.weekly,
                   onSelected: editable
-                      ? (_) => setState(() => _repeat = PlannerRepeat.weekly)
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.weekly,
+                        )
+                      : null,
+                ),
+                ChoiceChip(
+                  key: const Key('activity-repeat-monthly'),
+                  label: Text(l10n.plannerRepeatMonthly),
+                  selected: _repeatKind == PlannerRepeatKind.monthly,
+                  onSelected: editable
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.monthly,
+                        )
+                      : null,
+                ),
+                ChoiceChip(
+                  key: const Key('activity-repeat-custom'),
+                  label: Text(l10n.plannerRepeatCustom),
+                  selected: _repeatKind == PlannerRepeatKind.custom,
+                  onSelected: editable
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.custom,
+                        )
                       : null,
                 ),
               ],
             ),
+            if (_repeatKind == PlannerRepeatKind.custom) ...[
+              const SizedBox(height: VaslSpace.s8),
+              Wrap(
+                spacing: VaslSpace.s8,
+                runSpacing: VaslSpace.s8,
+                children: [
+                  for (var day = DateTime.monday; day <= DateTime.sunday; day++)
+                    FilterChip(
+                      key: Key('activity-weekday-$day'),
+                      label: Text(l10n.plannerWeekdayName('d$day')),
+                      selected: _customWeekdays.contains(day),
+                      onSelected: editable
+                          ? (selected) => setState(() {
+                              if (selected) {
+                                _customWeekdays.add(day);
+                                _customDaysError = false;
+                              } else {
+                                _customWeekdays.remove(day);
+                              }
+                            })
+                          : null,
+                    ),
+                ],
+              ),
+              if (_customDaysError)
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    l10n.plannerCustomDaysError,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: VaslColors.of(context).error),
+                  ),
+                ),
+            ],
+            if (showPreview) ...[
+              const SizedBox(height: VaslSpace.s16),
+              _PlannerRepeatPreview(
+                series: repeat == null || previewDraft == null
+                    ? null
+                    : (activity: previewDraft, repeat: repeat),
+                chooseDate: previewChooseDate,
+              ),
+            ],
           ],
           if (state.hasError) ...[
             const SizedBox(height: VaslSpace.s16),
@@ -511,6 +660,101 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _PlannerRepeatPreview extends ConsumerWidget {
+  const _PlannerRepeatPreview({required this.series, required this.chooseDate});
+
+  final PlannerSeriesDraft? series;
+  final bool chooseDate;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context).textTheme;
+    final muted = VaslColors.of(context).muted;
+    final errorColor = VaslColors.of(context).error;
+
+    Widget message(String text, {bool error = false}) => Semantics(
+      liveRegion: true,
+      child: Text(
+        text,
+        style: theme.bodyMedium?.copyWith(color: error ? errorColor : muted),
+      ),
+    );
+
+    Widget previewFor(DateTime from) {
+      final query = PlannerPreviewQuery(
+        series: series!,
+        from: from,
+        month: DateTime.utc(from.year, from.month),
+      );
+      final preview = ref.watch(plannerRecurrencePreviewProvider(query));
+      return preview.when(
+        loading: () => message(l10n.plannerPreviewLoading),
+        error: (_, _) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            message(l10n.plannerPreviewError, error: true),
+            TextButton(
+              key: const Key('planner-preview-retry'),
+              onPressed: () =>
+                  ref.invalidate(plannerRecurrencePreviewProvider(query)),
+              child: Text(l10n.habitCalendarRetry),
+            ),
+          ],
+        ),
+        data: (value) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.plannerPreviewNext(
+                plannerFullDateLabel(context, value.next.date),
+              ),
+            ),
+            Text(l10n.plannerPreviewCount(value.countInMonth)),
+            Text(l10n.plannerPreviewDuration(value.duration.inMinutes)),
+          ],
+        ),
+      );
+    }
+
+    final Widget body;
+    if (chooseDate) {
+      body = message(l10n.plannerPreviewChooseDate);
+    } else if (series == null) {
+      body = message(l10n.plannerPreviewIncomplete);
+    } else {
+      final today = ref.watch(activityEntryDateProvider);
+      body = today.when(
+        loading: () => message(l10n.plannerPreviewLoading),
+        error: (_, _) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            message(l10n.plannerPreviewError, error: true),
+            TextButton(
+              key: const Key('planner-preview-retry'),
+              onPressed: () => ref.invalidate(activityEntryDateProvider),
+              child: Text(l10n.habitCalendarRetry),
+            ),
+          ],
+        ),
+        data: previewFor,
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(l10n.plannerPreviewTitle, style: theme.titleMedium),
+        ),
+        const SizedBox(height: VaslSpace.s8),
+        body,
+      ],
     );
   }
 }

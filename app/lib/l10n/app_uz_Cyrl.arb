@@ -313,5 +313,16 @@
   "plannerEditRecurringTitle": "Такрорланувчи машғулотни таҳрирлаш",
   "plannerEditRecurringExplain": "Нимани ўзгартиришни танланг. Аввалги такрорлар аввалгидек қолади.",
   "plannerEditOccurrenceOnly": "Фақат шу такрор",
-  "plannerEditOccurrenceAndFuture": "Шу ва кейинги такрорлар"
+  "plannerEditOccurrenceAndFuture": "Шу ва кейинги такрорлар",
+  "plannerRepeatMonthly": "Ҳар ой",
+  "plannerRepeatCustom": "Танланган ҳафта кунлари",
+  "plannerCustomDaysError": "Камида битта ҳафта кунини танланг.",
+  "plannerPreviewTitle": "Жадвал кўриниши",
+  "plannerPreviewLoading": "Кўриниш юкланмоқда…",
+  "plannerPreviewError": "Кўринишни юклаб бўлмади.",
+  "plannerPreviewIncomplete": "Кўринишни кўриш учун машғулотни тўлдиринг.",
+  "plannerPreviewChooseDate": "Кўринишни кўриш учун сақлашда машғулот санасини танланг.",
+  "plannerPreviewNext": "Кейинги такрор: {date}",
+  "plannerPreviewCount": "{count, plural, =0{Бу ойда такрор йўқ} other{Бу ойда {count} та такрор}}",
+  "plannerPreviewDuration": "{minutes, plural, other{Ҳар бири {minutes} дақиқа}}"
 }
