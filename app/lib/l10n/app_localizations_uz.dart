@@ -1238,6 +1238,53 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get qiblaTipInterference =>
       'Magnit shovqinidan saqlanish uchun metall va elektronikadan uzoqlashing.';
+
+  @override
+  String get readingJournalTitle => 'O‘qish kundaligi';
+
+  @override
+  String get readingEmptyTitle => 'O‘qish kundaligini boshlang';
+
+  @override
+  String get readingEmptyBody => 'O‘qishingizni kuzatish uchun kitob qo‘shing.';
+
+  @override
+  String get readingAddBook => 'Kitob qo‘shish';
+
+  @override
+  String get readingBookTitle => 'Kitob nomi';
+
+  @override
+  String get readingTotalPages => 'Jami sahifalar';
+
+  @override
+  String get readingCategory => 'Turkum';
+
+  @override
+  String get readingCategoryIslamic => 'Islomiy';
+
+  @override
+  String get readingCategoryGeneral => 'Umumiy';
+
+  @override
+  String get readingCategoryFiction => 'Badiiy';
+
+  @override
+  String get readingTitleRequired => 'Kitob nomini kiriting';
+
+  @override
+  String get readingPagesInvalid => 'Musbat sahifalar sonini kiriting';
+
+  @override
+  String readingPagesValue(int pages) {
+    return 'Sahifalar: $pages';
+  }
+
+  @override
+  String get readingLoadError => 'O‘qish kundaligini yuklab bo‘lmadi.';
+
+  @override
+  String get readingSaveFailed => 'Kitobni saqlab bo‘lmadi.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2468,4 +2515,51 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get qiblaTipInterference =>
       'Магнит шовқинидан сақланиш учун металл ва электроникадан узоқлашинг.';
+
+  @override
+  String get readingJournalTitle => 'Ўқиш кундалиги';
+
+  @override
+  String get readingEmptyTitle => 'Ўқиш кундалигини бошланг';
+
+  @override
+  String get readingEmptyBody => 'Ўқишингизни кузатиш учун китоб қўшинг.';
+
+  @override
+  String get readingAddBook => 'Китоб қўшиш';
+
+  @override
+  String get readingBookTitle => 'Китоб номи';
+
+  @override
+  String get readingTotalPages => 'Жами саҳифалар';
+
+  @override
+  String get readingCategory => 'Туркум';
+
+  @override
+  String get readingCategoryIslamic => 'Исломий';
+
+  @override
+  String get readingCategoryGeneral => 'Умумий';
+
+  @override
+  String get readingCategoryFiction => 'Бадиий';
+
+  @override
+  String get readingTitleRequired => 'Китоб номини киритинг';
+
+  @override
+  String get readingPagesInvalid => 'Мусбат саҳифалар сонини киритинг';
+
+  @override
+  String readingPagesValue(int pages) {
+    return 'Саҳифалар: $pages';
+  }
+
+  @override
+  String get readingLoadError => 'Ўқиш кундалигини юклаб бўлмади.';
+
+  @override
+  String get readingSaveFailed => 'Китобни сақлаб бўлмади.';
 }

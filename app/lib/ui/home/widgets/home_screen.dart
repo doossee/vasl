@@ -10,6 +10,7 @@ import '../../core/widgets/vasl_card.dart';
 import '../../core/widgets/vasl_ring_art.dart';
 import '../../habits/widgets/habit_calendar_screen.dart';
 import '../../history/widgets/history_screen.dart';
+import '../../reading/widgets/reading_journal_screen.dart';
 import '../view_models/home_view_model.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -26,6 +27,18 @@ class HomeScreen extends ConsumerWidget {
         titleSpacing: VaslSpace.screenEdge,
         title: Text(l10n.appName, style: text.headlineLarge),
         actions: [
+          IconButton(
+            key: const Key('open-reading'),
+            onPressed: () => unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ReadingJournalScreen(),
+                ),
+              ),
+            ),
+            tooltip: l10n.readingJournalTitle,
+            icon: const Icon(Icons.menu_book_outlined),
+          ),
           IconButton(
             key: const Key('open-habits'),
             onPressed: () => unawaited(

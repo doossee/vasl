@@ -342,5 +342,20 @@
   "qiblaInfoTitle": "Подсказки по кибле",
   "qiblaTipFlat": "Держите телефон плашмя, экраном вверх.",
   "qiblaTipLocation": "Обновите подтверждённый город, если вы в пути.",
-  "qiblaTipInterference": "Отойдите от металла и электроники, чтобы избежать магнитных помех."
+  "qiblaTipInterference": "Отойдите от металла и электроники, чтобы избежать магнитных помех.",
+  "readingJournalTitle": "Дневник чтения",
+  "readingEmptyTitle": "Начните дневник чтения",
+  "readingEmptyBody": "Добавьте книгу, чтобы следить за чтением.",
+  "readingAddBook": "Добавить книгу",
+  "readingBookTitle": "Название книги",
+  "readingTotalPages": "Всего страниц",
+  "readingCategory": "Категория",
+  "readingCategoryIslamic": "Исламская",
+  "readingCategoryGeneral": "Общая",
+  "readingCategoryFiction": "Художественная",
+  "readingTitleRequired": "Введите название книги",
+  "readingPagesInvalid": "Введите положительное число страниц",
+  "readingPagesValue": "Страниц: {pages}",
+  "readingLoadError": "Не удалось загрузить дневник чтения.",
+  "readingSaveFailed": "Не удалось сохранить книгу."
 }

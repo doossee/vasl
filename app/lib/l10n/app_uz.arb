@@ -342,5 +342,20 @@
   "qiblaInfoTitle": "Qibla bo‘yicha maslahatlar",
   "qiblaTipFlat": "Telefonni yassi, ekrani yuqoriga qaratib ushlang.",
   "qiblaTipLocation": "Sayohatda bo‘lsangiz, tasdiqlangan shaharni yangilang.",
-  "qiblaTipInterference": "Magnit shovqinidan saqlanish uchun metall va elektronikadan uzoqlashing."
+  "qiblaTipInterference": "Magnit shovqinidan saqlanish uchun metall va elektronikadan uzoqlashing.",
+  "readingJournalTitle": "O‘qish kundaligi",
+  "readingEmptyTitle": "O‘qish kundaligini boshlang",
+  "readingEmptyBody": "O‘qishingizni kuzatish uchun kitob qo‘shing.",
+  "readingAddBook": "Kitob qo‘shish",
+  "readingBookTitle": "Kitob nomi",
+  "readingTotalPages": "Jami sahifalar",
+  "readingCategory": "Turkum",
+  "readingCategoryIslamic": "Islomiy",
+  "readingCategoryGeneral": "Umumiy",
+  "readingCategoryFiction": "Badiiy",
+  "readingTitleRequired": "Kitob nomini kiriting",
+  "readingPagesInvalid": "Musbat sahifalar sonini kiriting",
+  "readingPagesValue": "Sahifalar: {pages}",
+  "readingLoadError": "O‘qish kundaligini yuklab bo‘lmadi.",
+  "readingSaveFailed": "Kitobni saqlab bo‘lmadi."
 }
