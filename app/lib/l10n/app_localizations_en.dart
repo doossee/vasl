@@ -1305,4 +1305,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingSaveFailed => 'Could not save the book.';
+
+  @override
+  String readingPageOfTotal(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String readingProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String readingProgressSpoken(int current, int total, int percent) {
+    return 'Page $current of $total, $percent% complete.';
+  }
+
+  @override
+  String get readingCompleted => 'Completed';
+
+  @override
+  String readingAdvancePages(int pages) {
+    return '+$pages';
+  }
+
+  @override
+  String get readingCorrectPage => 'Current page';
+
+  @override
+  String get readingCorrectSave => 'Save page';
+
+  @override
+  String readingCorrectionInvalid(int total) {
+    return 'Enter a page from 0 to $total';
+  }
+
+  @override
+  String get readingProgressLoadError => 'Could not load the book.';
+
+  @override
+  String get readingProgressSaveFailed => 'Could not save your progress.';
 }

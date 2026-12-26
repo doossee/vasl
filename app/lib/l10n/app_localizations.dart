@@ -2206,6 +2206,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save the book.'**
   String get readingSaveFailed;
+
+  /// Current page and total pages of a book.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String readingPageOfTotal(int current, int total);
+
+  /// Reading completion percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String readingProgressPercent(int percent);
+
+  /// Screen-reader summary of reading progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}, {percent}% complete.'**
+  String readingProgressSpoken(int current, int total, int percent);
+
+  /// No description provided for @readingCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get readingCompleted;
+
+  /// A reading shortcut that advances by a number of pages.
+  ///
+  /// In en, this message translates to:
+  /// **'+{pages}'**
+  String readingAdvancePages(int pages);
+
+  /// No description provided for @readingCorrectPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Current page'**
+  String get readingCorrectPage;
+
+  /// No description provided for @readingCorrectSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save page'**
+  String get readingCorrectSave;
+
+  /// Validation message for a manual page correction outside the book.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a page from 0 to {total}'**
+  String readingCorrectionInvalid(int total);
+
+  /// No description provided for @readingProgressLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the book.'**
+  String get readingProgressLoadError;
+
+  /// No description provided for @readingProgressSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your progress.'**
+  String get readingProgressSaveFailed;
 }
 
 class _AppLocalizationsDelegate

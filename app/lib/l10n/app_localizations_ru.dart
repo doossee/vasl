@@ -1337,4 +1337,44 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readingSaveFailed => 'Не удалось сохранить книгу.';
+
+  @override
+  String readingPageOfTotal(int current, int total) {
+    return 'Страница $current из $total';
+  }
+
+  @override
+  String readingProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String readingProgressSpoken(int current, int total, int percent) {
+    return 'Страница $current из $total, выполнено $percent%.';
+  }
+
+  @override
+  String get readingCompleted => 'Прочитано';
+
+  @override
+  String readingAdvancePages(int pages) {
+    return '+$pages';
+  }
+
+  @override
+  String get readingCorrectPage => 'Текущая страница';
+
+  @override
+  String get readingCorrectSave => 'Сохранить страницу';
+
+  @override
+  String readingCorrectionInvalid(int total) {
+    return 'Введите страницу от 0 до $total';
+  }
+
+  @override
+  String get readingProgressLoadError => 'Не удалось загрузить книгу.';
+
+  @override
+  String get readingProgressSaveFailed => 'Не удалось сохранить прогресс.';
 }

@@ -1285,6 +1285,46 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get readingSaveFailed => 'Kitobni saqlab bo‘lmadi.';
+
+  @override
+  String readingPageOfTotal(int current, int total) {
+    return '$total sahifadan $current-sahifa';
+  }
+
+  @override
+  String readingProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String readingProgressSpoken(int current, int total, int percent) {
+    return '$total sahifadan $current-sahifa, $percent% o‘qilgan.';
+  }
+
+  @override
+  String get readingCompleted => 'O‘qib bo‘lindi';
+
+  @override
+  String readingAdvancePages(int pages) {
+    return '+$pages';
+  }
+
+  @override
+  String get readingCorrectPage => 'Joriy sahifa';
+
+  @override
+  String get readingCorrectSave => 'Sahifani saqlash';
+
+  @override
+  String readingCorrectionInvalid(int total) {
+    return '0 dan $total gacha sahifa kiriting';
+  }
+
+  @override
+  String get readingProgressLoadError => 'Kitobni yuklab bo‘lmadi.';
+
+  @override
+  String get readingProgressSaveFailed => 'O‘qish jarayonini saqlab bo‘lmadi.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2562,4 +2602,44 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get readingSaveFailed => 'Китобни сақлаб бўлмади.';
+
+  @override
+  String readingPageOfTotal(int current, int total) {
+    return '$total саҳифадан $current-саҳифа';
+  }
+
+  @override
+  String readingProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String readingProgressSpoken(int current, int total, int percent) {
+    return '$total саҳифадан $current-саҳифа, $percent% ўқилган.';
+  }
+
+  @override
+  String get readingCompleted => 'Ўқиб бўлинди';
+
+  @override
+  String readingAdvancePages(int pages) {
+    return '+$pages';
+  }
+
+  @override
+  String get readingCorrectPage => 'Жорий саҳифа';
+
+  @override
+  String get readingCorrectSave => 'Саҳифани сақлаш';
+
+  @override
+  String readingCorrectionInvalid(int total) {
+    return '0 дан $total гача саҳифа киритинг';
+  }
+
+  @override
+  String get readingProgressLoadError => 'Китобни юклаб бўлмади.';
+
+  @override
+  String get readingProgressSaveFailed => 'Ўқиш жараёнини сақлаб бўлмади.';
 }
