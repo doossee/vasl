@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/planner_activity.dart';
+import '../../../domain/models/planner_recurrence.dart';
 import '../../../domain/models/prayer_timetable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/theme/vasl_theme.dart';
@@ -17,13 +18,22 @@ class AddPlannerActivityScreen extends ConsumerWidget {
   const AddPlannerActivityScreen({
     super.key,
     this.activity,
+    this.occurrence,
+    this.editScope,
+    this.initialRepeat,
     this.allowPrayer = false,
     this.initialDate,
     this.browsedDay,
     this.quickDraft,
-  }) : assert(activity == null || quickDraft == null);
+  }) : assert(activity == null || quickDraft == null),
+       assert(activity == null || occurrence == null),
+       assert(occurrence == null || editScope != null),
+       assert(occurrence == null || quickDraft == null);
 
   final PlannerActivity? activity;
+  final PlannerOccurrence? occurrence;
+  final PlannerRecurringEditScope? editScope;
+  final PlannerRepeat? initialRepeat;
   final bool allowPrayer;
   final DateTime? initialDate;
   final BrowsedPlannerDay? browsedDay;
@@ -32,8 +42,11 @@ class AddPlannerActivityScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final draftDate = activity?.draft.start.date ?? initialDate;
-    final browsed = activity == null ? browsedDay : null;
+    final draftDate =
+        activity?.draft.start.date ??
+        occurrence?.draft.start.date ??
+        initialDate;
+    final browsed = activity == null && occurrence == null ? browsedDay : null;
     final anchors = browsed == null
         ? null
         : ref.watch(browsedActivityDatesProvider(browsed));
@@ -48,7 +61,9 @@ class AddPlannerActivityScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            activity == null ? l10n.activityAdd : l10n.plannerEditActivity,
+            activity == null && occurrence == null
+                ? l10n.activityAdd
+                : l10n.plannerEditActivity,
             maxLines: 2,
           ),
           toolbarHeight: MediaQuery.textScalerOf(context).scale(kToolbarHeight),
@@ -62,8 +77,14 @@ class AddPlannerActivityScreen extends ConsumerWidget {
                 _ActivityForm(
                   date: date,
                   activity: activity,
+                  occurrence: occurrence,
+                  editScope: editScope,
+                  initialRepeat: initialRepeat,
                   allowPrayer:
-                      allowPrayer || activity != null || quickDraft != null,
+                      allowPrayer ||
+                      activity != null ||
+                      occurrence != null ||
+                      quickDraft != null,
                   browsedDates: anchors?.value,
                   quickDraft: quickDraft,
                 ),
@@ -105,6 +126,9 @@ class _ActivityForm extends ConsumerStatefulWidget {
   const _ActivityForm({
     required this.date,
     required this.activity,
+    required this.occurrence,
+    required this.editScope,
+    required this.initialRepeat,
     required this.allowPrayer,
     required this.browsedDates,
     required this.quickDraft,
@@ -112,6 +136,9 @@ class _ActivityForm extends ConsumerStatefulWidget {
 
   final DateTime date;
   final PlannerActivity? activity;
+  final PlannerOccurrence? occurrence;
+  final PlannerRecurringEditScope? editScope;
+  final PlannerRepeat? initialRepeat;
   final bool allowPrayer;
   final BrowsedPlannerActivityDates? browsedDates;
   final ({String title, PrayerTime prayer})? quickDraft;
@@ -130,17 +157,23 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
   Duration? _offset = Duration.zero;
   bool _relative = false;
   bool _outsideDay = false;
+  PlannerRepeatKind? _repeatKind;
 
   @override
   void initState() {
     super.initState();
-    final draft = widget.activity?.draft;
+    final draft = widget.activity?.draft ?? widget.occurrence?.draft;
     _area = draft?.categoryKey;
     _prayer = switch (draft?.start) {
       PlannerPrayerStart(:final prayer) => prayer,
       _ => widget.quickDraft?.prayer,
     };
     _relative = _prayer != null;
+    _repeatKind =
+        widget.occurrence != null &&
+            widget.editScope != PlannerRecurringEditScope.future
+        ? null
+        : widget.initialRepeat?.kind;
   }
 
   List<DateTime> _candidateDates() {
@@ -183,33 +216,62 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
             ),
           );
     if (!mounted || date == null) return;
-    final saved = await ref
-        .read(addPlannerActivityViewModelProvider.notifier)
-        .save((
-          title: _title,
-          categoryKey: _area!,
-          duration: _duration!,
-          start: _relative
-              ? PlannerPrayerStart(
-                  date: date,
-                  prayer: _prayer!,
-                  offset: _offset!,
-                )
-              : PlannerFixedStart(date: date, minuteOfDay: _start!),
-        ), id: widget.activity?.id);
+    final draft = (
+      title: _title,
+      categoryKey: _area!,
+      duration: _duration!,
+      start: _relative
+          ? PlannerPrayerStart(date: date, prayer: _prayer!, offset: _offset!)
+          : PlannerFixedStart(date: date, minuteOfDay: _start!),
+    );
+    final viewModel = ref.read(addPlannerActivityViewModelProvider.notifier);
+    final occurrence = widget.occurrence;
+    final repeat = _repeat();
+    final bool saved;
+    if (occurrence != null) {
+      final scope = widget.editScope;
+      saved = scope == PlannerRecurringEditScope.future
+          ? await viewModel.editFrom(occurrence.key.seriesId, (
+              activity: draft,
+              repeat: repeat ?? PlannerRepeat.daily,
+            ))
+          : await viewModel.editOccurrence(occurrence.key, draft);
+    } else if (widget.activity != null) {
+      saved = await viewModel.save(draft, id: widget.activity!.id);
+    } else if (repeat == null) {
+      saved = await viewModel.save(draft);
+    } else {
+      saved = await viewModel.saveSeries((activity: draft, repeat: repeat));
+    }
     if (mounted && saved) Navigator.of(context).pop(true);
   }
+
+  PlannerRepeat? _repeat() => switch (_repeatKind) {
+    null => null,
+    PlannerRepeatKind.daily => PlannerRepeat.daily,
+    PlannerRepeatKind.weekdays => PlannerRepeat.weekdays,
+    PlannerRepeatKind.weekly => PlannerRepeat.weekly,
+    PlannerRepeatKind.monthly => PlannerRepeat.monthly,
+    PlannerRepeatKind.custom => null,
+  };
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(addPlannerActivityViewModelProvider);
     final editable = !state.isLoading;
-    final draft = widget.activity?.draft;
+    final draft = widget.activity?.draft ?? widget.occurrence?.draft;
     final initialStart = draft?.start;
     final initialArea = draft?.categoryKey;
     final browsed = widget.browsedDates;
     final candidates = _candidateDates();
+    final showRepeat =
+        (widget.activity == null && widget.occurrence == null) ||
+        (widget.occurrence != null &&
+            widget.editScope == PlannerRecurringEditScope.future);
+    final weeklyLabel = l10n.plannerRepeatWeeklyOn(
+      l10n.plannerWeekdayName('d${widget.date.weekday}'),
+    );
     return Form(
       key: _form,
       child: Column(
@@ -356,6 +418,59 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
             onChanged: editable ? (value) => _area = value : null,
             validator: (value) => value == null ? l10n.activityAreaError : null,
           ),
+          if (showRepeat) ...[
+            const SizedBox(height: VaslSpace.s16),
+            Text(
+              l10n.plannerRepeat,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: VaslSpace.s8),
+            Wrap(
+              spacing: VaslSpace.s8,
+              runSpacing: VaslSpace.s8,
+              children: [
+                if (widget.occurrence == null)
+                  ChoiceChip(
+                    key: const Key('activity-repeat-once'),
+                    label: Text(l10n.plannerRepeatOnce),
+                    selected: _repeatKind == null,
+                    onSelected: editable
+                        ? (_) => setState(() => _repeatKind = null)
+                        : null,
+                  ),
+                ChoiceChip(
+                  key: const Key('activity-repeat-daily'),
+                  label: Text(l10n.plannerRepeatDaily),
+                  selected: _repeatKind == PlannerRepeatKind.daily,
+                  onSelected: editable
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.daily,
+                        )
+                      : null,
+                ),
+                ChoiceChip(
+                  key: const Key('activity-repeat-weekdays'),
+                  label: Text(l10n.plannerRepeatWeekdays),
+                  selected: _repeatKind == PlannerRepeatKind.weekdays,
+                  onSelected: editable
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.weekdays,
+                        )
+                      : null,
+                ),
+                ChoiceChip(
+                  key: const Key('activity-repeat-weekly'),
+                  label: Text(weeklyLabel),
+                  selected: _repeatKind == PlannerRepeatKind.weekly,
+                  onSelected: editable
+                      ? (_) => setState(
+                          () => _repeatKind = PlannerRepeatKind.weekly,
+                        )
+                      : null,
+                ),
+              ],
+            ),
+          ],
           if (state.hasError) ...[
             const SizedBox(height: VaslSpace.s16),
             Semantics(

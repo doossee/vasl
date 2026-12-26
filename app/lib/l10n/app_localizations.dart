@@ -1870,6 +1870,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exact alarms are not allowed, so the wake-up alarm cannot be scheduled.'**
   String get fajrAlarmExactAlarmsBlocked;
+
+  /// Heading of the recurrence control in the activity editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get plannerRepeat;
+
+  /// Recurrence option for a one-off activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get plannerRepeatOnce;
+
+  /// Recurrence option that repeats every day.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get plannerRepeatDaily;
+
+  /// Recurrence option that repeats Monday through Friday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays (Mon–Fri)'**
+  String get plannerRepeatWeekdays;
+
+  /// Recurrence option that repeats on the selected weekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly on {weekday}'**
+  String plannerRepeatWeeklyOn(String weekday);
+
+  /// Title of the dialog that explains edit scope for a recurring activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring activity'**
+  String get plannerEditRecurringTitle;
+
+  /// Explanation shown before choosing the scope of a recurring edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to change. Earlier occurrences stay as they were.'**
+  String get plannerEditRecurringExplain;
+
+  /// Edit scope option that changes only the selected occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'This occurrence only'**
+  String get plannerEditOccurrenceOnly;
+
+  /// Edit scope option that changes the selected occurrence and later ones.
+  ///
+  /// In en, this message translates to:
+  /// **'This and future occurrences'**
+  String get plannerEditOccurrenceAndFuture;
 }
 
 class _AppLocalizationsDelegate

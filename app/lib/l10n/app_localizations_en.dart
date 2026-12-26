@@ -1098,4 +1098,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fajrAlarmExactAlarmsBlocked =>
       'Exact alarms are not allowed, so the wake-up alarm cannot be scheduled.';
+
+  @override
+  String get plannerRepeat => 'Repeat';
+
+  @override
+  String get plannerRepeatOnce => 'Does not repeat';
+
+  @override
+  String get plannerRepeatDaily => 'Daily';
+
+  @override
+  String get plannerRepeatWeekdays => 'Weekdays (Mon–Fri)';
+
+  @override
+  String plannerRepeatWeeklyOn(String weekday) {
+    return 'Weekly on $weekday';
+  }
+
+  @override
+  String get plannerEditRecurringTitle => 'Edit recurring activity';
+
+  @override
+  String get plannerEditRecurringExplain =>
+      'Choose what to change. Earlier occurrences stay as they were.';
+
+  @override
+  String get plannerEditOccurrenceOnly => 'This occurrence only';
+
+  @override
+  String get plannerEditOccurrenceAndFuture => 'This and future occurrences';
 }

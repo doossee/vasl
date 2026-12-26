@@ -11,6 +11,7 @@ import 'package:vasl/domain/models/planner_activity.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
 
 import '../../../../testing/fakes/fake_habit_analytics.dart';
+import '../../../../testing/fakes/fake_planner_recurrence_day.dart';
 import '../../../../testing/fakes/fake_planner_repository.dart';
 import '../../../../testing/fakes/fake_planner_timeline.dart';
 import '../../../../testing/fakes/fake_prayer_location_repository.dart';
@@ -70,6 +71,9 @@ Future<void> _open(
         ),
         plannerTimelineProvider.overrideWithValue(
           timeline ?? LocalPlannerTimeline(activities, prayers, clock: clock),
+        ),
+        plannerRecurrenceDayProvider.overrideWithValue(
+          FakePlannerRecurrenceDay(),
         ),
         clockProvider.overrideWithValue(clock),
         settingsRepositoryProvider.overrideWithValue(

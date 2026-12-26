@@ -301,5 +301,14 @@
   "fajrAlarmNoneForOffset": "Bu vaqt uchun keyingi budilnik yo‘q.",
   "fajrAlarmUnsupported": "Bu qurilmada budilnik qo‘llab-quvvatlanmaydi.",
   "fajrAlarmNotificationsBlocked": "Bildirishnomalarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi.",
-  "fajrAlarmExactAlarmsBlocked": "Aniq signallarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi."
+  "fajrAlarmExactAlarmsBlocked": "Aniq signallarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi.",
+  "plannerRepeat": "Takrorlash",
+  "plannerRepeatOnce": "Takrorlanmaydi",
+  "plannerRepeatDaily": "Har kuni",
+  "plannerRepeatWeekdays": "Ish kunlari (du–ju)",
+  "plannerRepeatWeeklyOn": "Har hafta: {weekday}",
+  "plannerEditRecurringTitle": "Takrorlanuvchi mashg‘ulotni tahrirlash",
+  "plannerEditRecurringExplain": "Nimani o‘zgartirishni tanlang. Avvalgi takrorlar avvalgidek qoladi.",
+  "plannerEditOccurrenceOnly": "Faqat shu takror",
+  "plannerEditOccurrenceAndFuture": "Shu va keyingi takrorlar"
 }

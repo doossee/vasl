@@ -1078,6 +1078,37 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get fajrAlarmExactAlarmsBlocked =>
       'Aniq signallarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi.';
+
+  @override
+  String get plannerRepeat => 'Takrorlash';
+
+  @override
+  String get plannerRepeatOnce => 'Takrorlanmaydi';
+
+  @override
+  String get plannerRepeatDaily => 'Har kuni';
+
+  @override
+  String get plannerRepeatWeekdays => 'Ish kunlari (du–ju)';
+
+  @override
+  String plannerRepeatWeeklyOn(String weekday) {
+    return 'Har hafta: $weekday';
+  }
+
+  @override
+  String get plannerEditRecurringTitle =>
+      'Takrorlanuvchi mashg‘ulotni tahrirlash';
+
+  @override
+  String get plannerEditRecurringExplain =>
+      'Nimani o‘zgartirishni tanlang. Avvalgi takrorlar avvalgidek qoladi.';
+
+  @override
+  String get plannerEditOccurrenceOnly => 'Faqat shu takror';
+
+  @override
+  String get plannerEditOccurrenceAndFuture => 'Shu va keyingi takrorlar';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2150,4 +2181,34 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String get fajrAlarmExactAlarmsBlocked =>
       'Аниқ сигналларга рухсат берилмаган, шунинг учун будильникни режалаштириб бўлмайди.';
+
+  @override
+  String get plannerRepeat => 'Такрорлаш';
+
+  @override
+  String get plannerRepeatOnce => 'Такрорланмайди';
+
+  @override
+  String get plannerRepeatDaily => 'Ҳар куни';
+
+  @override
+  String get plannerRepeatWeekdays => 'Иш кунлари (ду–жу)';
+
+  @override
+  String plannerRepeatWeeklyOn(String weekday) {
+    return 'Ҳар ҳафта: $weekday';
+  }
+
+  @override
+  String get plannerEditRecurringTitle => 'Такрорланувчи машғулотни таҳрирлаш';
+
+  @override
+  String get plannerEditRecurringExplain =>
+      'Нимани ўзгартиришни танланг. Аввалги такрорлар аввалгидек қолади.';
+
+  @override
+  String get plannerEditOccurrenceOnly => 'Фақат шу такрор';
+
+  @override
+  String get plannerEditOccurrenceAndFuture => 'Шу ва кейинги такрорлар';
 }
