@@ -129,13 +129,14 @@ internal object PrayerWidgetViews {
         nowMillis: Long,
         widthDp: Int,
         heightDp: Int,
+        fontScale: Float = 1f,
     ): Map<String, Any?> {
         val widgetKind = when (kind) {
             "next" -> PrayerWidgetKind.NEXT
             "list" -> PrayerWidgetKind.LIST
             else -> throw IllegalArgumentException("Unknown widget kind: $kind")
         }
-        val localized = localizedContext(context, localeTag)
+        val localized = localizedContext(context, localeTag, fontScale)
         val payload = PrayerWidgetSnapshotStore.readPayload(context)
         val views = build(localized, widgetKind, payload, nowMillis)
         val root = views.apply(localized, FrameLayout(localized))
@@ -171,9 +172,14 @@ internal object PrayerWidgetViews {
         )
     }
 
-    private fun localizedContext(context: Context, localeTag: String): Context {
+    private fun localizedContext(
+        context: Context,
+        localeTag: String,
+        fontScale: Float = 1f,
+    ): Context {
         val config = Configuration(context.resources.configuration)
         config.setLocale(Locale.forLanguageTag(localeTag.replace('_', '-')))
+        config.fontScale = fontScale
         return context.createConfigurationContext(config)
     }
 

@@ -19,7 +19,7 @@ abstract class PrayerWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray,
     ) {
         val payload = PrayerWidgetSnapshotStore.readPayload(context)
-        val now = System.currentTimeMillis()
+        val now = PrayerWidgetUpdater.now()
         PrayerWidgetUpdater.scheduleExpiry(context, payload, now)
         val views = PrayerWidgetViews.build(context, kind, payload, now)
         for (id in appWidgetIds) appWidgetManager.updateAppWidget(id, views)
@@ -55,6 +55,15 @@ internal object PrayerWidgetUpdater {
     var scheduledExpiry: Long? = null
         private set
 
+    @Volatile
+    private var testNow: Long? = null
+
+    fun now(): Long = testNow ?: System.currentTimeMillis()
+
+    fun setTestNow(nowMillis: Long?) {
+        testNow = nowMillis
+    }
+
     fun resetForTesting() {
         requestCount = 0
     }
@@ -64,7 +73,7 @@ internal object PrayerWidgetUpdater {
         scheduleExpiry(
             context,
             PrayerWidgetSnapshotStore.readPayload(context),
-            System.currentTimeMillis(),
+            now(),
         )
         val manager = AppWidgetManager.getInstance(context)
         for (provider in listOf(

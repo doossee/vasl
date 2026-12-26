@@ -9,9 +9,9 @@
     android:gravity="center_vertical"
     android:orientation="vertical"
     android:paddingLeft="16dp"
-    android:paddingTop="8dp"
+    android:paddingTop="4dp"
     android:paddingRight="16dp"
-    android:paddingBottom="8dp">
+    android:paddingBottom="4dp">
 
     <LinearLayout
         android:id="@+id/widget_next_header"
@@ -36,7 +36,7 @@
         android:id="@+id/widget_next_body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 

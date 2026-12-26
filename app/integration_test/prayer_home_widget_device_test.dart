@@ -59,17 +59,46 @@ void main() {
     return result!;
   }
 
+  Future<Map<String, Object?>> measure(
+    String kind,
+    String locale,
+    DateTime now,
+    int width,
+    int height, {
+    double fontScale = 1,
+  }) async {
+    final result = await _testChannel.invokeMapMethod<String, Object?>(
+      'measure',
+      {
+        'kind': kind,
+        'locale': locale,
+        'now': now.millisecondsSinceEpoch,
+        'width': width,
+        'height': height,
+        'fontScale': fontScale,
+      },
+    );
+    return result!;
+  }
+
   testWidgets(
     'Android home widgets render states, locales and open the timetable',
     (tester) async {
       final original = await snapshots.read();
-      addTearDown(() => snapshots.publish(original));
+      addTearDown(() async {
+        await _testChannel.invokeMethod<void>('setClock', {'now': null});
+        await snapshots.publish(original);
+      });
       final current = _payload(
         isha: '2026-12-07T13:12:00Z',
         nextAt: '2026-12-07T13:12:00Z',
         validUntil: '2026-12-07T13:12:00Z',
       );
       final noon = DateTime.utc(2026, 12, 7, 12);
+      final expiry = DateTime.utc(2026, 12, 7, 13, 12);
+      await _testChannel.invokeMethod<void>('setClock', {
+        'now': noon.millisecondsSinceEpoch,
+      });
 
       await snapshots.publish(null);
       final unavailable = await describe('next', 'en', noon);
@@ -90,51 +119,13 @@ void main() {
         'Prayer times unavailable. Open Vasl to choose a city.',
       ]);
 
-      final listFit = await _testChannel.invokeMapMethod<String, Object?>(
-        'measure',
-        {
-          'kind': 'list',
-          'locale': 'en',
-          'now': noon.millisecondsSinceEpoch,
-          'width': 250,
-          'height': 180,
-        },
-      );
-      expect(listFit!['clipped'], isFalse);
-
       await _testChannel.invokeMethod<void>('resetUpdateRequests');
       await snapshots.publish(_json(current));
-      expect(await _testChannel.invokeMethod<int>('updateRequests'), 1);
-
-      final realNow = DateTime.now().toUtc();
-      final expiry = realNow.add(const Duration(seconds: 2));
-      await _testChannel.invokeMethod<void>('resetUpdateRequests');
-      await snapshots.publish(
-        _json(
-          _payload(
-            isha: realNow.add(const Duration(hours: 2)).toIso8601String(),
-            nextAt: realNow.add(const Duration(hours: 1)).toIso8601String(),
-            validUntil: expiry.toIso8601String(),
-          ),
-        ),
-      );
       expect(await _testChannel.invokeMethod<int>('updateRequests'), 1);
       expect(
         await _testChannel.invokeMethod<int>('scheduledExpiry'),
         expiry.millisecondsSinceEpoch,
       );
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(seconds: 3)),
-      );
-      await _testChannel.invokeMethod<void>('simulateExpiry');
-      expect(
-        await _testChannel.invokeMethod<int>('updateRequests'),
-        greaterThanOrEqualTo(2),
-      );
-      final expired = await describe('list', 'en', DateTime.now().toUtc());
-      expect(expired['state'], 'stale');
-      expect(await _testChannel.invokeMethod<int>('scheduledExpiry'), isNull);
-      await snapshots.publish(_json(current));
 
       final next = await describe('next', 'en', noon);
       expect(next['state'], 'current');
@@ -144,17 +135,11 @@ void main() {
         'Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable.',
       );
       expect(next['clickable'], isTrue);
-      final compact = await _testChannel.invokeMapMethod<String, Object?>(
-        'measure',
-        {
-          'kind': 'next',
-          'locale': 'en',
-          'now': noon.millisecondsSinceEpoch,
-          'width': 180,
-          'height': 70,
-        },
+      expect((await measure('next', 'en', noon, 180, 70))['clipped'], isFalse);
+      expect(
+        (await measure('next', 'en', noon, 267, 104, fontScale: 2))['clipped'],
+        isFalse,
       );
-      expect(compact!['clipped'], isFalse);
 
       final list = await describe('list', 'en', noon);
       expect(list['state'], 'current');
@@ -176,6 +161,11 @@ void main() {
       expect(
         list['contentDescription'],
         'Prayer times for Tashkent. Next prayer Isha at 18:12. Open prayer timetable.',
+      );
+      expect((await measure('list', 'en', noon, 250, 250))['clipped'], isFalse);
+      expect(
+        (await measure('list', 'en', noon, 360, 458, fontScale: 2))['clipped'],
+        isFalse,
       );
 
       final beforeExpiry = await describe(
@@ -225,6 +215,32 @@ void main() {
         'Isha',
         '18:12',
       ]);
+      expect(
+        (await measure('list', 'en', expiry, 250, 250))['clipped'],
+        isFalse,
+      );
+      expect(
+        (await measure(
+          'list',
+          'en',
+          expiry,
+          360,
+          458,
+          fontScale: 2,
+        ))['clipped'],
+        isFalse,
+      );
+
+      await _testChannel.invokeMethod<void>('resetUpdateRequests');
+      await _testChannel.invokeMethod<void>('setClock', {
+        'now': expiry.millisecondsSinceEpoch,
+      });
+      await _testChannel.invokeMethod<void>('simulateExpiry');
+      expect(await _testChannel.invokeMethod<int>('updateRequests'), 1);
+      expect(await _testChannel.invokeMethod<int>('scheduledExpiry'), isNull);
+      await _testChannel.invokeMethod<void>('setClock', {
+        'now': noon.millisecondsSinceEpoch,
+      });
 
       await snapshots.publish(
         _json(

@@ -20,9 +20,16 @@ internal class WidgetTestBridge(private val activity: Activity) {
                     val now = requireNotNull(call.argument<Number>("now")).toLong()
                     val width = requireNotNull(call.argument<Number>("width")).toInt()
                     val height = requireNotNull(call.argument<Number>("height")).toInt()
+                    val fontScale = call.argument<Number>("fontScale")?.toFloat() ?: 1f
                     result.success(
-                        PrayerWidgetViews.measure(activity, kind, locale, now, width, height),
+                        PrayerWidgetViews.measure(
+                            activity, kind, locale, now, width, height, fontScale,
+                        ),
                     )
+                }
+                "setClock" -> {
+                    PrayerWidgetUpdater.setTestNow(call.argument<Number>("now")?.toLong())
+                    result.success(null)
                 }
                 "tapDestination" -> result.success(
                     WidgetNavigation.destination(WidgetNavigation.intent(activity)),

@@ -11,7 +11,7 @@ The app publishes the confirmed city's timetable and next prayer to `vasl_prayer
 5. Change the calculation method or city in the app, or let the app refresh after Isha. The widgets redraw with the new city, time or next Fajr from the replacement snapshot. Publishing the snapshot also schedules a native expiry update at `validUntil`, so the widget turns stale even while the app is inactive.
 6. Tap either widget. The app opens on the **Prayer** tab, both from a cold launch and from another tab in the running app.
 7. Screen readers announce the root content description, for example **Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable.** and **Prayer times for Tashkent. Next prayer Isha at 18:12. Open prayer timetable.** Stale and unavailable descriptions keep the timetable action.
-8. Switch the system language to each of `en`, `ru`, `uz` and `uz_Cyrl`: labels, prayer names, guidance and descriptions are localized. Both light and dark system themes use the Vasl palette.
+8. Switch the system language to each of `en`, `ru`, `uz` and `uz_Cyrl`: labels, prayer names, guidance and descriptions are localized. Both light and dark system themes use the Vasl palette. The next-prayer widget fits one cell at 180 x 70 dp, and the list widget advertises a 250 dp minimum height (four cells) and is measured for current and stale states at 1x and 2x font scale.
 
 ## Automated verification
 
@@ -24,7 +24,7 @@ flutter test
 flutter test -d <android-device-id> integration_test/prayer_home_widget_device_test.dart
 ```
 
-The device integration test publishes fixture snapshots through the real Android snapshot store, asserts the presenter and inflated RemoteViews texts, content descriptions, clickability, compact layout fit, update requests, scheduled expiry, all four locales, stale and unavailable boundaries, and the widget-to-app timetable channel. The screenshots for the PR are stored on the `evidence/64-home-screen-widgets` branch.
+The device integration test publishes fixture snapshots through the real Android snapshot store, asserts the presenter and inflated RemoteViews texts, content descriptions, clickability, compact and large-text layout fit, update requests, scheduled expiry with an injected native test clock, all four locales, stale and unavailable boundaries, and the widget-to-app timetable channel. The screenshots for the PR are stored on the `evidence/64-home-screen-widgets` branch.
 
 ## Scope note
 
