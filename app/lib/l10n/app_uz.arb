@@ -283,5 +283,21 @@
   "habitAnalysisOther": "Boshqa sohalardagi vaqt",
   "habitAnalysisMinutes": "{value} daq",
   "habitAnalysisLessThan": "{duration}dan kam",
-  "habitAnalysisValueLabel": "{area}, {duration}"
+  "habitAnalysisValueLabel": "{area}, {duration}",
+  "fajrAlarmTitle": "Bomdod budilnigi",
+  "fajrAlarmEnable": "Budilnik",
+  "fajrAlarmLoading": "Budilnik yuklanmoqda…",
+  "fajrAlarmLoadError": "Budilnikni yuklab bo‘lmadi.",
+  "fajrAlarmSaving": "Budilnik saqlanmoqda…",
+  "fajrAlarmSaveError": "Budilnikni saqlab bo‘lmadi.",
+  "fajrAlarmRetrySave": "Budilnikni saqlashni qayta urinish",
+  "fajrAlarmNext": "Keyingi budilnik",
+  "fajrAlarmOffset": "Bomdoddan keyingi vaqt",
+  "fajrAlarmOffsetAtFajr": "Bomdod vaqtida",
+  "fajrAlarmOffsetMinutes": "Bomdoddan {minutes} daqiqa keyin",
+  "fajrAlarmTodayWindow": "{minutes, plural, =0{Bugun faqat Bomdod vaqtida.} other{Bugun Bomdoddan keyin ko‘pi bilan {minutes} daqiqa.}}",
+  "fajrAlarmNoneForOffset": "Bu vaqt uchun keyingi budilnik yo‘q.",
+  "fajrAlarmUnsupported": "Bu qurilmada budilnik qo‘llab-quvvatlanmaydi.",
+  "fajrAlarmNotificationsBlocked": "Bildirishnomalarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi.",
+  "fajrAlarmExactAlarmsBlocked": "Aniq signallarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi."
 }

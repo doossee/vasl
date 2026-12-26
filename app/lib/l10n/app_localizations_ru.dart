@@ -1046,4 +1046,77 @@ class AppLocalizationsRu extends AppLocalizations {
   String habitAnalysisValueLabel(String area, String duration) {
     return '$area, $duration';
   }
+
+  @override
+  String get fajrAlarmTitle => 'Будильник на Фаджр';
+
+  @override
+  String get fajrAlarmEnable => 'Будильник';
+
+  @override
+  String get fajrAlarmLoading => 'Загрузка будильника…';
+
+  @override
+  String get fajrAlarmLoadError => 'Не удалось загрузить будильник.';
+
+  @override
+  String get fajrAlarmSaving => 'Сохранение будильника…';
+
+  @override
+  String get fajrAlarmSaveError => 'Не удалось сохранить будильник.';
+
+  @override
+  String get fajrAlarmRetrySave => 'Повторить сохранение будильника';
+
+  @override
+  String get fajrAlarmNext => 'Следующий будильник';
+
+  @override
+  String get fajrAlarmOffset => 'Время после Фаджра';
+
+  @override
+  String get fajrAlarmOffsetAtFajr => 'В момент Фаджра';
+
+  @override
+  String fajrAlarmOffsetMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes минуты после Фаджра',
+      many: '$minutes минут после Фаджра',
+      few: '$minutes минуты после Фаджра',
+      one: '1 минуту после Фаджра',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fajrAlarmTodayWindow(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Сегодня можно до $minutes минуты после Фаджра.',
+      many: 'Сегодня можно до $minutes минут после Фаджра.',
+      few: 'Сегодня можно до $minutes минут после Фаджра.',
+      one: 'Сегодня можно до 1 минуты после Фаджра.',
+      zero: 'Сегодня можно только в момент Фаджра.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fajrAlarmNoneForOffset =>
+      'Нет ближайшего будильника для этой задержки.';
+
+  @override
+  String get fajrAlarmUnsupported =>
+      'Будильник не поддерживается на этом устройстве.';
+
+  @override
+  String get fajrAlarmNotificationsBlocked =>
+      'Уведомления не разрешены, поэтому будильник нельзя запланировать.';
+
+  @override
+  String get fajrAlarmExactAlarmsBlocked =>
+      'Точные будильники не разрешены, поэтому будильник нельзя запланировать.';
 }

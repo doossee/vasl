@@ -711,5 +711,79 @@
         "type": "String"
       }
     }
+  },
+  "fajrAlarmTitle": "Fajr alarm",
+  "@fajrAlarmTitle": {
+    "description": "Title of the Fajr wake-up alarm screen and its Prayer entry button."
+  },
+  "fajrAlarmEnable": "Wake-up alarm",
+  "@fajrAlarmEnable": {
+    "description": "Switch that enables or disables the Fajr wake-up alarm."
+  },
+  "fajrAlarmLoading": "Loading the wake-up alarm…",
+  "@fajrAlarmLoading": {
+    "description": "Loading state of the Fajr wake-up alarm screen."
+  },
+  "fajrAlarmLoadError": "Could not load the wake-up alarm.",
+  "@fajrAlarmLoadError": {
+    "description": "Error shown when the Fajr wake-up alarm state cannot be loaded."
+  },
+  "fajrAlarmSaving": "Saving wake-up alarm…",
+  "@fajrAlarmSaving": {
+    "description": "Shown while saving the Fajr wake-up alarm preference."
+  },
+  "fajrAlarmSaveError": "Could not save the wake-up alarm.",
+  "@fajrAlarmSaveError": {
+    "description": "Error shown when saving the Fajr wake-up alarm fails."
+  },
+  "fajrAlarmRetrySave": "Retry saving the wake-up alarm",
+  "@fajrAlarmRetrySave": {
+    "description": "Accessible label for retrying the Fajr wake-up alarm save."
+  },
+  "fajrAlarmNext": "Next alarm",
+  "@fajrAlarmNext": {
+    "description": "Heading of the upcoming Fajr wake-up alarm preview."
+  },
+  "fajrAlarmOffset": "Time after Fajr",
+  "@fajrAlarmOffset": {
+    "description": "Label of the wake-up alarm offset control."
+  },
+  "fajrAlarmOffsetAtFajr": "At Fajr",
+  "@fajrAlarmOffsetAtFajr": {
+    "description": "Offset value when the alarm rings at Fajr."
+  },
+  "fajrAlarmOffsetMinutes": "{minutes, plural, one{1 minute after Fajr} other{{minutes} minutes after Fajr}}",
+  "@fajrAlarmOffsetMinutes": {
+    "description": "Wake-up alarm offset after Fajr.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "fajrAlarmTodayWindow": "{minutes, plural, =0{Today's window: Fajr only.} one{Today's window: up to 1 minute after Fajr.} other{Today's window: up to {minutes} minutes after Fajr.}}",
+  "@fajrAlarmTodayWindow": {
+    "description": "Largest wake-up alarm offset allowed by today's Fajr window.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "fajrAlarmNoneForOffset": "No upcoming alarm for this offset.",
+  "@fajrAlarmNoneForOffset": {
+    "description": "Shown when no upcoming date fits the saved wake-up offset."
+  },
+  "fajrAlarmUnsupported": "Wake-up alarm is not supported on this device.",
+  "@fajrAlarmUnsupported": {
+    "description": "Shown when the platform cannot schedule the wake-up alarm."
+  },
+  "fajrAlarmNotificationsBlocked": "Notifications are not allowed, so the wake-up alarm cannot be scheduled.",
+  "@fajrAlarmNotificationsBlocked": {
+    "description": "Shown when notification permission blocks the wake-up alarm."
+  },
+  "fajrAlarmExactAlarmsBlocked": "Exact alarms are not allowed, so the wake-up alarm cannot be scheduled.",
+  "@fajrAlarmExactAlarmsBlocked": {
+    "description": "Shown when Android exact alarm access blocks the wake-up alarm."
   }
 }

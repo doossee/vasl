@@ -1010,6 +1010,67 @@ class AppLocalizationsUz extends AppLocalizations {
   String habitAnalysisValueLabel(String area, String duration) {
     return '$area, $duration';
   }
+
+  @override
+  String get fajrAlarmTitle => 'Bomdod budilnigi';
+
+  @override
+  String get fajrAlarmEnable => 'Budilnik';
+
+  @override
+  String get fajrAlarmLoading => 'Budilnik yuklanmoqda…';
+
+  @override
+  String get fajrAlarmLoadError => 'Budilnikni yuklab bo‘lmadi.';
+
+  @override
+  String get fajrAlarmSaving => 'Budilnik saqlanmoqda…';
+
+  @override
+  String get fajrAlarmSaveError => 'Budilnikni saqlab bo‘lmadi.';
+
+  @override
+  String get fajrAlarmRetrySave => 'Budilnikni saqlashni qayta urinish';
+
+  @override
+  String get fajrAlarmNext => 'Keyingi budilnik';
+
+  @override
+  String get fajrAlarmOffset => 'Bomdoddan keyingi vaqt';
+
+  @override
+  String get fajrAlarmOffsetAtFajr => 'Bomdod vaqtida';
+
+  @override
+  String fajrAlarmOffsetMinutes(int minutes) {
+    return 'Bomdoddan $minutes daqiqa keyin';
+  }
+
+  @override
+  String fajrAlarmTodayWindow(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Bugun Bomdoddan keyin ko‘pi bilan $minutes daqiqa.',
+      zero: 'Bugun faqat Bomdod vaqtida.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fajrAlarmNoneForOffset => 'Bu vaqt uchun keyingi budilnik yo‘q.';
+
+  @override
+  String get fajrAlarmUnsupported =>
+      'Bu qurilmada budilnik qo‘llab-quvvatlanmaydi.';
+
+  @override
+  String get fajrAlarmNotificationsBlocked =>
+      'Bildirishnomalarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi.';
+
+  @override
+  String get fajrAlarmExactAlarmsBlocked =>
+      'Aniq signallarga ruxsat berilmagan, shuning uchun budilnikni rejalashtirib bo‘lmaydi.';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2014,4 +2075,65 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   String habitAnalysisValueLabel(String area, String duration) {
     return '$area, $duration';
   }
+
+  @override
+  String get fajrAlarmTitle => 'Бомдод будильниги';
+
+  @override
+  String get fajrAlarmEnable => 'Будильник';
+
+  @override
+  String get fajrAlarmLoading => 'Будильник юкланмоқда…';
+
+  @override
+  String get fajrAlarmLoadError => 'Будильникни юклаб бўлмади.';
+
+  @override
+  String get fajrAlarmSaving => 'Будильник сақланмоқда…';
+
+  @override
+  String get fajrAlarmSaveError => 'Будильникни сақлаб бўлмади.';
+
+  @override
+  String get fajrAlarmRetrySave => 'Будильникни сақлашни қайта уриниш';
+
+  @override
+  String get fajrAlarmNext => 'Кейинги будильник';
+
+  @override
+  String get fajrAlarmOffset => 'Бомдоддан кейинги вақт';
+
+  @override
+  String get fajrAlarmOffsetAtFajr => 'Бомдод вақтида';
+
+  @override
+  String fajrAlarmOffsetMinutes(int minutes) {
+    return 'Бомдоддан $minutes дақиқа кейин';
+  }
+
+  @override
+  String fajrAlarmTodayWindow(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Бугун Бомдоддан кейин кўпи билан $minutes дақиқа.',
+      zero: 'Бугун фақат Бомдод вақтида.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fajrAlarmNoneForOffset => 'Бу вақт учун кейинги будильник йўқ.';
+
+  @override
+  String get fajrAlarmUnsupported =>
+      'Бу қурилмада будильник қўллаб-қувватланмайди.';
+
+  @override
+  String get fajrAlarmNotificationsBlocked =>
+      'Билдиришномаларга рухсат берилмаган, шунинг учун будильникни режалаштириб бўлмайди.';
+
+  @override
+  String get fajrAlarmExactAlarmsBlocked =>
+      'Аниқ сигналларга рухсат берилмаган, шунинг учун будильникни режалаштириб бўлмайди.';
 }
