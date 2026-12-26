@@ -294,10 +294,15 @@ class _PrayerJournalRowState extends State<_PrayerJournalRow> {
       ),
     );
     if (!mounted) return;
-    _focus.requestFocus();
-    if (selected != null) {
-      await widget.onSelect(prayer, selected);
+    if (selected == null) {
+      _focus.requestFocus();
+      return;
     }
+    await widget.onSelect(prayer, selected);
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _focus.requestFocus();
+    });
   }
 
   @override

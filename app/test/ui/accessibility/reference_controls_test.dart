@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +9,7 @@ import 'package:vasl/config/dependencies.dart';
 import 'package:vasl/data/repositories/settings_repository.dart';
 import 'package:vasl/data/services/planner_timeline_local.dart';
 import 'package:vasl/domain/models/planner_activity.dart';
+import 'package:vasl/domain/models/prayer_journal.dart';
 import 'package:vasl/domain/models/prayer_timetable.dart';
 import 'package:vasl/l10n/app_localizations.dart';
 
@@ -21,6 +24,22 @@ import '../../../testing/fakes/fake_settings_repository.dart';
 import '../../../testing/fakes/fake_zikr_repository.dart';
 import '../../data/repositories/prayer_location_repository_contract.dart'
     show tashkent;
+
+class _GatedJournal extends FakePrayerJournalRepository {
+  _GatedJournal({required super.clock, required super.timetable});
+
+  Completer<void>? gate;
+
+  @override
+  Future<void> savePrayer(
+    DateTime day,
+    PrayerTime prayer,
+    PrayerMark? mark,
+  ) async {
+    await gate?.future;
+    await super.savePrayer(day, prayer, mark);
+  }
+}
 
 PrayerTimetable _timetable(DateTime date) => PrayerTimetable(
   city: tashkent,
@@ -206,7 +225,7 @@ void main() {
   testWidgets('Prayer journal date navigation and mark dialog return focus', (
     tester,
   ) async {
-    final journal = FakePrayerJournalRepository(
+    final journal = _GatedJournal(
       clock: () => DateTime.utc(2026, 12, 7, 14),
       timetable: FakePrayerRepository(
         (_, _) => _timetable(DateTime.utc(2026, 12, 7)),
@@ -223,7 +242,11 @@ void main() {
     expect(find.text('Monday, December 7, 2026'), findsOneWidget);
 
     await _press(tester, find.byKey(const Key('prayer-journal-fajr')));
+    journal.gate = Completer<void>();
     await _press(tester, find.text('Missed'));
+    await tester.pump();
+    journal.gate!.complete();
+    await tester.pumpAndSettle();
     final rowButton = tester.widget<OutlinedButton>(
       find.descendant(
         of: find.byKey(const Key('prayer-journal-fajr')),
