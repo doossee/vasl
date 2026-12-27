@@ -18,4 +18,15 @@
     <string name="widget_unavailable_description">Prayer times unavailable. Open prayer timetable.</string>
     <string name="widget_no_upcoming_description">No upcoming prayer today in %1$s. Open prayer timetable.</string>
     <string name="widget_list_no_upcoming_description">Prayer times for %1$s. No upcoming prayer today. Open prayer timetable.</string>
+    <string name="countdown_channel_name">Prayer countdown</string>
+    <string name="countdown_channel_description">Shows the next prayer and a live countdown on the lock screen.</string>
+    <string name="countdown_title_next">Next prayer: %1$s</string>
+    <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_text_fallback">%1$s left</string>
+    <string name="countdown_remaining">Time remaining</string>
+    <string name="countdown_remaining_spoken">Time remaining: %1$s</string>
+    <string name="countdown_stale_title">Prayer times are out of date</string>
+    <string name="countdown_stale_text">Open Vasl to refresh.</string>
+    <string name="countdown_unavailable_title">Prayer times unavailable</string>
+    <string name="countdown_unavailable_text">Open Vasl to choose a city.</string>
 </resources>

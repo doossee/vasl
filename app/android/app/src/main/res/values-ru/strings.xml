@@ -18,4 +18,15 @@
     <string name="widget_unavailable_description">Расписание намазов недоступно. Открыть расписание намазов.</string>
     <string name="widget_no_upcoming_description">Сегодня в %1$s намазов больше нет. Открыть расписание намазов.</string>
     <string name="widget_list_no_upcoming_description">Расписание намазов для %1$s. Сегодня намазов больше нет. Открыть расписание намазов.</string>
+    <string name="countdown_channel_name">Обратный отсчёт намаза</string>
+    <string name="countdown_channel_description">Показывает следующий намаз и обратный отсчёт на экране блокировки.</string>
+    <string name="countdown_title_next">Следующий намаз: %1$s</string>
+    <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_text_fallback">осталось %1$s</string>
+    <string name="countdown_remaining">Осталось времени</string>
+    <string name="countdown_remaining_spoken">Осталось времени: %1$s</string>
+    <string name="countdown_stale_title">Расписание намазов устарело</string>
+    <string name="countdown_stale_text">Откройте Vasl, чтобы обновить.</string>
+    <string name="countdown_unavailable_title">Расписание намазов недоступно</string>
+    <string name="countdown_unavailable_text">Откройте Vasl, чтобы выбрать город.</string>
 </resources>

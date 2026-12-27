@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/countdown_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/vasl_space_s16"
+    android:paddingTop="@dimen/vasl_space_s8"
+    android:paddingRight="@dimen/vasl_space_s16"
+    android:paddingBottom="@dimen/vasl_space_s8">
+
+    <TextView
+        android:id="@+id/countdown_title"
+        style="@style/VaslNotificationTitle" />
+
+    <TextView
+        android:id="@+id/countdown_text"
+        style="@style/VaslNotificationText"
+        android:layout_marginTop="@dimen/vasl_space_s4" />
+
+    <Chronometer
+        android:id="@+id/countdown_chronometer"
+        style="@style/VaslNotificationChronometer"
+        android:layout_marginTop="@dimen/vasl_space_s4" />
+
+    <TextView
+        android:id="@+id/countdown_fallback"
+        style="@style/VaslNotificationFallback"
+        android:layout_marginTop="@dimen/vasl_space_s4"
+        android:visibility="gone" />
+</LinearLayout>

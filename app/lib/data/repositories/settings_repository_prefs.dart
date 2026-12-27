@@ -1,6 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'settings_repository.dart';
+
+const _prayerCountdownChannel = MethodChannel('uz.vasl.app/prayer_countdown');
 
 class SettingsRepositoryPrefs implements SettingsRepository {
   static const _themeModeKey = 'settings.themeMode';
@@ -24,6 +27,12 @@ class SettingsRepositoryPrefs implements SettingsRepository {
       await prefs.remove(_localeTagKey);
     } else {
       await prefs.setString(_localeTagKey, localeTag);
+    }
+    try {
+      await _prayerCountdownChannel.invokeMethod<void>('refresh');
+    } on MissingPluginException {
+      // The countdown notification is Android-only; tests and other platforms
+      // have no native handler.
     }
   }
 }

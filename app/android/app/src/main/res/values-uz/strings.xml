@@ -18,4 +18,15 @@
     <string name="widget_unavailable_description">Namoz vaqtlari mavjud emas. Namoz jadvalini ochish.</string>
     <string name="widget_no_upcoming_description">%1$s shahrida bugun boshqa namoz yo‘q. Namoz jadvalini ochish.</string>
     <string name="widget_list_no_upcoming_description">%1$s shahri uchun namoz vaqtlari. Bugun boshqa namoz yo‘q. Namoz jadvalini ochish.</string>
+    <string name="countdown_channel_name">Namoz sanoqchasi</string>
+    <string name="countdown_channel_description">Qulflangan ekranda keyingi namoz va qolgan vaqtni ko‘rsatadi.</string>
+    <string name="countdown_title_next">Keyingi namoz: %1$s</string>
+    <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_text_fallback">%1$s qoldi</string>
+    <string name="countdown_remaining">Qolgan vaqt</string>
+    <string name="countdown_remaining_spoken">Qolgan vaqt: %1$s</string>
+    <string name="countdown_stale_title">Namoz vaqtlari eskirgan</string>
+    <string name="countdown_stale_text">Yangilash uchun Vasl ilovasini oching.</string>
+    <string name="countdown_unavailable_title">Namoz vaqtlari mavjud emas</string>
+    <string name="countdown_unavailable_text">Shaharni tanlash uchun Vasl ilovasini oching.</string>
 </resources>

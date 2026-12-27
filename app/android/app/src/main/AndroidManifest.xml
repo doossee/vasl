@@ -32,6 +32,13 @@
         </activity>
         <receiver android:name=".PrayerReminderReceiver" android:exported="false" />
         <receiver android:name=".PrayerWidgetExpiryReceiver" android:exported="false" />
+        <receiver android:name=".PrayerCountdownClockReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+        </receiver>
         <receiver
             android:name=".PrayerWidgetNextProvider"
             android:exported="true"

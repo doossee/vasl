@@ -25,6 +25,12 @@ internal class PrayerWidgetSnapshotStore(private val context: Context) {
                     )
                     PrayerWidgetUpdater.updateAll(context)
                 }
+                PrayerWidgetUpdater.scheduleExpiry(
+                    context,
+                    value,
+                    PrayerWidgetUpdater.now(),
+                )
+                PrayerCountdownNotifier.update(context)
                 result.success(null)
             }
             else -> result.notImplemented()
