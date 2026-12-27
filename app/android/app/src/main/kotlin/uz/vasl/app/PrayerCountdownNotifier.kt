@@ -40,6 +40,18 @@ internal object PrayerCountdownNotifier {
         return context.createConfigurationContext(config)
     }
 
+    fun fallbackText(
+        context: Context,
+        remainingMillis: Long?,
+        live: Boolean,
+    ): String? {
+        if (remainingMillis == null || remainingMillis <= 0 || live) return null
+        return context.getString(
+            R.string.countdown_text_fallback,
+            formatRemaining(remainingMillis),
+        )
+    }
+
     fun update(context: Context): Boolean {
         val localized = localizedContext(context)
         val manager = context.getSystemService(NotificationManager::class.java)
@@ -54,14 +66,7 @@ internal object PrayerCountdownNotifier {
         val live = remaining != null &&
             remaining > 0 &&
             PrayerWidgetUpdater.canSchedulePreciseExpiry(context)
-        val text = if (remaining != null && remaining > 0 && !live) {
-            localized.getString(
-                R.string.countdown_text_fallback,
-                formatRemaining(remaining),
-            )
-        } else {
-            content.text
-        }
+        val fallback = fallbackText(localized, remaining, live)
         val expanded = RemoteViews(context.packageName, R.layout.notification_countdown)
         bind(
             expanded,
@@ -69,10 +74,11 @@ internal object PrayerCountdownNotifier {
             R.id.countdown_text,
             R.id.countdown_root,
             R.id.countdown_chronometer,
+            R.id.countdown_fallback,
             content,
-            text,
             live,
             remaining,
+            fallback,
         )
         val compact = RemoteViews(context.packageName, R.layout.notification_countdown_compact)
         bind(
@@ -81,10 +87,11 @@ internal object PrayerCountdownNotifier {
             R.id.countdown_compact_text,
             R.id.countdown_compact_root,
             R.id.countdown_compact_chronometer,
+            R.id.countdown_compact_fallback,
             content,
-            text,
             live,
             remaining,
+            fallback,
         )
         val builder = if (Build.VERSION.SDK_INT >= 26) {
             Notification.Builder(context, CHANNEL_ID)
@@ -94,7 +101,7 @@ internal object PrayerCountdownNotifier {
         builder
             .setSmallIcon(R.drawable.ic_stat_countdown)
             .setContentTitle(content.title)
-            .setContentText(text)
+            .setContentText(content.text)
             .setContentIntent(WidgetNavigation.pendingIntent(context))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -116,13 +123,14 @@ internal object PrayerCountdownNotifier {
         textId: Int,
         rootId: Int,
         chronometerId: Int,
+        fallbackId: Int,
         content: PrayerCountdownContent,
-        text: String,
         live: Boolean,
         remaining: Long?,
+        fallback: String?,
     ) {
         views.setTextViewText(titleId, content.title)
-        views.setTextViewText(textId, text)
+        views.setTextViewText(textId, content.text)
         views.setContentDescription(rootId, content.contentDescription)
         if (live && remaining != null) {
             views.setViewVisibility(chronometerId, View.VISIBLE)
@@ -134,8 +142,15 @@ internal object PrayerCountdownNotifier {
                 null,
                 true,
             )
+            views.setViewVisibility(fallbackId, View.GONE)
         } else {
             views.setViewVisibility(chronometerId, View.GONE)
+            if (fallback != null) {
+                views.setTextViewText(fallbackId, fallback)
+                views.setViewVisibility(fallbackId, View.VISIBLE)
+            } else {
+                views.setViewVisibility(fallbackId, View.GONE)
+            }
         }
     }
 

@@ -4,21 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingLeft="16dp"
-    android:paddingTop="4dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="4dp">
+    android:paddingLeft="@dimen/vasl_space_s16"
+    android:paddingTop="@dimen/vasl_space_s4"
+    android:paddingRight="@dimen/vasl_space_s16"
+    android:paddingBottom="@dimen/vasl_space_s4">
 
     <TextView
         android:id="@+id/countdown_compact_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:fontFamily="sans-serif-medium"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textColor="@color/vasl_widget_text"
-        android:textSize="13sp" />
+        style="@style/VaslNotificationCompactTitle" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -28,24 +21,16 @@
 
         <TextView
             android:id="@+id/countdown_compact_text"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:textColor="@color/vasl_widget_muted"
-            android:textSize="12sp" />
+            style="@style/VaslNotificationCompactText" />
 
         <Chronometer
             android:id="@+id/countdown_compact_chronometer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:fontFamily="sans-serif-light"
-            android:format="%s"
-            android:textColor="@color/vasl_widget_text"
-            android:textSize="18sp" />
+            style="@style/VaslNotificationCompactChronometer" />
+
+        <TextView
+            android:id="@+id/countdown_compact_fallback"
+            style="@style/VaslNotificationCompactFallback"
+            android:layout_marginStart="@dimen/vasl_space_s8"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

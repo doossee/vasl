@@ -4,37 +4,28 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingLeft="16dp"
-    android:paddingTop="8dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="8dp">
+    android:paddingLeft="@dimen/vasl_space_s16"
+    android:paddingTop="@dimen/vasl_space_s8"
+    android:paddingRight="@dimen/vasl_space_s16"
+    android:paddingBottom="@dimen/vasl_space_s8">
 
     <TextView
         android:id="@+id/countdown_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
-        android:includeFontPadding="false"
-        android:textColor="@color/vasl_widget_text"
-        android:textSize="16sp" />
+        style="@style/VaslNotificationTitle" />
 
     <TextView
         android:id="@+id/countdown_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:fontFamily="sans-serif"
-        android:includeFontPadding="false"
-        android:textColor="@color/vasl_widget_muted"
-        android:textSize="14sp" />
+        style="@style/VaslNotificationText"
+        android:layout_marginTop="@dimen/vasl_space_s4" />
 
     <Chronometer
         android:id="@+id/countdown_chronometer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:fontFamily="sans-serif-light"
-        android:format="%s"
-        android:textColor="@color/vasl_widget_text"
-        android:textSize="24sp" />
+        style="@style/VaslNotificationChronometer"
+        android:layout_marginTop="@dimen/vasl_space_s4" />
+
+    <TextView
+        android:id="@+id/countdown_fallback"
+        style="@style/VaslNotificationFallback"
+        android:layout_marginTop="@dimen/vasl_space_s4"
+        android:visibility="gone" />
 </LinearLayout>

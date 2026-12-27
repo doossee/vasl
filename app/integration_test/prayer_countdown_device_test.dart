@@ -92,6 +92,11 @@ void main() {
     );
     expect(next['chronometerDescription'], 'Time remaining');
     expect(next['liveCountdown'], canScheduleExact);
+    if (canScheduleExact) {
+      expect(next['fallbackText'], isNull);
+    } else {
+      expect(next['fallbackText'], '1:12:00 left');
+    }
 
     await _countdownChannel.invokeMethod<void>('setStoredLocale', {
       'locale': 'ru',
@@ -168,10 +173,7 @@ void main() {
     if (canNotify) {
       expect(active!['exists'], isTrue);
       expect(active['title'], 'Next prayer: Isha');
-      expect(
-        active['text'],
-        canScheduleExact ? 'Tashkent · 18:12' : '1:12:00 left',
-      );
+      expect(active['text'], 'Tashkent · 18:12');
       expect(active['ongoing'], isTrue);
       expect(active['visibility'], 1);
       expect(active['channelId'], 'vasl_prayer_countdown');

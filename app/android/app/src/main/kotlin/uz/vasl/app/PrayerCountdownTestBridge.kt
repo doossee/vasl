@@ -77,6 +77,7 @@ internal class PrayerCountdownTestBridge(private val activity: Activity) {
             "contentDescription" to content.contentDescription,
             "chronometerDescription" to content.chronometerDescription,
             "liveCountdown" to live,
+            "fallbackText" to PrayerCountdownNotifier.fallbackText(context, remaining, live),
         )
     }
 

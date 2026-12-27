@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="vasl_space_s4">4dp</dimen>
+    <dimen name="vasl_space_s8">8dp</dimen>
+    <dimen name="vasl_space_s12">12dp</dimen>
+    <dimen name="vasl_space_s16">16dp</dimen>
+    <dimen name="vasl_space_s24">24dp</dimen>
+    <dimen name="vasl_text_caption">14sp</dimen>
+    <dimen name="vasl_text_body">16sp</dimen>
+    <dimen name="vasl_text_chronometer">16sp</dimen>
+    <dimen name="vasl_text_chronometer_compact">16sp</dimen>
+    <dimen name="vasl_text_title">16sp</dimen>
+    <dimen name="vasl_text_title_compact">14sp</dimen>
+</resources>
