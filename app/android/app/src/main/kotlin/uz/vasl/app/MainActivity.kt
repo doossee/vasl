@@ -170,7 +170,7 @@ class MainActivity : FlutterActivity() {
     override fun onResume() {
         super.onResume()
         compass?.resume()
-        PrayerCountdownNotifier.update(this)
+        PrayerWidgetUpdater.updateAll(this)
     }
 
     override fun onPause() {

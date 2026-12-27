@@ -18,4 +18,4 @@ Issue #65 needs a glanceable live countdown on the lock screen. Android has no l
 
 ## Impact
 
-Frontend issue #65 consumes the existing `vasl_prayer_widget` snapshot and `WidgetNavigation`. iOS WidgetKit/ActivityKit lock-screen surfaces remain a recorded iPhone/macOS check (see `docs/testing/lock-screen-countdown.md`). No new dependency or asset is needed.
+Frontend issue #65 consumes the existing `vasl_prayer_widget` snapshot and `WidgetNavigation`. iOS WidgetKit/ActivityKit lock-screen surfaces remain a recorded iPhone/macOS check (see `docs/testing/lock-screen-countdown.md`). No new package or recording is needed; the notification uses one small vector status icon `app/android/app/src/main/res/drawable/ic_stat_countdown.xml` listed in the design.
