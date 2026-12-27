@@ -22,6 +22,7 @@
     <string name="countdown_channel_description">Shows the next prayer and a live countdown on the lock screen.</string>
     <string name="countdown_title_next">Next prayer: %1$s</string>
     <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_text_fallback">%1$s left</string>
     <string name="countdown_remaining">Time remaining</string>
     <string name="countdown_stale_title">Prayer times are out of date</string>
     <string name="countdown_stale_text">Open Vasl to refresh.</string>

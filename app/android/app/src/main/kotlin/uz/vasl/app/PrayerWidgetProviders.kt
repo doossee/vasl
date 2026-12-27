@@ -91,6 +91,11 @@ internal object PrayerWidgetUpdater {
         }
     }
 
+    fun canSchedulePreciseExpiry(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < 31) return true
+        return context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
+    }
+
     fun scheduleExpiry(context: Context, payload: String?, nowMillis: Long) {
         val alarms = context.getSystemService(AlarmManager::class.java)
         val pending = expiryIntent(context)
@@ -100,7 +105,7 @@ internal object PrayerWidgetUpdater {
         if (validUntil <= nowMillis) return
         scheduledExpiry = validUntil
         try {
-            if (Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()) {
+            if (canSchedulePreciseExpiry(context)) {
                 alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, validUntil, pending)
             } else {
                 alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, validUntil, pending)

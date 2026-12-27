@@ -22,6 +22,7 @@
     <string name="countdown_channel_description">Qulflangan ekranda keyingi namoz va qolgan vaqtni ko‘rsatadi.</string>
     <string name="countdown_title_next">Keyingi namoz: %1$s</string>
     <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_text_fallback">%1$s qoldi</string>
     <string name="countdown_remaining">Qolgan vaqt</string>
     <string name="countdown_stale_title">Namoz vaqtlari eskirgan</string>
     <string name="countdown_stale_text">Yangilash uchun Vasl ilovasini oching.</string>

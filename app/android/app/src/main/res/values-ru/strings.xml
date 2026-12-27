@@ -22,6 +22,7 @@
     <string name="countdown_channel_description">Показывает следующий намаз и обратный отсчёт на экране блокировки.</string>
     <string name="countdown_title_next">Следующий намаз: %1$s</string>
     <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_text_fallback">осталось %1$s</string>
     <string name="countdown_remaining">Осталось времени</string>
     <string name="countdown_stale_title">Расписание намазов устарело</string>
     <string name="countdown_stale_text">Откройте Vasl, чтобы обновить.</string>

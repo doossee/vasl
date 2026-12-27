@@ -6,14 +6,18 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.os.Build
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
+import java.util.Locale
 
 internal object PrayerCountdownNotifier {
     const val CHANNEL_ID = "vasl_prayer_countdown"
     const val NOTIFICATION_ID = 6501
+    private const val FLUTTER_PREFS = "FlutterSharedPreferences"
+    private const val LOCALE_KEY = "flutter.settings.localeTag"
 
     fun canNotify(context: Context): Boolean {
         if (
@@ -27,32 +31,61 @@ internal object PrayerCountdownNotifier {
             .areNotificationsEnabled()
     }
 
+    fun localizedContext(context: Context): Context {
+        val tag = context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)
+            .getString(LOCALE_KEY, null)
+        if (tag.isNullOrEmpty()) return context
+        val config = Configuration(context.resources.configuration)
+        config.setLocale(Locale.forLanguageTag(tag.replace('_', '-')))
+        return context.createConfigurationContext(config)
+    }
+
     fun update(context: Context): Boolean {
+        val localized = localizedContext(context)
         val manager = context.getSystemService(NotificationManager::class.java)
-        ensureChannel(context, manager)
+        ensureChannel(localized, manager)
         if (!canNotify(context)) return false
-        val content = PrayerCountdownPresenter.current(context)
-        val views = RemoteViews(context.packageName, R.layout.notification_countdown)
-        views.setTextViewText(R.id.countdown_title, content.title)
-        views.setTextViewText(R.id.countdown_text, content.text)
-        views.setContentDescription(R.id.countdown_root, content.contentDescription)
+        val content = PrayerCountdownPresenter.present(
+            localized,
+            PrayerWidgetSnapshotStore.readPayload(context),
+            PrayerWidgetUpdater.now(),
+        )
         val remaining = content.remainingMillis
-        if (remaining != null && remaining > 0) {
-            views.setViewVisibility(R.id.countdown_chronometer, View.VISIBLE)
-            views.setContentDescription(
-                R.id.countdown_chronometer,
-                content.chronometerDescription,
-            )
-            views.setChronometerCountDown(R.id.countdown_chronometer, true)
-            views.setChronometer(
-                R.id.countdown_chronometer,
-                SystemClock.elapsedRealtime() + remaining,
-                null,
-                true,
+        val live = remaining != null &&
+            remaining > 0 &&
+            PrayerWidgetUpdater.canSchedulePreciseExpiry(context)
+        val text = if (remaining != null && remaining > 0 && !live) {
+            localized.getString(
+                R.string.countdown_text_fallback,
+                formatRemaining(remaining),
             )
         } else {
-            views.setViewVisibility(R.id.countdown_chronometer, View.GONE)
+            content.text
         }
+        val expanded = RemoteViews(context.packageName, R.layout.notification_countdown)
+        bind(
+            expanded,
+            R.id.countdown_title,
+            R.id.countdown_text,
+            R.id.countdown_root,
+            R.id.countdown_chronometer,
+            content,
+            text,
+            live,
+            remaining,
+        )
+        val compact = RemoteViews(context.packageName, R.layout.notification_countdown_compact)
+        bind(
+            compact,
+            R.id.countdown_compact_title,
+            R.id.countdown_compact_text,
+            R.id.countdown_compact_root,
+            R.id.countdown_compact_chronometer,
+            content,
+            text,
+            live,
+            remaining,
+        )
         val builder = if (Build.VERSION.SDK_INT >= 26) {
             Notification.Builder(context, CHANNEL_ID)
         } else {
@@ -61,20 +94,61 @@ internal object PrayerCountdownNotifier {
         builder
             .setSmallIcon(R.drawable.ic_stat_countdown)
             .setContentTitle(content.title)
-            .setContentText(content.text)
+            .setContentText(text)
             .setContentIntent(WidgetNavigation.pendingIntent(context))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setCategory(Notification.CATEGORY_EVENT)
-            .setCustomContentView(views)
-            .setCustomBigContentView(views)
+            .setCustomContentView(compact)
+            .setCustomBigContentView(expanded)
             .setDefaults(0)
             .setSound(null)
             .setVibrate(null)
         manager.notify(NOTIFICATION_ID, builder.build())
         return true
+    }
+
+    private fun bind(
+        views: RemoteViews,
+        titleId: Int,
+        textId: Int,
+        rootId: Int,
+        chronometerId: Int,
+        content: PrayerCountdownContent,
+        text: String,
+        live: Boolean,
+        remaining: Long?,
+    ) {
+        views.setTextViewText(titleId, content.title)
+        views.setTextViewText(textId, text)
+        views.setContentDescription(rootId, content.contentDescription)
+        if (live && remaining != null) {
+            views.setViewVisibility(chronometerId, View.VISIBLE)
+            views.setContentDescription(chronometerId, content.chronometerDescription)
+            views.setChronometerCountDown(chronometerId, true)
+            views.setChronometer(
+                chronometerId,
+                SystemClock.elapsedRealtime() + remaining,
+                null,
+                true,
+            )
+        } else {
+            views.setViewVisibility(chronometerId, View.GONE)
+        }
+    }
+
+    private fun formatRemaining(millis: Long): String {
+        val totalSeconds = (millis + 999) / 1000
+        val hours = totalSeconds / 3600
+        val minutes = (totalSeconds % 3600) / 60
+        val seconds = totalSeconds % 60
+        return if (hours > 0) {
+            String.format(Locale.US, "%d:%02d:%02d", hours, minutes, seconds)
+        } else {
+            String.format(Locale.US, "%d:%02d", minutes, seconds)
+        }
     }
 
     fun cancel(context: Context) {
@@ -87,7 +161,6 @@ internal object PrayerCountdownNotifier {
         manager: NotificationManager,
     ) {
         if (Build.VERSION.SDK_INT < 26) return
-        if (manager.getNotificationChannel(CHANNEL_ID) != null) return
         val channel = NotificationChannel(
             CHANNEL_ID,
             context.getString(R.string.countdown_channel_name),

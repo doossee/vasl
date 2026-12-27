@@ -3,6 +3,7 @@ package uz.vasl.app
 import android.app.Activity
 import android.app.Notification
 import android.app.NotificationManager
+import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import io.flutter.plugin.common.MethodCall
@@ -19,23 +20,31 @@ internal class PrayerCountdownTestBridge(private val activity: Activity) {
                     val config = Configuration(activity.resources.configuration)
                     config.setLocale(Locale.forLanguageTag(locale.replace('_', '-')))
                     val localized = activity.createConfigurationContext(config)
-                    val payload = PrayerWidgetSnapshotStore.readPayload(activity)
-                    val content = PrayerCountdownPresenter.present(localized, payload, now)
+                    result.success(describe(localized, now))
+                }
+                "describeStored" -> {
+                    val now = requireNotNull(call.argument<Number>("now")).toLong()
                     result.success(
-                        mapOf(
-                            "state" to content.state.wireName,
-                            "title" to content.title,
-                            "text" to content.text,
-                            "remainingMillis" to content.remainingMillis,
-                            "contentDescription" to content.contentDescription,
-                            "chronometerDescription" to content.chronometerDescription,
-                        ),
+                        describe(PrayerCountdownNotifier.localizedContext(activity), now),
                     )
                 }
+                "setStoredLocale" -> {
+                    val tag = call.argument<String>("locale")
+                    val prefs = activity.getSharedPreferences(
+                        "FlutterSharedPreferences",
+                        Context.MODE_PRIVATE,
+                    )
+                    val editor = prefs.edit()
+                    if (tag == null) editor.remove("flutter.settings.localeTag")
+                    else editor.putString("flutter.settings.localeTag", tag)
+                    result.success(editor.commit())
+                }
+                "canScheduleExact" -> result.success(
+                    PrayerWidgetUpdater.canSchedulePreciseExpiry(activity),
+                )
                 "update" -> {
                     PrayerCountdownNotifier.cancel(activity)
-                    val posted = PrayerCountdownNotifier.update(activity)
-                    result.success(posted)
+                    result.success(PrayerCountdownNotifier.update(activity))
                 }
                 "cancel" -> {
                     PrayerCountdownNotifier.cancel(activity)
@@ -51,6 +60,24 @@ internal class PrayerCountdownTestBridge(private val activity: Activity) {
         } catch (error: RuntimeException) {
             result.error("prayer_countdown_test", error.message, null)
         }
+    }
+
+    private fun describe(context: Context, now: Long): Map<String, Any?> {
+        val payload = PrayerWidgetSnapshotStore.readPayload(activity)
+        val content = PrayerCountdownPresenter.present(context, payload, now)
+        val remaining = content.remainingMillis
+        val live = remaining != null &&
+            remaining > 0 &&
+            PrayerWidgetUpdater.canSchedulePreciseExpiry(activity)
+        return mapOf(
+            "state" to content.state.wireName,
+            "title" to content.title,
+            "text" to content.text,
+            "remainingMillis" to content.remainingMillis,
+            "contentDescription" to content.contentDescription,
+            "chronometerDescription" to content.chronometerDescription,
+            "liveCountdown" to live,
+        )
     }
 
     private fun activeNotification(): Map<String, Any?> {

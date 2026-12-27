@@ -12,6 +12,8 @@ Android has no lock-screen app widgets. The Android surface is an ongoing, silen
 | Updates | Publishing a replacement snapshot (for example Isha 13:17 UTC) updates the text to **Tashkent · 18:17**; after Isha the refreshed snapshot shows **Next prayer: Fajr** / **Tashkent · 06:06**. App resume, snapshot publish and the native expiry alarm all refresh the notification. |
 | Localization | `en`, `ru`, `uz` and `uz_Cyrl` titles, text, channel name and remaining-time description are localized. |
 | Permission | Posting is skipped when notifications are disabled or Android 13+ notification permission is not granted; resuming after permission is granted posts it. |
+| Layouts | The collapsed custom view is a compact two-line layout (13sp title and a 12sp text/18sp Chronometer row under 48dp) so the countdown stays visible; the expanded view uses the larger 16sp/14sp/24sp layout. |
+| Language and precision | The notification resolves the saved app language (`flutter.settings.localeTag`) and refreshes when the language setting changes. When Android 12+ exact-alarm access is unavailable, it avoids a live Chronometer and shows the static remaining time instead so a delayed expiry cannot show a negative countdown. |
 
 ## Automated verification
 
@@ -21,7 +23,7 @@ From `app/`:
 flutter test -d <android-emulator-id> integration_test/prayer_countdown_device_test.dart
 ```
 
-The Android integration test publishes fixture snapshots through the real snapshot store, advances the native test clock, asserts current/stale/unavailable states, remaining milliseconds, all four locales, the timetable destination and (when notification permission is granted) active notification properties.
+The Android integration test publishes fixture snapshots through the real snapshot store, advances the native test clock, asserts current/stale/unavailable states, remaining milliseconds, all four locales, saved-locale resolution, live-countdown precision capability, the timetable destination and (when notification permission is granted) active notification properties.
 
 On the Android 16 `flutter_api_36` emulator the integration test passed (`+1: All tests passed!`) and `dumpsys notification` showed id `6501`, channel `vasl_prayer_countdown`, `ONGOING_EVENT|ONLY_ALERT_ONCE`, `vis=PUBLIC`, `sound=null`, title **Next prayer: Isha**, text **Tashkent · 09:42**. The shade screenshot on `evidence/65-lock-screen-countdown` shows the unavailable state rendered by the real app.
 

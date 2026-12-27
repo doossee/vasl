@@ -55,9 +55,14 @@ void main() {
     final original = await snapshots.read();
     addTearDown(() async {
       await _countdownChannel.invokeMethod<void>('cancel');
+      await _countdownChannel.invokeMethod<void>('setStoredLocale', {
+        'locale': null,
+      });
       await _widgetChannel.invokeMethod<void>('setClock', {'now': null});
       await snapshots.publish(original);
     });
+    final canScheduleExact =
+        await _countdownChannel.invokeMethod<bool>('canScheduleExact') ?? false;
     final noon = DateTime.utc(2026, 12, 7, 12);
     final expiry = DateTime.utc(2026, 12, 7, 13, 12);
     await _widgetChannel.invokeMethod<void>('setClock', {
@@ -86,6 +91,24 @@ void main() {
       'Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable.',
     );
     expect(next['chronometerDescription'], 'Time remaining');
+    expect(next['liveCountdown'], canScheduleExact);
+
+    await _countdownChannel.invokeMethod<void>('setStoredLocale', {
+      'locale': 'ru',
+    });
+    final storedRu = await _countdownChannel.invokeMapMethod<String, Object?>(
+      'describeStored',
+      {'now': noon.millisecondsSinceEpoch},
+    );
+    expect(storedRu!['title'], 'Следующий намаз: Иша');
+    await _countdownChannel.invokeMethod<void>('setStoredLocale', {
+      'locale': null,
+    });
+    final storedDefault = await _countdownChannel
+        .invokeMapMethod<String, Object?>('describeStored', {
+          'now': noon.millisecondsSinceEpoch,
+        });
+    expect(storedDefault!['title'], 'Next prayer: Isha');
 
     final stale = await describe('en', expiry);
     expect(stale['state'], 'stale');
@@ -145,7 +168,10 @@ void main() {
     if (canNotify) {
       expect(active!['exists'], isTrue);
       expect(active['title'], 'Next prayer: Isha');
-      expect(active['text'], 'Tashkent · 18:12');
+      expect(
+        active['text'],
+        canScheduleExact ? 'Tashkent · 18:12' : '1:12:00 left',
+      );
       expect(active['ongoing'], isTrue);
       expect(active['visibility'], 1);
       expect(active['channelId'], 'vasl_prayer_countdown');

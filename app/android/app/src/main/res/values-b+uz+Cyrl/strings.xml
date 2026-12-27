@@ -22,6 +22,7 @@
     <string name="countdown_channel_description">Қулфланган экранда кейинги намоз ва қолган вақтни кўрсатади.</string>
     <string name="countdown_title_next">Кейинги намоз: %1$s</string>
     <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_text_fallback">%1$s қолди</string>
     <string name="countdown_remaining">Қолган вақт</string>
     <string name="countdown_stale_title">Намоз вақтлари эскирган</string>
     <string name="countdown_stale_text">Янгилаш учун Vasl иловасини очинг.</string>
