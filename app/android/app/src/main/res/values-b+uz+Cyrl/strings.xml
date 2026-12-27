@@ -24,6 +24,7 @@
     <string name="countdown_text_next">%1$s · %2$s</string>
     <string name="countdown_text_fallback">%1$s қолди</string>
     <string name="countdown_remaining">Қолган вақт</string>
+    <string name="countdown_remaining_spoken">Қолган вақт: %1$s</string>
     <string name="countdown_stale_title">Намоз вақтлари эскирган</string>
     <string name="countdown_stale_text">Янгилаш учун Vasl иловасини очинг.</string>
     <string name="countdown_unavailable_title">Намоз вақтлари мавжуд эмас</string>

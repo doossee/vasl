@@ -52,6 +52,24 @@ internal object PrayerCountdownNotifier {
         )
     }
 
+    fun accessibleDescription(
+        context: Context,
+        content: PrayerCountdownContent,
+        remainingMillis: Long?,
+        live: Boolean,
+        fallback: String?,
+    ): String {
+        val extra = when {
+            live && remainingMillis != null -> context.getString(
+                R.string.countdown_remaining_spoken,
+                formatRemaining(remainingMillis),
+            )
+            fallback != null -> fallback
+            else -> null
+        }
+        return if (extra == null) content.contentDescription else "${content.contentDescription} $extra"
+    }
+
     fun update(context: Context): Boolean {
         val localized = localizedContext(context)
         val manager = context.getSystemService(NotificationManager::class.java)
@@ -67,6 +85,7 @@ internal object PrayerCountdownNotifier {
             remaining > 0 &&
             PrayerWidgetUpdater.canSchedulePreciseExpiry(context)
         val fallback = fallbackText(localized, remaining, live)
+        val description = accessibleDescription(localized, content, remaining, live, fallback)
         val expanded = RemoteViews(context.packageName, R.layout.notification_countdown)
         bind(
             expanded,
@@ -76,6 +95,7 @@ internal object PrayerCountdownNotifier {
             R.id.countdown_chronometer,
             R.id.countdown_fallback,
             content,
+            description,
             live,
             remaining,
             fallback,
@@ -89,6 +109,7 @@ internal object PrayerCountdownNotifier {
             R.id.countdown_compact_chronometer,
             R.id.countdown_compact_fallback,
             content,
+            description,
             live,
             remaining,
             fallback,
@@ -125,16 +146,16 @@ internal object PrayerCountdownNotifier {
         chronometerId: Int,
         fallbackId: Int,
         content: PrayerCountdownContent,
+        description: String,
         live: Boolean,
         remaining: Long?,
         fallback: String?,
     ) {
         views.setTextViewText(titleId, content.title)
         views.setTextViewText(textId, content.text)
-        views.setContentDescription(rootId, content.contentDescription)
+        views.setContentDescription(rootId, description)
         if (live && remaining != null) {
             views.setViewVisibility(chronometerId, View.VISIBLE)
-            views.setContentDescription(chronometerId, content.chronometerDescription)
             views.setChronometerCountDown(chronometerId, true)
             views.setChronometer(
                 chronometerId,

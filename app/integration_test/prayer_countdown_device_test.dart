@@ -86,16 +86,22 @@ void main() {
     expect(next['title'], 'Next prayer: Isha');
     expect(next['text'], 'Tashkent · 18:12');
     expect(next['remainingMillis'], 72 * 60 * 1000);
-    expect(
-      next['contentDescription'],
-      'Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable.',
-    );
     expect(next['chronometerDescription'], 'Time remaining');
     expect(next['liveCountdown'], canScheduleExact);
     if (canScheduleExact) {
       expect(next['fallbackText'], isNull);
+      expect(
+        next['contentDescription'],
+        'Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable. '
+        'Time remaining: 1:12:00',
+      );
     } else {
       expect(next['fallbackText'], '1:12:00 left');
+      expect(
+        next['contentDescription'],
+        'Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable. '
+        '1:12:00 left',
+      );
     }
 
     await _countdownChannel.invokeMethod<void>('setStoredLocale', {

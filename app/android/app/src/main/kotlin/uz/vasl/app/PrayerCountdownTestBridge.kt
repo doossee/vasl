@@ -69,15 +69,22 @@ internal class PrayerCountdownTestBridge(private val activity: Activity) {
         val live = remaining != null &&
             remaining > 0 &&
             PrayerWidgetUpdater.canSchedulePreciseExpiry(activity)
+        val fallback = PrayerCountdownNotifier.fallbackText(context, remaining, live)
         return mapOf(
             "state" to content.state.wireName,
             "title" to content.title,
             "text" to content.text,
             "remainingMillis" to content.remainingMillis,
-            "contentDescription" to content.contentDescription,
+            "contentDescription" to PrayerCountdownNotifier.accessibleDescription(
+                context,
+                content,
+                remaining,
+                live,
+                fallback,
+            ),
             "chronometerDescription" to content.chronometerDescription,
             "liveCountdown" to live,
-            "fallbackText" to PrayerCountdownNotifier.fallbackText(context, remaining, live),
+            "fallbackText" to fallback,
         )
     }
 

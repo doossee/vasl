@@ -24,6 +24,7 @@
     <string name="countdown_text_next">%1$s · %2$s</string>
     <string name="countdown_text_fallback">%1$s left</string>
     <string name="countdown_remaining">Time remaining</string>
+    <string name="countdown_remaining_spoken">Time remaining: %1$s</string>
     <string name="countdown_stale_title">Prayer times are out of date</string>
     <string name="countdown_stale_text">Open Vasl to refresh.</string>
     <string name="countdown_unavailable_title">Prayer times unavailable</string>

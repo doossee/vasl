@@ -24,6 +24,7 @@
     <string name="countdown_text_next">%1$s · %2$s</string>
     <string name="countdown_text_fallback">осталось %1$s</string>
     <string name="countdown_remaining">Осталось времени</string>
+    <string name="countdown_remaining_spoken">Осталось времени: %1$s</string>
     <string name="countdown_stale_title">Расписание намазов устарело</string>
     <string name="countdown_stale_text">Откройте Vasl, чтобы обновить.</string>
     <string name="countdown_unavailable_title">Расписание намазов недоступно</string>
