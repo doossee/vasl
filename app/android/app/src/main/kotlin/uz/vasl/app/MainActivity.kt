@@ -19,6 +19,7 @@ class MainActivity : FlutterActivity() {
     private lateinit var widgetSnapshotChannel: MethodChannel
     private lateinit var widgetLaunchChannel: MethodChannel
     private var widgetTestChannel: MethodChannel? = null
+    private var countdownTestChannel: MethodChannel? = null
     private var pendingWidgetDestination: String? = null
 
     private val clockChanges = object : BroadcastReceiver() {
@@ -66,6 +67,11 @@ class MainActivity : FlutterActivity() {
                 flutterEngine.dartExecutor.binaryMessenger,
                 "uz.vasl.app/prayer_widget_test",
             ).also { it.setMethodCallHandler(bridge::handle) }
+            val countdownBridge = PrayerCountdownTestBridge(this)
+            countdownTestChannel = MethodChannel(
+                flutterEngine.dartExecutor.binaryMessenger,
+                "uz.vasl.app/prayer_countdown_test",
+            ).also { it.setMethodCallHandler(countdownBridge::handle) }
         }
         val alarms = PrayerReminderAlarms(this)
         reminderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "uz.vasl.app/prayer_reminders")
@@ -128,6 +134,8 @@ class MainActivity : FlutterActivity() {
         widgetLaunchChannel.setMethodCallHandler(null)
         widgetTestChannel?.setMethodCallHandler(null)
         widgetTestChannel = null
+        countdownTestChannel?.setMethodCallHandler(null)
+        countdownTestChannel = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
@@ -146,6 +154,7 @@ class MainActivity : FlutterActivity() {
     override fun onResume() {
         super.onResume()
         compass?.resume()
+        PrayerCountdownNotifier.update(this)
     }
 
     override fun onPause() {

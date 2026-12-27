@@ -75,6 +75,7 @@ internal object PrayerWidgetUpdater {
             PrayerWidgetSnapshotStore.readPayload(context),
             now(),
         )
+        PrayerCountdownNotifier.update(context)
         val manager = AppWidgetManager.getInstance(context)
         for (provider in listOf(
             PrayerWidgetNextProvider::class.java,

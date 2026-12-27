@@ -1,19 +1,41 @@
-# Lock screen and live countdown surface inventory (#65)
+# Verify the lock-screen prayer countdown (#65)
 
-Issue #65 depends on the snapshot contract from #79, which is merged on `master` (`PrayerWidgetSnapshots`, `FakePrayerWidgetSnapshots`, the Android `vasl_prayer_widget` store and the `timetable` destination). This inventory records which platform surfaces can be implemented and verified before choosing the presentation.
+Android has no lock-screen app widgets. The Android surface is an ongoing, silent, public notification on channel `vasl_prayer_countdown` (id `6501`) driven by the published `vasl_prayer_widget` snapshot. Tapping it opens the Prayer timetable through `WidgetNavigation`.
 
-## Android
+## Android check
 
-- Native lock-screen app widgets were removed after Android 5.0 (API 21); the launcher widget path from #64 cannot be placed on the lock screen.
-- The Android 16 emulator (`vasl_frontend_verify_20261222`) supports promoted ongoing notifications (Live Updates) and lock-screen notifications. A countdown presentation would be an ongoing/Live Update notification backed by the published snapshot, showing the next prayer countdown, rollover, stale/unavailable states and opening the Prayer timetable on tap. It needs notification permission handling and Android 16 emulator verification.
-- The #79 snapshot publisher is Android-only and already refreshes on city/settings changes and at the next prayer or city midnight while active; #64 added a native expiry alarm for inactive redraws.
+| State | What to check |
+|---|---|
+| Current | With the 2026-12-07 Tashkent snapshot (next Isha at 13:12 UTC), the notification shows **Next prayer: Isha**, **Tashkent · 18:12**, a live Chronometer starting at 1:12:00 and content description **Next prayer: Isha at 18:12 in Tashkent. Open prayer timetable.** It is ongoing, silent, public on the lock screen and opens the timetable when tapped. |
+| Stale | At 13:12 UTC the notification shows **Prayer times are out of date** / **Open Vasl to refresh.** and hides the Chronometer. |
+| Unavailable | With no snapshot or an unknown version, it shows **Prayer times unavailable** / **Open Vasl to choose a city.** |
+| Updates | Publishing a replacement snapshot (for example Isha 13:17 UTC) updates the text to **Tashkent · 18:17**; after Isha the refreshed snapshot shows **Next prayer: Fajr** / **Tashkent · 06:06**. App resume, snapshot publish and the native expiry alarm all refresh the notification. |
+| Localization | `en`, `ru`, `uz` and `uz_Cyrl` titles, text, channel name and remaining-time description are localized. |
+| Permission | Posting is skipped when notifications are disabled or Android 13+ notification permission is not granted; resuming after permission is granted posts it. |
 
-## iOS
+## Automated verification
 
-- Lock-screen widgets use WidgetKit accessory families (iOS 16+) and live countdowns use ActivityKit Live Activities (iOS 16.1+).
-- Both require a new WidgetKit/ActivityKit extension target, App Group container setup and shared snapshot publication; #79 explicitly left App Group setup to follow-up surface verification.
-- Building and verifying these requires macOS with Xcode and an iPhone or iOS simulator. This Windows host has neither Xcode nor an iPhone, so this surface is blocked on platform tooling and device verification.
+From `app/`:
 
-## Decision needed
+```sh
+flutter test -d <android-emulator-id> integration_test/prayer_countdown_device_test.dart
+```
 
-Should #65 implement the Android ongoing/Live Update notification countdown against the published snapshot and leave iOS WidgetKit/Live Activities as a blocked iPhone/macOS verification item, or wait for iOS/macOS surface approval? The branch is preserved with this inventory while the decision is pending; the issue remains open.
+The Android integration test publishes fixture snapshots through the real snapshot store, advances the native test clock, asserts current/stale/unavailable states, remaining milliseconds, all four locales, the timetable destination and (when notification permission is granted) active notification properties.
+
+On the Android 16 `flutter_api_36` emulator the integration test passed (`+1: All tests passed!`) and `dumpsys notification` showed id `6501`, channel `vasl_prayer_countdown`, `ONGOING_EVENT|ONLY_ALERT_ONCE`, `vis=PUBLIC`, `sound=null`, title **Next prayer: Isha**, text **Tashkent · 09:42**. The shade screenshot on `evidence/65-lock-screen-countdown` shows the unavailable state rendered by the real app.
+
+## iPhone/iOS check
+
+iOS lock-screen widgets (WidgetKit) and Live Activities (ActivityKit) need an App Group container, extension targets, macOS/Xcode and an iPhone/simulator. That check is not available on this Windows host: **then test** on an iPhone/macOS host when available. The Android countdown is implemented and verified here.
+
+## Test-first record
+
+The countdown integration test was written before the native presenter and notifier; before implementation the debug channel and notification code were absent. After implementation the focused Android test passes and the emulator notification check succeeded.
+
+## Verification record
+
+```text
+Android emulator integration test: +1: All tests passed!
+Strict OpenSpec: Totals: 26 passed, 0 failed (26 items)
+```

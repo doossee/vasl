@@ -18,4 +18,13 @@
     <string name="widget_unavailable_description">Намоз вақтлари мавжуд эмас. Намоз жадвалини очиш.</string>
     <string name="widget_no_upcoming_description">%1$s шаҳрида бугун бошқа намоз йўқ. Намоз жадвалини очиш.</string>
     <string name="widget_list_no_upcoming_description">%1$s шаҳри учун намоз вақтлари. Бугун бошқа намоз йўқ. Намоз жадвалини очиш.</string>
+    <string name="countdown_channel_name">Намоз саноқчаси</string>
+    <string name="countdown_channel_description">Қулфланган экранда кейинги намоз ва қолган вақтни кўрсатади.</string>
+    <string name="countdown_title_next">Кейинги намоз: %1$s</string>
+    <string name="countdown_text_next">%1$s · %2$s</string>
+    <string name="countdown_remaining">Қолган вақт</string>
+    <string name="countdown_stale_title">Намоз вақтлари эскирган</string>
+    <string name="countdown_stale_text">Янгилаш учун Vasl иловасини очинг.</string>
+    <string name="countdown_unavailable_title">Намоз вақтлари мавжуд эмас</string>
+    <string name="countdown_unavailable_text">Шаҳарни танлаш учун Vasl иловасини очинг.</string>
 </resources>
