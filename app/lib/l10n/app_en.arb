@@ -54,6 +54,10 @@
   "@phrase": {
     "description": "Label of the phrase field in the custom zikr form."
   },
+  "arabicName": "Arabic name",
+  "@arabicName": {
+    "description": "Optional label of the Arabic name field in the custom zikr form."
+  },
   "target": "Target",
   "@target": {
     "description": "Label of the target field in the custom zikr form."

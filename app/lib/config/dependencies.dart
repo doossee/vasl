@@ -61,6 +61,10 @@ const _browserDevelopment = kIsWeb && kDebugMode;
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
+final sharedPreferencesProvider = Provider<SharedPreferencesAsync>(
+  (ref) => SharedPreferencesAsync(),
+);
+
 final qiblaProvider = Provider<Qibla>((ref) {
   final loadCity = ref.watch(prayerLocationRepositoryProvider).loadSelectedCity;
   final clock = ref.watch(clockProvider);
@@ -86,7 +90,7 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 final prayerLocationRepositoryProvider = Provider<PrayerLocationRepository>(
   (ref) => LocalPrayerLocationRepository(
     loadCatalog: () => loadPrayerCityCatalog(rootBundle),
-    preferences: SharedPreferencesAsync(),
+    preferences: ref.watch(sharedPreferencesProvider),
     location: GeolocatorForegroundLocation(),
     onChanged: () => _refreshPrayerServices(ref),
   ),
@@ -149,7 +153,7 @@ final prayerRepositoryProvider = Provider<PrayerRepository>((ref) {
   return LocalPrayerRepository(
     loadCity: ref.watch(prayerLocationRepositoryProvider).loadSelectedCity,
     clock: ref.watch(clockProvider),
-    preferences: SharedPreferencesAsync(),
+    preferences: ref.watch(sharedPreferencesProvider),
     loadRegionalTable: () => timetable,
     onChanged: () => _refreshPrayerServices(ref),
   );
@@ -177,7 +181,7 @@ final Provider<PrayerReminders> prayerRemindersProvider =
       (ref) => LocalPrayerReminders(
         timetable: ref.watch(prayerRepositoryProvider),
         clock: ref.watch(clockProvider),
-        preferences: SharedPreferencesAsync(),
+        preferences: ref.watch(sharedPreferencesProvider),
         scheduler: ref.watch(_prayerSchedulerProvider),
       ),
     );
@@ -190,7 +194,7 @@ final localFajrAlarmProvider = Provider<LocalFajrAlarm>((ref) {
   final alarm = LocalFajrAlarm(
     timetable: ref.watch(prayerRepositoryProvider),
     clock: ref.watch(clockProvider),
-    preferences: SharedPreferencesAsync(),
+    preferences: ref.watch(sharedPreferencesProvider),
     scheduler: ref.watch(_prayerSchedulerProvider),
     reportError: (error, stack) => FlutterError.reportError(
       FlutterErrorDetails(
@@ -241,10 +245,13 @@ final localPrayerWidgetSnapshotsProvider = Provider<LocalPrayerWidgetSnapshots>(
 );
 
 Future<void> _refreshPrayerServices(Ref ref) async {
+  // These services depend on the prayer repositories, so read them from the
+  // container without recording a dependency cycle on the calling provider.
+  final container = ref.container;
   await Future.wait([
-    ref.read(prayerRemindersProvider).reconcile(),
-    ref.read(prayerWidgetSnapshotsProvider).refresh(),
-    ref.read(fajrAlarmProvider).reconcile(),
+    container.read(prayerRemindersProvider).reconcile(),
+    container.read(prayerWidgetSnapshotsProvider).refresh(),
+    container.read(fajrAlarmProvider).reconcile(),
   ]);
 }
 

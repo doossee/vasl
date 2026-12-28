@@ -92,6 +92,20 @@ void main() {
     },
   );
 
+  test('opens device location settings through the platform call', () async {
+    var opens = 0;
+    final adapter = GeolocatorForegroundLocation(
+      openLocationSettings: () async {
+        opens++;
+        return true;
+      },
+    );
+
+    await adapter.openLocationSettings();
+
+    expect(opens, 1);
+  });
+
   test(
     'a timeout is an unavailable fix and unexpected errors surface',
     () async {

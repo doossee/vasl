@@ -44,6 +44,14 @@ void runPrayerLocationRepositoryContract(
       expect(await repository.loadSelectedCity(), tashkent);
     });
 
+    test('lists the full bundled city list without a query', () async {
+      final repository = await openRepository(
+        access: PrayerLocationAccess.denied,
+      );
+
+      expect(await repository.listCities(), [samarkand, tashkent]);
+    });
+
     test('an invalid city ID leaves the selected city intact', () async {
       final repository = await openRepository(
         access: PrayerLocationAccess.denied,
@@ -75,6 +83,7 @@ void runPrayerLocationRepositoryContract(
         ));
         expect(await repository.requestForegroundPermission(), access);
         expect(await repository.searchCities('tash'), contains(tashkent));
+        expect(await repository.listCities(), [samarkand, tashkent]);
         expect(await repository.loadSelectedCity(), tashkent);
       });
     }

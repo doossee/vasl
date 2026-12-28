@@ -47,6 +47,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get phrase => 'Фраза';
 
   @override
+  String get arabicName => 'Арабское название';
+
+  @override
   String get target => 'Цель';
 
   @override

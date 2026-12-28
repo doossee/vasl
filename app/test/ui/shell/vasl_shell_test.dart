@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vasl/app.dart';
 import 'package:vasl/config/dependencies.dart';
+import 'package:vasl/domain/catalog/zikr_catalog.dart';
 import 'package:vasl/domain/models/prayer_widget_snapshot.dart';
 import 'package:vasl/ui/prayer/widgets/prayer_timetable_screen.dart';
 import 'package:vasl/ui/settings/widgets/settings_screen.dart';
@@ -97,14 +98,20 @@ void main() {
     expect(find.byType(SettingsScreen), findsOneWidget);
   });
 
-  testWidgets('a normal build lists no unreviewed sequence', (tester) async {
+  testWidgets('a normal build lists the approved sequences', (tester) async {
     await _pumpApp(tester);
 
     await tester.tap(find.byKey(const Key('tab-1')));
     await tester.pumpAndSettle();
 
+    for (final sequence in zikrCatalog) {
+      final row = find.byKey(Key('zikr-${sequence.id}'));
+      await tester.scrollUntilVisible(row, 100);
+      expect(row, findsOneWidget);
+    }
+    await tester.scrollUntilVisible(find.byKey(const Key('zikr-new')), 100);
     expect(find.byKey(const Key('zikr-new')), findsOneWidget);
-    expect(find.byType(ZikrRow), findsNothing);
+    expect(find.byType(ZikrRow), findsNWidgets(3));
   });
 
   testWidgets('a widget tap opens the Prayer tab in the running app', (

@@ -6,4 +6,5 @@ abstract interface class ForegroundLocation {
   Future<PrayerLocationAccess> checkAccess();
   Future<PrayerLocationAccess> requestPermission();
   Future<DevicePosition?> currentPosition();
+  Future<void> openLocationSettings();
 }

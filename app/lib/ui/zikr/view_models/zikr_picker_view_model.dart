@@ -15,8 +15,13 @@ class ZikrPickerViewModel extends AsyncNotifier<List<ZikrSequence>> {
       ref.watch(zikrRepositoryProvider).customSequences();
 
   /// Saves a zikr from validated input; null when it could not be saved.
-  Future<ZikrSequence?> save(String phrase, String target) async {
+  Future<ZikrSequence?> save(
+    String phrase,
+    String target, {
+    String? arabic,
+  }) async {
     final name = {'*': phrase.trim()};
+    final trimmedArabic = arabic?.trim();
     try {
       final repository = ref.read(zikrRepositoryProvider);
       final taken = {for (final s in await repository.customSequences()) s.id};
@@ -32,6 +37,9 @@ class ZikrPickerViewModel extends AsyncNotifier<List<ZikrSequence>> {
           ZikrStage(
             phrase: ZikrPhrase(
               id: id,
+              arabic: trimmedArabic == null || trimmedArabic.isEmpty
+                  ? null
+                  : trimmedArabic,
               translit: name,
               meaning: const {},
               reviewed: true,

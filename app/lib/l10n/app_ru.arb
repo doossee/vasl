@@ -11,6 +11,7 @@
   "sourceScreen": "экран",
   "customZikr": "Свой зикр",
   "phrase": "Фраза",
+  "arabicName": "Арабское название",
   "target": "Цель",
   "phraseRequired": "Введите фразу",
   "targetRange": "Число от 1 до 99999",

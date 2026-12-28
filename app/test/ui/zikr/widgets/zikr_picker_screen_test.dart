@@ -18,13 +18,14 @@ import '../../../../testing/fakes/fake_zikr_repository.dart';
 
 const _phrase = 'Субханаллахи ва бихамдихи';
 
-ZikrSequence _custom(String name) => ZikrSequence(
+ZikrSequence _custom(String name, {String? arabic}) => ZikrSequence(
   id: 'custom_1',
   name: {'*': name},
   stages: [
     ZikrStage(
       phrase: ZikrPhrase(
         id: 'custom_1',
+        arabic: arabic,
         translit: {'*': name},
         meaning: const {},
         reviewed: true,
@@ -84,8 +85,16 @@ Future<void> _openForm(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _save(WidgetTester tester, String phrase, String target) async {
+Future<void> _save(
+  WidgetTester tester,
+  String phrase,
+  String target, {
+  String? arabic,
+}) async {
   await tester.enterText(find.byKey(const Key('custom-phrase')), phrase);
+  if (arabic != null) {
+    await tester.enterText(find.byKey(const Key('custom-arabic')), arabic);
+  }
   await tester.enterText(find.byKey(const Key('custom-target')), target);
   await tester.tap(find.byKey(const Key('custom-save')));
   await tester.pumpAndSettle();
@@ -232,6 +241,73 @@ void main() {
 
       expect(find.text('of 100'), findsOneWidget);
     });
+
+    testWidgets('ready-made Arabic phrases show in the list rows', (
+      tester,
+    ) async {
+      await _pumpTab(tester);
+
+      final afterPrayer = find.byKey(const Key('zikr-after_prayer'));
+      for (final stage in zikrCatalog.first.stages) {
+        expect(
+          find.descendant(
+            of: afterPrayer,
+            matching: find.text(stage.phrase.arabic!),
+          ),
+          findsOneWidget,
+        );
+      }
+      final tahlil = find.byKey(const Key('zikr-la_ilaha_illallah'));
+      expect(
+        find.descendant(
+          of: tahlil,
+          matching: find.text(zikrCatalog[1].stages.single.phrase.arabic!),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the Arabic field is saved and shown in list and count', (
+      tester,
+    ) async {
+      const arabic = 'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ';
+      final repository = await _pumpTab(tester);
+      await _openForm(tester);
+
+      await _save(tester, 'Subhanallahi wa bihamdihi', '100', arabic: arabic);
+
+      expect(find.byType(ZikrCountScreen), findsOneWidget);
+      expect(find.text(arabic), findsOneWidget);
+      final saved = (await repository.customSequences()).single;
+      expect(saved.stages.single.phrase.arabic, arabic);
+
+      await _openList(tester);
+      await tester.scrollUntilVisible(
+        find.text('Subhanallahi wa bihamdihi'),
+        100,
+      );
+      expect(find.text(arabic), findsOneWidget);
+    });
+
+    testWidgets('the Arabic field is optional and trimmed', (tester) async {
+      final repository = await _pumpTab(tester);
+      await _openForm(tester);
+
+      await _save(tester, 'No Arabic', '10', arabic: '   ');
+
+      expect(
+        (await repository.customSequences()).single.stages.single.phrase.arabic,
+        isNull,
+      );
+
+      await _openList(tester);
+      await _openForm(tester);
+      await _save(tester, 'With Arabic', '10', arabic: '  سُبْحَانَ اللّٰهِ  ');
+      expect(
+        (await repository.customSequences()).last.stages.single.phrase.arabic,
+        'سُبْحَانَ اللّٰهِ',
+      );
+    });
   });
 
   group('Requirement: Deleting a custom zikr', () {
@@ -250,6 +326,11 @@ void main() {
     testWidgets('Cancel keeps it', (tester) async {
       final repository = await pumpWithOne(tester);
 
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('zikr-delete-custom_1')),
+        100,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('zikr-delete-custom_1')));
       await tester.pumpAndSettle();
       expect(find.text('Delete “Mine”?'), findsOneWidget);
@@ -263,6 +344,11 @@ void main() {
     testWidgets('Delete removes it', (tester) async {
       final repository = await pumpWithOne(tester);
 
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('zikr-delete-custom_1')),
+        100,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('zikr-delete-custom_1')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delete'));
@@ -312,7 +398,9 @@ void main() {
       addTearDown(tester.view.reset);
       final repository = FakeZikrRepository();
       final name = 'word ' * 40;
-      await repository.saveCustom(_custom(name));
+      await repository.saveCustom(
+        _custom(name, arabic: 'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ'),
+      );
 
       await _pumpTab(
         tester,

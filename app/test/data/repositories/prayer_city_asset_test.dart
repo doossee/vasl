@@ -20,6 +20,30 @@ void main() {
     },
   );
 
+  test('catalog lists Uzbekistan cities before other countries', () {
+    const foreign = (
+      id: 3,
+      name: 'A Coruña',
+      countryCode: 'ES',
+      administrativeCode: '58',
+      latitude: 43.37,
+      longitude: -8.4,
+      timeZoneId: 'Europe/Madrid',
+    );
+    const bukhara = (
+      id: 4,
+      name: 'Bukhara',
+      countryCode: 'UZ',
+      administrativeCode: '02',
+      latitude: 39.77,
+      longitude: 64.42,
+      timeZoneId: 'Asia/Samarkand',
+    );
+    final catalog = PrayerCityCatalog([foreign, tashkent, bukhara]);
+
+    expect(catalog.cities, [bukhara, tashkent, foreign]);
+  });
+
   test(
     'city search normalizes apostrophes and orders otherwise equal cities',
     () {

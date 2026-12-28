@@ -32,6 +32,9 @@ class LocalPrayerLocationRepository implements PrayerLocationRepository {
   }
 
   @override
+  Future<List<PrayerCity>> listCities() async => (await _catalog()).cities;
+
+  @override
   Future<List<PrayerCity>> searchCities(String query) async =>
       (await _catalog()).search(query);
 
@@ -53,6 +56,9 @@ class LocalPrayerLocationRepository implements PrayerLocationRepository {
   @override
   Future<PrayerLocationAccess> requestForegroundPermission() =>
       _location.requestPermission();
+
+  @override
+  Future<void> openLocationSettings() => _location.openLocationSettings();
 
   @override
   Future<PrayerLocationCheck> checkForTravel() async {

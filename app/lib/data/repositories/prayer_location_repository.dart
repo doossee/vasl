@@ -8,9 +8,11 @@ typedef PrayerLocationCheck = ({
 });
 
 abstract interface class PrayerLocationRepository {
+  Future<List<PrayerCity>> listCities();
   Future<List<PrayerCity>> searchCities(String query);
   Future<PrayerCity?> loadSelectedCity();
   Future<void> selectCity(int cityId);
   Future<PrayerLocationAccess> requestForegroundPermission();
+  Future<void> openLocationSettings();
   Future<PrayerLocationCheck> checkForTravel();
 }

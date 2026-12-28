@@ -10,6 +10,10 @@ final prayerCityProvider = FutureProvider<PrayerCity?>(
   (ref) => ref.watch(prayerLocationRepositoryProvider).loadSelectedCity(),
 );
 
+final prayerCityListProvider = FutureProvider.autoDispose<List<PrayerCity>>(
+  (ref) => ref.watch(prayerLocationRepositoryProvider).listCities(),
+);
+
 final prayerCitySearchProvider = FutureProvider.autoDispose
     .family<List<PrayerCity>, String>(
       (ref, query) =>
@@ -25,6 +29,7 @@ class PrayerLocationViewModel
     extends Notifier<AsyncValue<PrayerLocationCheck>?> {
   bool _requestingPermission = false;
   bool _refreshQueued = false;
+  Completer<void>? _queuedRequest;
   int _selectionRevision = 0;
   bool _saving = false;
 
@@ -34,7 +39,10 @@ class PrayerLocationViewModel
   Future<void> check({bool requestPermission = false}) async {
     if (state?.value?.suggestedCity != null) return;
     if (state?.isLoading ?? false) {
-      if (!requestPermission && !_requestingPermission) _refreshQueued = true;
+      if (requestPermission) {
+        return (_queuedRequest ??= Completer<void>()).future;
+      }
+      if (!_requestingPermission) _refreshQueued = true;
       return;
     }
 
@@ -65,10 +73,34 @@ class PrayerLocationViewModel
       if (ref.mounted) state = AsyncError(error, stackTrace);
     } finally {
       _requestingPermission = false;
-      if (ref.mounted && _refreshQueued) {
-        _refreshQueued = false;
-        unawaited(check());
+      final queuedRequest = _queuedRequest;
+      _queuedRequest = null;
+      if (ref.mounted) {
+        if (queuedRequest != null) {
+          _refreshQueued = false;
+          unawaited(
+            check(requestPermission: true).whenComplete(() {
+              if (!queuedRequest.isCompleted) queuedRequest.complete();
+            }),
+          );
+        } else if (_refreshQueued) {
+          _refreshQueued = false;
+          unawaited(check());
+        }
+      } else if (queuedRequest != null && !queuedRequest.isCompleted) {
+        queuedRequest.complete();
       }
+    }
+  }
+
+  Future<void> requestLocation({bool openLocationSettings = true}) async {
+    await check(requestPermission: true);
+    if (!ref.mounted || !openLocationSettings) return;
+    if (state?.value?.access != PrayerLocationAccess.disabled) return;
+    try {
+      await ref.read(prayerLocationRepositoryProvider).openLocationSettings();
+    } catch (_) {
+      // The screen still shows the disabled-location status with manual search.
     }
   }
 
