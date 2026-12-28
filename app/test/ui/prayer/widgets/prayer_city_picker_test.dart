@@ -200,6 +200,38 @@ void main() {
     expect(await repository.loadSelectedCity(), tashkent);
   });
 
+  testWidgets(
+    'a permission request queued behind startup still opens device settings',
+    (tester) async {
+      final repository = _LocationRepository(
+        access: PrayerLocationAccess.disabled,
+        deviceAt: tashkent,
+      );
+      final pendingStartup = Completer<PrayerLocationCheck>();
+      repository.nextCheck = pendingStartup;
+
+      await _openApp(tester, repository);
+      expect(repository.checks, 1);
+      await _openSettings(tester);
+      await tester.ensureVisible(_citySetting);
+      await tester.tap(_citySetting);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Prayer city'), findsOneWidget);
+      expect(repository.permissionRequests, 0);
+      expect(repository.settingsOpens, 0);
+
+      pendingStartup.complete((
+        access: PrayerLocationAccess.disabled,
+        suggestedCity: null,
+      ));
+      await tester.pumpAndSettle();
+
+      expect(repository.permissionRequests, 1);
+      expect(repository.settingsOpens, 1);
+    },
+  );
+
   testWidgets('matching city names and time zones show different regions', (
     tester,
   ) async {
@@ -380,6 +412,42 @@ void main() {
     await tester.pumpAndSettle();
     expect(await repository.loadSelectedCity(), tashkent);
   });
+
+  testWidgets(
+    'the location action rechecks permission after returning from settings',
+    (tester) async {
+      final repository = _LocationRepository(
+        access: PrayerLocationAccess.disabled,
+        accessAfterRequest: PrayerLocationAccess.available,
+        deviceAt: tashkent,
+      );
+      await _openApp(tester, repository);
+      await _openPicker(tester);
+      expect(repository.permissionRequests, 1);
+      expect(repository.settingsOpens, 1);
+
+      final binding = tester.binding;
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(repository.permissionRequests, 2);
+      expect(repository.settingsOpens, 1);
+
+      await tester.tap(_useLocation);
+      await tester.pumpAndSettle();
+      expect(repository.permissionRequests, 3);
+      expect(repository.settingsOpens, 2);
+
+      repository.access = PrayerLocationAccess.denied;
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+
+      expect(repository.permissionRequests, 4);
+      expect(repository.settingsOpens, 2);
+      expect(find.text('Use Tashkent for prayer times?'), findsOneWidget);
+    },
+  );
 
   for (final confirm in [false, true]) {
     testWidgets(

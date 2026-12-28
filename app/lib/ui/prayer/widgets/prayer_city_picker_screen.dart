@@ -138,7 +138,10 @@ class _PrayerCityPickerScreenState
                         }),
                       ),
                       const SizedBox(height: VaslSpace.s16),
-                      _LocationAction(enabled: !_saving),
+                      _LocationAction(
+                        enabled: !_saving,
+                        onLocation: () => unawaited(_requestLocation()),
+                      ),
                       if (_saveFailed)
                         _CityStatus(l10n.prayerCitySaveError, error: true),
                       if (results.isLoading) const LinearProgressIndicator(),
@@ -180,9 +183,10 @@ class _PrayerCityPickerScreenState
 }
 
 class _LocationAction extends ConsumerWidget {
-  const _LocationAction({required this.enabled});
+  const _LocationAction({required this.enabled, required this.onLocation});
 
   final bool enabled;
+  final VoidCallback onLocation;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -202,13 +206,7 @@ class _LocationAction extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         OutlinedButton.icon(
-          onPressed: loading || !enabled
-              ? null
-              : () => unawaited(
-                  ref
-                      .read(prayerLocationViewModelProvider.notifier)
-                      .requestLocation(),
-                ),
+          onPressed: loading || !enabled ? null : onLocation,
           style: OutlinedButton.styleFrom(
             side: BorderSide(color: VaslColors.of(context).muted),
           ),

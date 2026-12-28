@@ -29,7 +29,7 @@ class PrayerLocationViewModel
     extends Notifier<AsyncValue<PrayerLocationCheck>?> {
   bool _requestingPermission = false;
   bool _refreshQueued = false;
-  bool _requestQueued = false;
+  Completer<void>? _queuedRequest;
   int _selectionRevision = 0;
   bool _saving = false;
 
@@ -40,10 +40,9 @@ class PrayerLocationViewModel
     if (state?.value?.suggestedCity != null) return;
     if (state?.isLoading ?? false) {
       if (requestPermission) {
-        _requestQueued = true;
-      } else if (!_requestingPermission) {
-        _refreshQueued = true;
+        return (_queuedRequest ??= Completer<void>()).future;
       }
+      if (!_requestingPermission) _refreshQueued = true;
       return;
     }
 
@@ -74,15 +73,22 @@ class PrayerLocationViewModel
       if (ref.mounted) state = AsyncError(error, stackTrace);
     } finally {
       _requestingPermission = false;
+      final queuedRequest = _queuedRequest;
+      _queuedRequest = null;
       if (ref.mounted) {
-        if (_requestQueued) {
-          _requestQueued = false;
+        if (queuedRequest != null) {
           _refreshQueued = false;
-          unawaited(check(requestPermission: true));
+          unawaited(
+            check(requestPermission: true).whenComplete(() {
+              if (!queuedRequest.isCompleted) queuedRequest.complete();
+            }),
+          );
         } else if (_refreshQueued) {
           _refreshQueued = false;
           unawaited(check());
         }
+      } else if (queuedRequest != null && !queuedRequest.isCompleted) {
+        queuedRequest.complete();
       }
     }
   }
