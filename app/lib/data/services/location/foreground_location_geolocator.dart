@@ -12,16 +12,20 @@ class GeolocatorForegroundLocation implements ForegroundLocation {
     Future<LocationPermission> Function()? checkPermission,
     Future<LocationPermission> Function()? requestPermission,
     Future<Position> Function()? getPosition,
+    Future<bool> Function()? openLocationSettings,
   }) : _isServiceEnabled =
            isServiceEnabled ?? Geolocator.isLocationServiceEnabled,
        _checkPermission = checkPermission ?? Geolocator.checkPermission,
        _requestPermission = requestPermission ?? Geolocator.requestPermission,
-       _getPosition = getPosition ?? _readPosition;
+       _getPosition = getPosition ?? _readPosition,
+       _openLocationSettings =
+           openLocationSettings ?? Geolocator.openLocationSettings;
 
   final Future<bool> Function() _isServiceEnabled;
   final Future<LocationPermission> Function() _checkPermission;
   final Future<LocationPermission> Function() _requestPermission;
   final Future<Position> Function() _getPosition;
+  final Future<bool> Function() _openLocationSettings;
   bool _knownPermanentDenial = false;
   Future<PrayerLocationAccess>? _pendingRequest;
 
@@ -64,6 +68,11 @@ class GeolocatorForegroundLocation implements ForegroundLocation {
             ? PrayerLocationAccess.deniedPermanently
             : PrayerLocationAccess.denied;
     }
+  }
+
+  @override
+  Future<void> openLocationSettings() async {
+    await _openLocationSettings();
   }
 
   @override

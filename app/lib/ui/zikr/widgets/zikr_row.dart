@@ -43,6 +43,11 @@ class ZikrRow extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final count = openCount;
     final stages = sequence.stages;
+    final arabics = [
+      for (final stage in stages)
+        if ((stage.phrase.arabic ?? '').trim().isNotEmpty)
+          stage.phrase.arabic!.trim(),
+    ];
 
     return VaslCard(
       highlighted: count != null,
@@ -65,14 +70,29 @@ class ZikrRow extends StatelessWidget {
         ),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: VaslSpace.s4),
-          child: Text(
-            stages.length == 1
-                ? '${stages.single.target}'
-                : [
-                    for (final stage in stages)
-                      '${stage.phrase.translitFor(tag)} ${stage.target}',
-                  ].join(', '),
-            style: text.bodySmall,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final arabic in arabics)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: VaslSpace.s4),
+                  child: Text(
+                    arabic,
+                    style: arabicStyle(context),
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+              Text(
+                stages.length == 1
+                    ? '${stages.single.target}'
+                    : [
+                        for (final stage in stages)
+                          '${stage.phrase.translitFor(tag)} ${stage.target}',
+                      ].join(', '),
+                style: text.bodySmall,
+              ),
+            ],
           ),
         ),
         trailing: onDelete == null

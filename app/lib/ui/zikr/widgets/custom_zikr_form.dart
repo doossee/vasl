@@ -21,6 +21,7 @@ class CustomZikrForm extends ConsumerStatefulWidget {
 class _CustomZikrFormState extends ConsumerState<CustomZikrForm> {
   final _form = GlobalKey<FormState>();
   final _phrase = TextEditingController();
+  final _arabic = TextEditingController();
   final _target = TextEditingController();
   bool _saving = false;
   bool _failed = false;
@@ -31,6 +32,7 @@ class _CustomZikrFormState extends ConsumerState<CustomZikrForm> {
   @override
   void dispose() {
     _phrase.dispose();
+    _arabic.dispose();
     _target.dispose();
     super.dispose();
   }
@@ -47,7 +49,7 @@ class _CustomZikrFormState extends ConsumerState<CustomZikrForm> {
     });
     final saved = await ref
         .read(zikrPickerProvider.notifier)
-        .save(_phrase.text, _target.text);
+        .save(_phrase.text, _target.text, arabic: _arabic.text);
     if (!mounted) return;
     if (saved != null) {
       Navigator.of(context).pop(saved);
@@ -95,6 +97,19 @@ class _CustomZikrFormState extends ConsumerState<CustomZikrForm> {
                                 validatePhrase(value ?? '') == null
                                 ? null
                                 : l10n.phraseRequired,
+                          ),
+                        ),
+                        const SizedBox(height: VaslSpace.s24),
+                        _Labeled(
+                          label: l10n.arabicName,
+                          child: TextFormField(
+                            key: const Key('custom-arabic'),
+                            controller: _arabic,
+                            textDirection: TextDirection.rtl,
+                            style: arabicStyle(context),
+                            maxLines: 2,
+                            minLines: 1,
+                            textInputAction: TextInputAction.next,
                           ),
                         ),
                         const SizedBox(height: VaslSpace.s24),

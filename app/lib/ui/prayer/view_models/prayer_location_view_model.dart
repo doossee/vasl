@@ -10,6 +10,10 @@ final prayerCityProvider = FutureProvider<PrayerCity?>(
   (ref) => ref.watch(prayerLocationRepositoryProvider).loadSelectedCity(),
 );
 
+final prayerCityListProvider = FutureProvider.autoDispose<List<PrayerCity>>(
+  (ref) => ref.watch(prayerLocationRepositoryProvider).listCities(),
+);
+
 final prayerCitySearchProvider = FutureProvider.autoDispose
     .family<List<PrayerCity>, String>(
       (ref, query) =>
@@ -25,6 +29,7 @@ class PrayerLocationViewModel
     extends Notifier<AsyncValue<PrayerLocationCheck>?> {
   bool _requestingPermission = false;
   bool _refreshQueued = false;
+  bool _requestQueued = false;
   int _selectionRevision = 0;
   bool _saving = false;
 
@@ -34,7 +39,11 @@ class PrayerLocationViewModel
   Future<void> check({bool requestPermission = false}) async {
     if (state?.value?.suggestedCity != null) return;
     if (state?.isLoading ?? false) {
-      if (!requestPermission && !_requestingPermission) _refreshQueued = true;
+      if (requestPermission) {
+        _requestQueued = true;
+      } else if (!_requestingPermission) {
+        _refreshQueued = true;
+      }
       return;
     }
 
@@ -65,10 +74,27 @@ class PrayerLocationViewModel
       if (ref.mounted) state = AsyncError(error, stackTrace);
     } finally {
       _requestingPermission = false;
-      if (ref.mounted && _refreshQueued) {
-        _refreshQueued = false;
-        unawaited(check());
+      if (ref.mounted) {
+        if (_requestQueued) {
+          _requestQueued = false;
+          _refreshQueued = false;
+          unawaited(check(requestPermission: true));
+        } else if (_refreshQueued) {
+          _refreshQueued = false;
+          unawaited(check());
+        }
       }
+    }
+  }
+
+  Future<void> requestLocation({bool openLocationSettings = true}) async {
+    await check(requestPermission: true);
+    if (!ref.mounted || !openLocationSettings) return;
+    if (state?.value?.access != PrayerLocationAccess.disabled) return;
+    try {
+      await ref.read(prayerLocationRepositoryProvider).openLocationSettings();
+    } catch (_) {
+      // The screen still shows the disabled-location status with manual search.
     }
   }
 

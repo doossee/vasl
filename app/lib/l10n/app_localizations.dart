@@ -167,6 +167,12 @@ abstract class AppLocalizations {
   /// **'Phrase'**
   String get phrase;
 
+  /// Optional label of the Arabic name field in the custom zikr form.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic name'**
+  String get arabicName;
+
   /// Label of the target field in the custom zikr form.
   ///
   /// In en, this message translates to:

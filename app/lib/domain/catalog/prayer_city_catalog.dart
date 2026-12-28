@@ -8,6 +8,7 @@ class PrayerCityCatalog {
     Map<int, List<String>> aliases = const {},
   }) : _cities = {for (final city in cities) city.id: city} {
     final ordered = _cities.values.toList()..sort(_compareCities);
+    _ordered = List.unmodifiable(ordered);
     _searchEntries = [
       for (final city in ordered)
         (
@@ -18,8 +19,11 @@ class PrayerCityCatalog {
   }
 
   final Map<int, PrayerCity> _cities;
+  late final List<PrayerCity> _ordered;
   late final List<({PrayerCity city, Set<String> names})> _searchEntries;
   static final _apostrophes = RegExp('[‘’ʻʼ]');
+
+  List<PrayerCity> get cities => _ordered;
 
   PrayerCity? operator [](int? id) => _cities[id];
 
@@ -65,6 +69,11 @@ class PrayerCityCatalog {
       value.trim().toLowerCase().replaceAll(_apostrophes, "'");
 
   static int _compareCities(PrayerCity first, PrayerCity second) {
+    final firstPriority = first.countryCode == 'UZ' ? 0 : 1;
+    final secondPriority = second.countryCode == 'UZ' ? 0 : 1;
+    if (firstPriority != secondPriority) {
+      return firstPriority.compareTo(secondPriority);
+    }
     final name = first.name.compareTo(second.name);
     if (name != 0) return name;
     final country = first.countryCode.compareTo(second.countryCode);

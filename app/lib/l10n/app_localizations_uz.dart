@@ -47,6 +47,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get phrase => 'Ibora';
 
   @override
+  String get arabicName => 'Arabcha nomi';
+
+  @override
   String get target => 'Maqsad';
 
   @override
@@ -1370,6 +1373,9 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
 
   @override
   String get phrase => 'Ибора';
+
+  @override
+  String get arabicName => 'Арабча номи';
 
   @override
   String get target => 'Мақсад';

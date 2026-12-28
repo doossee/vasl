@@ -16,6 +16,10 @@ class FakePrayerLocationRepository implements PrayerLocationRepository {
   PrayerLocationAccess? accessAfterRequest;
   ({double latitude, double longitude})? devicePosition;
   int? _selectedId;
+  int settingsOpens = 0;
+
+  @override
+  Future<List<PrayerCity>> listCities() async => _catalog.cities;
 
   @override
   Future<List<PrayerCity>> searchCities(String query) async =>
@@ -38,6 +42,11 @@ class FakePrayerLocationRepository implements PrayerLocationRepository {
       access = accessAfterRequest ?? access;
     }
     return access;
+  }
+
+  @override
+  Future<void> openLocationSettings() async {
+    settingsOpens++;
   }
 
   @override

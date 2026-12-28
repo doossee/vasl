@@ -105,7 +105,101 @@ Future<void> _searchFor(WidgetTester tester, String query) async {
   await tester.pumpAndSettle();
 }
 
+List<PrayerCity> _manyCities(int count) => [
+  for (var index = 0; index < count; index++)
+    (
+      id: index + 1,
+      name: 'City ${index.toString().padLeft(4, '0')}',
+      countryCode: 'UZ',
+      administrativeCode: '13',
+      latitude: 41.0,
+      longitude: 69.0,
+      timeZoneId: 'Asia/Tashkent',
+    ),
+];
+
+int _listedCityCount(WidgetTester tester) => tester
+    .widget<SliverList>(find.byType(SliverList))
+    .delegate
+    .estimatedChildCount!;
+
 void main() {
+  testWidgets('opening the picker auto-loads the full city list', (
+    tester,
+  ) async {
+    final repository = _LocationRepository();
+
+    await _openApp(tester, repository);
+    await _openPicker(tester);
+
+    expect(find.text('Tashkent'), findsOneWidget);
+    expect(find.text('Samarkand'), findsOneWidget);
+    expect(find.text('No cities found.'), findsNothing);
+  });
+
+  testWidgets('Uzbekistan cities appear before other countries', (
+    tester,
+  ) async {
+    const foreign = (
+      id: 3,
+      name: 'A Coruña',
+      countryCode: 'ES',
+      administrativeCode: '58',
+      latitude: 43.37,
+      longitude: -8.4,
+      timeZoneId: 'Europe/Madrid',
+    );
+    final repository = _LocationRepository(cities: [foreign, tashkent]);
+
+    await _openApp(tester, repository);
+    await _openPicker(tester);
+
+    expect(
+      tester.getTopLeft(find.text('Tashkent')).dy,
+      lessThan(tester.getTopLeft(find.text('A Coruña')).dy),
+    );
+  });
+
+  testWidgets('the city list loads in pages of 500 while scrolling', (
+    tester,
+  ) async {
+    final repository = _LocationRepository(cities: _manyCities(1001));
+
+    await _openApp(tester, repository);
+    await _openPicker(tester);
+    expect(_listedCityCount(tester), 500);
+
+    final scrollable = tester.state<ScrollableState>(
+      find.byType(Scrollable).first,
+    );
+    scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    expect(_listedCityCount(tester), 1000);
+
+    scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    expect(_listedCityCount(tester), 1001);
+  });
+
+  testWidgets('opening the picker automatically requests location access', (
+    tester,
+  ) async {
+    final repository = _LocationRepository(
+      accessAfterRequest: PrayerLocationAccess.available,
+      deviceAt: tashkent,
+    );
+    await _openApp(tester, repository);
+    expect(repository.permissionRequests, 0);
+
+    await _openPicker(tester);
+
+    expect(repository.permissionRequests, 1);
+    expect(find.text('Use Tashkent for prayer times?'), findsOneWidget);
+    await tester.tap(_confirm);
+    await tester.pumpAndSettle();
+    expect(await repository.loadSelectedCity(), tashkent);
+  });
+
   testWidgets('matching city names and time zones show different regions', (
     tester,
   ) async {
@@ -151,11 +245,13 @@ void main() {
       await _openApp(tester, repository);
       await _openPicker(tester);
 
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
       final pendingFix = Completer<PrayerLocationCheck>();
       repository.nextCheck = pendingFix;
       await tester.tap(_useLocation);
       await tester.pump();
-      expect(repository.checks, 2);
+      expect(repository.checks, 3);
 
       final binding = tester.binding;
       binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -166,8 +262,8 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(repository.permissionRequests, 1);
-      expect(repository.checks, 3);
+      expect(repository.permissionRequests, 2);
+      expect(repository.checks, 4);
       expect(find.text('Use Samarkand for prayer times?'), findsOneWidget);
       expect(await repository.loadSelectedCity(), tashkent);
     },
@@ -180,6 +276,7 @@ void main() {
       expect(repository.checks, 1);
       expect(repository.permissionRequests, 0);
       await _openPicker(tester);
+      expect(repository.permissionRequests, 1);
       expect(
         find.text('Location access is off. You can search by city.'),
         findsOneWidget,
@@ -203,7 +300,7 @@ void main() {
         find.descendant(of: _citySetting, matching: find.text('Tashkent')),
         findsOneWidget,
       );
-      expect(repository.permissionRequests, 0);
+      expect(repository.permissionRequests, 1);
     },
   );
 
@@ -227,26 +324,56 @@ void main() {
       await _openApp(tester, repository);
       expect(_suggestion, findsNothing);
       await _openPicker(tester);
+      expect(repository.permissionRequests, 1);
+      expect(
+        repository.settingsOpens,
+        access == PrayerLocationAccess.disabled ? 1 : 0,
+      );
       expect(find.text(message), findsOneWidget);
       await _searchFor(tester, 'tash');
       expect(find.text('Tashkent'), findsOneWidget);
-      expect(repository.permissionRequests, 0);
     });
   }
 
-  testWidgets('explicit action requests permission and offers first Tashkent', (
+  testWidgets(
+    'returning from device location settings requests permission again',
+    (tester) async {
+      final repository = _LocationRepository(
+        access: PrayerLocationAccess.disabled,
+        accessAfterRequest: PrayerLocationAccess.available,
+        deviceAt: tashkent,
+      );
+      await _openApp(tester, repository);
+      await _openPicker(tester);
+      expect(repository.permissionRequests, 1);
+      expect(repository.settingsOpens, 1);
+
+      repository.access = PrayerLocationAccess.denied;
+      final binding = tester.binding;
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+
+      expect(repository.permissionRequests, 2);
+      expect(repository.settingsOpens, 1);
+      expect(find.text('Use Tashkent for prayer times?'), findsOneWidget);
+    },
+  );
+
+  testWidgets('the location action retries after automatic permission denial', (
     tester,
   ) async {
-    final repository = _LocationRepository(
-      accessAfterRequest: PrayerLocationAccess.available,
-      deviceAt: tashkent,
-    );
+    final repository = _LocationRepository(deviceAt: tashkent);
     await _openApp(tester, repository);
     await _openPicker(tester);
-    expect(repository.permissionRequests, 0);
+    expect(repository.permissionRequests, 1);
+    expect(find.text('Use Tashkent for prayer times?'), findsNothing);
+
+    repository.accessAfterRequest = PrayerLocationAccess.available;
     await tester.tap(_useLocation);
     await tester.pumpAndSettle();
-    expect(repository.permissionRequests, 1);
+
+    expect(repository.permissionRequests, 2);
     expect(find.text('Use Tashkent for prayer times?'), findsOneWidget);
     expect(await repository.loadSelectedCity(), isNull);
     await tester.tap(_confirm);

@@ -70,6 +70,22 @@ void main() {
   });
 
   test(
+    'opening location settings is delegated to the device adapter',
+    () async {
+      final location = _TestLocation(PrayerLocationAccess.disabled, null);
+      final repository = LocalPrayerLocationRepository(
+        loadCatalog: () async => catalog,
+        preferences: _TestPreferences({}),
+        location: location,
+      );
+
+      await repository.openLocationSettings();
+
+      expect(location.settingsOpens, 1);
+    },
+  );
+
+  test(
     'a failed selection write surfaces and retains the previous ID',
     () async {
       final preferences = _TestPreferences({
@@ -124,6 +140,7 @@ class _TestLocation implements ForegroundLocation {
   final DevicePosition? fix;
   int positionReads = 0;
   int requests = 0;
+  int settingsOpens = 0;
 
   @override
   Future<PrayerLocationAccess> checkAccess() async => access;
@@ -138,5 +155,10 @@ class _TestLocation implements ForegroundLocation {
   Future<DevicePosition?> currentPosition() async {
     positionReads++;
     return fix;
+  }
+
+  @override
+  Future<void> openLocationSettings() async {
+    settingsOpens++;
   }
 }

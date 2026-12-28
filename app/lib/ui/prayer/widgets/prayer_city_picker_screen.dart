@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,9 +20,64 @@ class PrayerCityPickerScreen extends ConsumerStatefulWidget {
 
 class _PrayerCityPickerScreenState
     extends ConsumerState<PrayerCityPickerScreen> {
+  static const _pageSize = 500;
+  static const _loadMoreThreshold = 800.0;
+
+  late final AppLifecycleListener _lifecycle;
+  final _scroll = ScrollController();
   String _query = '';
+  int _visibleCount = _pageSize;
+  int _totalCities = 0;
   bool _saving = false;
   bool _saveFailed = false;
+  bool _awaitingLocationSettings = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _onResume);
+    _scroll.addListener(_onScroll);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_requestLocation());
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll
+      ..removeListener(_onScroll)
+      ..dispose();
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (!_scroll.hasClients) return;
+    if (_scroll.position.extentAfter > _loadMoreThreshold) return;
+    if (_visibleCount >= _totalCities) return;
+    final next = _visibleCount + _pageSize;
+    setState(() {
+      _visibleCount = next > _totalCities ? _totalCities : next;
+    });
+  }
+
+  Future<void> _requestLocation({bool openLocationSettings = true}) async {
+    await ref
+        .read(prayerLocationViewModelProvider.notifier)
+        .requestLocation(openLocationSettings: openLocationSettings);
+    if (!mounted) return;
+    if (openLocationSettings &&
+        ref.read(prayerLocationViewModelProvider)?.value?.access ==
+            PrayerLocationAccess.disabled) {
+      _awaitingLocationSettings = true;
+    }
+  }
+
+  void _onResume() {
+    if (!_awaitingLocationSettings) return;
+    _awaitingLocationSettings = false;
+    unawaited(_requestLocation(openLocationSettings: false));
+  }
 
   Future<void> _select(PrayerCity city) async {
     if (_saving) return;
@@ -45,9 +102,13 @@ class _PrayerCityPickerScreenState
     final l10n = AppLocalizations.of(context);
     final selected = ref.watch(prayerCityProvider).value;
     final results = _query.isEmpty
-        ? null
+        ? ref.watch(prayerCityListProvider)
         : ref.watch(prayerCitySearchProvider(_query));
-    final cities = results?.asData?.value ?? const <PrayerCity>[];
+    final cities = results.asData?.value ?? const <PrayerCity>[];
+    _totalCities = cities.length;
+    final visibleCount = cities.length < _visibleCount
+        ? cities.length
+        : _visibleCount;
 
     return PopScope(
       canPop: !_saving,
@@ -55,6 +116,7 @@ class _PrayerCityPickerScreenState
         appBar: AppBar(title: Text(l10n.prayerCityTitle)),
         body: SafeArea(
           child: CustomScrollView(
+            controller: _scroll,
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             slivers: [
               SliverPadding(
@@ -71,6 +133,7 @@ class _PrayerCityPickerScreenState
                         textInputAction: TextInputAction.search,
                         onChanged: (query) => setState(() {
                           _query = query.trim();
+                          _visibleCount = _pageSize;
                           _saveFailed = false;
                         }),
                       ),
@@ -78,18 +141,17 @@ class _PrayerCityPickerScreenState
                       _LocationAction(enabled: !_saving),
                       if (_saveFailed)
                         _CityStatus(l10n.prayerCitySaveError, error: true),
-                      if (results?.isLoading ?? false)
-                        const LinearProgressIndicator(),
-                      if (results?.hasError ?? false)
+                      if (results.isLoading) const LinearProgressIndicator(),
+                      if (results.hasError)
                         _CityStatus(l10n.prayerCitySearchError, error: true)
-                      else if (results?.asData?.value.isEmpty ?? false)
+                      else if ((results.asData?.value.isEmpty ?? false))
                         _CityStatus(l10n.prayerCityNoResults),
                     ],
                   ),
                 ),
               ),
               SliverList.builder(
-                itemCount: cities.length,
+                itemCount: visibleCount,
                 itemBuilder: (context, index) {
                   final city = cities[index];
                   final isSelected = selected?.id == city.id;
@@ -142,9 +204,11 @@ class _LocationAction extends ConsumerWidget {
         OutlinedButton.icon(
           onPressed: loading || !enabled
               ? null
-              : () => ref
-                    .read(prayerLocationViewModelProvider.notifier)
-                    .check(requestPermission: true),
+              : () => unawaited(
+                  ref
+                      .read(prayerLocationViewModelProvider.notifier)
+                      .requestLocation(),
+                ),
           style: OutlinedButton.styleFrom(
             side: BorderSide(color: VaslColors.of(context).muted),
           ),

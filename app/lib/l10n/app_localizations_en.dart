@@ -47,6 +47,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phrase => 'Phrase';
 
   @override
+  String get arabicName => 'Arabic name';
+
+  @override
   String get target => 'Target';
 
   @override

@@ -55,17 +55,18 @@ void main() {
   });
 
   group('Requirement: Unreviewed texts stay hidden', () {
-    test('normal builds hide sequences that contain unreviewed phrases', () {
+    test('normal builds show all three reviewed sequences', () {
       final visible = visibleCatalog(showDrafts: false);
+      expect(visible, orderedEquals(zikrCatalog));
+      expect(visible, hasLength(3));
       expect(_phrases(visible).every((phrase) => phrase.reviewed), isTrue);
-      expect(visible, isEmpty);
     });
 
-    test('draft-enabled builds expose all three unreviewed sequences', () {
+    test('draft-enabled builds expose all three reviewed sequences', () {
       final visible = visibleCatalog(showDrafts: true);
       expect(visible, orderedEquals(zikrCatalog));
       expect(visible, hasLength(3));
-      expect(_phrases(visible).every((phrase) => !phrase.reviewed), isTrue);
+      expect(_phrases(visible).every((phrase) => phrase.reviewed), isTrue);
     });
 
     test('a saved snapshot with any unreviewed stage is hidden', () {
@@ -78,15 +79,24 @@ void main() {
           reviewed: true,
         ),
       );
+      const unreviewed = ZikrStage(
+        target: 34,
+        phrase: ZikrPhrase(
+          id: 'unreviewed',
+          translit: {},
+          meaning: {},
+          reviewed: false,
+        ),
+      );
       const approvedOnly = ZikrSequence(
         id: 'approved',
         name: {},
         stages: [approved],
       );
-      final mixed = ZikrSequence(
-        id: 'after_prayer',
+      const mixed = ZikrSequence(
+        id: 'mixed',
         name: {},
-        stages: [approved, zikrCatalog.first.stages.last],
+        stages: [approved, unreviewed],
       );
 
       expect(isSequenceVisible(approvedOnly, showDrafts: false), isTrue);
@@ -100,7 +110,7 @@ void main() {
       expect(showDrafts, draftsEnabled);
       expect(
         visibleCatalog(showDrafts: showDrafts),
-        hasLength(draftsEnabled ? 3 : 0),
+        orderedEquals(zikrCatalog),
       );
     });
   });
