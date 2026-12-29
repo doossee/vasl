@@ -1,18 +1,17 @@
 name: CI
 
+# CI runs on pull requests only. Every change reaches master through a
+# pull request whose CI already checked the merge result, so a second run
+# after the merge only spent Actions minutes. Run it by hand on master when
+# needed.
 on:
   pull_request:
-  push:
-    branches: [master]
-    paths-ignore:
-      - 'docs/**'
-      - '*.md'
-      - '.github/ISSUE_TEMPLATE/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-# A new push to a pull request cancels its older run; runs on master get a
+# A new push to a pull request cancels its older run; manual runs get a
 # unique group and are never cancelled.
 concurrency:
   group: ci-${{ github.head_ref || github.run_id }}
